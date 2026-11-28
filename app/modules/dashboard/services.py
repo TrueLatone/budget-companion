@@ -1,15 +1,216 @@
 """KAN-25 read-only Dashboard projections over verified canonical services."""
 
+from calendar import monthrange
+from collections import defaultdict
+from datetime import date
+
+from app.modules.budget_periods.services import list_budget_months
 from app.modules.budgets import services as budgets
-from app.modules.budgets.rules import split_integer
+from app.modules.dashboard.breakdown import build_breakdown
 from app.modules.expenses import services as expenses
 from app.modules.recommendations import services as recommendations
 
-PALETTE = ("#6358d5", "#b9b1ed", "#e8a18e", "#95c9b8")
+BALANCE_MONTHS = 6
+TREND_MONTHS = 3
 
 
-def build_dashboard(user_id, month_id):
+def _month_number(value):
+    return (value.year - 1) * 12 + value.month - 1
+
+
+def _month_start(number):
+    year, month = divmod(number, 12)
+    return date(year + 1, month + 1, 1)
+
+
+def _chart(points, series):
+    maximum = max((point[key] or 0 for point in points for key in series), default=0)
+    quarter = max(1, (maximum + 3) // 4)
+    unit = 10 ** (len(str(quarter)) - 1)
+    step = next(unit * factor for factor in (1, 2, 5, 10) if unit * factor >= quarter)
+    ceiling = step * 4
+    return {
+        "ticks": [step * interval for interval in range(4, -1, -1)],
+        "points": [
+            point | {"heights": {
+                key: (point[key] or 0) * 100_000 // ceiling / 1000 for key in series
+            }}
+            for point in points
+        ],
+    }
+
+
+def _spending_point(user_id, start, month, today, day, selected_data=None):
+    point = dict(start=start, observed=None, total=None, same=None, same_known=False,
+                 status="incomplete", comparison_status="incomplete")
+    if month is None or start > today:
+        return point
+
+    end = start.replace(day=monthrange(start.year, start.month)[1])
+    recorded_until = min(end, today)
+    matching_day = min(start.replace(day=min(day, end.day)), today)
+    if selected_data is None:
+        tasks = expenses.list_tasks(user_id, start, end)
+        records = expenses.list_records(user_id, start, recorded_until)
+        state = expenses.get_schedule_state(user_id, month.id)
+    else:
+        tasks, records, state = selected_data
+
+    # A future assignment does not make spending through an earlier date unknown.
+    # Monthly bills with a due date are checked against that date, not their window end.
+    unconfirmed_due = [
+        task.payment_due_date or task.period_end for task in tasks
+        if task.display_status not in expenses.CONFIRMED_STATUSES
+    ]
+    ready = state.code == "READY"
+    full_coverage = month.tracking_start_date == start
+    tracked = month.tracking_start_date <= recorded_until
+    known_to_date = ready and tracked and all(due > recorded_until for due in unconfirmed_due)
+    known_same = (
+        ready and full_coverage and all(due > matching_day for due in unconfirmed_due)
+    )
+
+    observed = sum(record.amount for record in records if record.expense_date <= recorded_until)
+    same = sum(record.amount for record in records if record.expense_date <= matching_day)
+    full_known = full_coverage and known_to_date and end < today
+    current = start == today.replace(day=1)
+    return point | dict(
+        observed=observed if observed or (known_to_date and full_coverage) else None,
+        total=observed if full_known else None,
+        same=same if same or known_same else None,
+        same_known=known_same,
+        status=("complete" if full_known or (current and known_to_date and full_coverage)
+                else "incomplete"),
+        comparison_status=("complete" if full_known or (current and known_same)
+                           else "incomplete"),
+    )
+
+
+def _window_months(end, size):
+    return range(max(0, end - size + 1), end + 1)
+
+
+def _max_window_offset(anchor, oldest, size):
+    return max(0, anchor - oldest - size + 1)
+
+
+def _spending_window(user_id, month, offset, size):
+    owned = {_month_number(item.month_start): item for item in list_budget_months(user_id)}
+    anchor = _month_number(month.month_start)
+    oldest = min(owned, default=anchor)
+    offset = min(max(0, offset), _max_window_offset(anchor, oldest, size))
+    today = expenses.today_vn()
+    period = expenses.resolve_period("month", month.month_start.isoformat())
+    day = min(today, period.end).day
+    return [
+        _spending_point(user_id, _month_start(number), owned.get(number), today, day)
+        for number in _window_months(anchor - offset, size)
+    ]
+
+
+def build_trend_window(user_id, month, offset):
+    return _chart(_spending_window(user_id, month, offset, TREND_MONTHS), ("observed",))
+
+
+def build_balance_window(user_id, month, offset):
+    return _chart(_spending_window(user_id, month, offset, BALANCE_MONTHS), ("total", "same"))
+
+
+def _spending_history(user_id, month, months, today, cutoff, summary, state, history_offset):
+    anchor = _month_number(month.month_start)
+    owned = {_month_number(item.month_start): item for item in months}
+    oldest = min(anchor, min(owned, default=anchor))
+    history_max = _max_window_offset(anchor, oldest, BALANCE_MONTHS)
+    offset = min(max(0, history_offset), history_max)
+    trend_numbers = _window_months(anchor, TREND_MONTHS)
+    history_numbers = _window_months(anchor - offset, BALANCE_MONTHS)
+    numbers = set(trend_numbers) | set(history_numbers)
+    previous = anchor - 1
+    if previous >= 0:
+        numbers.add(previous)
+    points = {
+        number: _spending_point(
+            user_id, _month_start(number), owned.get(number), today, cutoff.day,
+            (summary["tasks"], summary["records"], state) if number == anchor else None,
+        )
+        for number in sorted(numbers)
+    }
+    selected = points[anchor]
+    prior = points.get(previous)
+    delta = (
+        selected["same"] - prior["same"]
+        if prior and selected["same_known"] and prior["same_known"] else None
+    )
+    history = [points[number] for number in history_numbers]
+    return dict(
+        trend=_chart([points[number] for number in trend_numbers], ("observed",)),
+        trend_max_offset=_max_window_offset(anchor, oldest, TREND_MONTHS),
+        same_period=_chart(history, ("total", "same")),
+        delta=delta,
+        history_offset=offset, history_max_offset=history_max,
+        older_offset=min(offset + BALANCE_MONTHS, history_max) if offset < history_max else None,
+        newer_offset=max(0, offset - BALANCE_MONTHS) if offset > 0 else None,
+        first_month=history[0]["start"], last_month=history[-1]["start"],
+    )
+
+
+def _progress_rows(allocations, summary):
+    spent_by_allocation = defaultdict(int)
+    unexpected = 0
+    for record in summary["records"]:
+        task = record.task
+        if task:
+            spent_by_allocation[task.raw_task.allocation_id] += record.amount
+        elif record.record_type == expenses.RECORD_UNEXPECTED:
+            unexpected += record.amount
+
+    rows = []
+    for allocation in allocations:
+        spent = spent_by_allocation[allocation.id]
+        planned = allocation.allocated_amount
+        rows.append(dict(
+            title=allocation.budget_expense.expense_name,
+            priority=allocation.budget_expense.priority.lower(),
+            spent=spent, planned=planned,
+            bar_percent=min(100, spent * 100 // planned) if planned else 0,
+        ))
+    return rows, unexpected
+
+
+def _daily_progress(summary, day):
+    days_remaining = (summary["period"].end - day).days + 1
+    spent_before_day = defaultdict(int)
+    for record in summary["records"]:
+        if record.expense_date < day and record.task_id:
+            spent_before_day[record.task.raw_task.allocation_id] += record.amount
+
+    entries = expenses.build_day_items({
+        "tasks": [task for task in summary["tasks"] if task.assigned_date == day],
+        "due_tasks": [task for task in summary["due_tasks"] if task.payment_due_date == day],
+    }, day, covering_tasks=summary["tasks"])
+    rows = []
+    for entry in entries:
+        task = entry.task
+        status = task.display_status
+        spending = summary["planned_by_task"].get(task.task_id)
+        spent = spending.amount if spending else 0
+        planned = task.current_limit
+        allocation = task.raw_task.allocation
+        remaining = max(0, allocation.allocated_amount - spent_before_day[allocation.id])
+        rows.append(dict(
+            id=task.id, title=task.title, priority=task.priority.lower(),
+            pending=status not in expenses.CONFIRMED_STATUSES,
+            no_expense=status == expenses.STATUS_NO_EXPENSE, frequency=task.schedule_tag,
+            spent=spent, planned=planned, daily_goal=remaining // days_remaining,
+            bar_percent=min(100, spent * 100 // planned) if planned else 0,
+        ))
+    return sorted(rows, key=lambda row: not row["pending"])
+
+
+def build_dashboard(user_id, month_id, *, months=None, history_offset=0, progress_day=None):
     month = budgets.get_month(user_id, month_id)
+    if months is None:
+        months = list_budget_months(user_id)
     allocations = budgets.get_confirmed_allocations(user_id, month.id)
     plans = budgets.list_plans(user_id, month.id)
     plan = next((budgets.get_plan(user_id, month.id, item.id) for item in plans if item.status == "CONFIRMED"), None)
@@ -17,6 +218,14 @@ def build_dashboard(user_id, month_id):
     summary = expenses.build_summary(user_id, period)
     state = expenses.get_schedule_state(user_id, month.id)
     completeness = recommendations.get_completeness(user_id, month.month_start.strftime("%Y-%m"))
+    today = expenses.today_vn()
+    cutoff = min(today, period.end)
+
+    tracking_start = month.tracking_start_date
+    has_progress_day = tracking_start <= cutoff
+    day = (progress_day if progress_day and tracking_start <= progress_day <= cutoff else cutoff)
+    daily_progress = _daily_progress(summary, day) if has_progress_day else []
+    monthly_progress, unexpected = _progress_rows(allocations, summary)
 
     # Confirmed allocations are monthly totals. Never add them to the scheduled
     # limits: those tasks are a distribution of the very same money.
@@ -42,36 +251,33 @@ def build_dashboard(user_id, month_id):
         groups[priority]["records"] += 1
         category_id = str(record.category_id)
         if category_id not in categories:
-            categories[category_id] = dict(id=category_id, name=record.category_name, amount=0)
+            categories[category_id] = dict(id=category_id, name=record.category_name, amount=0, records=[])
         categories[category_id]["amount"] += record.amount
         records.append(dict(id=str(record.id), title=record.title or record.category_name,
-                            category_name=record.category_name, priority=priority, amount=record.amount,
+                            category_id=category_id, category_name=record.category_name, priority=priority, amount=record.amount,
                             date=record.expense_date, record_type=record.record_type))
 
     for row in groups.values():
         row["bar_percent"] = min(100, row["spent"] * 100 // row["planned"]) if row["planned"] else 0
         row["remaining"] = row["planned"] - row["spent"] if known else None
 
-    # Thien's four-color donut: three leading real categories plus an explicit
-    # aggregate. Integer tenths conserve 100.0%, including at BIGINT amounts.
-    breakdown = sorted(categories.values(), key=lambda row: (-row["amount"], row["id"]))
-    if len(breakdown) > 4:
-        breakdown = breakdown[:3] + [dict(id="other", name=None, amount=sum(row["amount"] for row in breakdown[3:]))]
-    shares = split_integer(1000, [row["amount"] for row in breakdown]) if actual else []
-    offset = 0
-    for row, share, color in zip(breakdown, shares, PALETTE):
-        row.update(share=share, percent=f"{share // 10}.{share % 10}%", color=color, offset=offset)
-        offset += share
     records.sort(key=lambda row: (row["date"], row["id"]), reverse=True)
+    for record in records:
+        categories[record["category_id"]]["records"].append(record)
+    breakdown, category_details = build_breakdown(categories.values())
     counts = summary["counts"]
     return dict(
         month=month, plan=plan, schedule_state=state, completeness=completeness,
         planned=planned, savings=savings, saved_total=saved_total, spent=actual,
+        spending=_spending_history(user_id, month, months, today, cutoff, summary, state, history_offset),
+        monthly_progress=monthly_progress, daily_progress=daily_progress, unexpected=unexpected,
+        progress_day=day if has_progress_day else None,
         remaining=planned - actual if known else None, data_complete=known,
         available=month.available_vnd, funding_difference=funding_difference,
         unallocated=max(0, funding_difference) if funding_difference is not None else month.available_vnd if plan is None else None,
         funding_shortfall=max(0, -funding_difference) if funding_difference is not None else None,
-        groups=list(groups.values()), breakdown=breakdown, recent=records[:5], records=records,
+        groups=list(groups.values()), breakdown=breakdown, category_details=category_details,
+        recent=records[:5], records=records,
         counts=counts, task_count=len(summary["tasks"]), missing=counts["pending"] + counts["unrecorded"],
-        period=period, cutoff=min(expenses.today_vn(), period.end),
+        period=period, cutoff=cutoff,
     )

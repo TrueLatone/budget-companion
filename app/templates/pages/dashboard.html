@@ -2,58 +2,289 @@
 {% from 'components/icons.html' import icon %}
 {% block title %}{{ t('ws_overview') }} · Budget Companion{% endblock %}
 {% block extra_styles %}{{ super() }}<link href="{{ url_for('static', filename='css/dashboard.css') }}" rel="stylesheet">{% endblock %}
-{% macro expense_row(record) %}
+{% macro expense_row(record, show_category=true) %}
 <div class="db-expense-row" data-record-id="{{ record.id }}">
   <span class="db-expense-icon">{{ icon('receipt', 'ws-icon') }}</span>
-  <div class="db-expense-copy"><strong>{{ record.title }}</strong><small>{{ record.category_name }} · {{ record.date }} · {{ record.priority }}</small></div>
+  <div class="db-expense-copy">
+    <strong>{{ record.title }}</strong>
+    <small>
+      {% if show_category %}{{ record.category_name }} · {{ record.date }} · {{ record.priority }}
+      {% else %}<time datetime="{{ record.date }}">{{ record.date|date_vn if ui_locale == 'vi' else record.date }}</time>{% endif %}
+    </small>
+  </div>
   <strong class="db-expense-amount">{{ workspace_money(record.amount) }}</strong>
+</div>
+{% endmacro %}
+{% macro donut_percent(share) -%}
+  {%- set decimal_mark = ',' if ui_locale == 'vi' else '.' -%}
+  {%- if share == 0 -%}
+    &lt;0{{ decimal_mark }}1%
+  {%- else -%}
+    {{ share // 10 }}{{ decimal_mark ~ (share % 10) if share % 10 else '' }}%
+  {%- endif -%}
+{%- endmacro %}
+{% macro spending_delta(delta, highlight=false) -%}
+  {%- if delta is none -%}
+    {{ t('dash_same_insufficient') }}
+  {%- elif delta == 0 -%}
+    {{ t('dash_spending_even') }}
+  {%- else -%}
+    {%- set amount = t('dash_spending_up' if delta > 0 else 'dash_spending_down').format(amount=workspace_money(delta|abs)) -%}
+    {%- if highlight -%}<strong>{{ amount }}</strong>{%- else -%}{{ amount }}{%- endif -%}
+    {{ ' ' }}{{ t('dash_spending_period') }}
+  {%- endif -%}
+{%- endmacro %}
+{% macro chart_scrollbar(plot_id, chart, max_offset, offset, source, label) %}
+  {% if max_offset %}
+  <input class="db-chart-scrollbar" type="range" min="0" max="{{ max_offset }}" value="{{ max_offset - offset }}" step="1" hidden
+         aria-label="{{ label }}" aria-controls="{{ plot_id }}"
+         aria-valuetext="{{ month_name(chart.points[0].start) }} – {{ month_name(chart.points[-1].start) }}"
+         style="--db-chart-thumb: {{ (chart.points|length * 100 / (chart.points|length + max_offset))|round(2) }}%"
+         data-chart-url="{{ source }}">
+  {% endif %}
+{% endmacro %}
+{% macro progress_row(row, day=none) %}
+<div class="db-progress-row{% if row.pending %} db-progress-pending{% endif %}">
+  <div class="db-progress-heading">
+    <span class="db-progress-icon">{{ icon({'p0':'home', 'p1':'cart', 'p2':'game'}[row.priority], 'ws-icon') }}</span>
+    <span class="db-progress-copy">{{ row.title }}
+      {% if day and row.frequency != 'DAILY' %}<small>{{ t('dash_frequency_' ~ row.frequency) }}</small>{% endif %}
+      {% if row.pending %}<small>{{ t('dash_pending') }}</small>{% endif %}
+    </span>
+    <span class="db-progress-values">
+      {% if row.pending %}
+        {% if not day %}{{ workspace_money(row.planned) }}{% endif %}
+      {% elif row.no_expense %}{{ t('dash_checked_no_expense') }}
+      {% else %}
+        {% if day %}{{ t('dash_recorded') }} {% endif %}<strong>{{ workspace_money(row.spent) }}</strong>
+        {% if not day %} / {{ workspace_money(row.planned) }}{% endif %}
+      {% endif %}
+      {% if day %}
+      <small class="db-day-goal">{{ t('dash_daily_goal') }} <strong>{{ workspace_money(row.daily_goal) }}</strong></small>
+      {% endif %}
+    </span>
+    {% if row.pending %}
+    <a class="ws-button ws-button-primary db-task-action" href="{{ url_for('expenses.index', budget_month_id=month.id, view='day', date=day, _anchor='checkin' ~ row.id) }}">{{ t('ws_check_in') }}</a>
+    {% endif %}
+  </div>
+  {% if not row.pending %}
+  <div class="db-progress-line"{% if day %} title="{{ t('dash_progress_help') }} {{ workspace_money(row.spent) }} / {{ workspace_money(row.planned) }}"{% endif %}>
+    <div class="db-progress-track" aria-hidden="true"><span style="width: {{ row.bar_percent }}%"></span></div>
+  </div>
+  {% endif %}
 </div>
 {% endmacro %}
 {% block workspace_content %}
 <div class="db-dashboard">
-  <div class="ws-page-heading db-page-heading"><div><h1 class="ws-page-title">{{ t('dash_title') }}</h1><p class="ws-page-subtitle">{{ month_name(month.month_start) if month else t('live_choose_month') }}</p></div>
-    {% if month %}<div class="ws-heading-actions db-heading-actions"><a class="ws-button ws-button-primary" href="{{ workspace_urls.expenses }}">{{ icon('plus', 'ws-icon') }}{{ t('dash_add_expense') }}</a></div>{% endif %}
+  <div class="ws-page-heading db-page-heading"><div><h1 class="ws-page-title">{{ t('ws_overview') }}</h1><p class="ws-page-subtitle">{{ month_name(month.month_start) if month else t('live_choose_month') }}</p></div>
+    {% if month %}<div class="ws-heading-actions db-heading-actions"><a class="ws-button ws-button-primary" href="{{ url_for('expenses.index', view='day', budget_month_id=month.id, _anchor='expense-entry') }}">{{ icon('plus', 'ws-icon') }}{{ t('dash_add_expense') }}</a></div>{% endif %}
   </div>
   {% if view %}
-  <p class="db-caption">{{ t('live_observed_help') }} · {{ t('live_tracking') }} {{ month.tracking_start_date }}</p>
-  <div class="db-metrics">
+  {% set history = view.spending %}
+  {% set direction = 'neutral' %}
+  {% if history.delta %}
+    {% set direction = 'up' if history.delta > 0 else 'down' %}
+  {% endif %}
+  <div class="ws-card db-metrics">
     {% for key, label, symbol, help in [('planned', 'dash_monthly_budget', 'calendar', 'live_confirmed_help'), ('spent', 'dash_recorded_spending', 'pie', 'live_observed_help'), ('remaining', 'dash_remaining', 'wallet', 'live_remaining_help')] %}
-    <section class="ws-card db-metric{% if key == 'remaining' %} db-metric-remaining{% endif %}"><span class="db-metric-icon">{{ icon(symbol, 'ws-icon') }}</span><div class="db-metric-copy"><h2>{{ t(label) }}</h2><strong class="db-metric-value" data-db-value="{{ key }}">{{ workspace_money(view[key]) }}</strong><p class="db-metric-help">{{ t(help) }}</p></div></section>
+    <div class="db-metric"><span class="db-metric-icon">{{ icon(symbol, 'ws-icon') }}</span><div class="db-metric-copy">
+      <h2>{{ t(label) }}</h2><strong class="db-metric-value" data-db-value="{{ key }}" title="{{ t(help) }}">{{ workspace_money(view[key]) }}</strong>
+      {% if key == 'spent' %}
+      <a class="db-metric-comparison" href="#db-balance" aria-describedby="db-balance-title" data-spending-change="{{ direction }}">
+        <span>{{ spending_delta(history.delta, highlight=true) }}</span>
+        <span class="db-metric-chevron" aria-hidden="true"></span>
+      </a>
+      {% endif %}
+    </div></div>
     {% endfor %}
   </div>
   <div class="db-grid">
-    <section class="ws-card db-chart-card" aria-labelledby="db-breakdown-heading">
-      <header class="db-card-heading"><div><h2 class="db-card-title" id="db-breakdown-heading">{{ t('dash_breakdown_title') }}</h2><p class="db-caption">{{ t('dash_breakdown_help') }}</p></div></header>
-      <div class="db-breakdown"><div class="db-chart">
-        <svg id="db-donut" viewBox="0 0 340 270" role="img" aria-labelledby="db-chart-title db-chart-description"><title id="db-chart-title">{{ t('dash_breakdown_title') }}</title><desc id="db-chart-description">{{ t('dash_chart_description') }}</desc>
-          <circle class="db-chart-track" cx="170" cy="135" r="76" fill="none" stroke="#edf0f6" stroke-width="32"></circle>
-          {% for category in view.breakdown %}<circle cx="170" cy="135" r="76" pathLength="1000" fill="none" stroke="{{ category.color }}" stroke-width="32" stroke-dasharray="{{ category.share }} {{ 1000-category.share }}" stroke-dashoffset="{{ -category.offset }}" transform="rotate(-90 170 135)"></circle>{% endfor %}
-          <text class="db-chart-total" x="170" y="133" text-anchor="middle">{{ workspace_money(view.spent) }}</text><text class="db-chart-caption" x="170" y="153" text-anchor="middle">{{ t('dash_recorded') }}</text>
-        </svg>{% if not view.breakdown %}<p class="db-caption db-chart-empty">{{ t('dash_chart_empty') }}</p>{% endif %}
-      </div><div class="db-legend">{% for category in view.breakdown %}<div class="db-legend-row" style="--db-color: {{ category.color }}"><span class="db-legend-icon">{{ icon('receipt', 'ws-icon') }}</span><span class="db-legend-copy"><i class="db-dot" aria-hidden="true"></i><span>{{ category.name if category.name is not none else t('dash_other') }}</span></span><span class="db-legend-value"><strong>{{ workspace_money(category.amount) }}</strong><small>{{ category.percent|replace('.', ',' if ui_locale == 'vi' else '.') }}</small></span></div>{% endfor %}</div></div>
+    <section class="ws-card db-chart-card" id="db-spending" aria-labelledby="db-spending-heading">
+      <header class="db-card-heading">
+        <h2 class="db-card-title" id="db-spending-heading">{{ t('ws_expenses') }}</h2>
+        <nav class="db-segment" aria-labelledby="db-spending-heading">
+          {% for tab, symbol in [('breakdown', 'pie'), ('trend', 'chart')] %}
+          <a href="{{ dashboard_url('db-spending', chart=tab) }}"{% if chart_tab == tab %} aria-current="true"{% endif %}>{{ icon(symbol, 'ws-icon') }}{{ t('dash_tab_' ~ tab) }}</a>
+          {% endfor %}
+        </nav>
+      </header>
+      {% if chart_tab == 'breakdown' %}
+      <p class="db-caption">{{ t('dash_breakdown_help') }}</p>
+      <div class="db-breakdown">
+        <div class="db-chart">
+          <svg id="db-donut" viewBox="0 0 560 300" role="img" aria-labelledby="db-chart-title db-chart-description">
+            <title id="db-chart-title">{{ t('dash_breakdown_title') }}</title>
+            <desc id="db-chart-description">
+              {% if view.breakdown %}
+              {{ t('dash_chart_description') }}
+              {% for category in view.breakdown %}
+              {{ category.name if category.name is not none else t('dash_other') }} {{ donut_percent(category.share) }}.
+              {% endfor %}
+              {% else %}{{ t('dash_chart_empty') }}{% endif %}
+            </desc>
+            {% if not view.breakdown %}
+            <circle class="db-chart-track" cx="280" cy="150" r="97" fill="none" stroke-width="38"></circle>
+            {% endif %}
+            {% for category in view.breakdown if category.share %}
+              {% if category.path %}
+              <path class="db-chart-slice" d="{{ category.path }}" fill="{{ category.color }}" stroke="{{ category.color }}"
+                    stroke-width="{{ category.stroke_width }}" stroke-linejoin="round"></path>
+              {% else %}
+              <circle class="db-chart-slice" cx="280" cy="150" r="97" fill="none" stroke="{{ category.color }}" stroke-width="38"></circle>
+              {% endif %}
+            {% endfor %}
+            {% for category in view.breakdown if category.label %}
+            <polyline class="db-chart-connector" points="{{ category.label.connector }}"></polyline>
+            <circle cx="{{ category.label.dot_x }}" cy="{{ category.label.dot_y }}" r="4" fill="{{ category.color }}"></circle>
+            {% endfor %}
+          </svg>
+          <div class="db-chart-center">
+            <strong class="db-chart-total" title="{{ workspace_money(view.spent) }}">
+              {% if view.spent < 1000000 %}{{ workspace_money(view.spent) }}{% else %}{{ compact_money(view.spent) }} ₫{% endif %}
+            </strong>
+            <span class="db-chart-caption">{{ t('dash_recorded') }}</span>
+          </div>
+          {% for category in view.breakdown if category.label %}
+          {% set name = category.name if category.name is not none else t('dash_other') %}
+          <div class="db-chart-callout db-chart-callout-{{ category.label.side }}" aria-hidden="true"
+               style="--label-x: {{ category.label.x }}%; --label-y: {{ category.label.y }}%" title="{{ name }}">
+            <strong class="db-chart-percent">{{ donut_percent(category.share) }}</strong>
+            <span class="db-chart-category">{{ name }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        {% if view.category_details %}
+        <details class="db-category-details">
+          <summary>
+            {{ t('dash_category_details').format(count=view.category_details|length) }}
+            <span class="db-category-chevron" aria-hidden="true"></span>
+          </summary>
+          <ul class="db-category-list" role="list">
+            {% for category in view.category_details %}
+            <li class="db-category-row"{% if category.color is defined %} style="--db-color: {{ category.color }}"{% endif %}>
+              <details class="db-category-transactions">
+                <summary>
+                  <span class="db-category-name">
+                    <span class="db-category-dot" aria-hidden="true"></span>
+                    <span>{{ category.name }}</span>
+                    {% if category.share is defined and category.share == 0 %}
+                    <span class="db-category-share">{{ donut_percent(category.share) }}</span>
+                    {% endif %}
+                  </span>
+                  <strong class="db-category-amount">{{ workspace_money(category.amount) }}</strong>
+                  <span class="db-category-chevron" aria-hidden="true"></span>
+                </summary>
+                <ul class="db-category-records" role="list">
+                  {% for record in category.records %}<li>{{ expense_row(record, show_category=false) }}</li>{% endfor %}
+                </ul>
+              </details>
+            </li>
+            {% endfor %}
+          </ul>
+        </details>
+        {% else %}<p class="db-caption db-chart-empty">{{ t('dash_chart_empty') }}</p>{% endif %}
+      </div>
+      {% else %}
+      <p class="db-caption db-trend-caption">{{ t('dash_recorded_spending') }}</p>
+      {% set trend = view.spending.trend %}
+      <div class="db-chart-window">
+        <div class="db-chart-plot" id="db-trend-plot">
+          {% with chart=trend, kind='trend' %}{% include 'dashboard/_monthly_chart.html' %}{% endwith %}
+        </div>
+        {{ chart_scrollbar('db-trend-plot', trend, view.spending.trend_max_offset, 0,
+                           url_for('dashboard.trend', budget_month_id=month.id, lang=ui_locale), t('dash_trend_scroll')) }}
+      </div>
+      {% endif %}
     </section>
-    <section class="ws-card db-progress-card" aria-labelledby="db-progress-title">
-      <header class="db-card-heading"><div><h2 class="db-card-title" id="db-progress-title">{{ t('dash_progress_title') }}</h2><p class="db-caption">{{ t('live_progress_help') }}</p></div><a class="db-text-link" href="{{ workspace_urls.budgets }}">{{ t('live_review_budget') }} {{ icon('arrow-right', 'ws-icon') }}</a></header>
-      <div class="db-progress-list">{% for group in view.groups %}<div class="db-progress-row" data-priority="{{ group.priority }}">
-        <div class="db-progress-heading"><span class="db-progress-icon">{{ icon({'p0':'home', 'p1':'cart', 'p2':'game'}[group.id], 'ws-icon') }}</span><span class="db-progress-copy"><span>{{ t('group_' ~ group.id) }}</span><span class="ws-group-code">{{ group.priority }}</span></span><span class="db-progress-values"><strong>{{ workspace_money(group.spent) }}</strong><span> / {{ workspace_money(group.planned) }}</span></span></div>
-        <div class="db-progress-line"><div class="db-progress-track" aria-hidden="true"><span style="width: {{ group.bar_percent }}%"></span></div></div>
-      </div>{% endfor %}</div>
-      <div class="db-progress-footer"><span class="db-unallocated-icon">{{ icon('coins', 'ws-icon') }}</span><span class="db-unallocated-copy">{{ t('live_savings') }}</span><span class="db-unallocated-amount" data-db-value="savings">{{ workspace_money(view.savings) }}</span></div>
-      <p class="db-caption">{{ t('live_savings_help') }}</p>
+    <section class="ws-card db-progress-card" id="db-progress" aria-labelledby="db-progress-title">
+      <header class="db-card-heading">
+        <h2 class="db-card-title" id="db-progress-title">{{ t('dash_progress_title') }}</h2>
+        <nav class="db-segment" aria-labelledby="db-progress-title">
+          {% for tab in ('day', 'month') %}
+          <a href="{{ dashboard_url('db-progress', progress=tab, date=none) }}"{% if progress_tab == tab %} aria-current="true"{% endif %}>{{ t('dash_' ~ tab) }}</a>
+          {% endfor %}
+        </nav>
+      </header>
+      {% if progress_tab == 'day' and view.progress_day %}
+      <form method="get" action="{{ url_for('dashboard.index', _anchor='db-progress') }}" class="db-date-picker">
+        <input type="hidden" name="budget_month_id" value="{{ month.id }}">
+        <input type="hidden" name="progress" value="day">
+        <input type="hidden" name="chart" value="{{ chart_tab }}">
+        {% if view.spending.history_offset %}<input type="hidden" name="history_offset" value="{{ view.spending.history_offset }}">{% endif %}
+        <label class="visually-hidden" for="db-day">{{ t('dash_progress_date') }}</label>
+        <input class="form-control" id="db-day" name="date" type="date" required min="{{ month.tracking_start_date }}" max="{{ view.cutoff }}" value="{{ view.progress_day }}">
+        <button class="ws-button" type="submit">{{ t('dash_open_day') }}</button>
+      </form>
+      {% elif progress_tab == 'month' %}
+      <p class="db-caption">{{ t('dash_progress_help') }} · {{ month_name(month.month_start) }}</p>
+      {% endif %}
+      <div class="db-progress-list">
+        {% if progress_tab == 'day' %}
+          {% for row in view.daily_progress %}{{ progress_row(row, view.progress_day) }}
+          {% else %}<p class="db-caption db-empty">{{ t('dash_no_daily_items') }}</p>{% endfor %}
+        {% else %}
+          {% for row in view.monthly_progress %}{{ progress_row(row) }}
+          {% else %}<p class="db-caption db-empty">{{ t('dash_no_monthly_items') }}</p>{% endfor %}
+          {% if view.unexpected %}
+          <div class="db-progress-footer"><span>{{ t('dash_unexpected') }}</span><strong>{{ workspace_money(view.unexpected) }}</strong></div>
+          {% endif %}
+          {% if view.savings is not none %}
+          <div class="db-progress-footer"><span>{{ t('live_savings') }}</span><strong data-db-value="savings" title="{{ t('live_savings_help') }}">{{ workspace_money(view.savings) }}</strong></div>
+          {% endif %}
+        {% endif %}
+      </div>
+      <a class="db-text-link db-progress-link" href="{{ workspace_urls.budgets }}">{{ t('live_review_budget') }} {{ icon('arrow-right', 'ws-icon') }}</a>
     </section>
-    <section class="ws-card db-expenses-card" aria-labelledby="db-recent-title"><header class="db-card-heading"><h2 class="db-card-title" id="db-recent-title">{{ t('dash_recent_title') }}</h2><a class="db-text-link" id="db-view-all" href="{{ url_for('expenses.history', start=month.tracking_start_date, end=view.period.end, budget_month_id=month.id) }}">{{ t('dash_view_all') }} {{ icon('arrow-right', 'ws-icon') }}</a></header>
+    <section class="ws-card db-expenses-card" aria-labelledby="db-recent-title">
+      <header class="db-card-heading"><h2 class="db-card-title" id="db-recent-title">{{ t('dash_recent_title') }}</h2></header>
       <div id="db-recent-list">{% for record in view.recent %}{{ expense_row(record) }}{% else %}<p class="db-caption db-empty">{{ t('dash_recent_empty') }}</p>{% endfor %}</div>
     </section>
     <section class="ws-card db-checkin-card" aria-labelledby="db-checkin-title"><header class="db-checkin-top"><h2 class="db-card-title" id="db-checkin-title">{{ t('live_checkins') }}</h2><span class="db-checkin-badge" data-state="{{ 'recorded' if view.data_complete else 'pending' }}">{{ t('live_known') if view.data_complete else t('live_incomplete') }}</span></header>
-      <div class="db-checkin-body"><div class="db-checkin-copy"><h3 id="db-checkin-question">{{ t('live_schedule_' ~ view.schedule_state.code) }}</h3><p class="db-caption">{{ t('live_status_counts').format(pending=view.counts.pending, overdue=view.counts.unrecorded, no_expense=view.counts.no_expense, recorded=view.counts.within+view.counts.over) }}</p><p class="db-caption">{{ t('live_unknown_help') }}</p></div><div class="db-checkin-illustration" aria-hidden="true">{{ icon('calendar', 'db-checkin-calendar') }}<span>{{ icon('check', 'ws-icon') }}</span></div></div>
+      <div class="db-checkin-body"><div class="db-checkin-copy"><h3 id="db-checkin-question">{{ t('live_schedule_' ~ view.schedule_state.code) }}</h3><p class="db-caption">{{ t('live_status_counts').format(pending=view.counts.pending, overdue=view.counts.unrecorded, no_expense=view.counts.no_expense, recorded=view.counts.within+view.counts.over) }}</p><p class="db-caption">{{ t('live_unknown_help') }}</p><p class="db-caption">{{ t('live_tracking') }} {{ month.tracking_start_date }}</p></div><div class="db-checkin-illustration" aria-hidden="true">{{ icon('calendar', 'db-checkin-calendar') }}<span>{{ icon('check', 'ws-icon') }}</span></div></div>
       <div class="db-checkin-actions"><a class="ws-button ws-button-primary" href="{{ workspace_urls.expenses }}">{{ t('live_open_checkin') }}</a><a class="ws-button" href="{{ workspace_urls.recommendations }}">{{ t('ws_spending_tips') }}</a></div>
       <p class="db-caption mt-2">F18: {{ t('live_ready') if view.completeness.status == 'SUFFICIENT' else t('live_insufficient') }} · {{ view.completeness.complete_transaction_count }}/10 · {{ view.completeness.category_count }}/3 · {{ view.completeness.coverage_days }}/30 {{ t('live_days') }} · {{ view.completeness.completeness_rate * 100 }}%</p>
     </section>
+    <section class="ws-card db-balance-card" id="db-balance" aria-labelledby="db-balance-title" tabindex="-1">
+      <h2 class="db-card-title" id="db-balance-title">{{ t('dash_balance_title') }}</h2>
+      <div class="db-balance-summary">
+        <div><span class="db-caption">{{ t('dash_month_spent').format(month=month_name(month.month_start)) }}</span>
+          <strong class="db-balance-amount" data-db-value="monthly-spent">{{ workspace_money(view.spent) }}</strong>
+        </div>
+        <div class="db-balance-comparison" data-spending-change="{{ direction }}">
+          <span class="db-balance-delta" data-db-delta="{{ history.delta if history.delta is not none else '' }}">
+            {% if history.delta %}{{ icon('arrow-up-right' if history.delta > 0 else 'arrow-down', 'ws-icon') }}{% endif %}
+            {{ spending_delta(history.delta) }}
+          </span>
+        </div>
+      </div>
+      <div class="db-balance-tools">
+        <nav class="db-history-nav" aria-labelledby="db-balance-title"
+             data-history-url="{{ dashboard_url('db-balance', history_offset=none) }}"
+             data-history-step="{{ history.same_period.points|length }}">
+          <a data-history-older aria-label="{{ t('dash_older_months') }}"
+             {% if history.older_offset is not none %}href="{{ dashboard_url('db-balance', history_offset=history.older_offset) }}"
+             {% else %}aria-disabled="true"{% endif %}><span aria-hidden="true">‹</span></a>
+          <span class="db-history-range">{{ month_name(history.first_month) }} – {{ month_name(history.last_month) }}</span>
+          <a data-history-newer aria-label="{{ t('dash_newer_months') }}"
+             {% if history.newer_offset is not none %}href="{{ dashboard_url('db-balance', history_offset=history.newer_offset or none) }}"
+             {% else %}aria-disabled="true"{% endif %}><span aria-hidden="true">›</span></a>
+        </nav>
+      </div>
+      <div class="db-chart-window">
+        <div class="db-chart-plot" id="db-balance-plot" data-balance-swipe>
+          {% with chart=history.same_period, kind='same' %}
+          {% include 'dashboard/_monthly_chart.html' %}
+          {% endwith %}
+        </div>
+        {{ chart_scrollbar('db-balance-plot', history.same_period, history.history_max_offset, history.history_offset,
+                           url_for('dashboard.balance_window', budget_month_id=month.id, lang=ui_locale), t('dash_balance_scroll')) }}
+      </div>
+      <ul class="db-month-legend" role="list">
+        <li><i class="db-month-key db-month-key-total" aria-hidden="true"></i>{{ t('dash_month_total') }}</li>
+        <li><i class="db-month-key db-month-key-same" aria-hidden="true"></i>{{ t('dash_same_spending') }}</li>
+      </ul>
+    </section>
   </div>
-  <section class="ws-card mt-3"><h2 class="ws-card-title">{{ t('live_funding_title') }}</h2><dl class="row">
-    {% for key, label in [('available','live_available'), ('saved_total','live_saved_total'), ('unallocated','live_unallocated'), ('funding_shortfall','live_funding_shortfall')] %}<dt class="col-sm-6">{{ t(label) }}</dt><dd class="col-sm-6" data-db-value="{{ key }}">{{ workspace_money(view[key]) }}</dd>{% endfor %}
-  </dl><p class="db-caption">{{ t('live_funding_help') }}</p></section>
-  <dialog class="ws-dialog db-history-dialog" id="db-history-dialog" aria-labelledby="db-history-title"><div class="ws-dialog-heading"><h2 id="db-history-title">{{ t('dash_history_title') }}</h2><button class="ws-dialog-close" type="button" data-db-close aria-label="{{ t('dash_cancel') }}">{{ icon('close', 'ws-icon') }}</button></div><div>{% for record in view.records[:20] %}{{ expense_row(record) }}{% else %}<p>{{ t('dash_recent_empty') }}</p>{% endfor %}</div><a href="{{ url_for('expenses.history', start=month.tracking_start_date, end=view.period.end, budget_month_id=month.id) }}">{{ t('dash_view_all') }}</a></dialog>
   {% else %}<section class="ws-card"><h2>{{ t('live_no_month') }}</h2><p>{{ t('live_choose_month') }}</p><a class="ws-button ws-button-primary" href="{{ url_for('budget_periods.create') }}">{{ t('budget_create_title') }}</a></section>{% endif %}
 </div>
 {% endblock %}

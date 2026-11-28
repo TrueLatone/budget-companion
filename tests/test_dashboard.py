@@ -177,6 +177,8 @@ def test_recent_transactions_are_owned_sorted_and_escaped(app, client, setup):
         before = snapshot()
     response, context = page(app, client, "/dashboard")
     assert context["view"]["spent"] == 7
+    assert b'id="db-recent-list"' in response.data
+    assert b'id="db-view-all"' not in response.data and b'id="db-history-dialog"' not in response.data
     assert b"&lt;script&gt;bad()&lt;/script&gt;" in response.data and b"<script>bad()" not in response.data
     assert b"Private transaction" not in response.data and b"Private category" not in response.data
     assert client.get(f"/dashboard?budget_month_id={setup['foreign']}").status_code == 404
@@ -230,7 +232,9 @@ def test_workspace_month_alias_and_date_history_keep_the_same_context(app, clien
 def test_workspace_dashboard_and_budget_preserve_language_and_month(client, setup, locale):
     response = client.get(f"/dashboard?budget_month_id={setup['month']}&lang={locale}")
     assert f'<html lang="{locale}">'.encode() in response.data
-    assert ("Funding and saved plan" if locale == "en" else "Nguồn tiền và kế hoạch đã lưu").encode() in response.data
+    heading = "Spending changes" if locale == "en" else "Biến động chi tiêu"
+    assert f'id="db-balance-title">{heading}</h2>'.encode() in response.data
+    assert b"db-funding-card" not in response.data
     response = client.get(f"/budget?budget_month_id={setup['month']}")
     assert f'<html lang="{locale}">'.encode() in response.data
     assert ("Expense name" if locale == "en" else "Tên khoản chi").encode() in response.data
@@ -251,6 +255,355 @@ def test_zero_data_account_and_empty_owned_month_render_no_demo(client, app):
     response, context = page(app, client, f"/dashboard?budget_month_id={month_id}")
     assert context["view"]["available"] == 0 and context["view"]["remaining"] is None
     assert context["view"]["records"] == [] and b"Example data" not in response.data
+
+
+def dashboard_unexpected(user_id, month_id, day, amount):
+    return expenses.create_unexpected_record(user_id, dict(
+        budget_month_id=str(month_id), title="Recorded spending", category="Repairs",
+        priority="P2", amount=str(amount), expense_date=day, idempotency_key=uuid4().hex,
+    ))
+
+
+def test_dashboard_donut_uses_only_selected_month_spending_and_localizes_shares(app, client, setup):
+    with app.app_context():
+        user_id = setup["user"]
+        for category, amount in (("Food", 120_600), ("Transport", 79_399), ("Coffee", 1)):
+            expenses.create_unexpected_record(user_id, dict(
+                budget_month_id=str(setup["month"]), title=category, category=category,
+                priority="P1", amount=str(amount), expense_date="2026-10-20", idempotency_key=uuid4().hex,
+            ))
+
+    november = f"/dashboard?chart=breakdown&budget_month_id={setup['later']}"
+    empty, _ = page(app, client, november + "&lang=vi")
+    assert 'class="db-chart-track"' in empty.get_data(as_text=True)
+    assert 'class="db-chart-percent"' not in empty.get_data(as_text=True)
+
+    with app.app_context():
+        dashboard_unexpected(setup["user"], setup["later"], "2026-11-02", 77)
+
+    october = f"/dashboard?chart=breakdown&budget_month_id={setup['month']}"
+    response, context = page(app, client, october + "&lang=vi")
+    assert context["view"]["spent"] == 200_000
+    assert [category["share"] for category in context["view"]["breakdown"]] == [603, 397, 0]
+    markup = response.get_data(as_text=True)
+    assert re.findall(r'class="db-chart-percent">([^<]+)', markup) == ["60,3%", "39,7%"]
+    assert 'class="db-category-share">&lt;0,1%' in markup
+    assert markup.count('class="db-chart-slice"') == 2
+
+    markup = client.get(october + "&lang=en").get_data(as_text=True)
+    assert re.findall(r'class="db-chart-percent">([^<]+)', markup) == ["60.3%", "39.7%"]
+
+    response, context = page(app, client, november + "&lang=vi")
+    assert context["view"]["spent"] == 77
+    assert re.findall(r'class="db-chart-percent">([^<]+)', response.get_data(as_text=True)) == ["100%"]
+
+
+def test_dashboard_category_details_show_all_actual_categories_behind_disclosure(app, client, setup):
+    rows = [("Meals", 60_000), ("Transport", 25_000), ("Coffee", 15_000),
+            ("Books", 10_000), ("Fuel", 9_000), ("Repairs", 8_000)]
+    with app.app_context():
+        for category, amount in rows:
+            expenses.create_unexpected_record(setup["user"], dict(
+                budget_month_id=str(setup["month"]), title=category, category=category,
+                priority="P1", amount=str(amount), expense_date="2026-10-20", idempotency_key=uuid4().hex,
+            ))
+        dashboard_unexpected(setup["user"], setup["later"], "2026-11-02", 11_000)
+
+    url = f"/dashboard?chart=breakdown&lang=vi&budget_month_id={setup['month']}"
+    response, context = page(app, client, url)
+    view = context["view"]
+    assert [(row["name"], row["amount"]) for row in view["category_details"]] == rows
+    assert len(view["breakdown"]) == 4
+    assert view["breakdown"][-1]["id"] == "other" and view["breakdown"][-1]["amount"] == 27_000
+
+    markup = response.get_data(as_text=True)
+    assert '<details class="db-category-details">' in markup
+    assert "Chi tiết từng danh mục (6)" in markup
+    summaries = re.findall(r'<summary>\s*<span class="db-category-name">.*?</summary>', markup, re.S)
+    assert len(summaries) == len(rows)
+    for (category, amount), summary in zip(rows, summaries):
+        assert f"<span>{category}</span>" in summary
+        assert f'{amount:,}'.replace(",", ".") + " ₫" in summary
+
+
+def test_dashboard_category_transactions_include_every_selected_month_record(app, client, setup):
+    def log_expense(user_id, month_id, title, category, day, amount):
+        expenses.create_unexpected_record(user_id, dict(
+            budget_month_id=str(month_id), title=title, category=category,
+            priority="P1", amount=str(amount), expense_date=day, idempotency_key=uuid4().hex,
+        ))
+
+    with app.app_context():
+        for index in range(21):
+            log_expense(setup["user"], setup["month"], f"Meal {index + 1:02}", "Meals",
+                        f"2026-10-{15 + index % 17:02}", 10_000)
+        log_expense(setup["user"], setup["month"], "Parking", "Transport", "2026-10-24", 5_000)
+        log_expense(setup["user"], setup["later"], "November meal", "Meals", "2026-11-02", 50_000)
+        log_expense(setup["other"], setup["foreign"], "Private meal", "Meals", "2026-10-23", 99_000)
+
+    url = f"/dashboard?chart=breakdown&lang=vi&budget_month_id={setup['month']}"
+    response, context = page(app, client, url)
+    meals, transport = context["view"]["category_details"]
+    assert (meals["name"], meals["amount"]) == ("Meals", 210_000)
+    assert len(meals["records"]) == 21
+    assert {record["title"] for record in meals["records"]} == {f"Meal {index + 1:02}" for index in range(21)}
+    dates = [record["date"] for record in meals["records"]]
+    assert dates == sorted(dates, reverse=True)
+    assert [record["title"] for record in transport["records"]] == ["Parking"]
+
+    markup = response.get_data(as_text=True)
+    assert '<time datetime="2026-10-31">31/10/2026</time>' in markup
+    assert "November meal" not in markup and "Private meal" not in markup
+    category_lists = re.findall(r'<ul class="db-category-records"[^>]*>(.*?)</ul>', markup, re.S)
+    assert [section.count("data-record-id=") for section in category_lists] == [21, 1]
+
+
+def test_dashboard_compares_equal_calendar_dates_and_separates_full_month_total(app, client, setup, monkeypatch):
+    today = date(2026, 7, 10)
+    monkeypatch.setattr(expenses, "today_vn", lambda: today)
+    monkeypatch.setattr(presentation, "now_utc", lambda: datetime(2026, 7, 10, 12))
+    user_id = setup["user"]
+    with app.app_context():
+        june, july = [create_budget_month(user_id, key, 1_000_000) for key in ("2026-06", "2026-07")]
+        june_id, july_id = june.id, july.id
+        for month in (june, july):
+            for name in ("Rent", "Electricity", "Water"):
+                budgets.save_expense(user_id, month.id, dict(
+                    expense_name=name, category_name=name, priority="P0",
+                    allocation_frequency="MONTHLY", estimated_amount=100_000,
+                ))
+            budgets.save_expense(user_id, month.id, dict(
+                expense_name="Food", category_name="Groceries", priority="P1", allocation_frequency="DAILY",
+            ))
+            plan = budgets.generate_budget_plans(user_id, month.id)[0]
+            budgets.confirm_plan(user_id, month.id, plan.id)
+            for task in expenses.ensure_tasks_for_month(user_id, month.id):
+                if task.assigned_date <= today:
+                    expenses.checkin_task(user_id, task.id, action="no_expense")
+        dashboard_unexpected(user_id, june_id, "2026-06-10", 80_000)
+        dashboard_unexpected(user_id, june_id, "2026-06-11", 220_000)
+        dashboard_unexpected(user_id, july_id, "2026-07-10", 100_000)
+
+    url = f"/dashboard?budget_month_id={july_id}&lang=vi"
+    response, context = page(app, client, url)
+    spending = context["view"]["spending"]
+    trend = spending["trend"]["points"]
+    assert [point["start"].month for point in trend] == [5, 6, 7]
+    assert [point["observed"] for point in trend] == [None, 300_000, 100_000]
+    history = spending["same_period"]["points"]
+    assert len(history) == 6
+    older, selected = history[-2:]
+    assert (older["total"], older["same"]) == (300_000, 80_000)
+    assert (selected["total"], selected["same"]) == (None, 100_000)
+    assert spending["delta"] == 20_000
+    markup = response.get_data(as_text=True)
+    assert "Tổng chi tháng này · Tháng 7 2026" in markup
+    assert 'data-db-value="monthly-spent">100.000 ₫</strong>' in markup
+    previous_month = client.get(f"/dashboard?budget_month_id={june_id}&lang=vi").get_data(as_text=True)
+    assert "Tổng chi tháng này · Tháng 6 2026" in previous_month
+    assert 'data-db-value="monthly-spent">300.000 ₫</strong>' in previous_month
+    assert "Tăng 20.000 ₫ so với cùng kỳ tháng trước" in markup
+    assert re.search(
+        r'<a class="db-metric-comparison" href="#db-balance"[^>]*data-spending-change="up">\s*'
+        r'<span><strong>Tăng 20\.000 ₫</strong> so với cùng kỳ tháng trước</span>',
+        markup,
+    )
+    assert 'data-spending-change="up"' in markup
+    sections = ["db-spending", "db-progress", "db-recent-title", "db-checkin-title", "db-balance"]
+    positions = [markup.index(f'id="{section}"') for section in sections]
+    assert positions == sorted(positions)
+    assert 'id="db-donut"' not in markup
+    assert b'id="db-donut"' in client.get(url + "&chart=breakdown").data
+    assert 'role="switch"' not in markup
+    assert "db-month-bar-same" in markup and "db-month-legend" in markup
+    legacy = client.get(url + "&period=full").get_data(as_text=True)
+    assert 'role="switch"' not in legacy and "db-month-bar-same" in legacy
+    assert 'data-spending-change="up"' in legacy
+
+    with app.app_context():
+        dashboard_unexpected(user_id, june_id, "2026-06-06", 20_000)
+    equal, _ = page(app, client, url)
+    assert 'data-spending-change="neutral"' in equal.get_data(as_text=True)
+    assert "Bằng cùng kỳ tháng trước" in equal.get_data(as_text=True)
+
+    with app.app_context():
+        dashboard_unexpected(user_id, june_id, "2026-06-07", 25_000)
+    reduced, _ = page(app, client, url)
+    assert 'data-spending-change="down"' in reduced.get_data(as_text=True)
+    assert "Giảm 25.000 ₫ so với cùng kỳ tháng trước" in reduced.get_data(as_text=True)
+    assert "<strong>Giảm 25.000 ₫</strong> so với cùng kỳ tháng trước" in reduced.get_data(as_text=True)
+
+    with app.app_context():
+        due_task = next(task for task in expenses.list_tasks(user_id, today, today))
+        due_task.raw_task.task_status = "PENDING"
+        db.session.commit()
+    incomplete, context = page(app, client, url)
+    incomplete_markup = incomplete.get_data(as_text=True)
+    assert 'data-spending-change="neutral"' in incomplete_markup
+    assert 'data-db-value="monthly-spent">100.000 ₫</strong>' in incomplete_markup
+    spending = context["view"]["spending"]
+    assert spending["delta"] is None
+    assert spending["same_period"]["points"][-1]["same"] == 100_000
+    assert spending["same_period"]["points"][-1]["comparison_status"] == "incomplete"
+
+
+def test_dashboard_trend_scroll_uses_three_owned_calendar_months(app, client, setup):
+    with app.app_context():
+        owner = setup["user"]
+        may = create_budget_month(owner, "2026-05", 100_000)
+        september = create_budget_month(owner, "2026-09", 100_000)
+        foreign = create_budget_month(setup["other"], "2026-04", 100_000)
+        foreign_id = foreign.id
+        dashboard_unexpected(owner, may.id, "2026-05-10", 15_000)
+        dashboard_unexpected(owner, september.id, "2026-09-10", 38_000)
+        dashboard_unexpected(setup["other"], foreign_id, "2026-04-10", 96_000)
+
+    def months(markup):
+        return re.findall(r'data-month="([^"]+)"', markup)
+
+    url = f"/dashboard?lang=vi&budget_month_id={setup['later']}"
+    response, context = page(app, client, url)
+    assert [point["start"].month for point in context["view"]["spending"]["trend"]["points"]] == [9, 10, 11]
+    assert 'type="range" min="0" max="4" value="4"' in response.get_data(as_text=True)
+    assert b"aria-controls=\"db-trend-plot\"" not in client.get(url + "&chart=breakdown").data
+
+    fragment = f"/dashboard/trend?lang=vi&budget_month_id={setup['later']}"
+    response = client.get(fragment + "&offset=1")
+    assert response.status_code == 200
+    markup = response.get_data(as_text=True)
+    assert months(markup) == ["2026-08-01", "2026-09-01", "2026-10-01"]
+    assert 'data-total="38000"' in markup and "Chưa đủ dữ liệu" in markup
+
+    oldest = client.get(fragment + "&offset=999999").get_data(as_text=True)
+    assert months(oldest) == ["2026-05-01", "2026-06-01", "2026-07-01"]
+    assert 'data-total="15000"' in oldest and "96000" not in oldest
+    latest = client.get(fragment + "&offset=-3").get_data(as_text=True)
+    assert months(latest) == ["2026-09-01", "2026-10-01", "2026-11-01"]
+    assert client.get(f"/dashboard/trend?budget_month_id={foreign_id}").status_code == 404
+
+
+def test_dashboard_balance_scroll_uses_six_calendar_months_and_preserves_coverage(app, client, setup):
+    with app.app_context():
+        january = create_budget_month(setup["user"], "2026-01", 0)
+        january_id = january.id
+        foreign = create_budget_month(setup["other"], "2025-12", 0)
+        foreign_id = foreign.id
+        dashboard_unexpected(setup["other"], foreign.id, "2025-12-23", 51_234)
+        tasks = schedule(setup)
+        for task in tasks:
+            expenses.checkin_task(setup["user"], task.id, action="no_expense")
+        dashboard_unexpected(setup["user"], setup["month"], "2026-10-20", 200_000)
+
+    january_url = f"/dashboard?budget_month_id={january_id}"
+    _, context = page(app, client, january_url)
+    assert [point["start"] for point in context["view"]["spending"]["trend"]["points"]] == [
+        date(2025, 11, 1), date(2025, 12, 1), date(2026, 1, 1),
+    ]
+    assert context["view"]["spending"]["older_offset"] is None
+    assert context["view"]["spending"]["same_period"]["points"][-2]["same"] is None
+
+    url = f"/dashboard?budget_month_id={setup['later']}&lang=vi"
+    response, context = page(app, client, url)
+    assert b'aria-controls="db-balance-plot"' in response.data
+    assert re.search(rb'data-history-older[^>]*href=', response.data)
+    assert re.search(rb'data-history-newer[^>]*aria-disabled="true"', response.data)
+    remaining = context["view"]["spending"]
+    assert remaining["trend"]["points"][-2]["observed"] == 200_000
+    october = remaining["same_period"]["points"][-2]
+    assert october["total"] is october["same"] is None
+    assert october["comparison_status"] == "incomplete"
+    response, context = page(app, client, url + "&history_page=9999")
+    history = context["view"]["spending"]
+    assert history["history_offset"] == history["history_max_offset"] == 5
+    assert (history["first_month"], history["last_month"]) == (date(2026, 1, 1), date(2026, 6, 1))
+    assert re.search(rb'data-history-newer[^>]*href=', response.data)
+    assert re.search(rb'data-history-older[^>]*aria-disabled="true"', response.data)
+    assert b"51234" not in response.data and b"51.234" not in response.data
+
+    fragment = f"/dashboard/balance-window?lang=vi&budget_month_id={setup['later']}&offset=1"
+    same = client.get(fragment).get_data(as_text=True)
+    assert re.findall(r'data-month="([^"]+)"', same) == [
+        f"2026-{number:02d}-01" for number in range(5, 11)
+    ]
+    assert "data-same-period=" in same and "Chưa đủ dữ liệu" in same
+    assert client.get(fragment + "&period=full").get_data(as_text=True) == same
+    assert client.get(f"/dashboard/balance-window?budget_month_id={foreign_id}").status_code == 404
+
+
+def test_dashboard_day_progress_links_to_the_matching_expense_checkin(app, client, setup):
+    with app.app_context():
+        tasks = schedule(setup)
+        task = next(task for task in tasks if task.allocation.budget_expense.expense_name == "Food")
+        task_id, day = task.id, task.assigned_date
+    url = f"/dashboard?budget_month_id={setup['month']}&progress=day&date={day}"
+    response, context = page(app, client, url)
+    assert context["view"]["progress_day"] == day
+    assert any(row["id"] == task_id and row["pending"] for row in context["view"]["daily_progress"])
+    assert f"#checkin{task_id}".encode() in response.data
+    expense_url = f"/expenses?budget_month_id={setup['month']}&view=day&date={day}"
+    assert f'id="checkin{task_id}"'.encode() in client.get(expense_url).data
+
+
+def test_dashboard_day_goal_divides_start_of_day_balance_and_keeps_period_spending(app, client, setup):
+    with app.app_context():
+        task = next(
+            task for task in schedule(setup)
+            if task.allocation.budget_expense.expense_name == "Entertainment"
+        )
+        task_id = task.id
+        monthly_budget = task.allocation.allocated_amount
+        for day, amount in (("2026-10-18", 60_000), ("2026-10-21", 15_000), ("2026-10-21", 5_000)):
+            expenses.checkin_task(
+                setup["user"], task_id, action="actual", amount_raw=str(amount),
+                expense_date_raw=day, idempotency_key=uuid4().hex,
+            )
+        dashboard_unexpected(setup["user"], setup["month"], "2026-10-20", 12_000)
+
+    url = f"/dashboard?budget_month_id={setup['month']}&progress=day&lang=vi"
+    for day, goal in (
+        ("2026-10-15", monthly_budget // 17),
+        ("2026-10-21", (monthly_budget - 60_000) // 11),
+        ("2026-10-31", monthly_budget - 80_000),
+    ):
+        response, context = page(app, client, url + f"&date={day}")
+        row = next(row for row in context["view"]["daily_progress"] if row["id"] == task_id)
+        assert row["spent"] == 80_000
+        assert row["daily_goal"] == goal
+        label = f'Mục tiêu ngày <strong>{goal:,}'.replace(",", ".")
+        assert f'{label} ₫</strong>' in response.get_data(as_text=True)
+
+
+def test_dashboard_day_goal_carries_prior_spending_across_daily_tasks(app, setup):
+    with app.app_context():
+        first, second, third, *_ = [
+            task for task in schedule(setup)
+            if task.allocation.budget_expense.expense_name == "Food"
+        ]
+        monthly_budget = first.allocation.allocated_amount
+        actual(setup, first, "10000")
+        actual(setup, second, str(monthly_budget))
+
+        view = services.build_dashboard(setup["user"], setup["month"], progress_day=second.assigned_date)
+        row = next(row for row in view["daily_progress"] if row["id"] == second.id)
+        assert row["spent"] == monthly_budget
+        assert row["daily_goal"] == (monthly_budget - 10_000) // 16
+
+        view = services.build_dashboard(setup["user"], setup["month"], progress_day=third.assigned_date)
+        row = next(row for row in view["daily_progress"] if row["id"] == third.id)
+        assert row["daily_goal"] == 0
+
+
+def test_dashboard_month_switch_preserves_day_tab_and_uses_the_new_month_date(app, client, setup):
+    url = f"/dashboard?budget_month_id={setup['month']}&progress=day&date=2026-10-18&chart=breakdown"
+    response, _ = page(app, client, url)
+    switcher = response.get_data(as_text=True).split('class="ws-month-switcher mb-3">', 1)[1].split("</form>", 1)[0]
+    assert '<input type="hidden" name="progress" value="day">' in switcher
+    assert '<input type="hidden" name="chart" value="breakdown">' in switcher
+    assert 'name="date"' not in switcher
+
+    _, context = page(app, client, f"/dashboard?budget_month_id={setup['later']}&progress=day&chart=breakdown")
+    assert context["progress_tab"] == "day"
+    assert context["view"]["progress_day"] == date(2026, 11, 3)
 
 
 def test_bigint_dashboard_totals_and_chart_shares_remain_exact(app, setup):

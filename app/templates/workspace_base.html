@@ -30,9 +30,14 @@
     <label for="workspace-month">{{ t('ws_month') }}</label>
     <select id="workspace-month" name="budget_month_id" class="form-select w-auto" required>
       {% set workspace_periods = months if months is defined else budget_months if budget_months is defined else workspace_owned_months() %}
-      {% for period in workspace_periods %}<option value="{{ period.id }}" {% if period.id == workspace_month.id %}selected{% endif %}>{{ period.month_start.strftime('%m/%Y') }}</option>{% endfor %}
+      {% for period in workspace_periods %}<option value="{{ period.id }}" {% if period.id == workspace_month.id %}selected{% endif %}>{{ month_name(period.month_start) if active_page == 'dashboard' else period.month_start.strftime('%m/%Y') }}</option>{% endfor %}
     </select>
     {% if active_page == 'expenses' %}<input type="hidden" name="view" value="day">{% endif %}
+    {% if active_page == 'dashboard' %}
+      {% if chart_tab == 'breakdown' %}<input type="hidden" name="chart" value="breakdown">{% endif %}
+      {% if progress_tab == 'day' %}<input type="hidden" name="progress" value="day">{% endif %}
+      {% if request.args.get('lang') %}<input type="hidden" name="lang" value="{{ ui_locale }}">{% endif %}
+    {% endif %}
     <button class="ws-button" type="submit">{{ t('live_open_month') }}</button>
     <a href="{{ url_for('budget_periods.index') }}">{{ t('manage_budget_months') }}</a>
   </form>{% endif %}

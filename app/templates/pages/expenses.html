@@ -300,7 +300,7 @@
   </summary>
   <div class="card-body">
     <div class="row g-4">
-      <div class="col-12 col-lg-4">
+      <div class="col-12 col-lg-4" id="expense-entry">
         <h3 class="h6">Thêm khoản chi bất ngờ</h3>
         <form method="post" action="{{ url_for('expenses.create_record') }}" class="vstack gap-2" data-no-double-submit>
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -321,7 +321,11 @@
             </div>
             <div class="col-6">
               <label for="unexpected-date" class="form-label">Ngày phát sinh</label>
-              <input type="date" id="unexpected-date" name="expense_date" class="form-control" value="{{ today.isoformat() }}" required>
+              {% set entry_date = today %}
+              {% if selected_month and selected_month.month_start <= period.anchor <= today %}
+              {% set entry_date = [period.anchor, selected_month.tracking_start_date]|max %}
+              {% endif %}
+              <input type="date" id="unexpected-date" name="expense_date" class="form-control" value="{{ entry_date.isoformat() }}" required>
             </div>
           </div>
           <div>
