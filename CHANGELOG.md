@@ -3,6 +3,13 @@
 Dates use Asia/Bangkok (UTC+07). Build names describe milestones; they do not
 imply that a GitHub Release or tag was published.
 
+## Build 3 PA4 candidate — 28 November 2026
+
+- Integrated KAN-73 Dashboard category details, three-month trends, six-month comparisons, and Day/Month progress. The Dashboard opens the matching Expense check-in for an owned task.
+- Integrated Recommendation, Budget Planning and Expense testing from PRs #21–#23. The post-merge tracked suite passed 633 tests. The local Account contribution includes 15 passing cases and 15 planned cases.
+- UC10 includes UC11 under the approved primary workflow. UC12 retains its original schedule. UC28 and UC29 remain proposed for Build 4.
+- B002–B004 passed their retests. B005, cross-month History ranges and Vietnamese Rent labels remain open. See [verification and limitations](docs/build3-verification.md).
+
 ## Build 3 integration candidate — 26 November 2026
 
 - Integrated `1656fc9` (KAN-71) and `d6cc3f1` (KAN-63), submitted
