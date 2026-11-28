@@ -1,23 +1,9 @@
-# Defect report
+# Account requirements and execution limitations
 
-| Defect detail | Value |
-| --- | --- |
-| Title | |
-| Defect ID or public issue link | |
-| Component | |
-| Affected Test Case IDs and Use Case IDs | |
-| Build version and commit SHA | |
-| Environment | |
-| Severity or priority | |
+TC-UC03-04 passed its supplied expected result. A timed-out logout submission
+returned HTTP 400 and protected pages required login. The official UCS calls
+for a public or sign-in page when a session has already expired. This navigation
+expectation remains a separate requirements follow-up.
 
-## Preconditions and test data
-
-## Reproduction steps
-
-## Expected result
-
-## Actual result
-
-## Evidence links
-
-## Retest and resolution
+Profile editing (UC04), notification preferences (UC07) and payment reminders
+(UC31) retain their designs with NOT RUN status. The reminder window requires agreement.

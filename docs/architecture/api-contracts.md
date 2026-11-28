@@ -201,6 +201,21 @@ The current route summarizes the selected month. UC22 category detail, multi-mon
 trends and daily goals, and the dedicated UC30 same-period comparison, are tracked
 in the [v1.2 baseline review](../requirements/baseline-review.md).
 
+### Build 3 Dashboard fragments
+
+| Method | Route | Response and ownership |
+| --- | --- | --- |
+| GET | `/dashboard/trend` | The owned month's three-calendar-month trend fragment |
+| GET | `/dashboard/balance-window` | The owned month's six-calendar-month comparison fragment |
+
+Both accept `budget_month_id` and an optional integer `offset`. A missing or
+malformed offset uses zero. Negative and excessive offsets clamp to the valid
+range. Guests are redirected to Login and foreign periods return 404.
+The comparison uses recorded planned and unexpected expenses, clamps shorter
+months to their last valid day, and withholds deltas when matching coverage is
+insufficient. Full-month bars require complete closed periods. These GETs
+render read-only projections and leave financial rows unchanged.
+
 ## Implemented by KAN-27 — Spending analysis
 
 KAN-27's implemented HTML and JSON endpoints use `/recommendations`, not the
@@ -268,10 +283,9 @@ The internal `confirm_plan()` remains a confirmation-only service, useful for
 legacy callers/tests. The explicit Expense schedule POST remains a repeat-safe
 repair/verification action for already confirmed budgets.
 
-Vision F08 and UCS UC10/UC11 require confirmation followed by a separate initial
-Create / Verify action. UCS UC29 describes automatic creation in its proposed
-savings-target flow. Current confirmation and the existing integration tests
-exercise automatic creation. The v1.2 handoff remains an open release decision.
+The approved primary workflow is UC10 includes UC11. The confirmation action creates
+the initial schedule. The explicit schedule POST remains a legacy verification or
+repair path. The archived v1.2 requirements still describe a separate action.
 
 New months default to `planning_unit=1000`; budget funding, estimates, minima,
 custom allocations and schedule splits must respect that unit. Existing migrated

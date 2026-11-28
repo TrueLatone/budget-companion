@@ -1,5 +1,19 @@
 # KAN-25: live Workspace and Dashboard integration
 
+## Build 3 Dashboard changes
+
+KAN-73 adds category transaction details and a largest-remainder donut,
+three-month Trend, six-month Spending changes, and Month/Day expense progress.
+`app/modules/dashboard/breakdown.py` computes donut presentation geometry.
+Dashboard services divide the nonnegative beginning-of-day allocation balance
+by remaining calendar days, including the selected day. Day mode stays selected
+when changing owned months. The read-only `/dashboard/trend` and
+`/dashboard/balance-window` endpoints return chart fragments. Dashboard links
+open the matching canonical Expense modal. The earlier unallocated-funds card
+is absent from the revised layout. [Current API contract](../api-contracts.md#build-3-dashboard-fragments)
+
+## Historical KAN-25 integration
+
 Target: `integration/pa2-20261031`, initially clean at
 `e0e6813b17513d0720d48cd13dd67d0bc2f4d570`.
 Fetched UI source: `feature/UI` at

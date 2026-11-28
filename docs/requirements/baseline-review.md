@@ -1,5 +1,7 @@
 # Requirements baseline review
 
+The 28 November integration adopts **UC10 includes UC11** for the primary workflow. The confirmation and initial schedule share one transaction. The archived Vision and UCS still describe a separate schedule action and need synchronization. The rows below retain the original review of `d61475d`. Current observations for KAN-73, B002–B005 and UC19 appear in the [Build 3 verification record](../build3-verification.md).
+
 ## Source versions and review scope
 
 The cover, header and Revision History agree on v1.2 and 27 November 2026 for the Vision, Use-Case Specification, and Software Development Plan. The embedded model contains UC01–UC31. The supplied requirements changelog covers Vision and Use-Case revisions, and the dated Software Development Plan separately confirms its revision. Vision §1.1 still cites Development Plan v1.1. Its reference needs correction in the official artifact.

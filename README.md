@@ -1,16 +1,16 @@
 # Budget Companion — Group 10
 
 **Project:** Responsive web application for student renters to plan and monitor living expenses.  
-**Status (27 November 2026):** Build 3 candidate merged to main through PR #15
-at `d61475d`. The prior verification of runtime source `bdb4825` recorded
-**564 passing automated tests**. The Beta release and PA4 designed-case coverage
-remain pending.
+**Status (28 November 2026):** PR #20 established main at `440b3f7`. The local
+PA4 candidate integrates the Dashboard and member testing and recorded
+**633 passing tracked tests**. Beta publication awaits approval and evidence
+review. See [verification and limitations](docs/build3-verification.md).
 
 | Build | Verified source/history | Status |
 |---|---|---|
 | Build 1 | `3d742a9`, merged through PR #7 on 3 November | Earlier integrated baseline; [original evidence](docs/build1-verification.md) |
 | Build 2 Core Alpha | Main `871aee6`, 7 November; planned milestone 15 November | [Retrospective](docs/build2-retrospective.md), no published Release |
-| Build 3 Beta candidate | `bdb4825`, 26 November; PA4 due 29 November | [Verification and limitations](docs/build3-verification.md); not a published Beta |
+| Build 3 Beta candidate | `440b3f7` baseline plus Dashboard and testing integrations, 28 November | [Verification and limitations](docs/build3-verification.md) |
 
 KAN-21/23/25/27 plus KAN-71/63 and KAN-59 share authenticated ownership and
 the canonical database. See the [changelog](CHANGELOG.md) and
@@ -101,12 +101,12 @@ against that file and verifies record preservation. It never resets live data.
 |---|---|---|
 | Accounts and months | Core available | Register/login/logout, owned UUID periods, new-period 1,000-VND planning increments, funds locked after generating plans |
 | Budget (KAN-21/KAN-71) | Core verified | Suggested/custom entries, three plans, separate MANUAL draft, immutable confirmation with atomic automatic scheduling; actual purchases remain integer VND |
-| Expenses (KAN-23) | Core verified; UI limitations | Calendar, actual/unexpected purchases, NO_EXPENSE, corrections and replay protection; payment/scope controls and history ordering need owner work |
+| Expenses (KAN-23) | Core verified with UI limitations | Payment controls in Day and Month, optional impact scope, newest-first History, repeat-safe check-in and corrections. The complete Day/Month/Year switcher and History month boundary remain open. |
 | Recommendations (KAN-27/KAN-59) | Partial product scope | F18 10/3/30/80% gates; incomplete records reported/excluded; sufficient valid evidence can personalize; ACCEPT changes status only |
-| Workspace and Dashboard (KAN-25) | Completed core | Shared owned-month navigation, confirmed plan/savings, observed spending and completeness-aware remaining allocation |
+| Workspace and Dashboard (KAN-25/KAN-73) | UC22 and UC30 core verified | Owned periods, category details, trends, same-period comparison, and Day/Month progress with a daily goal |
 | EN/VI | Partial | Shared navigation, Dashboard and Budget translated; some Expense/Recommendation/validation prose remains mixed |
 | Prototype examples | Illustrative only | Suggested expense estimates start blank; optional meals subdivide Food without extra records; no live financial localStorage/ui_demo |
-| Later functions | Not implemented | Funds additions, automatic reallocation, alerts, cross-month reports/copying, LLM advice, bank integration and Help |
+| Later functions | Planned or out of scope | Funds additions, automatic reallocation, alerts, previous-month expense reuse, optional savings targets, LLM advice, bank integration and Help |
 
 Available:
 - `GET /` — landing page.
@@ -132,7 +132,7 @@ Select suggested expenses, enter amounts, and optionally add a custom expense.
 **Generate three plans** saves the entries and opens the plan comparison.
 See the [earlier Budget parity audit](docs/architecture/components/budget-core-parity.md) for background.
 
-Confirmation creates the initial spending schedule and opens Expense Planning
+UC10 includes UC11. Confirmation creates the initial spending schedule and opens Expense Planning
 for the selected month. Record purchases or explicitly confirm **NO_EXPENSE**.
 Repeat confirmation preserves task IDs and recorded activity; a scheduling
 failure rolls back confirmation. The explicit schedule POST remains available
@@ -156,8 +156,8 @@ their historical context.
 
 The [KAN-25 Workspace integration](docs/architecture/components/kan25-workspace-dashboard.md) preserves
 the responsive design across Dashboard → Budget → Expenses → Recommendations.
-Each link carries the selected owned Budget Month. Dashboard reads the shared
-database; savings, unallocated funds and unknown remaining spending are separate.
+Each link carries the selected owned Budget Month. The Dashboard distinguishes
+confirmed allocations, planned savings, observed spending and an unknown remaining balance.
 No financial localStorage prototype or ui_demo data is used by live pages.
 
 ## Project documentation

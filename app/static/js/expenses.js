@@ -202,8 +202,30 @@
     });
   });
 
-  var focusRestored = restoreFocus();
-  if (!focusRestored) {
+  function openLinkedExpense() {
+    var id = window.location.hash.slice(1);
+    var target = document.getElementById(id);
+    if (!target || !root.contains(target)) {
+      return false;
+    }
+    if (id === 'expense-entry') {
+      target.closest('details').open = true;
+      target.scrollIntoView({ block: 'start' });
+      var title = target.querySelector('[name="title"]');
+      if (title) {
+        title.focus({ preventScroll: true });
+      }
+      return true;
+    }
+    if (id.startsWith('checkin') && target.querySelector('[data-checkin-form]') && window.bootstrap) {
+      window.bootstrap.Modal.getOrCreateInstance(target).show();
+      return true;
+    }
+    return false;
+  }
+
+  window.addEventListener('hashchange', openLinkedExpense);
+  if (!openLinkedExpense() && !restoreFocus()) {
     restoreScroll();
   }
   window.setTimeout(function () {
