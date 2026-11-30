@@ -29,6 +29,16 @@ def _payload():
     return payload
 
 
+def _feedback_cutoff(month, value):
+    """Validate the form's return context before persisting its feedback."""
+    if value in (None, ""):
+        return None
+    cutoff = services.parse_date(value)
+    if cutoff.replace(day=1) != services.parse_month(month) or cutoff > services.today_vn():
+        raise services.RecommendationServiceError("as_of must be within the selected month and cannot be a future date")
+    return cutoff.isoformat()
+
+
 @bp.get("")
 @login_required
 def index():
@@ -132,7 +142,11 @@ def monthly_feedback():
     raw_rating = request.form.get("rating", "").strip()
     if raw_rating and not raw_rating.isdecimal():
         raise services.RecommendationServiceError("rating must be an integer from 1 to 5")
-    rating = int(raw_rating) if raw_rating else None
+    try:
+        rating = int(raw_rating) if raw_rating else None
+    except ValueError:
+        raise services.RecommendationServiceError("rating must be an integer from 1 to 5") from None
+    cutoff = _feedback_cutoff(month, request.form.get("as_of"))
     feedback = services.save_monthly_feedback(g.current_user.id, month, rating, request.form.get("comment"))
     if feedback["rating"] is not None:
         message = f"Đã cập nhật đánh giá tháng {month}: {feedback['rating']}/5. Số liệu tổng kết không thay đổi."
@@ -141,11 +155,11 @@ def monthly_feedback():
     else:
         message = f"Đã xóa đánh giá cho tháng {month}. Số liệu tổng kết không thay đổi."
     flash(message, "success")
-    return redirect(url_for("recommendations.index", month=month, as_of=request.form.get("as_of") or None))
+    return redirect(url_for("recommendations.index", month=month, as_of=cutoff))
 
 
 @bp.errorhandler(services.RecommendationServiceError)
 def invalid_recommendation(error):
-    if request.endpoint in {"recommendations.index", "recommendations.analyze", "recommendations.dismiss", "recommendations.decide"} and not request.is_json:
+    if request.endpoint in {"recommendations.index", "recommendations.analyze", "recommendations.dismiss", "recommendations.decide", "recommendations.monthly_feedback"} and not request.is_json:
         return render_template("recommendations/error.html", message=str(error)), error.status_code
     return jsonify(error=ui_error(error)), error.status_code

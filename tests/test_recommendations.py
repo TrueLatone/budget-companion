@@ -1482,3 +1482,128 @@ def test_kan65_f19_08_open_month_feedback_preserves_provisional_review(app, clie
     with app.app_context():
         assert row_count(MonthlyReview) == 1 and row_count(Recommendation) == 0
         assert financial_snapshot() == before
+
+
+@pytest.mark.parametrize("kan65_month", [
+    {"month": "2026-11", "today": date(2026, 11, 15)},
+    {"month": "2026-12", "today": date(2026, 11, 3)},
+], indirect=True)
+def test_kan86_empty_history_does_not_claim_purchases_or_active_tracking(app, kan65_month):
+    with app.app_context():
+        before = financial_snapshot()
+        result = services.analyze_spending(kan65_month["user"], kan65_month["month_value"])
+        assert result["completeness"]["complete_transaction_count"] == 0
+        assert result["review"]["recorded_expense_total"] == 0
+        assert result["completeness"]["status"] == "INSUFFICIENT"
+        assert "WAIT_FOR_PERIOD_CLOSE" not in {s["code"] for s in result["suggestions"]}
+        if not result["completeness"]["checks"]["tracking_started"]:
+            assert result["suggestions"][0]["code"] == "WAIT_FOR_TRACKING_START"
+        assert not result["recommendations"]
+        assert financial_snapshot() == before
+
+
+@pytest.mark.parametrize("kan65_month,amount", [
+    ({"month": "2026-11", "today": date(2026, 11, 15), "priority": "P1"}, 105_000),
+    ({"month": "2026-11", "today": date(2026, 11, 15), "priority": "P0"}, 135_000),
+], indirect=["kan65_month"])
+def test_kan86_no_adjustment_signal_does_not_claim_spending_is_within_budget(app, kan65_month, amount):
+    with app.app_context():
+        target = next(db.session.get(AssignedExpenseTask, item_id) for item_id in kan65_month["tasks"]
+                      if db.session.get(AssignedExpenseTask, item_id).allocation.budget_expense.expense_name == "KAN65 0")
+        expenses.checkin_task(kan65_month["user"], target.id, action="actual", amount_raw=str(amount),
+                             expense_date_raw="2026-11-15", idempotency_key=uuid4().hex)
+        assert target.current_limit == 100_000 < amount
+        before = financial_snapshot()
+        result = services.analyze_spending(kan65_month["user"], "2026-11")
+        assert not result["findings"] and not result["recommendations"]
+        guidance = next(s for s in result["suggestions"] if s["code"] == "CURRENT_DAY_STATUS")
+        message = guidance["title"] + " " + guidance["message"]
+        assert "chưa vượt kế hoạch" not in message
+        assert "chưa có khoản nào đạt" not in message
+        assert "110%" in message
+        if target.allocation.budget_expense.priority == "P0":
+            assert "P0" in message
+        assert result["review"]["recorded_expense_total"] == amount
+        assert financial_snapshot() == before
+
+
+@pytest.mark.parametrize("kan65_month", [{
+    "month": "2026-12", "today": date(2026, 11, 3),
+}], indirect=True)
+def test_kan86_future_month_feedback_returns_to_provisional_review(app, client, kan65_month):
+    with app.app_context():
+        before = financial_snapshot()
+    page = client.get("/recommendations?month=2026-12")
+    assert page.status_code == 200
+    feedback_form = re.search(
+        r'<form[^>]+action="/recommendations/monthly-review/feedback"[^>]*>(.*?)</form>',
+        page.get_data(as_text=True), re.S,
+    )
+    assert feedback_form is not None
+    cutoff_input = re.search(r'name="as_of"\s+value="([^"]*)"', feedback_form.group(1))
+    assert cutoff_input is not None
+    response = client.post("/recommendations/monthly-review/feedback", data={
+        "month": "2026-12", "as_of": cutoff_input.group(1), "rating": "4", "comment": "Review later",
+    }, follow_redirects=True)
+    assert response.status_code == 200
+    assert response.request.path == "/recommendations"
+    review = client.get("/recommendations/monthly-review?month=2026-12").json
+    assert review["rating"] == 4 and review["comment"] == "Review later"
+    assert review["review_status"] == "INCOMPLETE_DATA" and review["remaining_vs_plan"] is None
+    with app.app_context():
+        assert row_count(MonthlyReview) == 1
+        assert financial_snapshot() == before
+
+
+@pytest.mark.parametrize("kan65_month", [{
+    "month": "2026-11", "today": date(2026, 11, 15),
+}], indirect=True)
+@pytest.mark.parametrize("cutoff", ["2026-10-31", "2026-11-16", "not-a-date"])
+def test_kan86_invalid_feedback_cutoff_preserves_saved_response(app, client, kan65_month, cutoff):
+    path = "/recommendations/monthly-review/feedback"
+    assert client.post(path, json={"month": "2026-11", "rating": 3, "comment": "Previous"}).status_code == 200
+    with app.app_context():
+        before = financial_snapshot()
+    response = client.post(path, data={
+        "month": "2026-11", "as_of": cutoff, "rating": "5", "comment": "Changed",
+    }, follow_redirects=True)
+    assert response.status_code == 400
+    assert not response.is_json
+    with app.app_context():
+        saved = db.session.scalar(db.select(MonthlyReview))
+        assert saved.rating == 3 and saved.comment == "Previous"
+        assert financial_snapshot() == before
+
+
+def test_kan86_oversized_form_rating_is_a_validation_error(app, client, kan65_month):
+    app.config["PROPAGATE_EXCEPTIONS"] = False
+    with app.app_context():
+        before = financial_snapshot()
+    response = client.post("/recommendations/monthly-review/feedback", data={
+        "month": "2026-10", "rating": "9" * 5000, "comment": "Invalid",
+    })
+    assert response.status_code == 400
+    assert not response.is_json
+    with app.app_context():
+        assert row_count(MonthlyReview) == 0
+        assert financial_snapshot() == before
+
+
+@pytest.mark.parametrize("kan65_month", [{"priority": "P0"}], indirect=True)
+def test_kan86_completed_protected_spending_does_not_claim_no_threshold_crossing(app, kan65_month):
+    with app.app_context():
+        for item_id in kan65_month["tasks"]:
+            item = db.session.get(AssignedExpenseTask, item_id)
+            amount = 135_000 if item.allocation.budget_expense.expense_name == "KAN65 0" else 100_000
+            expenses.checkin_task(kan65_month["user"], item.id, action="actual", amount_raw=str(amount),
+                                 expense_date_raw="2026-10-31", idempotency_key=uuid4().hex)
+        before = financial_snapshot()
+        result = services.analyze_spending(kan65_month["user"], "2026-10")
+        assert not result["findings"] and not result["recommendations"]
+        assert result["review"]["recorded_expense_total"] == 635_000
+        guidance = next(s for s in result["suggestions"] if s["code"] == "NO_EARLY_SIGNAL")
+        message = guidance["title"] + " " + guidance["message"]
+        assert "chưa có khoản chi" not in message
+        assert "Chưa có khoản lệch đáng kể" not in message
+        assert "P0" in message and "110%" in message and "80%" in message
+        assert financial_snapshot() == before
