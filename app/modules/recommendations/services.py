@@ -462,7 +462,9 @@ def _analysis(data):
         suggestions.extend(item for item in baseline if item["code"] not in shown_codes)
 
     if (not is_sufficient and not findings and data.allocations
-            and data.schedule_state.code == "READY"):
+            and data.schedule_state.code == "READY"
+            and completeness["checks"]["tracking_started"]
+            and completeness["complete_transaction_count"] > 0):
         completed_rows = _category_rows(data, closed_only=True)
         open_rows = _open_period_rows(data)
         if not completed_rows and open_rows:
@@ -470,8 +472,13 @@ def _analysis(data):
             timely_guidance = {
                 "code": "CURRENT_DAY_STATUS",
                 "kind": "BASELINE_GUIDANCE",
-                "title": "Các khoản đã ghi nhận chưa vượt kế hoạch",
-                "message": f"Bạn đã ghi nhận chi tiêu ở {checked_transactions} giao dịch thuộc các kỳ đang diễn ra; hiện chưa có khoản nào đạt từ 110% mức dự kiến để cần báo sớm. Chi tiêu thấp hơn kế hoạch chỉ được đánh giá sau khi kỳ kết thúc.",
+                "title": "Chưa có tín hiệu điều chỉnh cho kỳ đang diễn ra",
+                "message": (
+                    f"Đã ghi nhận {checked_transactions} giao dịch thuộc các kỳ đang diễn ra. "
+                    f"Tín hiệu chi cao chỉ xét các nhóm có thể điều chỉnh khi chi từ {rules.OVER_BUDGET_PERCENT}% mức dự kiến. "
+                    "Nhóm P0 được bảo vệ, không tạo đề xuất điều chỉnh. "
+                    "Chi tiêu thấp hơn kế hoạch chỉ được đánh giá sau khi kỳ kết thúc."
+                ),
                 "basis": "Các giao dịch đã check-in được so với hạn mức của chính kỳ đang diễn ra.",
                 "personalized": False,
             }
@@ -497,8 +504,13 @@ def _analysis(data):
             timely_guidance = {
                 "code": "NO_EARLY_SIGNAL",
                 "kind": "BASELINE_GUIDANCE",
-                "title": "Chưa có khoản lệch đáng kể trong các kỳ đã xong",
-                "message": "Các kỳ đã hoàn tất chưa có khoản chi từ 110% trở lên hoặc từ 80% trở xuống so với mức dự kiến để tạo gợi ý điều chỉnh. Nếu chi tiêu hiện khớp kế hoạch thì đây là kết quả bình thường; hãy xem lại sau kỳ tiếp theo.",
+                "title": "Chưa có tín hiệu điều chỉnh đủ điều kiện trong các kỳ đã xong",
+                "message": (
+                    "Các kỳ đã hoàn tất chưa tạo đề xuất cho nhóm có thể điều chỉnh. "
+                    f"Ngưỡng xét tín hiệu là từ {rules.OVER_BUDGET_PERCENT}% trở lên hoặc từ {rules.UNDER_BUDGET_PERCENT}% trở xuống so với mức dự kiến. "
+                    "Nhóm P0 được bảo vệ, không tạo đề xuất điều chỉnh dù chi tiêu lệch kế hoạch. "
+                    "Hãy xem lại số chi đã ghi theo từng nhóm và cập nhật sau kỳ tiếp theo."
+                ),
                 "basis": "So sánh chỉ xét các kỳ đã kết thúc và được xác nhận.",
                 "personalized": False,
             }
