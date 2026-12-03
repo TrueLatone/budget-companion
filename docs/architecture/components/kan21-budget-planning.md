@@ -2,6 +2,8 @@
 
 Historical integration context: the approved [Build 3 API contract](../api-contracts.md)
 supersedes confirmation/scheduling and new-period planning-unit behavior below.
+The [Build 4 component notes](kan83-budget-planning.md) describe previous-month
+reuse, savings targets, and the original schedule on the KAN-83 package.
 
 The subsequent [Budget core parity restoration](budget-core-parity.md) adds
 explicit suggested setup, optional example loading, inline expense entry,

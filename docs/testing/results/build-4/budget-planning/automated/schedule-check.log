@@ -1,0 +1,9 @@
+$ python tools/check_budget_handoff.py
+/budget/<month>/schedule vi 200 {'Tiền trọ': True, 'Rent': False, 'Cinema': True} {95000: True, 105000: False}
+/budget/<month>/schedule en 200 {'Tiền trọ': False, 'Rent': True, 'Cinema': True} {95000: True, 105000: False}
+/expenses vi 200 {'Tiền trọ': True, 'Rent': False, 'Cinema': True} {95000: False, 105000: True}
+/expenses en 200 {'Tiền trọ': False, 'Rent': True, 'Cinema': True} {95000: False, 105000: True}
+original view week 200
+original view month 200
+before-confirm original GET 302 confirm POST 302
+real form check-in POST 302 replay 302 unknown task 404 records [12785] limits (95000, 105000)

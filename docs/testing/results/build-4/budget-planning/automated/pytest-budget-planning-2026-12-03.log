@@ -1,0 +1,85 @@
+KAN-88 Budget Planning pytest
+$ python -m pytest -v --tb=short --junitxml=pytest-budget-planning.xml tests/test_sprint4_budget_planning.py tests/test_monthly_setup_reuse.py tests/test_pa4_integration.py::test_visible_custom_expense_without_category_controls tests/test_budget_customization.py::test_t2_budget_schedule_displays_original_not_adjusted_limits
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- <repository>/../../venv/bin/python
+cachedir: .pytest_cache
+rootdir: <repository>
+collecting ... collected 66 items
+
+tests/test_sprint4_budget_planning.py::test_BP_01_create_budget_month PASSED [  1%]
+tests/test_sprint4_budget_planning.py::test_BP_02_prevent_duplicate_month PASSED [  3%]
+tests/test_sprint4_budget_planning.py::test_BP_03_reject_invalid_month PASSED [  4%]
+tests/test_sprint4_budget_planning.py::test_BP_05_persist_seven_expenses PASSED [  6%]
+tests/test_sprint4_budget_planning.py::test_BP_06_reject_case_insensitive_duplicate PASSED [  7%]
+tests/test_sprint4_budget_planning.py::test_BP_07_reject_noninteger_and_negative_amounts PASSED [  9%]
+tests/test_sprint4_budget_planning.py::test_BP_08_reject_invalid_priority_and_frequency PASSED [ 10%]
+tests/test_sprint4_budget_planning.py::test_BP_09_reject_invalid_due_day PASSED [ 12%]
+tests/test_sprint4_budget_planning.py::test_BP_10_generate_three_draft_plans PASSED [ 13%]
+tests/test_sprint4_budget_planning.py::test_BP_11_conserve_funds_and_respect_floors PASSED [ 15%]
+tests/test_sprint4_budget_planning.py::test_BP_12_reject_missing_required_P0 PASSED [ 16%]
+tests/test_sprint4_budget_planning.py::test_BP_13_reject_insufficient_funds PASSED [ 18%]
+tests/test_sprint4_budget_planning.py::test_BP_15_reject_forged_P0_field PASSED [ 19%]
+tests/test_sprint4_budget_planning.py::test_BP_16_reject_P1_below_minimum PASSED [ 21%]
+tests/test_sprint4_budget_planning.py::test_BP_17_reject_overbudget_MANUAL PASSED [ 22%]
+tests/test_sprint4_budget_planning.py::test_BP_18_reject_malformed_manual_submission PASSED [ 24%]
+tests/test_sprint4_budget_planning.py::test_BP_19_reject_stale_manual_edit PASSED [ 25%]
+tests/test_sprint4_budget_planning.py::test_BP_20_confirm_generated_and_reload PASSED [ 27%]
+tests/test_sprint4_budget_planning.py::test_BP_21_confirm_custom_plan_1250000_savings PASSED [ 28%]
+tests/test_sprint4_budget_planning.py::test_BP_22_reject_confirming_different_plan PASSED [ 30%]
+tests/test_sprint4_budget_planning.py::test_BP_23_reject_financial_edits_after_confirmation PASSED [ 31%]
+tests/test_sprint4_budget_planning.py::test_BP_24_block_scheduling_before_confirmation PASSED [ 33%]
+tests/test_sprint4_budget_planning.py::test_BP_25_generate_34_initial_tasks PASSED [ 34%]
+tests/test_sprint4_budget_planning.py::test_BP_26_dates_due_day_and_exact_integer_split PASSED [ 36%]
+tests/test_sprint4_budget_planning.py::test_BP_27_repeat_schedule_preserves_saved_tasks PASSED [ 37%]
+tests/test_sprint4_budget_planning.py::test_BP_29_reject_cross_user_budget_access PASSED [ 39%]
+tests/test_sprint4_budget_planning.py::test_BP_30_reject_cross_user_schedule_access PASSED [ 40%]
+tests/test_sprint4_budget_planning.py::test_BP_31_zero_funds PASSED      [ 42%]
+tests/test_sprint4_budget_planning.py::test_BP_32_reject_fraction_of_planning_unit PASSED [ 43%]
+tests/test_sprint4_budget_planning.py::test_BP_33_no_months PASSED       [ 45%]
+tests/test_sprint4_budget_planning.py::test_BP_34_foreign_month_selection PASSED [ 46%]
+tests/test_sprint4_budget_planning.py::test_BP_35_missing_month PASSED   [ 48%]
+tests/test_sprint4_budget_planning.py::test_BP_36_year_filter PASSED     [ 50%]
+tests/test_sprint4_budget_planning.py::test_BP_37_regenerate_unconfirmed PASSED [ 51%]
+tests/test_sprint4_budget_planning.py::test_BP_38_review_another_option PASSED [ 53%]
+tests/test_sprint4_budget_planning.py::test_BP_39_confirm_generates_schedule PASSED [ 54%]
+tests/test_sprint4_budget_planning.py::test_BP_40_schedule_before_confirmation PASSED [ 56%]
+tests/test_sprint4_budget_planning.py::test_BP_41_incomplete_original_schedule PASSED [ 57%]
+tests/test_sprint4_budget_planning.py::test_BP_42_clipped_week PASSED    [ 59%]
+tests/test_sprint4_budget_planning.py::test_BP_43_month_original_total PASSED [ 60%]
+tests/test_monthly_setup_reuse.py::test_copy_confirmed_setup_into_empty_owned_month[all-expected0] PASSED [ 62%]
+tests/test_monthly_setup_reuse.py::test_copy_confirmed_setup_into_empty_owned_month[recurring-expected1] PASSED [ 63%]
+tests/test_monthly_setup_reuse.py::test_savings_goal_and_hints_through_budget_flow[en-Example per month-3,299,000 VND] PASSED [ 65%]
+tests/test_monthly_setup_reuse.py::test_savings_goal_and_hints_through_budget_flow[vi-Tham kh\u1ea3o m\u1ed7i th\xe1ng-3.299.000 VND] PASSED [ 66%]
+tests/test_monthly_setup_reuse.py::test_blank_goal_restores_original_candidates PASSED [ 68%]
+tests/test_monthly_setup_reuse.py::test_reuse_respects_ownership_calendar_and_csrf PASSED [ 69%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-44] PASSED [ 71%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-45] PASSED [ 72%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-46] PASSED [ 74%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-47] PASSED [ 75%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-48] PASSED [ 77%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-49] PASSED [ 78%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-50] PASSED [ 80%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-51] PASSED [ 81%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-52] PASSED [ 83%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-53] PASSED [ 84%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-54] PASSED [ 86%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-55] PASSED [ 87%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-56] PASSED [ 89%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-57] PASSED [ 90%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-58] PASSED [ 92%]
+tests/test_monthly_setup_reuse.py::test_schedule_handoff_language[BP-59] PASSED [ 93%]
+tests/test_monthly_setup_reuse.py::test_schedule_handoff_language[BP-60] PASSED [ 95%]
+tests/test_pa4_integration.py::test_visible_custom_expense_without_category_controls[expenses/new] PASSED [ 96%]
+tests/test_pa4_integration.py::test_visible_custom_expense_without_category_controls[plans/generate] PASSED [ 98%]
+tests/test_budget_customization.py::test_t2_budget_schedule_displays_original_not_adjusted_limits PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_sprint4_budget_planning.py: 4 warnings
+tests/test_monthly_setup_reuse.py: 58 warnings
+tests/test_pa4_integration.py: 8 warnings
+  <dependencies>/wtforms/fields/core.py:427: DeprecationWarning: Passing SelectField choices as tuples is deprecated and will be removed in wtforms 3.4. Please use SelectChoice instead.
+    return self.field_class(*self.args, **kw)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: <test-output>/pytest-budget-planning.xml -
+======================= 66 passed, 70 warnings in 9.45s ========================

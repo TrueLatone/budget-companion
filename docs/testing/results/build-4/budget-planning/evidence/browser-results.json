@@ -1,0 +1,69 @@
+{
+  "BP-04": {
+    "status": "PASS",
+    "observed": "Selected moved from December to January. December retained 4,000,000 VND and January retained 7,000,000 VND.",
+    "screenshots": [
+      "BP-04-selected-month.png"
+    ]
+  },
+  "BP-05": {
+    "status": "PASS",
+    "observed": "Both custom-expense form actions saved Entertainment at 200,000 VND and derived its category from its name.",
+    "screenshots": [
+      "BP-05-custom-expense.png"
+    ]
+  },
+  "BP-14": {
+    "status": "PASS",
+    "observed": "Saved a separate Custom plan with 5,550,000 VND in allocations and 1,450,000 VND in savings. P0 stayed fixed at 2,300,000 VND.",
+    "screenshots": [
+      "BP-14-custom-plan.png"
+    ]
+  },
+  "BP-28": {
+    "status": "PASS",
+    "observed": "Opened Day, Week and Month. Food stayed 90,000 VND in the original schedule after the live limit moved to 100,000 VND.",
+    "screenshots": [
+      "BP-28-adjusted-limit.png",
+      "BP-28-original-limit.png",
+      "BP-28-original-month.png"
+    ]
+  },
+  "BP-59": {
+    "status": "PASS",
+    "observed": "Tiền trọ and Cinema displayed on both Vietnamese schedules.",
+    "screenshots": [
+      "BP-59-expense-vi.png",
+      "BP-59-original-vi.png"
+    ]
+  },
+  "BP-60": {
+    "status": "PASS",
+    "observed": "Rent and Cinema displayed on both English schedules.",
+    "screenshots": [
+      "BP-60-expense-en.png",
+      "BP-60-original-en.png"
+    ]
+  },
+  "BP-49": {
+    "status": "PASS",
+    "observed": "Recurring-only copy displayed Food and Rent as the two saved expenses in January.",
+    "screenshots": [
+      "BP-49-recurring-copy.png"
+    ]
+  },
+  "BP-57": {
+    "status": "PASS",
+    "observed": "A 3,300,000 VND request showed the 3,299,000 VND maximum and returned HTTP 400.",
+    "screenshots": [
+      "BP-57-above-savings-max.png"
+    ]
+  },
+  "BP-56": {
+    "status": "PASS",
+    "observed": "All three proposals showed 3,299,000 VND in savings.",
+    "screenshots": [
+      "BP-56-maximum-savings.png"
+    ]
+  }
+}

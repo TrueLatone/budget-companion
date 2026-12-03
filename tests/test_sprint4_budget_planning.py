@@ -543,11 +543,19 @@ def test_BP_39_confirm_generates_schedule(app, client, d2):
     with app.app_context():
         plan_id = _generate(d2).id
     _session(client, d2["owner"])
-    response = client.post(f"/budget/{d2['month']}/plans/{plan_id}/confirm")
+    confirm_url = f"/budget/{d2['month']}/plans/{plan_id}/confirm"
+    response = client.post(confirm_url)
     assert response.status_code == 302 and response.location.startswith("/expenses?")
     with app.app_context():
-        assert expenses.get_schedule_state(d2["owner"],d2["month"]).code == "READY"
-        assert db.session.scalar(db.select(db.func.count(AssignedExpenseTask.id))) == 34
+        assert expenses.get_schedule_state(d2["owner"], d2["month"]).code == "READY"
+        task_ids = set(db.session.scalars(db.select(AssignedExpenseTask.id)))
+        assert len(task_ids) == 34
+        assert db.session.scalar(db.select(ExpenseRecord)) is None
+
+    assert client.get(response.location).status_code == 200
+    assert client.post(confirm_url).status_code == 302
+    with app.app_context():
+        assert set(db.session.scalars(db.select(AssignedExpenseTask.id))) == task_ids
         assert db.session.scalar(db.select(ExpenseRecord)) is None
 
 

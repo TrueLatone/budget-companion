@@ -1,0 +1,23 @@
+$ python -m flask --app app db heads
+19a01e000004 (head)
+$ python -m flask --app app db upgrade
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> de12e989405f, create users and budget months
+INFO  [alembic.runtime.migration] Running upgrade de12e989405f -> 19a01e000001, KAN-19: expand budget months with an optional tracking start date.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000001 -> 19a01e000002, KAN-19: finalize tracking and create the 13-entity shared core.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000002 -> 19a01e000003, Keep previous distributions exact without changing existing financial data.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000003 -> 19a01e000004, Optional monthly planning choices. Existing months retain their original setup.
+$ python -m flask --app app complete-schedules
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5023
+Press CTRL+C to quit
+127.0.0.1 - - [01/Dec/2026 02:21:21] "GET / HTTP/1.1" 200 -
+
+HTTP checks for startup
+127.0.0.1 - - [01/Dec/2026 02:21:21] "GET / HTTP/1.1" 200 -
+Homepage 200
+127.0.0.1 - - [01/Dec/2026 02:21:21] "GET /login HTTP/1.1" 200 -
+Login 200
