@@ -1,0 +1,39 @@
+{
+  "candidate": "KAN-83",
+  "base_commit": "499e66083820f3859abdf46c386fd6442ad84a83",
+  "source_pr_head": "dd6779cd2837da63cfed88dc9c23aeeb9cde34b6",
+  "source_sha256": "daabaffb7b8b0f86b32215d9f6bc42dd050e830d395e221b63a3d16099e89f5b",
+  "source_fingerprint_scope": "Path and contents of app, migrations and tests .py/.html/.js/.css files plus requirements-verified.txt",
+  "execution_date": "2026-12-01",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "chromium": "158.0.8127.0",
+  "pytest": {
+    "tests": 657,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "warnings": 346,
+    "seconds": 133.832
+  },
+  "budget_cases": {
+    "pass": 60,
+    "fail": 0,
+    "blocked": 0,
+    "skip": 0,
+    "not_run": 0
+  },
+  "automated_rerun": {
+    "execution_date": "2026-12-03",
+    "focused": {
+      "passed": 66,
+      "seconds": 9.45
+    },
+    "full": {
+      "passed": 657,
+      "seconds": 115.0
+    },
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  }
+}

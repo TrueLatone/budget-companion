@@ -22,8 +22,10 @@ See the [baseline review](requirements/baseline-review.md) for unresolved requir
 | Diagrams | [Requirements diagrams](requirements/diagrams/) and [architecture diagrams](architecture/diagrams/) |
 | Technical decisions | [Technology stack](decisions/tech_stack.md) and [component notes](architecture/components/) |
 | UI design | [UI design notes](ui-design/README.md) |
-| Testing | [Testing guide](testing/README.md), [Build 3 component workspaces](testing/results/build-3/), and [pytest guide](../tests/README.md) |
+| Testing | [Testing guide](testing/README.md), [Build 3 component workspaces](testing/results/build-3/), [Build 4 Budget Planning workspace](testing/results/build-4/), and [pytest guide](../tests/README.md) |
 
 [Build 1 verification](build1-verification.md), the [Build 2 retrospective](build2-retrospective.md), and [Build 3 verification](build3-verification.md) summarize verified technical behavior and its limits. The [PA4 testing scope](pa4-test-coverage-matrix.md) maps component workspaces to use-case IDs.
+
+The [Build 4 Budget Planning verification](build4-verification.md) records the KAN-83 implementation and KAN-88 run. See [Budget Planning component notes](architecture/components/kan83-budget-planning.md) for the reuse, savings-target, and original-schedule contracts.
 
 Use the [documentation changelog](CHANGELOG.md) for changes to this documentation. The [software changelog](../CHANGELOG.md) records application builds.

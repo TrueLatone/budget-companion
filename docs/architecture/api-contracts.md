@@ -269,6 +269,18 @@ remain proposals.
   financial records. Build 3 confirmation atomically confirms and creates its
   schedule, then redirects to the Expense month. Refreshing alone creates no tasks.
 
+## Verified Build 4 Budget Planning contract
+
+| Method | Endpoint | Behavior |
+| --- | --- | --- |
+| POST | `/budget/<uuid:month_id>/reuse` | Submit `source_month` with `mode=all` or `mode=recurring`. Copies settings into the empty destination and redirects. Missing or ineligible sources and a populated destination return 409. An invalid mode or a recurring copy with no matching expenses returns 400. |
+| POST | `/budget/<uuid:month_id>/plans/generate` | Accepts optional `savings_target` in the month's planning unit. A blank input clears the target. An infeasible target returns 400 with the maximum and leaves saved drafts intact. |
+| GET | `/budget/<uuid:month_id>/schedule` | Reads the confirmed plan's original limits in Day, Week, or Month view. Before confirmation it redirects to Budget Planning. A confirmed plan with an incomplete schedule shows a not-ready message. |
+
+All three routes use the signed-in account. The POST forms use CSRF protection.
+Confirmation still creates the schedule atomically under UC10 and UC11.
+See the [KAN-83 component contract](components/kan83-budget-planning.md).
+
 ## Verified Build 3 contract — KAN-70 / KAN-68, 26 November 2026
 
 Build 3 implements **automatic scheduling at confirmation** and

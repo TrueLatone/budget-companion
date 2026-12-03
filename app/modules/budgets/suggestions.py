@@ -24,3 +24,14 @@ SUGGESTED_EXPENSES = (
     SuggestedExpense("food", "Food", "P1", "Food", "DAILY"),
     SuggestedExpense("transportation", "Transportation", "P1", "Transportation", "WEEKLY"),
 )
+
+# Illustrative monthly VND ranges from the PA1 Budget Setup mockup.
+P1_REFERENCE_RANGES = {"food": (1_200_000, 1_800_000), "transportation": (300_000, 600_000)}
+
+SUGGESTION_LABELS = {item.key: "bp_exp_" + item.key for item in SUGGESTED_EXPENSES}
+CATALOG_CATEGORY_LABELS = {
+    "housing": "bp_cat_housing",
+    "utilities": "bp_cat_utilities",
+    "food": "bp_exp_food",
+    "transportation": "bp_exp_transportation",
+}

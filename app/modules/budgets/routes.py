@@ -7,11 +7,34 @@ from app.modules.budget_periods.services import list_budget_months
 from app.modules.budgets import services
 from app.modules.budgets.forms import BudgetActionForm, ExpenseForm
 from app.modules.budgets.rules import BudgetError
-from app.modules.budgets.suggestions import SUGGESTED_EXPENSES
+from app.modules.budgets.suggestions import (
+    CATALOG_CATEGORY_LABELS, P1_REFERENCE_RANGES, SUGGESTED_EXPENSES, SUGGESTION_LABELS,
+)
 from app.workspace import select_month
 from app.i18n import get_ui_language, translate
 
 bp = Blueprint("budgets", __name__)
+
+
+@bp.app_template_filter("budget_expense_label")
+def budget_expense_label(expense):
+    key = SUGGESTION_LABELS.get(expense.suggestion_key)
+    return translate(key) if key else expense.expense_name
+
+
+@bp.app_template_filter("budget_category_label")
+def budget_category_label(category):
+    if category.user_id is None:
+        key = CATALOG_CATEGORY_LABELS.get(category.category_name.casefold())
+        if key:
+            return translate(key)
+    return category.category_name
+
+
+@bp.app_template_filter("budget_task_label")
+def budget_task_label(task):
+    expense = task.allocation.budget_expense if task.allocation else None
+    return budget_expense_label(expense) if expense else task.title or "—"
 
 
 @bp.get("/budget")
@@ -52,7 +75,8 @@ def _workspace(month, months=None, *, setup_error=None, invalid_form=None):
         "budgets/index.html", identical=identical, setup_error=setup_error, invalid_form=invalid_form, month=month, expenses=expenses, plans=plans,
         months=months if months is not None else list_budget_months(g.current_user.id),
         locked=summary_plan is not None, action_form=BudgetActionForm(),
-        expense_form=form, suggestions=SUGGESTED_EXPENSES,
+        expense_form=form, suggestions=SUGGESTED_EXPENSES, ranges=P1_REFERENCE_RANGES,
+        previous=services.previous_confirmed_month(month) if month and not expenses and not plans else None,
         summary_plan=summary_plan,
         existing_names={expense.expense_name.strip().casefold() for expense in expenses},
         breakdowns={plan.id: services.plan_breakdown(g.current_user.id, month.id, plan.id) for plan in plans},
@@ -91,7 +115,7 @@ def _expense_form(month_id, expense_id=None):
         return redirect(url_for("budgets.month", month_id=month.id, _anchor="setup" if expense_id else "add-expense"))
     if not expense_id and request.method == "POST":
         return _workspace(month, invalid_form=form), 400
-    return render_template("budgets/expense_form.html", month=month, form=form, expense=expense), 400 if request.method == "POST" else 200
+    return render_template("budgets/expense_form.html", month=month, form=form, expense=expense, ranges=P1_REFERENCE_RANGES), 400 if request.method == "POST" else 200
 
 
 def _extra_error(month, form, error):
@@ -109,9 +133,21 @@ def _extra_error(month, form, error):
 
 def _category_choices(form):
     form.category_id.choices = [("", translate("live_enter_category"))] + [
-        (str(category.id), category.category_name)
+        (str(category.id), budget_category_label(category))
         for category in services.list_categories(g.current_user.id)
     ]
+
+
+@bp.post("/budget/<uuid:month_id>/reuse")
+@login_required
+def reuse_setup(month_id):
+    _require_action()
+    count, review = services.reuse_previous_setup(
+        g.current_user.id, month_id, request.form.get("source_month"), request.form.get("mode"))
+    flash(translate("bp_reused").format(count=count), "success")
+    if review:
+        flash(translate("bp_review_units"), "warning")
+    return redirect(url_for("budgets.month", month_id=month_id, _anchor="saved-expenses"))
 
 
 @bp.post("/budget/<uuid:month_id>/expenses/suggested")
@@ -133,7 +169,7 @@ def _suggested_values():
             for field in ("estimated_amount", "minimum_amount", "due_day")
         } | {"allocation_frequency": request.form.get(
             f"{suggestion.key}_allocation_frequency", suggestion.frequency,
-        )}
+        ), "is_recurring": request.form.get(f"{suggestion.key}_is_recurring") == "on"}
         for suggestion in SUGGESTED_EXPENSES
     }
 
@@ -171,7 +207,8 @@ def generate(month_id):
                 custom["category_name"] = custom["expense_name"]
         services.generate_budget_plans(g.current_user.id, month_id,
                                        selected=request.form.getlist("suggestion"),
-                                       values=_suggested_values(), custom=custom)
+                                       values=_suggested_values(), custom=custom,
+                                       savings_target=request.form.get("savings_target"))
     except BudgetError as exc:
         if custom:
             return _extra_error(month, form, exc)

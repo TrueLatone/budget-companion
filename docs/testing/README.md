@@ -2,6 +2,8 @@
 
 Use the [Build 3 workspaces](results/build-3/) to record planned and executed component cases. The [pytest guide](../../tests/README.md) covers automated regression tests. The [PA4 component testing scope](../pa4-test-coverage-matrix.md) maps use cases to workspaces. [Build 3 verification](../build3-verification.md) and [PA2 integration verification](integration-pa2-budget-verification.md) summarize earlier runs.
 
+The [Build 4 Budget Planning workspace](results/build-4/budget-planning/) records KAN-88 cases for the KAN-83 package. See [Build 4 verification](../build4-verification.md) for the tested source and results.
+
 ## Design and execute cases
 
 1. Start with the official Use-Case Specification and Vision Document in restricted project storage. See [Requirements and traceability](../requirements/README.md) for how to map IDs, and consult the restricted case inventory for existing designs. PA4 requires at least five designed cases per documented UC, including planned functionality. The [v1.2 index](../requirements/use-case-index.md) contains 31 use cases, giving a design minimum of 155. Use the official PA4 test case document for submission. Keep existing IDs and use a format such as `TC-UC09-01` for new cases. The [case CSV](templates/test-case-template.csv) is a working template for collaboration.

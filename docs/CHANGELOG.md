@@ -2,6 +2,15 @@
 
 This log records changes to the public project documentation. Official academic documents and their revision histories are maintained separately in restricted project storage. The [software changelog](../CHANGELOG.md) records application builds.
 
+## 2026-12-03 · Build 4 Budget Planning pytest rerun
+
+- Added the focused and full regression logs to the [Build 4 Budget Planning workspace](testing/results/build-4/budget-planning/). The automated rerun passed 66 focused nodes and 657 full-suite nodes.
+
+## 2026-12-01 · Build 4 Budget Planning (KAN-83 and KAN-88)
+
+- Documented prior-month expense reuse, optional savings targets, and original schedule behavior in the [Budget Planning component notes](architecture/components/kan83-budget-planning.md).
+- Added a [Build 4 Budget Planning test workspace](testing/results/build-4/budget-planning/) with 60 case results, defect retests, and reviewed browser and regression evidence. The Build 3 results retain their original statuses and evidence.
+
 ## 2026-11-28 · Requirements baseline v1.2 (KAN-75)
 
 - Documented the 27 November 2026 Vision, Use-Case Specification and Software Development Plan v1.2 revisions. Recorded Vision priorities and quality requirements, the model's feature links, and the Build 3 and Build 4 planning targets.

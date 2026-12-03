@@ -1,0 +1,14 @@
+# Build 4 Budget Planning verification
+
+The KAN-83 package uses `main` at `499e66083820f3859abdf46c386fd6442ad84a83` as its base, with selected PR #19 changes from `dd6779c` and local fixes for the original schedule. KAN-88 verified the packaged source on 1 December 2026 with synthetic accounts and data.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Budget Planning cases | 60 passed, zero failed, blocked, skipped, or not run | [Case results](testing/results/build-4/budget-planning/test-results.csv) |
+| Focused pytest rerun | 66 passed, zero failures, errors, or skips on 3 December | [Console log](testing/results/build-4/budget-planning/automated/pytest-budget-planning-2026-12-03.log) |
+| Full pytest regression | 657 passed, zero failures, errors, or skips | [Console log](testing/results/build-4/budget-planning/automated/pytest-full-regression.log) |
+| Chromium 158 | Nine Budget Planning cases exercised via visible user controls | [Browser session](testing/results/build-4/budget-planning/automated/browser-session.log) |
+| Local startup | SQLite migration reached `19a01e000004`. Home and Login returned HTTP 200. | [Startup log](testing/results/build-4/budget-planning/automated/zip-startup.log) |
+| Schedule and check-in | UC12 used original limits. A valid check-in and its retry produced one actual expense. | [HTTP checks](testing/results/build-4/budget-planning/automated/schedule-check.log) |
+
+Build 3 historical results are available in the [Build 3 workspace](testing/results/build-3/budget-planning/). See the [Build 4 execution report](testing/results/build-4/budget-planning/test-execution.md) for the environment, source fingerprint, and limitations. Live PostgreSQL and deployment were outside this run.

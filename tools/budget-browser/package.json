@@ -1,0 +1,8 @@
+{
+  "name": "kan88-budget-planning-browser-checks",
+  "private": true,
+  "devDependencies": {
+    "bootstrap": "5.3.3",
+    "playwright": "1.62.1"
+  }
+}

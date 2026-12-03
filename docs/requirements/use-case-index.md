@@ -36,6 +36,17 @@ The Use-Case Specification v1.2 (27 November 2026) includes all 31 use cases in 
 | UC30 | Compare monthly spending | F30, F31 | Verified core with open policy | KAN-73 adds same-period comparison and six-month history. The implementation clamps shorter prior months to month-end and suppresses unsupported deltas. |
 | UC31 | View payment reminders | F33 | Planned · MUST gap | No in-app reminder workflow. The reminder window is unspecified. |
 
+## Build 4 Budget Planning coverage
+
+| UC | Verified behavior on the KAN-83 package | KAN-88 cases |
+| --- | --- | --- |
+| UC10 and UC11 | Confirmation creates the initial schedule in the same transaction. A retry preserves the task IDs. | BP-39 |
+| UC12 | The confirmed budget opens Day, Week, and Month views using original limits. The live Expense Planning calendar uses current limits. | BP-28, BP-40–43, BP-59–60 |
+| UC28 | An empty editable month can copy all or recurring expense settings from the same owner's immediately preceding confirmed month. | BP-44–53 |
+| UC29 | An optional monthly savings target respects allocation floors. An infeasible target reports the maximum, and customization and confirmation enforce the saved target. | BP-54–58 |
+
+See the [Budget Planning case results](../testing/results/build-4/budget-planning/test-results.csv) and [Build 4 verification](../build4-verification.md).
+
 ## Model relationships
 
 - UC16 and UC17 extend UC15. UC20 and UC21 extend UC19.

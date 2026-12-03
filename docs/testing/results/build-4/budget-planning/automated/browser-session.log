@@ -1,0 +1,10 @@
+Chromium 158.0.8127.0, 1440 × 980, local Flask, migrated SQLite
+BP-04 PASS — Selected moved from December to January. December retained 4,000,000 VND and January retained 7,000,000 VND.
+BP-05 PASS — Both custom-expense form actions saved Entertainment at 200,000 VND and derived its category from its name.
+BP-14 PASS — Saved a separate Custom plan with 5,550,000 VND in allocations and 1,450,000 VND in savings. P0 stayed fixed at 2,300,000 VND.
+BP-28 PASS — Opened Day, Week and Month. Food stayed 90,000 VND in the original schedule after the live limit moved to 100,000 VND.
+BP-59 PASS — Tiền trọ and Cinema displayed on both Vietnamese schedules.
+BP-60 PASS — Rent and Cinema displayed on both English schedules.
+BP-49 PASS — Recurring-only copy displayed Food and Rent as the two saved expenses in January.
+BP-57 PASS — A 3,300,000 VND request showed the 3,299,000 VND maximum and returned HTTP 400.
+BP-56 PASS — All three proposals showed 3,299,000 VND in savings.

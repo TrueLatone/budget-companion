@@ -47,6 +47,7 @@ def money(value, label, *, optional=False, positive=False):
 
 def validate_setup(funds, expenses, unit=1):
     money(funds, "Available funds")
+    invalid_amounts = ["available funds"] if funds % unit else []
     names = [expense.name.strip().casefold() for expense in expenses]
     if len(set(names)) != len(names):
         raise BudgetError("Expense names must be unique within the month.")
@@ -59,12 +60,18 @@ def validate_setup(funds, expenses, unit=1):
             raise BudgetError("Every expense needs a P0/P1/P2 priority.")
         money(expense.estimated_amount, "Estimated amount", optional=True)
         money(expense.minimum_amount, "Minimum amount", optional=True, positive=True)
+        if expense.estimated_amount is not None and expense.estimated_amount % unit:
+            invalid_amounts.append(f"{expense.name} (estimated amount)")
+        if expense.minimum_amount is not None and expense.minimum_amount % unit:
+            invalid_amounts.append(f"{expense.name} (minimum amount)")
         if expense.name.strip().casefold() == "internet" and expense.priority != "P0":
             raise BudgetError("Internet, when included, must be P0.")
         if expense.priority == "P0":
             money(expense.estimated_amount, f"P0 {expense.name} amount", positive=True)
         if expense.priority != "P1" and expense.minimum_amount is not None:
             raise BudgetError("Only P1 expenses may specify a minimum.")
+    if invalid_amounts:
+        raise BudgetError("Edit these amounts to use multiples of 1,000 VND: " + ", ".join(invalid_amounts) + ".")
     required = sum(
         e.estimated_amount if e.priority == "P0" else (e.minimum_amount or unit)
         for e in expenses
@@ -121,23 +128,26 @@ def meal_breakdown(daily_limit, unit=1):
     return dict(zip(MEAL_WEIGHTS, (n * step for n in split_integer(daily_limit // step, list(MEAL_WEIGHTS.values())))))
 
 
-def generate_plans(funds, expenses, unit=1):
+def generate_plans(funds, expenses, unit=1, *, savings_target=None):
+    validate_setup(funds, expenses, unit)
+    target = money(savings_target, "Savings target", optional=True) or 0
+    check_unit(target, unit)
+    protected = sum(e.estimated_amount if e.priority == "P0" else (e.minimum_amount or unit)
+                    for e in expenses)
+    if target > funds - protected:
+        raise BudgetError(f"Maximum savings with these expenses: {funds - protected:,} VND.")
     if unit != 1:
-        validate_setup(funds, expenses, unit)
-        check_unit(funds, unit)
-        scaled = []
-        for e in expenses:
-            check_unit(e.estimated_amount, unit)
-            check_unit(e.minimum_amount, unit)
-            scaled.append(ExpenseInput(e.id, e.name, e.priority,
-                          e.estimated_amount // unit if e.estimated_amount is not None else None,
-                          e.minimum_amount // unit if e.minimum_amount is not None else None))
-        plans = generate_plans(funds // unit, scaled)
+        scaled = [
+            ExpenseInput(e.id, e.name, e.priority,
+                         e.estimated_amount // unit if e.estimated_amount is not None else None,
+                         e.minimum_amount // unit if e.minimum_amount is not None else None)
+            for e in expenses
+        ]
+        plans = generate_plans(funds // unit, scaled, savings_target=target // unit)
         for plan in plans:
             plan["planned_savings"] *= unit
             plan["allocations"] = [(key, amount * unit) for key, amount in plan["allocations"]]
         return plans
-    validate_setup(funds, expenses)
     p0 = [e for e in expenses if e.priority == "P0"]
     p1 = [e for e in expenses if e.priority == "P1"]
     p2 = [e for e in expenses if e.priority == "P2"]
@@ -162,6 +172,12 @@ def generate_plans(funds, expenses, unit=1):
             p1_pool -= transfer
             savings -= needed - transfer
             p2_pool = p2_floor
+        if savings < target:
+            required = target - savings
+            from_flexible = min(required, p2_pool - p2_floor)
+            p2_pool -= from_flexible
+            p1_pool -= required - from_flexible
+            savings = target
         allocations = [(e.id, e.estimated_amount) for e in p0]
         for items, pool in ((p1, p1_pool), (p2, p2_pool)):
             bases = [e.minimum_amount or 1 for e in items]

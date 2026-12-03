@@ -11,6 +11,7 @@ review. See [verification and limitations](docs/build3-verification.md).
 | Build 1 | `3d742a9`, merged through PR #7 on 3 November | Earlier integrated baseline; [original evidence](docs/build1-verification.md) |
 | Build 2 Core Alpha | Main `871aee6`, 7 November; planned milestone 15 November | [Retrospective](docs/build2-retrospective.md), no published Release |
 | Build 3 Beta candidate | `440b3f7` baseline plus Dashboard and testing integrations, 28 November | [Verification and limitations](docs/build3-verification.md) |
+| Build 4 Budget Planning package | `499e660` base with KAN-83 changes verified by KAN-88, 1 December | [Build 4 verification](docs/build4-verification.md) |
 
 KAN-21/23/25/27 plus KAN-71/63 and KAN-59 share authenticated ownership and
 the canonical database. See the [changelog](CHANGELOG.md) and
