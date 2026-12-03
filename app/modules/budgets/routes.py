@@ -7,17 +7,34 @@ from app.modules.budget_periods.services import list_budget_months
 from app.modules.budgets import services
 from app.modules.budgets.forms import BudgetActionForm, ExpenseForm
 from app.modules.budgets.rules import BudgetError
-from app.modules.budgets.suggestions import BUILTIN_LABELS, P1_REFERENCE_RANGES, SUGGESTED_EXPENSES
+from app.modules.budgets.suggestions import (
+    CATALOG_CATEGORY_LABELS, P1_REFERENCE_RANGES, SUGGESTED_EXPENSES, SUGGESTION_LABELS,
+)
 from app.workspace import select_month
 from app.i18n import get_ui_language, translate
 
 bp = Blueprint("budgets", __name__)
 
 
-@bp.app_template_filter("budget_label")
-def budget_label(name):
-    key = BUILTIN_LABELS.get(name)
-    return translate(key) if key else name
+@bp.app_template_filter("budget_expense_label")
+def budget_expense_label(expense):
+    key = SUGGESTION_LABELS.get(expense.suggestion_key)
+    return translate(key) if key else expense.expense_name
+
+
+@bp.app_template_filter("budget_category_label")
+def budget_category_label(category):
+    if category.user_id is None:
+        key = CATALOG_CATEGORY_LABELS.get(category.category_name.casefold())
+        if key:
+            return translate(key)
+    return category.category_name
+
+
+@bp.app_template_filter("budget_task_label")
+def budget_task_label(task):
+    expense = task.allocation.budget_expense if task.allocation else None
+    return budget_expense_label(expense) if expense else task.title or "—"
 
 
 @bp.get("/budget")
@@ -116,7 +133,7 @@ def _extra_error(month, form, error):
 
 def _category_choices(form):
     form.category_id.choices = [("", translate("live_enter_category"))] + [
-        (str(category.id), category.category_name)
+        (str(category.id), budget_category_label(category))
         for category in services.list_categories(g.current_user.id)
     ]
 

@@ -9,7 +9,7 @@
 <h1 class="ws-page-title">{{ self.title() }}</h1>
 <p>{% if plan.status == 'GENERATED' %}<small>GENERATED</small> · {% endif %}{{ t('live_savings') }} · <strong>{{ money(plan.planned_savings) }} VND</strong></p>
 {{ target(month) }}
-{% for a in plan.allocations|sort(attribute='budget_expense.expense_name') %}<div class="bp-block"><div class="bp-line"><strong>{{ a.budget_expense.expense_name|budget_label }}</strong><span>{{ money(a.allocated_amount) }} VND</span></div><small>{{ a.budget_expense.priority }} · {{ t('live_frequency_' ~ a.budget_expense.allocation_frequency) }}</small></div>{% endfor %}
+{% for a in plan.allocations|sort(attribute='budget_expense.expense_name') %}<div class="bp-block"><div class="bp-line"><strong>{{ a.budget_expense|budget_expense_label }}</strong><span>{{ money(a.allocated_amount) }} VND</span></div><small>{{ a.budget_expense.priority }} · {{ t('live_frequency_' ~ a.budget_expense.allocation_frequency) }}</small></div>{% endfor %}
 {% if not locked %}<p>{{ 'Xác nhận sẽ khóa các khoản phân bổ của tháng.' if vi else 'Confirming locks the allocations for this month.' }}</p>
 <form method="post" action="{{ url_for('budgets.confirm',month_id=month.id,plan_id=plan.id) }}">{{ action_form.hidden_tag() }}
 {% if plan.plan_type=='MANUAL' %}<input type="hidden" name="confirm_snapshot" value="{{ confirm_snapshot }}">{% endif %}

@@ -121,6 +121,16 @@ def ui_error(value):
     for label, translated in (("Monthly allocation","Phân bổ tháng"),("Payment status","Trạng thái thanh toán"),("Priority","Mức ưu tiên")):
         if text.startswith(label + " ") and not text.isascii():
             return translated + text[len(label):]
+    if text.startswith("Edit these amounts to use multiples of 1,000 VND: "):
+        fields = text.partition(": ")[2]
+        fields = re.sub(
+            r"\((estimated|minimum) amount\)(?=, |\.$)",
+            lambda match: "(mức ước tính)" if match[1] == "estimated" else "(mức tối thiểu)",
+            fields,
+        )
+        if fields.startswith(("available funds,", "available funds.")):
+            fields = "nguồn tiền" + fields[len("available funds"):]
+        return "Sửa các số tiền sau thành bội số của 1.000 VND: " + fields
     if text.startswith("Maximum savings with these expenses: "):
         amount = text.split(": ", 1)[1].replace(",", ".")
         return f"Với các khoản chi hiện tại, bạn có thể tiết kiệm tối đa {amount}"

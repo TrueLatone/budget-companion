@@ -28,6 +28,10 @@ SUGGESTED_EXPENSES = (
 # Illustrative monthly VND ranges from the PA1 Budget Setup mockup.
 P1_REFERENCE_RANGES = {"food": (1_200_000, 1_800_000), "transportation": (300_000, 600_000)}
 
-# Translate the built-in display names; the stored names drive existing budget rules.
-BUILTIN_LABELS = {item.name: "bp_exp_" + item.key for item in SUGGESTED_EXPENSES}
-BUILTIN_LABELS.update({"Housing": "bp_cat_housing", "Utilities": "bp_cat_utilities"})
+SUGGESTION_LABELS = {item.key: "bp_exp_" + item.key for item in SUGGESTED_EXPENSES}
+CATALOG_CATEGORY_LABELS = {
+    "housing": "bp_cat_housing",
+    "utilities": "bp_cat_utilities",
+    "food": "bp_exp_food",
+    "transportation": "bp_exp_transportation",
+}

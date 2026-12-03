@@ -210,3 +210,83 @@ def test_schedule_handoff_language(app,client,months,locale,expected):
     assert original.status_code == 200
     assert f"<strong>{expected}</strong>" in original.text
     assert "<strong>Cinema</strong>" in original.text
+
+
+@pytest.mark.parametrize("locale,rent,utilities", [
+    ("en", "Rent", "Utilities"),
+    ("vi", "Tiền trọ", "Điện nước"),
+])
+def test_custom_name_collisions_keep_their_labels_in_both_schedules(app, client, months, locale, rent, utilities):
+    owner, month, _ = months
+    custom_setup = {
+        **BASE_SETUP,
+        "suggestion": ["rent", "electricity", "water"],
+        "expense_name": "Food",
+        "estimated_amount": "200000",
+    }
+    path = f"/budget/{month}"
+    assert client.post(path + "/plans/generate", data=custom_setup).status_code == 302
+    with app.app_context():
+        food = next(expense for expense in services.list_expenses(owner, month) if expense.expense_name == "Food")
+        services.save_expense(owner, month, {
+            "expense_name": "Food", "category_name": "Housing", "priority": "P2",
+            "allocation_frequency": "WEEKLY", "estimated_amount": 200_000,
+        }, expense_id=food.id)
+        assert food.suggestion_key is None and food.category.user_id == owner
+    setup = client.get(f"{path}?lang={locale}")
+    assert "<td>Food</td><td>Housing</td>" in setup.text
+    assert f"<td>{utilities}</td>" in setup.text
+
+    assert client.post(path + "/plans/generate", data={}).status_code == 302
+    with app.app_context():
+        services.confirm_and_schedule(owner, month, services.list_plans(owner, month)[0].id)
+
+    live = client.get(f"/expenses?budget_month_id={month}&view=day&date=2026-12-01&lang={locale}")
+    original = client.get(f"{path}/schedule?view=day&date=2026-12-01&lang={locale}")
+    for response in (live, original):
+        assert response.status_code == 200
+        assert f"<strong>{rent}</strong>" in response.text
+        assert "<strong>Food</strong>" in response.text
+        assert "<strong>Ăn uống</strong>" not in response.text
+
+
+def test_copied_legacy_amounts_are_validated_before_savings_maximum(app, client, months):
+    owner, old, new = months
+    with app.app_context():
+        db.session.get(BudgetMonth, old).planning_unit = 1
+        db.session.commit()
+    legacy_setup = {**BASE_SETUP, "rent_estimated_amount": "2000003", "food_minimum_amount": "1200001"}
+    assert client.post(f"/budget/{old}/plans/generate", data=legacy_setup).status_code == 302
+    with app.app_context():
+        services.confirm_and_schedule(owner, old, services.list_plans(owner, old)[0].id)
+    assert client.post(f"/budget/{new}/reuse", data={"mode": "all", "source_month": str(old)}).status_code == 302
+    generate = f"/budget/{new}/plans/generate"
+    rejected = client.post(generate, data={"savings_target": "4000000"})
+    assert rejected.status_code == 400
+    assert "Rent (estimated amount)" in rejected.text
+    assert "Food (minimum amount)" in rejected.text
+    assert "Maximum savings with these expenses" not in rejected.text
+    with app.app_context():
+        copied = {expense.expense_name: expense for expense in services.list_expenses(owner, new)}
+        assert copied["Rent"].estimated_amount == 2_000_003
+        assert copied["Food"].minimum_amount == 1_200_001
+        assert db.session.get(BudgetMonth, new).savings_target is None
+        assert not services.list_plans(owner, new)
+        for name, amounts in (("Rent", {"estimated_amount": 2_000_000}), ("Food", {"minimum_amount": 1_200_000})):
+            expense = copied[name]
+            services.save_expense(owner, new, {
+                "expense_name": name, "category_id": expense.category_id, "priority": expense.priority,
+                "allocation_frequency": expense.allocation_frequency, "due_day": expense.due_day,
+                "is_recurring": expense.is_recurring, **amounts,
+            }, expense_id=expense.id)
+            assert expense.suggestion_key == name.lower()
+
+    too_high = client.post(generate, data={"savings_target": "2300000"})
+    assert too_high.status_code == 400 and "2,299,000 VND" in too_high.text
+    assert client.post(generate, data={"savings_target": "2299000"}).status_code == 302
+    with app.app_context():
+        plans = services.list_plans(owner, new)
+        assert len(plans) == 3
+        for plan in plans:
+            assert plan.planned_savings == 2_299_000
+            assert sum(a.allocated_amount for a in plan.allocations) + plan.planned_savings == 6_000_000

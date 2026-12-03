@@ -4,7 +4,7 @@ KAN-83 delivers the Budget Planning code. KAN-88 records the system test plan, c
 
 ## Run on Windows PowerShell
 
-Open PowerShell in the extracted `KAN-83` folder. Use Python 3.12 and run `.\run-local.cmd`. The launcher installs the verified dependencies, migrates SQLite and starts Flask. The equivalent manual setup follows.
+Open PowerShell in the extracted `KAN-83` folder. Use Python 3.12 and run `.\run-local.cmd`. The launcher uses `py -3.12` when available, or `python` on PATH if it is Python 3.12. It installs the verified dependencies, migrates local SQLite and starts Flask. The equivalent manual setup follows. If `py -3.12` is unavailable, run `python --version` and use `python -m venv .venv` on the first line only if it reports Python 3.12.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -37,7 +37,7 @@ New-Item -ItemType Directory -Force .\instance\retest | Out-Null
 & $python -m pytest -q --tb=short --disable-warnings --junitxml=instance/retest/pytest-full.xml tests | Tee-Object .\instance\retest\pytest-full.log
 ```
 
-The reference run passed 657 pytest nodes. For a separate HTTP schedule and check-in check, run `& $python -m tools.check_budget_handoff`. The packaged code supports a local SQLite run and uses test data for the verification commands.
+The reference run passed 657 pytest nodes. For a separate HTTP schedule and check-in check, run `& $python -X utf8 -m tools.check_budget_handoff`. The packaged code supports a local SQLite run and uses test data for the verification commands.
 
 ## Recreate the UI screenshots
 

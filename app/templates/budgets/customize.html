@@ -10,7 +10,7 @@
 <form id="bp-customize" method="post" data-funds="{{ month.available_vnd }}" data-target="{{ month.savings_target or 0 }}" data-unit="{{ month.planning_unit }}">
 {{ action_form.hidden_tag() }}<input type="hidden" name="plan_snapshot" value="{{ plan_snapshot }}">
 {% for a in plan.allocations|sort(attribute='budget_expense.expense_name') %}{% set ex=a.budget_expense %}
-<div class="bp-block"><label><strong>{{ ex.expense_name|budget_label }}</strong> · {{ ex.priority }}
+<div class="bp-block"><label><strong>{{ ex|budget_expense_label }}</strong> · {{ ex.priority }}
 {% if ex.priority=='P0' %}<span data-fixed="{{ a.allocated_amount }}">{{ money(a.allocated_amount) }} VND · {{ 'Cố định' if vi else 'Fixed' }}</span>
 {% else %}{% set name='allocation_' ~ ex.id %}<input class="form-control" type="text" inputmode="numeric" pattern="[0-9]+" data-minimum="{{ ex.minimum_amount or month.planning_unit }}" name="{{ name }}" value="{{ submitted_values.get(name,a.allocated_amount) }}" required>{% endif %}</label></div>
 {% endfor %}

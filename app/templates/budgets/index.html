@@ -44,7 +44,7 @@
 <div class="table-responsive"><table class="table">
   <thead><tr><th>{{ t('ui_name') }}</th><th>{{ t('ui_category') }}</th><th>{{ t('ui_priority') }}</th><th>{{ t('ui_estimate') }}</th><th>{{ t('ui_minimum') }}</th><th>{{ t('ui_frequency') }}</th><th>{{ t('ui_actions') }}</th></tr></thead>
   <tbody>{% for expense in expenses %}<tr>
-    <td>{{ expense.expense_name|budget_label }}</td><td>{{ expense.category.category_name|budget_label }}</td><td>{{ expense.priority }}</td>
+    <td>{{ expense|budget_expense_label }}</td><td>{{ expense.category|budget_category_label }}</td><td>{{ expense.priority }}</td>
     <td>{{ t('live_unknown') if expense.estimated_amount is none else money(expense.estimated_amount) }}</td>
     <td>{{ t('ui_not_specified') if expense.minimum_amount is none else money(expense.minimum_amount) }}</td>
     <td>{{ t('live_frequency_' ~ expense.allocation_frequency) }}{% if expense.due_day %} · {{ t('ui_due_day') }} {{ expense.due_day }}{% endif %}

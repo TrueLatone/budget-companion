@@ -175,14 +175,26 @@ def _category(user_id, data):
         return category
     if not name or len(name) > 100:
         raise BudgetError("Enter a category name of 1 to 100 characters.")
-    category = db.session.scalar(db.select(ExpenseCategory).where(
+    query = db.select(ExpenseCategory).where(
         ExpenseCategory.user_id == user_id,
         db.func.lower(db.func.trim(ExpenseCategory.category_name)) == name.lower(),
-    ))
+    )
+    category = db.session.scalar(query)
     if category is None:
         category = ExpenseCategory(user_id=user_id, category_name=name)
-        db.session.add(category)
-        db.session.flush()
+        if user_id is None:
+            # Catalog categories are shared across users and budget locks.
+            try:
+                with db.session.begin_nested():
+                    db.session.add(category)
+                    db.session.flush()
+            except IntegrityError:
+                category = db.session.scalar(query)
+                if category is None:
+                    raise
+        else:
+            db.session.add(category)
+            db.session.flush()
     return category
 
 
@@ -192,7 +204,7 @@ def save_expense(user_id, month_id, data, *, expense_id=None):
     return expense
 
 
-def _save_expense(month, data, *, expense_id=None):
+def _save_expense(month, data, *, expense_id=None, suggestion_key=None):
     """Shared validation/write path; caller owns the locked month transaction."""
     user_id = month.user_id
     _assert_editable(month)
@@ -229,8 +241,10 @@ def _save_expense(month, data, *, expense_id=None):
     category = _category(month.user_id, data)
     _discard_drafts(month)
     if expense is None:
-        expense = BudgetExpense(budget_month_id=month.id)
+        expense = BudgetExpense(budget_month_id=month.id, suggestion_key=suggestion_key)
         db.session.add(expense)
+    elif expense.expense_name != name:
+        expense.suggestion_key = None
     expense.expense_name = name
     expense.category_id = category.id
     expense.priority = priority
@@ -284,7 +298,7 @@ def reuse_previous_setup(user_id, month_id, source_id, mode):
                 budget_month_id=month.id, category_id=row.category_id, expense_name=row.expense_name,
                 priority=row.priority, estimated_amount=row.estimated_amount,
                 minimum_amount=row.minimum_amount, allocation_frequency=row.allocation_frequency,
-                due_day=row.due_day, is_recurring=row.is_recurring,
+                due_day=row.due_day, is_recurring=row.is_recurring, suggestion_key=row.suggestion_key,
             ))
         month.setup_reuse_mode = mode
         needs_unit_review = any(amount is not None and amount % month.planning_unit
@@ -315,6 +329,9 @@ def _add_suggestions(month, selected_keys, values):
         raise BudgetError("Invalid suggested expense values.")
     values = values or {}
     existing = {e.expense_name.strip().casefold() for e in list_expenses(user_id, month.id)}
+    category_names = {known[key].category for key in selected_keys if known[key].name.casefold() not in existing}
+    # Acquire shared category identities in the same order for concurrent setups.
+    categories = {name: _category(None, {"category_name": name}) for name in sorted(category_names)}
     created = []
     for key in selected_keys:
         suggestion = known[key]
@@ -325,13 +342,13 @@ def _add_suggestions(month, selected_keys, values):
             raise BudgetError("Invalid suggested expense fields.")
         created.append(_save_expense(month, {
             "expense_name": suggestion.name, "priority": suggestion.priority,
-            "category_name": suggestion.category,
+            "category_id": categories[suggestion.category].id,
             "estimated_amount": fields.get("estimated_amount"),
             "minimum_amount": fields.get("minimum_amount"),
             "allocation_frequency": fields.get("allocation_frequency", suggestion.frequency),
             "due_day": fields.get("due_day"),
             "is_recurring": fields.get("is_recurring", False),
-        }))
+        }, suggestion_key=key))
         existing.add(suggestion.name.casefold())
     return created
 

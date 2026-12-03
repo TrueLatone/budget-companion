@@ -20,6 +20,8 @@ class BudgetExpense(db.Model):
         nullable=False, index=True,
     )
     expense_name = db.Column(db.String(120), nullable=False)
+    # Older and manually named expenses have no catalog identity.
+    suggestion_key = db.Column(db.String(32))
     priority = db.Column(db.String(2), nullable=False)
     estimated_amount = db.Column(db.BigInteger, nullable=True)
     minimum_amount = db.Column(db.BigInteger, nullable=True)
