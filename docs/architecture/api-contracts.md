@@ -228,6 +228,9 @@ POST `/recommendations/<uuid>/decision` takes `decision`. The approved KAN-38/39
 safe ACCEPT returns 200 and changes recommendation status only, with financial
 adjustments disabled. Unsafe legacy proposals return 409; REJECT is repeat-safe.
 POST `/recommendations/monthly-review/feedback` upserts owned feedback.
+When supplied in JSON, `as_of` must be a date in `YYYY-MM-DD` format within the
+selected month and no later than today. An invalid cutoff returns 400 before
+saving. Feedback applies to the whole month regardless of the cutoff.
 All POSTs retain global CSRF; JSON callers use `X-CSRFToken`. See the
 [KAN-27 contract](components/kan27-spending-analysis.md) for exact statuses, baseline guidance,
 replay behavior, F18 thresholds and HTML actions. Other `/api/...` entries below

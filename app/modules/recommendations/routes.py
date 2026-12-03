@@ -29,10 +29,12 @@ def _payload():
     return payload
 
 
-def _feedback_cutoff(month, value):
-    """Validate the form's return context before persisting its feedback."""
+def _feedback_cutoff(month, value, *, allow_empty=True):
+    """Validate the optional feedback cutoff before persisting feedback."""
     if value in (None, ""):
-        return None
+        if allow_empty:
+            return None
+        raise services.RecommendationServiceError("as_of must use YYYY-MM-DD format")
     cutoff = services.parse_date(value)
     if cutoff.replace(day=1) != services.parse_month(month) or cutoff > services.today_vn():
         raise services.RecommendationServiceError("as_of must be within the selected month and cannot be a future date")
@@ -135,6 +137,8 @@ def monthly_review():
 def monthly_feedback():
     if request.is_json:
         payload = _payload()
+        if "as_of" in payload:
+            _feedback_cutoff(payload.get("month"), payload["as_of"], allow_empty=False)
         return jsonify(services.save_monthly_feedback(
             g.current_user.id, payload.get("month"), payload.get("rating"), payload.get("comment")
         ))

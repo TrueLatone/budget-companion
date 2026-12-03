@@ -1607,3 +1607,22 @@ def test_kan86_completed_protected_spending_does_not_claim_no_threshold_crossing
         assert "Chưa có khoản lệch đáng kể" not in message
         assert "P0" in message and "110%" in message and "80%" in message
         assert financial_snapshot() == before
+
+
+@pytest.mark.parametrize("kan65_month", [{
+    "month": "2026-11", "today": date(2026, 11, 15),
+}], indirect=True)
+@pytest.mark.parametrize("cutoff", ["2026-10-31", "2026-11-16", "not-a-date", "", None, 20261115])
+def test_kan86_invalid_json_feedback_cutoff_preserves_saved_response(app, client, kan65_month, cutoff):
+    path = "/recommendations/monthly-review/feedback"
+    feedback = {"month": "2026-11", "rating": 3, "comment": "Previous"}
+    assert client.post(path, json=feedback).status_code == 200
+    assert client.post(path, json={**feedback, "as_of": "2026-11-15"}).status_code == 200
+    with app.app_context():
+        before = financial_snapshot()
+    response = client.post(path, json={**feedback, "as_of": cutoff, "rating": 5, "comment": "Changed"})
+    assert response.status_code == 400 and "error" in response.json
+    with app.app_context():
+        saved = db.session.scalars(db.select(MonthlyReview)).one()
+        assert saved.rating == 3 and saved.comment == "Previous"
+        assert financial_snapshot() == before
