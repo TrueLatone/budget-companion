@@ -112,6 +112,34 @@
     </div></div>
     {% endfor %}
   </div>
+  {% if view.unallocated is not none and view.unallocated > 0 %}
+    {% set funding_kind = 'unallocated' %}
+    {% set funding_heading = t('dash_unallocated_notice').format(amount=workspace_money(view.unallocated)) %}
+  {% elif view.funding_shortfall %}
+    {% set funding_kind = 'shortfall' %}
+    {% set funding_heading = t('dash_funding_shortfall_notice').format(amount=workspace_money(view.funding_shortfall)) %}
+  {% elif view.plan and view.unallocated is none %}
+    {% set funding_kind = 'unknown' %}
+    {% set funding_heading = t('dash_funding_unknown_notice') %}
+  {% else %}
+    {% set funding_kind = none %}
+  {% endif %}
+  {% if funding_kind %}
+  <section class="db-funding-notice" data-db-funding-notice="{{ funding_kind }}" aria-labelledby="db-funding-heading">
+    <span class="db-funding-icon">{{ icon('wallet', 'ws-icon') }}</span>
+    <div class="db-funding-copy">
+      <h2 id="db-funding-heading">{{ funding_heading }}</h2>
+      {% if funding_kind == 'unallocated' %}
+      <p>{{ t('dash_unallocated_confirmed' if view.plan else 'dash_unallocated_setup') }}</p>
+      {% endif %}
+    </div>
+    {% if funding_kind == 'unallocated' %}
+    <a class="db-text-link db-funding-link" href="{{ url_for('budgets.index', budget_month_id=month.id, lang=ui_locale) }}">
+      {{ t('dash_unallocated_view_plan' if view.plan else 'dash_unallocated_set_up') }} {{ icon('arrow-right', 'ws-icon') }}
+    </a>
+    {% endif %}
+  </section>
+  {% endif %}
   <div class="db-grid">
     <section class="ws-card db-chart-card" id="db-spending" aria-labelledby="db-spending-heading">
       <header class="db-card-heading">

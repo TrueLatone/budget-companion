@@ -80,6 +80,8 @@ def test_dashboard_no_confirmation_never_uses_drafts_or_sample_finances(app, cli
     response, _ = page(app, client, "/dashboard")
     assert b"Example data" not in response.data and b"Browser preview" not in response.data
     assert b"workspace.css" in response.data and b"dashboard.css" in response.data
+    assert b'data-db-funding-notice="unallocated"' in response.data
+    assert "You have 5,000,000 ₫ in unallocated funds." in response.get_data(as_text=True)
     with app.app_context():
         assert snapshot() == before
 
@@ -90,6 +92,8 @@ def test_confirm_schedule_and_calendar_connect_to_dashboard(app, client, setup):
     assert context["view"]["schedule_state"].code == "READY"
     assert context["view"]["planned"] == 4_360_000
     assert context["view"]["savings"] == 640_000 and context["view"]["remaining"] is None
+    assert context["view"]["unallocated"] == 0
+    assert b"data-db-funding-notice" not in response.data
     assert client.post(f"/expenses/months/{setup['month']}/schedule").status_code == 302
     _, context = page(app, client, "/dashboard")
     assert context["view"]["task_count"] == 24 and context["view"]["missing"] == 24
@@ -113,6 +117,7 @@ def test_checkins_unexpected_and_funds_additions_update_real_dashboard_correctly
     response, context = page(app, client, "/dashboard")
     view = context["view"]
     assert view["spent"] == 123 and view["remaining"] is None
+    assert view["unallocated"] == 0 and b"data-db-funding-notice" not in response.data
     assert {row["priority"]: row["spent"] for row in view["groups"]} == {"P0": 0, "P1": 100, "P2": 23}
     assert len(view["records"]) == 2 and sum(row["amount"] for row in view["breakdown"]) == 123
     assert sum(row["share"] for row in view["breakdown"]) == 1000
@@ -134,25 +139,61 @@ def test_explicit_no_expense_and_recorded_status_enable_known_balance_only_when_
         assert view["completeness"]["status"] == "INSUFFICIENT"  # F18 readiness is a different question.
 
 
-def test_savings_and_unallocated_funds_never_double_count_saved_plan(app, setup):
+def test_savings_and_unallocated_funds_never_double_count_saved_plan(app, client, setup):
     with app.app_context():
         tasks = schedule(setup)
-        actual(setup, tasks[0])
         month = budgets.get_month(setup["user"], setup["month"])
         # Historical data from before the funding lock.
         month.available_vnd = 6_000_000
         db.session.commit()
         view = services.build_dashboard(setup["user"], setup["month"])
+        assert view["spent"] == 0 and view["unallocated"] == 1_000_000
+        actual(setup, tasks[0])
+        view = services.build_dashboard(setup["user"], setup["month"])
         assert view["planned"] == 4_360_000 and view["saved_total"] == 5_000_000
         assert view["savings"] == 640_000 and view["available"] == 6_000_000
-        assert view["unallocated"] == 1_000_000 and view["funding_shortfall"] == 0
+        assert view["spent"] == 100 and view["unallocated"] == 1_000_000 and view["funding_shortfall"] == 0
         assert view["remaining"] is None  # 6M funding is not a spending balance.
+
+    url = f"/dashboard?budget_month_id={setup['month']}"
+    response, _ = page(app, client, url + "&lang=vi")
+    markup = response.get_data(as_text=True)
+    assert "Bạn có 1.000.000 ₫ chưa phân bổ." in markup
+    assert "Khoản tiền này nằm ngoài kế hoạch tháng đã xác nhận." in markup
+    assert "Hãy lập và xác nhận kế hoạch ngân sách tháng." not in markup
+    assert "Xem kế hoạch đã xác nhận" in markup
+    link = WorkspaceLinks(markup).funding_link
+    target = urlsplit(link)
+    assert target.path == "/budget"
+    assert parse_qs(target.query) == {"budget_month_id": [str(setup["month"])], "lang": ["vi"]}
+    locked = client.get(link)
+    assert locked.status_code == 200 and b"bp-confirmed" in locked.data
+
+    response, _ = page(app, client, url + "&lang=en")
+    markup = response.get_data(as_text=True)
+    assert "You have 1,000,000 ₫ in unallocated funds." in markup
+    assert "These funds are outside the confirmed monthly plan." in markup
+    assert "View confirmed plan" in markup and "Set up budget" not in markup
+
+    with app.app_context():
+        month = budgets.get_month(setup["user"], setup["month"])
         # Historical data from before the funding lock.
         month.available_vnd = 4_000_000
         db.session.commit()
-        view = services.build_dashboard(setup["user"], setup["month"])
+
+    for locale, message in (
+        ("vi", "Nguồn tiền thiếu 1.000.000 ₫ so với kế hoạch đã xác nhận."),
+        ("en", "Available funds are 1,000,000 ₫ below the confirmed plan."),
+    ):
+        response, context = page(app, client, url + f"&lang={locale}")
+        view = context["view"]
         assert view["funding_shortfall"] == 1_000_000 and view["unallocated"] == 0
         assert view["saved_total"] == 5_000_000
+        markup = response.get_data(as_text=True)
+        assert message in markup
+        assert 'data-db-funding-notice="shortfall"' in markup
+        assert 'data-db-funding-notice="unallocated"' not in markup
+        assert WorkspaceLinks(markup).funding_link is None
 
 
 def test_dashboard_missing_tasks_and_unknown_checkins_never_produce_zero_remaining(app, setup):
@@ -196,6 +237,7 @@ class WorkspaceLinks(HTMLParser):
         super().__init__()
         self.links = {}
         self.language_links = []
+        self.funding_link = None
         self.feed(html)
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
@@ -203,6 +245,35 @@ class WorkspaceLinks(HTMLParser):
             self.links[attrs["data-workspace-page"]] = attrs["href"]
         if tag == "a" and attrs.get("hreflang") in ("en", "vi"):
             self.language_links.append(attrs["href"])
+        if tag == "a" and "db-funding-link" in attrs.get("class", "").split():
+            self.funding_link = attrs["href"]
+
+
+@pytest.mark.parametrize(("locale", "heading", "description", "link_text"), [
+    ("vi", "Bạn có 500.003 ₫ chưa phân bổ.", "Hãy lập và xác nhận kế hoạch ngân sách tháng.", "Lập kế hoạch ngân sách"),
+    ("en", "You have 500,003 ₫ in unallocated funds.", "Create and confirm your monthly budget plan.", "Set up budget"),
+])
+def test_dashboard_unallocated_setup_link_follows_month_and_language(
+    app, client, setup, locale, heading, description, link_text,
+):
+    # The session starts in October with generated drafts. November has funds only.
+    response, context = page(app, client, f"/dashboard?budget_month_id={setup['later']}&lang={locale}")
+    view = context["view"]
+    assert view["plan"] is None and view["planned"] is None
+    assert view["schedule_state"].code == "NO_EXPENSES"
+    assert view["unallocated"] == 500_003
+    markup = response.get_data(as_text=True)
+    assert heading in markup and description in markup and link_text in markup
+    assert re.findall(r'data-db-value="(planned|spent|remaining)"', markup) == ["planned", "spent", "remaining"]
+    assert markup.index('class="ws-card db-metrics"') < markup.index('data-db-funding-notice') < markup.index('class="db-grid"')
+
+    funding_link = WorkspaceLinks(markup).funding_link
+    target = urlsplit(funding_link)
+    assert target.path == "/budget"
+    assert parse_qs(target.query) == {"budget_month_id": [str(setup["later"])], "lang": [locale]}
+    budget, budget_context = page(app, client, funding_link)
+    assert budget_context["month"].id == setup["later"] and not budget_context["locked"]
+    assert f'<html lang="{locale}">'.encode() in budget.data
 
 
 @pytest.mark.parametrize("path", ["/dashboard", "/budget", "/expenses", "/recommendations"])
@@ -254,6 +325,7 @@ def test_zero_data_account_and_empty_owned_month_render_no_demo(client, app):
         month_id = month.id
     response, context = page(app, client, f"/dashboard?budget_month_id={month_id}")
     assert context["view"]["available"] == 0 and context["view"]["remaining"] is None
+    assert context["view"]["unallocated"] == 0 and b"data-db-funding-notice" not in response.data
     assert context["view"]["records"] == [] and b"Example data" not in response.data
 
 
@@ -855,13 +927,21 @@ def test_live_assets_never_activate_browser_financial_persistence():
     assert not Path("app/ui_demo.py").exists()
 
 
-def test_invalid_confirmed_snapshot_does_not_present_saved_savings_as_unallocated_cash(app, setup):
+def test_invalid_confirmed_snapshot_does_not_present_saved_savings_as_unallocated_cash(app, client, setup):
     with app.app_context():
         month = create_budget_month(setup["user"], "2026-09", 1000, planning_unit=1)
         # Legacy/incomplete imported state, never produced by Budget confirmation.
         db.session.add(BudgetPlan(budget_month_id=month.id, plan_type="MANUAL", status="CONFIRMED", planned_savings=1000))
         db.session.commit()
+        month_id = month.id
         view = services.build_dashboard(setup["user"], month.id)
         assert view["schedule_state"].code == "NO_ALLOCATIONS"
         assert view["savings"] == 1000
         assert view["saved_total"] is view["unallocated"] is view["remaining"] is None
+    for locale, message in (("vi", "Không thể xác định tiền chưa phân bổ."),
+                            ("en", "Unable to determine unallocated funds.")):
+        response, _ = page(app, client, f"/dashboard?budget_month_id={month_id}&lang={locale}")
+        markup = response.get_data(as_text=True)
+        assert message in markup and 'data-db-funding-notice="unknown"' in markup
+        assert 'data-db-funding-notice="unallocated"' not in markup
+        assert WorkspaceLinks(markup).funding_link is None
