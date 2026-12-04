@@ -62,6 +62,11 @@
 .db-metric-comparison strong { font-weight: 600; }
 .db-metric-comparison[data-spending-change="up"] strong { color: #a84116; }
 .db-metric-comparison[data-spending-change="down"] strong { color: #176047; }
+.db-metric-comparison[data-spending-quality="provisional"] { background: #fff1de; color: #764415; }
+.db-metric-comparison[data-spending-quality="provisional"]:hover { background: #ffe8cb; }
+.db-metric-comparison[data-spending-quality="provisional"] strong { color: inherit; }
+.db-comparison-warning { display: grid; gap: 2px; color: #764415; font-size: 11px; line-height: 1.45; overflow-wrap: anywhere; }
+.db-metric-copy > .db-comparison-warning { margin-top: 5px; }
 .db-metric-chevron {
   width: 7px;
   height: 7px;
@@ -339,6 +344,8 @@
 .db-month-label, .db-month-status { display: block; margin: 6px 2px 0; color: #4d5575; font-size: 12px; }
 .db-month-label { font-weight: 600; }
 .db-month-status { color: #89561f; font-size: 10px; line-height: 1.35; overflow-wrap: anywhere; }
+.db-month-status > span { display: block; }
+.db-month-status > span + span { margin-top: 2px; }
 .db-month-details {
   position: absolute;
   z-index: 5;
@@ -383,6 +390,7 @@
 }
 .db-balance-comparison[data-spending-change="up"] { background: #fff1e5; color: #8a4113; }
 .db-balance-comparison[data-spending-change="down"] { background: #eaf7f0; color: #176047; }
+.db-balance-comparison[data-spending-quality="provisional"] { background: #fff1de; color: #764415; }
 .db-balance-delta { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; }
 .db-balance-delta:empty { display: none; }
 .db-balance-delta .ws-icon { width: 15px; height: 15px; }
@@ -397,6 +405,9 @@
 .db-month-key { width: 13px; height: 13px; flex: 0 0 auto; border-radius: 3px; }
 .db-month-key-total { border: 1px solid #e2dbf5; background: #ede8fa; }
 .db-month-key-same { background: var(--bc-purple); }
+.db-month-bar-partial, .db-month-key-partial {
+  background: repeating-linear-gradient(135deg, var(--bc-purple) 0 4px, #c9c1f4 4px 8px);
+}
 
 .db-progress-card { display: flex; flex-direction: column; }
 .db-progress-row { min-width: 0; margin-top: 13px; padding-bottom: 9px; border-bottom: 1px solid var(--db-line); }

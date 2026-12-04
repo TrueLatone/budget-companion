@@ -12,28 +12,44 @@
     {% set top = total if total is not none else same %}
     {% set top_height = point.heights[main_series] if total is not none else point.heights.get('same', 0) %}
     {% set status = point.comparison_status if compare else point.status %}
-    {% set status_label = 'dash_comparison_short_month' if status == 'short_month' else 'dash_comparison_incomplete' %}
+    {% set same_label = 'dash_same_recorded' if status == 'partial' else 'dash_same_spending' %}
+    {% if not compare %}
+      {% set labels = ['dash_comparison_incomplete'] if status != 'complete' else [] %}
+    {% elif point.total_status == 'unavailable' %}
+      {% set labels = ['dash_chart_no_month'] %}
+    {% else %}
+      {% set period_labels = {'partial': 'dash_chart_same_partial', 'incomplete': 'dash_chart_same_missing', 'short_month': 'dash_comparison_short_month'} %}
+      {% set total_labels = {'incomplete': 'dash_chart_total_missing', 'open': 'dash_chart_total_open'} %}
+      {% set period_label = 'dash_chart_tracking_gap' if point.tracking_gap else period_labels.get(status) %}
+      {% set labels = ([period_label] if period_label else [])
+                   + ([total_labels[point.total_status]] if point.total_status in total_labels else []) %}
+    {% endif %}
     {% set tooltip_id = 'db-month-details-' ~ kind ~ '-' ~ loop.index %}
     <li class="db-month-column" data-month="{{ point.start.isoformat() }}" data-month-status="{{ status }}"
-        data-total="{{ total if total is not none else '' }}"{% if compare %} data-same-period="{{ same if same is not none else '' }}"{% endif %}>
+        data-total="{{ total if total is not none else '' }}"{% if compare %} data-total-status="{{ point.total_status }}" data-same-period="{{ same if same is not none else '' }}"{% endif %}>
       <div class="db-month-stage">
-        {% if top is not none %}
+        {% if top is not none or (compare and point.total_status != 'unavailable') %}
         <button class="db-month-hit" type="button" data-month-details aria-expanded="false" aria-controls="{{ tooltip_id }}"
-                aria-label="{{ month_name(point.start) }}{% if total is not none %} · {{ t('dash_month_total' if compare else 'dash_recorded_spending') }} {{ workspace_money(total) }}{% endif %}{% if same is not none %} · {{ t('dash_same_spending') }} {{ workspace_money(same) }}{% endif %}">
+                {% if compare and labels %}aria-describedby="{{ tooltip_id }}-status"{% endif %}
+                aria-label="{{ month_name(point.start) }}{% if total is not none %} · {{ t('dash_month_total' if compare else 'dash_recorded_spending') }} {{ workspace_money(total) }}{% endif %}{% if same is not none %} · {{ t(same_label) }} {{ workspace_money(same) }}{% endif %}">
           {% if total is not none %}<span class="db-month-bar db-month-bar-total{{ ' is-zero' if total == 0 else '' }}" style="height: {{ point.heights[main_series] }}%" aria-hidden="true"></span>{% endif %}
-          {% if same is not none %}<span class="db-month-bar db-month-bar-same{{ ' is-zero' if same == 0 else '' }}" style="height: {{ point.heights.same }}%" aria-hidden="true"></span>{% endif %}
-          <span class="db-month-amount" style="bottom: {{ top_height }}%" aria-hidden="true">{{ compact_money(top) }} ₫</span>
+          {% if same is not none %}<span class="db-month-bar db-month-bar-same{{ ' db-month-bar-partial' if status == 'partial' else '' }}{{ ' is-zero' if same == 0 else '' }}" style="height: {{ point.heights.same }}%" aria-hidden="true"></span>{% endif %}
+          {% if top is not none %}<span class="db-month-amount" style="bottom: {{ top_height }}%" aria-hidden="true">{{ compact_money(top) }} ₫</span>{% endif %}
         </button>
         <div class="db-month-details" id="{{ tooltip_id }}">
           <strong>{{ month_name(point.start) }}</strong>
           {% if total is not none %}<span>{{ t('dash_month_total' if compare else 'dash_recorded_spending') }} · {{ workspace_money(total) }}</span>{% endif %}
-          {% if same is not none %}<span>{{ t('dash_same_spending') }} · {{ workspace_money(same) }}</span>{% endif %}
-          {% if status != 'complete' %}<span>{{ t(status_label) }}</span>{% endif %}
+          {% if same is not none %}<span>{{ t(same_label) }} · {{ workspace_money(same) }}</span>{% endif %}
+          {% for label in labels %}<span>{{ t('dash_tracking_incomplete' if label == 'dash_chart_tracking_gap' else label) }}</span>{% endfor %}
         </div>
         {% endif %}
       </div>
       <span class="db-month-label" title="{{ month_name(point.start) }}">{{ t('dash_short_month').format(month=point.start.month) }}</span>
-      {% if status != 'complete' %}<span class="db-month-status">{{ t(status_label) }}</span>{% endif %}
+      {% if labels %}
+      <span class="db-month-status"{% if compare %} id="{{ tooltip_id }}-status"{% endif %}>
+        {% for label in labels %}<span>{{ t(label) }}</span>{% endfor %}
+      </span>
+      {% endif %}
     </li>
     {% endfor %}
   </ul>

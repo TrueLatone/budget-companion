@@ -23,9 +23,13 @@
     {{ share // 10 }}{{ decimal_mark ~ (share % 10) if share % 10 else '' }}%
   {%- endif -%}
 {%- endmacro %}
-{% macro spending_delta(delta, highlight=false) -%}
+{% macro spending_delta(delta, provisional=false, highlight=false) -%}
   {%- if delta is none -%}
     {{ t('dash_same_insufficient') }}
+  {%- elif provisional -%}
+    {%- set movement = 'up' if delta > 0 else 'down' if delta < 0 else 'even' -%}
+    {%- set message = t('dash_provisional_' ~ movement).format(amount=workspace_money(delta|abs)) -%}
+    {%- if highlight -%}<strong>{{ message }}</strong>{%- else -%}{{ message }}{%- endif -%}
   {%- elif delta == 0 -%}
     {{ t('dash_spending_even') }}
   {%- else -%}
@@ -34,6 +38,12 @@
     {{ ' ' }}{{ t('dash_spending_period') }}
   {%- endif -%}
 {%- endmacro %}
+{% macro spending_warning(missing, warning_id=none) %}
+  <span class="db-comparison-warning"{% if warning_id %} id="{{ warning_id }}"{% endif %}>
+    <span>{{ t('dash_missing_checkins_' ~ missing) }}</span>
+    <span>{{ t('dash_provisional_notice') }}</span>
+  </span>
+{% endmacro %}
 {% macro chart_scrollbar(plot_id, chart, max_offset, offset, source, label) %}
   {% if max_offset %}
   <input class="db-chart-scrollbar" type="range" min="0" max="{{ max_offset }}" value="{{ max_offset - offset }}" step="1" hidden
@@ -81,19 +91,23 @@
   </div>
   {% if view %}
   {% set history = view.spending %}
-  {% set direction = 'neutral' %}
-  {% if history.delta %}
-    {% set direction = 'up' if history.delta > 0 else 'down' %}
-  {% endif %}
+  {% set provisional = history.provisional_delta is not none %}
+  {% set delta = history.provisional_delta if provisional else history.delta %}
+  {% set tracking_warning = delta is none and history.tracking_gap %}
+  {% set quality = 'provisional' if provisional else 'complete' if delta is not none else 'unavailable' %}
+  {% set direction = ('up' if delta > 0 else 'down') if delta else 'neutral' %}
   <div class="ws-card db-metrics">
     {% for key, label, symbol, help in [('planned', 'dash_monthly_budget', 'calendar', 'live_confirmed_help'), ('spent', 'dash_recorded_spending', 'pie', 'live_observed_help'), ('remaining', 'dash_remaining', 'wallet', 'live_remaining_help')] %}
     <div class="db-metric"><span class="db-metric-icon">{{ icon(symbol, 'ws-icon') }}</span><div class="db-metric-copy">
       <h2>{{ t(label) }}</h2><strong class="db-metric-value" data-db-value="{{ key }}" title="{{ t(help) }}">{{ workspace_money(view[key]) }}</strong>
       {% if key == 'spent' %}
-      <a class="db-metric-comparison" href="#db-balance" aria-describedby="db-balance-title" data-spending-change="{{ direction }}">
-        <span>{{ spending_delta(history.delta, highlight=true) }}</span>
+      <a class="db-metric-comparison" href="#db-balance" aria-describedby="db-balance-title{% if provisional or tracking_warning %} db-metric-comparison-warning{% endif %}"
+         data-spending-change="{{ direction }}" data-spending-quality="{{ quality }}">
+        <span>{{ spending_delta(delta, provisional, highlight=true) }}</span>
         <span class="db-metric-chevron" aria-hidden="true"></span>
       </a>
+      {% if provisional %}{{ spending_warning(history.missing_checkins, 'db-metric-comparison-warning') }}
+      {% elif tracking_warning %}<span class="db-comparison-warning" id="db-metric-comparison-warning">{{ t('dash_tracking_incomplete') }}</span>{% endif %}
       {% endif %}
     </div></div>
     {% endfor %}
@@ -250,14 +264,17 @@
         <div><span class="db-caption">{{ t('dash_month_spent').format(month=month_name(month.month_start)) }}</span>
           <strong class="db-balance-amount" data-db-value="monthly-spent">{{ workspace_money(view.spent) }}</strong>
         </div>
-        <div class="db-balance-comparison" data-spending-change="{{ direction }}">
-          <span class="db-balance-delta" data-db-delta="{{ history.delta if history.delta is not none else '' }}">
-            {% if history.delta %}{{ icon('arrow-up-right' if history.delta > 0 else 'arrow-down', 'ws-icon') }}{% endif %}
-            {{ spending_delta(history.delta) }}
+        <div class="db-balance-comparison" data-spending-change="{{ direction }}" data-spending-quality="{{ quality }}">
+          <span class="db-balance-delta" data-db-delta="{{ history.delta if history.delta is not none else '' }}"
+                data-db-provisional-delta="{{ history.provisional_delta if provisional else '' }}">
+            {% if delta %}{{ icon('arrow-up-right' if delta > 0 else 'arrow-down', 'ws-icon') }}{% endif %}
+            {{ spending_delta(delta, provisional) }}
           </span>
           {% if history.comparison_day is not none %}
           <span>{{ t('dash_comparison_range').format(day=history.comparison_day) }}</span>
           {% endif %}
+          {% if provisional %}{{ spending_warning(history.missing_checkins) }}
+          {% elif tracking_warning %}<span class="db-comparison-warning">{{ t('dash_tracking_incomplete') }}</span>{% endif %}
         </div>
       </div>
       <div class="db-balance-tools">
@@ -285,6 +302,7 @@
       <ul class="db-month-legend" role="list">
         <li><i class="db-month-key db-month-key-total" aria-hidden="true"></i>{{ t('dash_month_total') }}</li>
         <li><i class="db-month-key db-month-key-same" aria-hidden="true"></i>{{ t('dash_same_spending') }}</li>
+        <li><i class="db-month-key db-month-key-partial" aria-hidden="true"></i>{{ t('dash_same_recorded') }}</li>
       </ul>
     </section>
   </div>
