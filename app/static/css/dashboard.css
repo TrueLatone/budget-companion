@@ -258,7 +258,7 @@
 .db-category-name { display: flex; align-items: baseline; gap: 8px; color: #505876; font-size: 13px; overflow-wrap: anywhere; }
 .db-category-name > span { min-width: 0; }
 .db-category-dot { width: 9px; height: 9px; flex: 0 0 auto; border-radius: 50%; background: var(--db-color, #9099b3); }
-.db-category-share { font-size: 11px; white-space: nowrap; }
+.db-category-share { flex-shrink: 0; font-size: 11px; white-space: nowrap; }
 .db-category-amount { color: #252a47; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; }
 @container (max-width: 310px) {
   .db-chart-category { display: none; }
@@ -337,6 +337,7 @@
 .db-month-columns {
   display: grid;
   min-width: 0;
+  container-type: inline-size;
   grid-template-columns: repeat(var(--db-month-count), minmax(0, 1fr));
   margin: 0;
   padding: 0;
@@ -371,13 +372,15 @@
 .db-month-status > span { display: block; }
 .db-month-status > span + span { margin-top: 2px; }
 .db-month-details {
+  --db-tooltip-center: calc(100cqi * (var(--db-month-index) + .5) / var(--db-month-count));
+  --db-tooltip-room: min(var(--db-tooltip-center), 100cqi - var(--db-tooltip-center));
   position: absolute;
   z-index: 5;
   top: 12px;
   left: 50%;
   display: none;
   width: max-content;
-  max-width: min(260px, 73vw);
+  max-width: min(260px, 2 * var(--db-tooltip-room));
   transform: translateX(-50%);
   padding: 8px 10px;
   border: 1px solid #ded8f5;
@@ -391,8 +394,8 @@
   overflow-wrap: anywhere;
 }
 .db-month-details > * { display: block; }
-.db-month-column:first-child .db-month-details { left: 0; transform: none; }
-.db-month-column:last-child .db-month-details { right: 0; left: auto; transform: none; }
+.db-month-column:first-child .db-month-details { left: 0; max-width: min(260px, 100cqi); transform: none; }
+.db-month-column:last-child .db-month-details { right: 0; left: auto; max-width: min(260px, 100cqi); transform: none; }
 @media (hover: hover) {
   .db-month-hit:hover + .db-month-details { display: block; }
 }
@@ -440,7 +443,7 @@
 .db-progress-icon { display: inline-flex; width: 27px; flex: 0 0 auto; align-items: center; justify-content: center; color: #6e7599; }
 .db-progress-icon .ws-icon, .db-progress-icon .bc-icon { width: 27px; height: 27px; }
 .db-progress-row[data-db-group="p1"] .db-progress-icon, .db-progress-row[data-db-group="p2"] .db-progress-icon { color: var(--bc-purple); }
-.db-progress-copy { display: flex; min-width: 0; flex: 1; flex-wrap: wrap; align-items: center; gap: 7px; color: #313752; font-size: 11px; line-height: 1.5; }
+.db-progress-copy { display: flex; min-width: 0; flex: 1; flex-wrap: wrap; align-items: center; gap: 7px; color: #313752; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
 .db-progress-copy .ws-priority-tag, .db-progress-copy .ws-group-code { min-width: 29px; min-height: 20px; padding: 1px 7px; font-size: 9px; }
 .db-progress-values { min-width: 0; margin-left: auto; color: #8289a2; font-size: 10px; line-height: 1.6; text-align: right; }
 .db-progress-values [data-db-group-spent] { color: #2a2d49; font-weight: 500; }
@@ -610,8 +613,8 @@
   .db-chart-window { column-gap: 4px; }
   .db-balance-card .db-month-amount { display: none; }
   .db-month-axis, .db-month-amount, .db-month-label { font-size: 10px; }
-  .db-month-column:nth-child(2) .db-month-details { left: 0; transform: none; }
-  .db-month-column:nth-last-child(2) .db-month-details { right: 0; left: auto; transform: none; }
+  .db-month-column:nth-child(2) .db-month-details { left: 0; max-width: min(260px, 100cqi - 100cqi / var(--db-month-count)); transform: none; }
+  .db-month-column:nth-last-child(2) .db-month-details { right: 0; left: auto; max-width: min(260px, 100cqi - 100cqi / var(--db-month-count)); transform: none; }
   .db-month-status { margin-inline: 1px; font-size: 9px; }
   .db-balance-summary, .db-balance-tools { gap: 8px 12px; }
   .db-month-legend { justify-content: flex-start; }

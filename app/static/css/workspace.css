@@ -234,9 +234,9 @@ a.ws-nav-item:hover { border-color: #e7e1fb; background: #f8f6ff; color: var(--b
 }
 @media (max-width: 1023px) {
   body.bc-workspace { --ws-sidebar-width: 250px; }
-  .ws-sidebar { z-index: 1060; width: min(280px, calc(100vw - 48px)); padding: 26px 18px 20px; visibility: hidden; transform: translateX(-100%); transition: transform .22s ease, visibility .22s ease; }
+  .ws-sidebar { z-index: 1060; width: min(280px, calc(100vw - 48px)); padding: 26px 18px 20px; transform: translateX(-100%); transition: transform .22s ease; }
   .ws-sidebar-open { overflow: hidden; }
-  .ws-sidebar-open .ws-sidebar { visibility: visible; transform: translateX(0); }
+  .ws-sidebar-open .ws-sidebar { transform: translateX(0); }
   .ws-sidebar-open .ws-sidebar-overlay { display: block; }
   .ws-sidebar-close, .ws-menu-toggle { display: inline-flex; width: 34px; height: 34px; flex: 0 0 auto; align-items: center; justify-content: center; padding: 6px; border: 1px solid #e1e4ef; border-radius: 8px; background: #fff; color: #737a96; }
   .ws-sidebar-close { position: absolute; top: 14px; right: 10px; width: 29px; height: 29px; padding: 5px; }
@@ -260,7 +260,7 @@ a.ws-nav-item:hover { border-color: #e7e1fb; background: #f8f6ff; color: var(--b
   .ws-language-switcher { padding: 2px; border-radius: 8px; }
   .ws-language-option { min-width: 29px; min-height: 27px; padding: 4px 6px; font-size: 10px; }
   .ws-breadcrumb { gap: 7px; font-size: 10px; }
-  .ws-breadcrumb > :last-child { display: none; }
+  .ws-breadcrumb > [aria-hidden="true"], .ws-breadcrumb > :last-child { display: none; }
   .ws-content { padding: 22px 16px 30px; }
   .ws-page-heading { gap: 16px; margin-bottom: 18px; }
   .ws-page-title { font-size: 29px; letter-spacing: -.9px; line-height: 1.3; }

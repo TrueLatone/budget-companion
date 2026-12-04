@@ -25,7 +25,7 @@
                    + ([total_labels[point.total_status]] if point.total_status in total_labels else []) %}
     {% endif %}
     {% set tooltip_id = 'db-month-details-' ~ kind ~ '-' ~ loop.index %}
-    <li class="db-month-column" data-month="{{ point.start.isoformat() }}" data-month-status="{{ status }}"
+    <li class="db-month-column" style="--db-month-index: {{ loop.index0 }}" data-month="{{ point.start.isoformat() }}" data-month-status="{{ status }}"
         data-total="{{ total if total is not none else '' }}"{% if compare %} data-total-status="{{ point.total_status }}" data-same-period="{{ same if same is not none else '' }}"{% endif %}>
       <div class="db-month-stage">
         {% if top is not none or (compare and point.total_status != 'unavailable') %}
