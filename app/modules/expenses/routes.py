@@ -7,6 +7,7 @@ from uuid import uuid4
 from flask import (
     Blueprint,
     flash,
+    g,
     redirect,
     render_template,
     request,
@@ -101,7 +102,7 @@ SCHEDULE_LABELS_EN = {
 
 
 def _is_en() -> bool:
-    return (session.get("ui_locale") or "vi") == "en"
+    return getattr(g, "ui_locale", "vi") == "en"
 
 
 @bp.app_template_filter("vnd")
