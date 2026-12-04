@@ -13,12 +13,12 @@
 {% macro render_calendar(calendar, period, navigation, tag, month_title, weekday_labels) %}
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
   <h2 class="h5 mb-0">{{ period.anchor.strftime('%m/%Y') }}</h2>
-  <div class="btn-group btn-group-sm" role="group" aria-label="Chuyển tháng">
-    <a class="btn btn-outline-secondary" href="{{ url_for('expenses.index', view=('month' if period.view == 'month' else 'day'), date=navigation.prev_month.isoformat(), tag=tag) }}" aria-label="Tháng trước">‹</a>
-    <a class="btn btn-outline-secondary" href="{{ url_for('expenses.index', view=('month' if period.view == 'month' else 'day'), date=navigation.next_month.isoformat(), tag=tag) }}" aria-label="Tháng sau">›</a>
+  <div class="btn-group btn-group-sm" role="group" aria-label="{{ 'Chuyển tháng' if ui_locale=='vi' else 'Switch month' }}">
+    <a class="btn btn-outline-secondary" href="{{ url_for('expenses.index', view=('month' if period.view == 'month' else 'day'), date=navigation.prev_month.isoformat(), tag=tag) }}" aria-label="{{ 'Tháng trước' if ui_locale=='vi' else 'Previous month' }}">‹</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('expenses.index', view=('month' if period.view == 'month' else 'day'), date=navigation.next_month.isoformat(), tag=tag) }}" aria-label="{{ 'Tháng sau' if ui_locale=='vi' else 'Next month' }}">›</a>
   </div>
 </div>
-<div class="bc-calendar mb-2" role="grid" aria-label="Lịch tháng {{ period.anchor.month }} năm {{ period.anchor.year }}">
+<div class="bc-calendar mb-2" role="grid" aria-label="{{ ('Lịch tháng ' ~ period.anchor.month ~ ' năm ' ~ period.anchor.year) if ui_locale=='vi' else ('Calendar ' ~ period.anchor.strftime('%m/%Y')) }}">
   {% for label in weekday_labels %}
   <div class="bc-calendar-weekday" role="columnheader">{{ label }}</div>
   {% endfor %}
@@ -229,30 +229,34 @@
 </div>
 
 {% else %}
+{% set vi = ui_locale == 'vi' %}
 <section class="card border-0 shadow-sm mb-4">
   <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
     <div>
-      <h2 class="h5 mb-0">Các tháng trong năm {{ period.anchor.year }}</h2>
-      <span class="small text-secondary">Mở một tháng để xem lịch và nghĩa vụ chi tiết.</span>
+      <h2 class="h5 mb-0">{{ ('Các tháng trong năm ' ~ period.anchor.year) if vi else ('Months in ' ~ period.anchor.year) }}</h2>
+      <span class="small text-secondary">{{ 'Mở một tháng để xem lịch và nghĩa vụ chi tiết.' if vi else 'Open a month to view its calendar and detailed obligations.' }}</span>
     </div>
     <form method="get" action="{{ url_for('expenses.index') }}" class="d-flex align-items-end gap-2">
       <input type="hidden" name="view" value="year">
       <input type="hidden" name="date" value="{{ period.anchor.isoformat() }}">
       <div>
-        <label for="year-tag" class="form-label small mb-1">Lọc theo kiểu lịch</label>
+        <label for="year-tag" class="form-label small mb-1">{{ 'Lọc theo kiểu lịch' if vi else 'Filter by schedule' }}</label>
         <select id="year-tag" name="tag" class="form-select form-select-sm">
-          <option value="" {% if not tag %}selected{% endif %}>Tất cả</option>
+          <option value="" {% if not tag %}selected{% endif %}>{{ 'Tất cả' if vi else 'All' }}</option>
           {% for value, label in schedule_labels.items() %}
           <option value="{{ value }}" {% if tag == value %}selected{% endif %}>{{ label }}</option>
           {% endfor %}
         </select>
       </div>
-      <button type="submit" class="btn btn-sm btn-primary">Lọc</button>
+      <button type="submit" class="btn btn-sm btn-primary">{{ 'Lọc' if vi else 'Filter' }}</button>
     </form>
   </div>
   <div class="card-body">
     {% if tag %}
-    <div class="alert alert-info py-2 small">Đang lọc <strong>{{ tag_label }}</strong>. Các tháng không có task phù hợp vẫn được hiển thị để bạn chuyển kỳ; số liệu tổng hợp cũng theo bộ lọc.</div>
+    <div class="alert alert-info py-2 small">
+      {% if vi %}Đang lọc <strong>{{ tag_label }}</strong>. Các tháng không có task phù hợp vẫn được hiển thị để bạn chuyển kỳ; số liệu tổng hợp cũng theo bộ lọc.
+      {% else %}Filtering by <strong>{{ tag_label }}</strong>. Months without matching tasks remain visible for navigation; summary totals reflect this filter.{% endif %}
+    </div>
     {% endif %}
     <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
       {% for card in month_cards %}
@@ -261,21 +265,21 @@
           <div class="card-body">
             <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
               <div>
-                <a class="h6 text-decoration-none" href="{{ url_for('expenses.index', view='month', date=card.start.isoformat(), tag=tag) }}">{{ card.label }}</a>
-                <div class="small text-secondary">{{ card.task_count }} task{% if card.daily_count %} · {{ card.daily_count }} hằng ngày{% endif %}</div>
+                <a class="h6 text-decoration-none" href="{{ url_for('expenses.index', view='month', date=card.start.isoformat(), tag=tag) }}">{{ card.label if vi else card.start.strftime('%B') }}</a>
+                <div class="small text-secondary">{{ card.task_count }} {{ 'task' if vi else ('task' if card.task_count == 1 else 'tasks') }}{% if card.daily_count %} · {{ card.daily_count }} {{ 'hằng ngày' if vi else 'daily' }}{% endif %}</div>
               </div>
-              <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('expenses.index', view='month', date=card.start.isoformat(), tag=tag) }}">Mở tháng</a>
+              <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('expenses.index', view='month', date=card.start.isoformat(), tag=tag) }}">{{ 'Mở tháng' if vi else 'Open month' }}</a>
             </div>
 
             <div class="row g-2 small mb-2">
-              <div class="col-6"><span class="text-secondary">Kế hoạch</span><div class="fw-semibold">{{ card.plan_total|vnd }}</div></div>
-              <div class="col-6"><span class="text-secondary">Recorded spending</span><div class="fw-semibold">{{ card.actual_total|vnd }}</div></div>
-              <div class="col-6"><span class="text-secondary">Chênh lệch</span><div class="{{ 'text-success' if card.difference is not none and card.difference >= 0 else 'text-danger' }}">{{ card.difference|vnd }}</div></div>
-              <div class="col-6"><span class="text-secondary">Chưa xác nhận</span><div>{{ card.unconfirmed }}</div></div>
+              <div class="col-6"><span class="text-secondary">{{ 'Kế hoạch' if vi else 'Planned' }}</span><div class="fw-semibold">{{ card.plan_total|vnd }}</div></div>
+              <div class="col-6"><span class="text-secondary">{{ 'Thực tế đã ghi' if vi else 'Recorded spending' }}</span><div class="fw-semibold">{{ card.actual_total|vnd }}</div></div>
+              <div class="col-6"><span class="text-secondary">{{ 'Chênh lệch' if vi else 'Difference' }}</span><div class="{{ 'text-success' if card.difference is not none and card.difference >= 0 else 'text-danger' }}">{{ card.difference|vnd }}</div></div>
+              <div class="col-6"><span class="text-secondary">{{ 'Chưa xác nhận' if vi else 'Unconfirmed' }}</span><div>{{ card.unconfirmed }}</div></div>
             </div>
 
             {% if card.daily_count and tag == 'DAILY' %}
-            <div class="small text-secondary">Có {{ card.daily_count }} task hằng ngày. Mở tháng để xem theo từng ngày, tránh danh sách quá dài.</div>
+            <div class="small text-secondary">{{ ('Có ' ~ card.daily_count ~ ' task hằng ngày. Mở tháng để xem theo từng ngày, tránh danh sách quá dài.') if vi else (card.daily_count ~ ' daily tasks. Open the month to inspect day by day.') }}</div>
             {% endif %}
             {% if card.highlights %}
             <ul class="list-unstyled small mb-0">
@@ -286,11 +290,11 @@
               </li>
               {% endfor %}
               {% if not tag and card.highlights|length > 4 %}
-              <li class="small text-secondary pt-1">… và {{ card.highlights|length - 4 }} khoản khác; mở tháng để xem đủ.</li>
+              <li class="small text-secondary pt-1">{{ ('… và ' ~ (card.highlights|length - 4) ~ ' khoản khác; mở tháng để xem đủ.') if vi else ('… and ' ~ (card.highlights|length - 4) ~ ' more; open month to view all.') }}</li>
               {% endif %}
             </ul>
             {% elif not card.task_count %}
-            <p class="small text-secondary mb-0">Chưa có task trong tháng này.</p>
+            <p class="small text-secondary mb-0">{{ 'Chưa có task trong tháng này.' if vi else 'No tasks in this month.' }}</p>
             {% endif %}
           </div>
         </article>
@@ -301,18 +305,19 @@
 </section>
 {% endif %}
 
+{% set vi = ui_locale == 'vi' %}
 <details class="card border-0 shadow-sm mb-4">
   <summary class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
     <div>
-      <h2 class="h5 mb-0 d-inline">Giao dịch &amp; khoản chi bất ngờ</h2>
-      <span class="small text-secondary ms-2">Mở để thêm khoản chi ngoài kế hoạch và sửa giao dịch.</span>
+      <h2 class="h5 mb-0 d-inline">{{ 'Giao dịch & khoản chi bất ngờ' if vi else 'Transactions & unexpected expenses' }}</h2>
+      <span class="small text-secondary ms-2">{{ 'Mở để thêm khoản chi ngoài kế hoạch và sửa giao dịch.' if vi else 'Expand to log unbudgeted spending or edit transactions.' }}</span>
     </div>
-    <span class="badge text-bg-light border">{{ summary.records|length }} giao dịch · {{ summary.actual_total|vnd }}</span>
+    <span class="badge text-bg-light border">{{ summary.records|length }} {{ 'giao dịch' if vi else ('transaction' if summary.records|length == 1 else 'transactions') }} · {{ summary.actual_total|vnd }}</span>
   </summary>
   <div class="card-body">
     <div class="row g-4">
       <div class="col-12 col-lg-4" id="expense-entry">
-        <h3 class="h6">Thêm khoản chi bất ngờ</h3>
+        <h3 class="h6">{{ 'Thêm khoản chi bất ngờ' if vi else 'Add unexpected expense' }}</h3>
         <form method="post" action="{{ url_for('expenses.create_record') }}" class="vstack gap-2" data-no-double-submit>
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           <input type="hidden" name="view" value="{{ period.view }}">
@@ -320,18 +325,18 @@
           <input type="hidden" name="tag" value="{{ tag }}">
           <input type="hidden" name="submission_token" value="{{ unexpected_token }}">
           <input type="hidden" name="budget_month_id" value="{{ selected_month.id if selected_month else '' }}">
-          {% if not selected_month %}<p class="text-warning">Create/select an owned budget month before recording unexpected spending.</p>{% endif %}
+          {% if not selected_month %}<p class="text-warning">{{ 'Vui lòng tạo/chọn tháng ngân sách trước khi ghi chi tiêu bất ngờ.' if vi else 'Create/select an owned budget month before recording unexpected spending.' }}</p>{% endif %}
           <div>
-            <label for="unexpected-title" class="form-label">Tên khoản chi</label>
+            <label for="unexpected-title" class="form-label">{{ 'Tên khoản chi' if vi else 'Title' }}</label>
             <input type="text" id="unexpected-title" name="title" class="form-control" maxlength="120" required>
           </div>
           <div class="row g-2">
             <div class="col-6">
-              <label for="unexpected-amount" class="form-label">Số tiền (VND)</label>
+              <label for="unexpected-amount" class="form-label">{{ 'Số tiền (VND)' if vi else 'Amount (VND)' }}</label>
               <input type="number" id="unexpected-amount" name="amount" class="form-control" min="1" step="1" required>
             </div>
             <div class="col-6">
-              <label for="unexpected-date" class="form-label">Ngày phát sinh</label>
+              <label for="unexpected-date" class="form-label">{{ 'Ngày phát sinh' if vi else 'Expense date' }}</label>
               {% set entry_date = today %}
               {% if selected_month and selected_month.month_start <= period.anchor <= today %}
               {% set entry_date = [period.anchor, selected_month.tracking_start_date]|max %}
@@ -340,73 +345,75 @@
             </div>
           </div>
           <div>
-            <label for="unexpected-category" class="form-label">Danh mục</label>
+            <label for="unexpected-category" class="form-label">{{ 'Danh mục' if vi else 'Category' }}</label>
             <input type="text" id="unexpected-category" name="category" class="form-control" maxlength="100" required>
           </div>
           <div class="row g-2">
             <div class="col-6">
-              <label for="unexpected-priority" class="form-label">Priority</label>
+              <label for="unexpected-priority" class="form-label">{{ 'Độ ưu tiên' if vi else 'Priority' }}</label>
               <select id="unexpected-priority" name="priority" class="form-select" required>
-                <option value="">Choose a priority</option>
+                <option value="">{{ 'Chọn độ ưu tiên' if vi else 'Choose a priority' }}</option>
                 {% for code, label in priority_labels.items() %}<option value="{{ code }}">{{ label }}</option>{% endfor %}
               </select>
             </div>
             <div class="col-6">
-              <label for="unexpected-scope" class="form-label">Phạm vi ảnh hưởng ngân sách</label>
+              <label for="unexpected-scope" class="form-label">{{ 'Phạm vi ảnh hưởng ngân sách' if vi else 'Budget impact scope' }}</label>
               <select id="unexpected-scope" name="budget_impact_scope" class="form-select">
-                <option value="">Không xác định (Not specified)</option>
-                <option value="DAILY">DAILY (Theo ngày)</option>
-                <option value="WEEKLY">WEEKLY (Theo tuần)</option>
-                <option value="MONTHLY">MONTHLY (Theo tháng)</option>
+                <option value="">{{ 'Không xác định' if vi else 'Not specified' }}</option>
+                <option value="DAILY">{{ 'Theo ngày (DAILY)' if vi else 'Daily (DAILY)' }}</option>
+                <option value="WEEKLY">{{ 'Theo tuần (WEEKLY)' if vi else 'Weekly (WEEKLY)' }}</option>
+                <option value="MONTHLY">{{ 'Theo tháng (MONTHLY)' if vi else 'Monthly (MONTHLY)' }}</option>
               </select>
             </div>
           </div>
           <div>
-            <label for="unexpected-note" class="form-label">Ghi chú (tùy chọn)</label>
+            <label for="unexpected-note" class="form-label">{{ 'Ghi chú (tùy chọn)' if vi else 'Note (optional)' }}</label>
             <input type="text" id="unexpected-note" name="note" class="form-control">
           </div>
-          <button type="submit" class="btn btn-warning" {% if not selected_month %}disabled{% endif %}>Thêm khoản chi bất ngờ</button>
+          <button type="submit" class="btn btn-warning" {% if not selected_month %}disabled{% endif %}>{{ 'Thêm khoản chi bất ngờ' if vi else 'Add unexpected expense' }}</button>
         </form>
       </div>
       <div class="col-12 col-lg-8">
         <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
-          <h3 class="h6 mb-0">{{ 'Lịch sử giao dịch trong năm' if period.view == 'year' else 'Lịch sử giao dịch trong kỳ' }}</h3>
-          <a class="small" href="{{ url_for('expenses.history', start=period.start.isoformat(), end=period.end.isoformat()) }}">Mở trang lịch sử</a>
+          <h3 class="h6 mb-0">
+            {% if period.view == 'year' %}{{ 'Lịch sử giao dịch trong năm' if vi else 'Annual transaction history' }}
+            {% else %}{{ 'Lịch sử giao dịch trong kỳ' if vi else 'Period transaction history' }}{% endif %}
+          </h3>
+          <a class="small" href="{{ url_for('expenses.history', start=period.start.isoformat(), end=period.end.isoformat()) }}">{{ 'Mở trang lịch sử' if vi else 'Open history page' }}</a>
         </div>
         {% if period.view == 'year' %}
         <p class="text-secondary mb-0">
           {% if summary.records %}
-          Năm {{ period.anchor.year }} có <strong>{{ summary.records|length }}</strong> giao dịch với tổng thực tế
-          <strong>{{ summary.actual_total|vnd }}</strong>. Để sửa hoặc xóa từng giao dịch, mở tháng/ngày tương ứng;
-          danh sách đầy đủ có ở trang lịch sử.
+          {% if vi %}Năm {{ period.anchor.year }} có <strong>{{ summary.records|length }}</strong> giao dịch với tổng thực tế <strong>{{ summary.actual_total|vnd }}</strong>. Để sửa hoặc xóa từng giao dịch, mở tháng/ngày tương ứng; danh sách đầy đủ có ở trang lịch sử.
+          {% else %}Year {{ period.anchor.year }} has <strong>{{ summary.records|length }}</strong> transactions totaling <strong>{{ summary.actual_total|vnd }}</strong>. Open the corresponding month or day to edit or delete individual entries, or view the full list on the history page.{% endif %}
           {% else %}
-          Chưa có giao dịch thực tế trong năm. Các khoản chi đã lên kế hoạch nhưng chưa check-in sẽ không được tính là 0 đồng.
+          {{ 'Chưa có giao dịch thực tế trong năm. Các khoản chi đã lên kế hoạch nhưng chưa check-in sẽ không được tính là 0 đồng.' if vi else 'No actual transactions recorded this year. Unchecked planned tasks are not counted as zero.' }}
           {% endif %}
         </p>
         {% elif summary.records %}
         <div class="table-responsive">
           <table class="table table-sm align-middle mb-0">
-            <thead><tr><th>Ngày</th><th>Khoản chi</th><th>Loại</th><th>Số tiền</th><th>Danh mục</th><th>Ghi chú</th><th class="text-end">Thao tác</th></tr></thead>
+            <thead><tr><th>{{ 'Ngày' if vi else 'Date' }}</th><th>{{ 'Khoản chi' if vi else 'Title' }}</th><th>{{ 'Loại' if vi else 'Type' }}</th><th>{{ 'Số tiền' if vi else 'Amount' }}</th><th>{{ 'Danh mục' if vi else 'Category' }}</th><th>{{ 'Ghi chú' if vi else 'Note' }}</th><th class="text-end">{{ 'Thao tác' if vi else 'Actions' }}</th></tr></thead>
             <tbody>
               {% for record in summary.records %}
               <tr>
                 <td class="text-nowrap">{{ record.expense_date|date_vn }}</td>
                 <td>{{ record.title or (record.task.plan_item.title if record.task and record.task.plan_item else '—') }}</td>
                 <td>
-                  {% if record.record_type == 'UNEXPECTED' %}<span class="badge text-bg-warning">Bất ngờ</span>
-                  {% else %}<span class="badge text-bg-info">Theo kế hoạch</span>{% endif %}
+                  {% if record.record_type == 'UNEXPECTED' %}<span class="badge text-bg-warning">{{ 'Bất ngờ' if vi else 'Unexpected' }}</span>
+                  {% else %}<span class="badge text-bg-info">{{ 'Theo kế hoạch' if vi else 'Planned' }}</span>{% endif %}
                 </td>
                 <td>{{ record.amount|vnd }}</td>
                 <td>{{ record.category.category_name if record.category else (record.category or '—') }}</td>
                 <td>{{ record.note or '—' }}</td>
                 <td class="text-end text-nowrap">
-                  <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editRecord{{ record.record_id }}">Sửa</button>
-                  <form method="post" action="{{ url_for('expenses.delete_record', record_id=record.record_id) }}" class="d-inline" onsubmit="return confirm('Xóa giao dịch này?');">
+                  <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editRecord{{ record.record_id }}">{{ 'Sửa' if vi else 'Edit' }}</button>
+                  <form method="post" action="{{ url_for('expenses.delete_record', record_id=record.record_id) }}" class="d-inline" onsubmit="return confirm('{{ 'Xóa giao dịch này?' if vi else 'Delete this transaction?' }}');">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <input type="hidden" name="view" value="{{ period.view }}">
                     <input type="hidden" name="date" value="{{ period.anchor.isoformat() }}">
                     <input type="hidden" name="tag" value="{{ tag }}">
-                    <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                    <button type="submit" class="btn btn-sm btn-outline-danger">{{ 'Xóa' if vi else 'Delete' }}</button>
                   </form>
                 </td>
               </tr>
@@ -415,7 +422,7 @@
           </table>
         </div>
         {% else %}
-        <p class="text-secondary mb-0">Chưa có giao dịch thực tế trong kỳ. Các khoản chi đã lên kế hoạch nhưng chưa check-in sẽ không được tính là 0 đồng.</p>
+        <p class="text-secondary mb-0">{{ 'Chưa có giao dịch thực tế trong kỳ. Các khoản chi đã lên kế hoạch nhưng chưa check-in sẽ không được tính là 0 đồng.' if vi else 'No actual transactions recorded in this period. Unchecked planned tasks are not counted as zero.' }}</p>
         {% endif %}
       </div>
     </div>
