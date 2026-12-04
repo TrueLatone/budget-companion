@@ -311,6 +311,58 @@ def test_workspace_dashboard_and_budget_preserve_language_and_month(client, setu
     assert ("Expense name" if locale == "en" else "Tên khoản chi").encode() in response.data
 
 
+def test_dashboard_language_switch_keeps_selected_month_day_and_chart_windows(app, client, setup):
+    with app.app_context():
+        create_budget_month(setup["user"], "2026-04", 0)
+
+    month_id = setup["later"]
+    url = f"/dashboard?budget_month_id={month_id}&chart=trend&progress=day&date=2026-11-02"
+    vietnamese, context = page(app, client, url + "&history_offset=1&trend_offset=2&lang=vi")
+    vi_markup = vietnamese.get_data(as_text=True)
+    lang_links = WorkspaceLinks(vi_markup).language_links
+    en_url = next(href for href in lang_links if parse_qs(urlsplit(href).query)["lang"] == ["en"])
+    assert parse_qs(urlsplit(en_url).query) == {
+        "budget_month_id": [str(month_id)], "chart": ["trend"], "progress": ["day"],
+        "date": ["2026-11-02"], "history_offset": ["1"], "trend_offset": ["2"], "lang": ["en"],
+    }
+    english, en_context = page(app, client, en_url)
+    spending = context["view"]["spending"]
+    assert en_context["view"]["spending"] == spending
+    assert en_context["view"]["progress_day"] == date(2026, 11, 2)
+    assert (en_context["chart_tab"], en_context["progress_tab"]) == ("trend", "day")
+    en_markup = english.get_data(as_text=True)
+    assert 'aria-valuetext="Tháng 7 2026 – Tháng 9 2026"' in vi_markup
+    assert 'aria-valuetext="July 2026 – September 2026"' in en_markup
+    assert 'aria-valuetext="May 2026 – October 2026"' in en_markup
+    assert 'name="lang" value="en"' in en_markup
+
+
+@pytest.mark.parametrize(("locale", "display_date", "tracking_date", "status", "measure"), [
+    ("vi", "20/10/2026", "15/10/2026", "đã xác nhận không phát sinh", "giao dịch"),
+    ("en", "2026-10-20", "2026-10-15", "confirmed no spending", "transactions"),
+])
+def test_dashboard_localizes_system_copy_without_changing_user_text(
+    app, client, setup, locale, display_date, tracking_date, status, measure,
+):
+    with app.app_context():
+        tasks = schedule(setup)
+        expenses.checkin_task(setup["user"], tasks[0].id, action="no_expense")
+        expenses.create_unexpected_record(setup["user"], {
+            "budget_month_id": str(setup["month"]), "title": "Cà phê buổi sáng", "category": "Quán quen",
+            "priority": "P2", "amount": "60", "expense_date": "2026-10-20", "idempotency_key": uuid4().hex,
+        })
+
+    response, context = page(app, client, f"/dashboard?budget_month_id={setup['month']}&lang={locale}")
+    markup = response.get_data(as_text=True)
+    assert "Cà phê buổi sáng" in markup and "Quán quen" in markup
+    assert f'<time datetime="2026-10-20">{display_date}</time>' in markup
+    assert f'<time datetime="2026-10-15">{tracking_date}</time>' in markup
+    assert f"1 {status}" in markup and f"/10 {measure}" in markup
+    assert "UNRECORDED" not in markup and "NO_EXPENSE" not in markup and "F18:" not in markup
+    rate = str(context["view"]["completeness"]["completeness_rate"] * 100)
+    assert (rate.replace(".", ",") if locale == "vi" else rate) + "%" in markup
+
+
 def test_zero_data_account_and_empty_owned_month_render_no_demo(client, app):
     with app.app_context():
         owner = User(email="empty-workspace@example.com", password_hash="test-only")

@@ -153,15 +153,17 @@ def build_balance_window(user_id, month, offset):
     return _chart(points, ("total", "same"))
 
 
-def _spending_history(user_id, month, months, today, cutoff, summary, state, history_offset):
+def _spending_history(user_id, month, months, today, cutoff, summary, state, history_offset, trend_offset):
     anchor = _month_number(month.month_start)
     owned = {_month_number(item.month_start): item for item in months}
     oldest = min(anchor, min(owned, default=anchor))
     history_max = _max_window_offset(anchor, oldest, BALANCE_MONTHS)
     offset = min(max(0, history_offset), history_max)
-    trend_numbers = _window_months(anchor, TREND_MONTHS)
+    trend_max = _max_window_offset(anchor, oldest, TREND_MONTHS)
+    trend_offset = min(max(0, trend_offset), trend_max)
+    trend_numbers = _window_months(anchor - trend_offset, TREND_MONTHS)
     history_numbers = _window_months(anchor - offset, BALANCE_MONTHS)
-    numbers = set(trend_numbers) | set(history_numbers)
+    numbers = {anchor, *trend_numbers, *history_numbers}
     previous = anchor - 1
     if previous >= 0:
         numbers.add(previous)
@@ -178,7 +180,7 @@ def _spending_history(user_id, month, months, today, cutoff, summary, state, his
     history = [points[number] for number in history_numbers]
     return dict(
         trend=_chart([points[number] for number in trend_numbers], ("observed",)),
-        trend_max_offset=_max_window_offset(anchor, oldest, TREND_MONTHS),
+        trend_offset=trend_offset, trend_max_offset=trend_max,
         same_period=_chart(history, ("total", "same")),
         comparison_day=comparison_day,
         delta=delta,
@@ -245,7 +247,7 @@ def _daily_progress(summary, day):
     return sorted(rows, key=lambda row: not row["pending"])
 
 
-def build_dashboard(user_id, month_id, *, months=None, history_offset=0, progress_day=None):
+def build_dashboard(user_id, month_id, *, months=None, history_offset=0, trend_offset=0, progress_day=None):
     month = budgets.get_month(user_id, month_id)
     if months is None:
         months = list_budget_months(user_id)
@@ -307,7 +309,7 @@ def build_dashboard(user_id, month_id, *, months=None, history_offset=0, progres
     return dict(
         month=month, plan=plan, schedule_state=state, completeness=completeness,
         planned=planned, savings=savings, saved_total=saved_total, spent=actual,
-        spending=_spending_history(user_id, month, months, today, cutoff, summary, state, history_offset),
+        spending=_spending_history(user_id, month, months, today, cutoff, summary, state, history_offset, trend_offset),
         monthly_progress=monthly_progress, daily_progress=daily_progress, unexpected=unexpected,
         progress_day=day if has_progress_day else None,
         remaining=planned - actual if known else None, data_complete=known,

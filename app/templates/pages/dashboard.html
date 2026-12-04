@@ -2,14 +2,17 @@
 {% from 'components/icons.html' import icon %}
 {% block title %}{{ t('ws_overview') }} · Budget Companion{% endblock %}
 {% block extra_styles %}{{ super() }}<link href="{{ url_for('static', filename='css/dashboard.css') }}" rel="stylesheet">{% endblock %}
+{% macro dashboard_date(value) -%}
+  <time datetime="{{ value }}">{{ value|date_vn if ui_locale == 'vi' else value }}</time>
+{%- endmacro %}
 {% macro expense_row(record, show_category=true) %}
 <div class="db-expense-row" data-record-id="{{ record.id }}">
   <span class="db-expense-icon">{{ icon('receipt', 'ws-icon') }}</span>
   <div class="db-expense-copy">
     <strong>{{ record.title }}</strong>
     <small>
-      {% if show_category %}{{ record.category_name }} · {{ record.date }} · {{ record.priority }}
-      {% else %}<time datetime="{{ record.date }}">{{ record.date|date_vn if ui_locale == 'vi' else record.date }}</time>{% endif %}
+      {% if show_category %}{{ record.category_name }} · {% endif %}{{ dashboard_date(record.date) }}
+      {% if show_category %} · {{ record.priority }}{% endif %}
     </small>
   </div>
   <strong class="db-expense-amount">{{ workspace_money(record.amount) }}</strong>
@@ -233,7 +236,7 @@
         <div class="db-chart-plot" id="db-trend-plot">
           {% with chart=trend, kind='trend' %}{% include 'dashboard/_monthly_chart.html' %}{% endwith %}
         </div>
-        {{ chart_scrollbar('db-trend-plot', trend, view.spending.trend_max_offset, 0,
+        {{ chart_scrollbar('db-trend-plot', trend, history.trend_max_offset, history.trend_offset,
                            url_for('dashboard.trend', budget_month_id=month.id, lang=ui_locale), t('dash_trend_scroll')) }}
       </div>
       {% endif %}
@@ -253,6 +256,8 @@
         <input type="hidden" name="progress" value="day">
         <input type="hidden" name="chart" value="{{ chart_tab }}">
         {% if view.spending.history_offset %}<input type="hidden" name="history_offset" value="{{ view.spending.history_offset }}">{% endif %}
+        {% if history.trend_offset %}<input type="hidden" name="trend_offset" value="{{ history.trend_offset }}">{% endif %}
+        {% if request.args.get('lang') %}<input type="hidden" name="lang" value="{{ ui_locale }}">{% endif %}
         <label class="visually-hidden" for="db-day">{{ t('dash_progress_date') }}</label>
         <input class="form-control" id="db-day" name="date" type="date" required min="{{ month.tracking_start_date }}" max="{{ view.cutoff }}" value="{{ view.progress_day }}">
         <button class="ws-button" type="submit">{{ t('dash_open_day') }}</button>
@@ -282,9 +287,13 @@
       <div id="db-recent-list">{% for record in view.recent %}{{ expense_row(record) }}{% else %}<p class="db-caption db-empty">{{ t('dash_recent_empty') }}</p>{% endfor %}</div>
     </section>
     <section class="ws-card db-checkin-card" aria-labelledby="db-checkin-title"><header class="db-checkin-top"><h2 class="db-card-title" id="db-checkin-title">{{ t('live_checkins') }}</h2><span class="db-checkin-badge" data-state="{{ 'recorded' if view.data_complete else 'pending' }}">{{ t('live_known') if view.data_complete else t('live_incomplete') }}</span></header>
-      <div class="db-checkin-body"><div class="db-checkin-copy"><h3 id="db-checkin-question">{{ t('live_schedule_' ~ view.schedule_state.code) }}</h3><p class="db-caption">{{ t('live_status_counts').format(pending=view.counts.pending, overdue=view.counts.unrecorded, no_expense=view.counts.no_expense, recorded=view.counts.within+view.counts.over) }}</p><p class="db-caption">{{ t('live_unknown_help') }}</p><p class="db-caption">{{ t('live_tracking') }} {{ month.tracking_start_date }}</p></div><div class="db-checkin-illustration" aria-hidden="true">{{ icon('calendar', 'db-checkin-calendar') }}<span>{{ icon('check', 'ws-icon') }}</span></div></div>
+      <div class="db-checkin-body"><div class="db-checkin-copy"><h3 id="db-checkin-question">{{ t('live_schedule_' ~ view.schedule_state.code) }}</h3><p class="db-caption">{{ t('live_status_counts').format(pending=view.counts.pending, overdue=view.counts.unrecorded, no_expense=view.counts.no_expense, recorded=view.counts.within+view.counts.over) }}</p><p class="db-caption">{{ t('live_unknown_help') }}</p><p class="db-caption">{{ t('live_tracking') }} {{ dashboard_date(month.tracking_start_date) }}</p></div><div class="db-checkin-illustration" aria-hidden="true">{{ icon('calendar', 'db-checkin-calendar') }}<span>{{ icon('check', 'ws-icon') }}</span></div></div>
       <div class="db-checkin-actions"><a class="ws-button ws-button-primary" href="{{ workspace_urls.expenses }}">{{ t('live_open_checkin') }}</a><a class="ws-button" href="{{ workspace_urls.recommendations }}">{{ t('ws_spending_tips') }}</a></div>
-      <p class="db-caption mt-2">F18: {{ t('live_ready') if view.completeness.status == 'SUFFICIENT' else t('live_insufficient') }} · {{ view.completeness.complete_transaction_count }}/10 · {{ view.completeness.category_count }}/3 · {{ view.completeness.coverage_days }}/30 {{ t('live_days') }} · {{ view.completeness.completeness_rate * 100 }}%</p>
+      {% set completeness = view.completeness %}
+      {% set rate = (completeness.completeness_rate * 100)|string %}
+      <p class="db-caption mt-2">{{ t('live_ready' if completeness.status == 'SUFFICIENT' else 'live_insufficient') }} ·
+        {{ t('dash_guidance_progress').format(transactions=completeness.complete_transaction_count, categories=completeness.category_count,
+                                             days=completeness.coverage_days, rate=(rate|replace('.', ',') if ui_locale == 'vi' else rate)) }}</p>
     </section>
     <section class="ws-card db-balance-card" id="db-balance" aria-labelledby="db-balance-title" tabindex="-1">
       <h2 class="db-card-title" id="db-balance-title">{{ t('dash_balance_title') }}</h2>
