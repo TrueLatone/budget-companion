@@ -3,10 +3,16 @@
 {% block title %}{{ t('account_page_title') }}{% endblock %}
 {% block body_class %}bc-app{% endblock %}
 {% block main_class %}bc-app-main{% endblock %}
+{% macro field_errors(field) %}
+  {% if field.errors %}
+    <div id="{{ field.id }}-errors" class="bc-form-error" role="alert">
+      {% for error in field.errors %}<div>{{ error }}</div>{% endfor %}
+    </div>
+  {% endif %}
+{% endmacro %}
 {% block content %}
   <section class="bc-page-header">
     <div>
-      <p class="bc-kicker">{{ t('account_kicker') }}</p>
       <h1 class="bc-page-title">{{ t('account_title') }}</h1>
       <p class="bc-page-description">{{ t('account_description') }}</p>
     </div>
@@ -21,10 +27,60 @@
     </div>
     <div class="bc-action-row">
       <a class="bc-button bc-button-primary" href="{{ url_for('budget_periods.index') }}">{{ t('manage_budget_months') }}</a>
-      <form method="post" action="{{ url_for('accounts.logout') }}">
-        {{ logout_form.hidden_tag() }}
-        {{ logout_form.submit(class='bc-button bc-button-light') }}
+      <form method="post" action="{{ url_for('accounts.logout', lang=ui_locale) }}">
+        {% if logout_form.csrf_token is defined %}{{ logout_form.csrf_token(id='logout-csrf-token') }}{% endif %}
+        {{ logout_form.submit(id='account-sign-out', class='bc-button bc-button-light') }}
       </form>
+    </div>
+  </section>
+  <section class="bc-panel bc-form-card bc-account-settings" aria-labelledby="account-profile-heading">
+    <h2 class="bc-card-title" id="account-profile-heading">{{ t('account_profile_settings') }}</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="bc-alert is-{{ category }}" role="{{ 'status' if category == 'success' else 'alert' }}">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+    <form class="bc-form" method="post" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="bc-account-fields">
+        <div class="bc-form-group">
+          {{ form.email.label(class='bc-form-label') }}
+          {{ form.email(class='bc-form-control' + (' is-invalid' if form.email.errors else ''), autocomplete='email',
+                        aria_invalid='true' if form.email.errors else false,
+                        aria_describedby='email-errors' if form.email.errors else false) }}
+          {{ field_errors(form.email) }}
+        </div>
+        <div class="bc-form-group">
+          {{ form.current_password.label(class='bc-form-label') }}
+          {{ form.current_password(class='bc-form-control' + (' is-invalid' if form.current_password.errors else ''),
+                                   autocomplete='current-password',
+                                   aria_invalid='true' if form.current_password.errors else false,
+                                   aria_describedby='current-password-help' + (' current_password-errors' if form.current_password.errors else '')) }}
+          <p class="bc-form-help" id="current-password-help">{{ t('account_password_help') }}</p>
+          {{ field_errors(form.current_password) }}
+        </div>
+        <div class="bc-form-group">
+          {{ form.preferred_plan_type.label(class='bc-form-label') }}
+          {{ form.preferred_plan_type(class='bc-form-control' + (' is-invalid' if form.preferred_plan_type.errors else ''),
+                                      aria_invalid='true' if form.preferred_plan_type.errors else false,
+                                      aria_describedby='preferred_plan_type-errors' if form.preferred_plan_type.errors else false) }}
+          {{ field_errors(form.preferred_plan_type) }}
+        </div>
+      </div>
+      <div class="bc-action-row">
+        {{ form.submit(class='bc-button bc-button-primary') }}
+        <a class="bc-button bc-button-light" href="{{ url_for('accounts.index', lang=ui_locale) }}">{{ t('cancel') }}</a>
+      </div>
+    </form>
+    {% set month = workspace_fallback_month() %}
+    <div class="bc-account-funds">
+      <h3 class="bc-form-label">{{ t('account_monthly_funds') }}</h3>
+      {% if month %}
+        <p>{{ month_name(month.month_start) }} · <strong>{{ workspace_money(month.available_vnd) }}</strong></p>
+      {% else %}
+        <p>{{ t('account_no_budget_month') }}</p>
+      {% endif %}
+      <p class="bc-card-description">{{ t('account_monthly_funds_help') }}</p>
     </div>
   </section>
 {% endblock %}

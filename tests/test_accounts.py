@@ -1,7 +1,14 @@
+from datetime import timedelta
+import re
+from urllib.parse import urlsplit
+
+import pytest
+from sqlalchemy.exc import SQLAlchemyError
 from werkzeug.security import check_password_hash
 
 from app.extensions import db
-from app.models import User
+from app.models import BudgetMonth, User, UserPreference
+from app.modules.budget_periods.services import create_budget_month
 
 
 def register(client, email="student@example.com", password="correct-horse"):
@@ -99,3 +106,170 @@ def test_csrf_rejects_unprotected_registration(app):
     )
 
     assert response.status_code == 400
+
+
+@pytest.fixture
+def account_settings(client, app):
+    assert register(client).status_code == 302
+    assert register(client, email="other@example.com").status_code == 302
+    assert login(client).status_code == 302
+    with app.app_context():
+        user = db.session.scalar(db.select(User).where(User.email == "student@example.com"))
+        other = db.session.scalar(db.select(User).where(User.email == "other@example.com"))
+        other.preference = UserPreference(preferred_plan_type="LIFESTYLE")
+        create_budget_month(other.id, "2026-12", 98_765_000)
+        month = create_budget_month(user.id, "2026-11", 4_321_000)
+        ids = (user.id, other.id, month.id)
+    with client.session_transaction() as session:
+        session["active_budget_month_id"] = str(ids[2])
+    return ids
+
+
+def test_profile_saves_normalized_email_with_current_password(client, app, account_settings):
+    user_id, other_id, month_id = account_settings
+    with app.app_context():
+        original_hash = db.session.get(User, user_id).password_hash
+    response = client.post("/account?lang=en", data={
+        "email": "  New.Student@Example.COM ", "current_password": "correct-horse",
+        "preferred_plan_type": "NONE", "user_id": str(other_id), "password_hash": "forged",
+        "is_active": "false",
+    }, follow_redirects=True)
+
+    assert [r.status_code for r in response.history] == [303]
+    assert b"Your profile settings were saved." in response.data
+    assert b'value="new.student@example.com"' in client.get("/account").data
+    with app.app_context():
+        user, other = db.session.get(User, user_id), db.session.get(User, other_id)
+        assert user.email == "new.student@example.com" and user.is_active
+        assert user.password_hash == original_hash and user.preference is None
+        assert other.email == "other@example.com" and other.preference.preferred_plan_type == "LIFESTYLE"
+    with client.session_transaction() as session:
+        assert session["user_id"] == str(user_id)
+        assert session["active_budget_month_id"] == str(month_id)
+    assert client.get(f"/dashboard?budget_month_id={month_id}").status_code == 200
+    client.post("/logout")
+    assert login(client).status_code == 200
+    assert login(client, email="new.student@example.com").status_code == 302
+
+
+def test_budget_preference_saves_and_clears_without_changing_funds_or_notifications(client, app, account_settings):
+    user_id, other_id, month_id = account_settings
+    response = client.post("/account?lang=vi", data={
+        "email": "student@example.com", "preferred_plan_type": "BALANCED",
+        "available_vnd": "1", "budget_alerts_enabled": "false", "payment_reminders_enabled": "false",
+    }, follow_redirects=True)
+    html = response.get_data(as_text=True)
+    assert "Đã lưu cài đặt hồ sơ của bạn." in html
+    assert "4.321.000 ₫" in html and "98.765.000 ₫" not in html
+    assert '<option selected value="BALANCED">Cân bằng</option>' in html
+    with app.app_context():
+        preference = db.session.get(User, user_id).preference
+        assert preference.preferred_plan_type == "BALANCED"
+        assert preference.budget_alerts_enabled and preference.payment_reminders_enabled
+        preference.payment_reminders_enabled = False
+        db.session.commit()
+    assert client.post("/account", data={"email": "student@example.com", "preferred_plan_type": "NONE"}).status_code == 303
+    with app.app_context():
+        preference = db.session.get(User, user_id).preference
+        assert preference.preferred_plan_type is None and not preference.payment_reminders_enabled
+        assert db.session.get(User, other_id).preference.preferred_plan_type == "LIFESTYLE"
+        assert db.session.get(BudgetMonth, month_id).available_vnd == 4_321_000
+
+
+@pytest.mark.parametrize(("data", "lang", "message"), [
+    ({"email": "wrong-email"}, "en", "Invalid email address."),
+    ({"preferred_plan_type": "INVALID"}, "vi", "Vui lòng chọn một giá trị trong danh sách."),
+    ({"preferred_plan_type": ""}, "en", "This field is required."),
+    ({"email": "new@example.com", "current_password": ""}, "en", "Enter your correct current password"),
+    ({"email": "new@example.com", "current_password": "private-wrong-password"}, "vi", "Nhập đúng mật khẩu hiện tại"),
+    ({"email": "OTHER@example.com", "current_password": "correct-horse"}, "en", "already exists"),
+])
+def test_profile_validation_leaves_saved_settings_unchanged(client, app, account_settings, data, lang, message):
+    user_id, _, _ = account_settings
+    assert client.post("/account", data={"email": "student@example.com", "preferred_plan_type": "BALANCED"}).status_code == 303
+    response = client.post(f"/account?lang={lang}", data={
+        "email": "student@example.com", "preferred_plan_type": "MANUAL", **data,
+    })
+    assert response.status_code == 200
+    assert message in response.get_data(as_text=True)
+    assert b"private-wrong-password" not in response.data
+    with app.app_context():
+        user = db.session.get(User, user_id)
+        assert user.email == "student@example.com" and user.preference.preferred_plan_type == "BALANCED"
+
+
+def test_cancel_profile_changes_renders_saved_settings_without_a_write(client, account_settings):
+    assert client.post("/account", data={"email": "student@example.com", "preferred_plan_type": "SAVING"}).status_code == 303
+    invalid = client.post("/account", data={"email": "draft@example.com", "preferred_plan_type": "MANUAL"})
+    assert b'value="draft@example.com"' in invalid.data
+    assert b'href="/account?lang=en">Cancel<' in invalid.data
+    reopened = client.get("/account?lang=en")
+    assert b'value="student@example.com"' in reopened.data
+    assert b'<option selected value="SAVING">Saving</option>' in reopened.data
+
+
+def test_profile_save_failure_rolls_back_both_changes_and_can_retry(client, app, account_settings, monkeypatch):
+    user_id, _, _ = account_settings
+    assert client.post("/account", data={"email": "student@example.com", "preferred_plan_type": "BALANCED"}).status_code == 303
+    new_settings = {"email": "new@example.com", "preferred_plan_type": "MANUAL", "current_password": "correct-horse"}
+
+    def failed_commit():
+        db.session.flush()
+        raise SQLAlchemyError("Simulated failure after both writes were flushed")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(db.session, "commit", failed_commit)
+        response = client.post("/account?lang=vi", data=new_settings)
+    assert response.status_code == 503
+    assert "Không thể lưu cài đặt hồ sơ." in response.get_data(as_text=True)
+    assert b"correct-horse" not in response.data
+    with app.app_context():
+        saved = db.session.get(User, user_id)
+        assert saved.email == "student@example.com" and saved.preference.preferred_plan_type == "BALANCED"
+    assert client.post("/account", data=new_settings).status_code == 303
+    with app.app_context():
+        saved = db.session.get(User, user_id)
+        assert saved.email == "new@example.com" and saved.preference.preferred_plan_type == "MANUAL"
+
+
+def test_profile_posts_require_login_and_valid_csrf(client, app, account_settings):
+    user_id, _, _ = account_settings
+    data = {"email": "student@example.com", "preferred_plan_type": "MANUAL"}
+    assert urlsplit(app.test_client().post("/account", data=data).location).path == "/login"
+    app.config["WTF_CSRF_ENABLED"] = True
+    other_token = account_csrf_token(app.test_client().get("/login"))
+    token = account_csrf_token(client.get("/account"))
+    assert client.post("/account", data=data).status_code == 400
+    assert client.post("/account", data={**data, "csrf_token": other_token}).status_code == 400
+    with app.app_context():
+        assert db.session.get(User, user_id).preference is None
+    assert client.post("/account", data={**data, "csrf_token": token}).status_code == 303
+
+
+def account_csrf_token(response):
+    return re.search(rb'name="csrf_token"[^>]* value="([^"]+)"', response.data).group(1).decode()
+
+
+def test_logout_with_expired_session_and_stale_token_redirects_to_local_login(client, app, account_settings):
+    app.config["WTF_CSRF_ENABLED"] = True
+    token = account_csrf_token(client.get("/account"))
+    app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(seconds=-1)
+
+    response = client.post("/logout?lang=vi&next=https://example.net", data={"csrf_token": token})
+
+    assert response.status_code == 302
+    assert response.location == "/login?lang=vi"
+    assert "Set-Cookie" not in response.headers
+    assert urlsplit(client.get("/dashboard").location).path == "/login"
+
+
+def test_active_logout_still_requires_valid_csrf(client, app, account_settings):
+    app.config["WTF_CSRF_ENABLED"] = True
+    assert client.get("/logout").status_code == 405
+    assert client.post("/logout").status_code == 400
+    assert client.post("/logout", data={"csrf_token": "invalid"}).status_code == 400
+    account = client.get("/account")
+    assert account.status_code == 200
+    response = client.post("/logout?next=//example.net", data={"csrf_token": account_csrf_token(account)})
+    assert response.location == "/login?lang=en"
+    assert urlsplit(client.get("/account").location).path == "/login"

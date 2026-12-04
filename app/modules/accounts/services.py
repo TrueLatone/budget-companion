@@ -1,12 +1,16 @@
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from app.extensions import db
-from app.models import User
+from app.models import User, UserPreference
 
 
 class DuplicateEmailError(ValueError):
     """Raised when a normalized email already belongs to an account."""
+
+
+class IncorrectCurrentPasswordError(ValueError):
+    """Raised when an email change lacks valid current credentials."""
 
 
 def normalize_email(email):
@@ -38,3 +42,27 @@ def authenticate_user(email, password):
     if not check_password_hash(user.password_hash, password):
         return None
     return user
+
+
+def save_profile(user, email, preferred_plan_type, current_password):
+    email = normalize_email(email)
+    email_changed = email != user.email
+    if email_changed and not check_password_hash(user.password_hash, current_password or ""):
+        raise IncorrectCurrentPasswordError
+
+    user_id = user.id
+    try:
+        preference = user.preference
+        user.email = email
+        if preference is not None:
+            preference.preferred_plan_type = preferred_plan_type
+        elif preferred_plan_type is not None:
+            user.preference = UserPreference(preferred_plan_type=preferred_plan_type)
+        db.session.commit()
+    except SQLAlchemyError as error:
+        db.session.rollback()
+        if email_changed and isinstance(error, IntegrityError):
+            existing = db.session.scalar(db.select(User.id).where(User.email == email, User.id != user_id))
+            if existing is not None:
+                raise DuplicateEmailError from error
+        raise
