@@ -183,10 +183,10 @@
     <section class="card border-0 shadow-sm h-100">
       <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
         <div>
-          <h2 class="h5 mb-0">Nghĩa vụ trong tháng</h2>
-          <span class="small text-secondary">Daily, weekly and monthly tasks are listed once. Select a task or calendar date for check-in; continuing periods and due-date markers do not add to monthly totals.</span>
+          <h2 class="h5 mb-0">{{ 'Nghĩa vụ trong tháng' if ui_locale=='vi' else 'Monthly obligations' }}</h2>
+          <span class="small text-secondary">{{ 'Các khoản chi hằng ngày, hằng tuần và hằng tháng được liệt kê một lần. Chọn một khoản hoặc ngày trên lịch để check-in; kỳ kéo dài và mốc đến hạn không cộng dồn vào tổng tháng.' if ui_locale=='vi' else 'Daily, weekly and monthly tasks are listed once. Select a task or calendar date for check-in; continuing periods and due-date markers do not add to monthly totals.' }}</span>
         </div>
-        <span class="badge text-bg-light border">{{ month_items|length }} khoản cần chú ý</span>
+        <span class="badge text-bg-light border">{{ month_items|length }} {{ 'khoản cần chú ý' if ui_locale=='vi' else 'items' }}</span>
       </div>
       <div class="card-body">
         {% if month_items %}
@@ -200,13 +200,13 @@
                 <a class="fw-semibold text-decoration-none" href="{{ url_for('expenses.index', view='day', date=(task.payment_due_date if not entry.assigned_in_period and task.payment_due_date else task.assigned_date).isoformat(), tag=tag) }}">{{ task|budget_task_label }}</a>
                 <div class="small text-secondary">
                   {{ task.plan_item.schedule_tag|schedule_label if task.plan_item else '—' }}
-                  · Phân bổ {{ task.assigned_date|date_vn }}
-                  {% if task.period_end != task.assigned_date %} · Period ends {{ task.period_end|date_vn }}{% endif %}
-                  {% if task.payment_due_date %}· Hạn {{ task.payment_due_date|date_vn }}{% endif %}
+                  · {{ 'Phân bổ' if ui_locale=='vi' else 'Assigned' }} {{ task.assigned_date|date_vn }}
+                  {% if task.period_end != task.assigned_date %} · {{ 'Kết thúc kỳ' if ui_locale=='vi' else 'Period ends' }} {{ task.period_end|date_vn }}{% endif %}
+                  {% if task.payment_due_date %}· {{ 'Hạn' if ui_locale=='vi' else 'Due' }} {{ task.payment_due_date|date_vn }}{% endif %}
                 </div>
                 <div class="d-flex flex-wrap gap-1 mt-1">
-                  {% if entry.due_in_period %}<span class="badge text-bg-primary">Đến hạn trong tháng</span>{% endif %}
-                  {% if not entry.assigned_in_period %}<span class="badge text-bg-warning text-dark">Chỉ đến hạn</span>{% endif %}
+                  {% if entry.due_in_period %}<span class="badge text-bg-primary">{{ 'Đến hạn trong tháng' if ui_locale=='vi' else 'Due this month' }}</span>{% endif %}
+                  {% if not entry.assigned_in_period %}<span class="badge text-bg-warning text-dark">{{ 'Chỉ đến hạn' if ui_locale=='vi' else 'Due only' }}</span>{% endif %}
                 </div>
               </div>
               <div class="text-end">
