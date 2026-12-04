@@ -112,6 +112,9 @@ body.bc-app { margin: 0; background: var(--bc-canvas) !important; color: var(--b
 .bc-account-settings select:focus-visible { outline: 3px solid var(--bc-purple); outline-offset: 3px; }
 .bc-account-funds { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--bc-line); }
 .bc-account-funds p { margin-bottom: 5px; font-size: 13px; }
+.bc-notification-option { min-height: 44px; margin: 0; color: var(--bc-ink); font-size: 13px; }
+.bc-notification-option .bc-check-input { flex: 0 0 auto; }
+.bc-notification-actions { margin-top: 16px; }
 .bc-detail-label { display: block; margin-bottom: 2px; color: var(--bc-muted); font-size: 10px; }
 .bc-action-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .bc-action-row form { margin: 0; }

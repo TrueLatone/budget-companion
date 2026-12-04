@@ -1,4 +1,4 @@
-from wtforms import BooleanField, EmailField, PasswordField, SelectField, StringField, SubmitField
+from wtforms import BooleanField, EmailField, HiddenField, PasswordField, SelectField, StringField, SubmitField
 from wtforms.validators import DataRequired, Email, EqualTo, InputRequired, Length, ValidationError
 
 from app.forms import LocalizedForm
@@ -86,3 +86,30 @@ class ProfileForm(LocalizedForm):
     def validate_preferred_plan_type(self, field):
         if field.data not in dict(field.choices):
             raise ValidationError(translate("account_invalid_plan"))
+
+
+def _validate_notification_checkbox(form, field):
+    # A browser omits unchecked boxes and sends one value for each checked box.
+    if field.raw_data not in ([], ["y"]):
+        raise ValidationError(translate("account_notification_invalid_choice"))
+
+
+class NotificationPreferencesForm(LocalizedForm):
+    label_keys = {
+        "budget_alerts_enabled": "account_budget_alerts",
+        "payment_reminders_enabled": "account_payment_reminders",
+        "save_preferences": "account_save_notifications",
+    }
+
+    notification_settings = HiddenField(default="1")
+    budget_alerts_enabled = BooleanField(default=True, validators=[_validate_notification_checkbox])
+    payment_reminders_enabled = BooleanField(default=True, validators=[_validate_notification_checkbox])
+    save_preferences = SubmitField("Save preferences")
+
+    def validate_submission(self, submitted):
+        valid = self.validate()
+        fields = {field.name for field in self}
+        if self.notification_settings.raw_data != ["1"] or submitted.keys() - fields:
+            self.form_errors.append(translate("account_notification_invalid_form"))
+            return False
+        return valid

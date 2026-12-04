@@ -66,3 +66,16 @@ def save_profile(user, email, preferred_plan_type, current_password):
             if existing is not None:
                 raise DuplicateEmailError from error
         raise
+
+
+def save_notification_preferences(user, *, budget_alerts_enabled, payment_reminders_enabled):
+    try:
+        preference = user.preference
+        if preference is None:
+            preference = user.preference = UserPreference()
+        preference.budget_alerts_enabled = budget_alerts_enabled
+        preference.payment_reminders_enabled = payment_reminders_enabled
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        raise
