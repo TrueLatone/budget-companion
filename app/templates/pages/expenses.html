@@ -141,8 +141,13 @@
 {% include 'expenses/_flashes.html' %}
 {% include 'expenses/_setup.html' %}
 <header class="schedule-heading"><div><h1>{{ 'Lịch chi tiêu' if ui_locale=='vi' else 'Spending schedule' }}</h1><p>{{ period.anchor.strftime('%m/%Y') }}{% if selected_month %} · {{ 'Theo dõi từ' if ui_locale=='vi' else 'Tracking from' }} {{ selected_month.tracking_start_date|date_vn }}{% endif %}</p></div>
-<nav><a class="ws-button" href="{{ url_for('expenses.index',view='day',date=today.isoformat()) }}">{{ 'Hôm nay' if ui_locale=='vi' else 'Today' }}</a>
-<a class="ws-button" href="{{ url_for('expenses.history',start=period.start.isoformat(),end=period.end.isoformat()) }}">{{ 'Lịch sử' if ui_locale=='vi' else 'History' }}</a></nav></header>
+<nav aria-label="{{ 'Chế độ xem' if ui_locale=='vi' else 'View modes' }}">
+  <a class="ws-button {{ 'ws-button-primary' if period.view == 'day' else '' }}" {% if period.view == 'day' %}aria-current="page"{% endif %} href="{{ url_for('expenses.index', view='day', date=period.anchor.isoformat(), tag=tag) }}">{{ 'Ngày' if ui_locale=='vi' else 'Day' }}</a>
+  <a class="ws-button {{ 'ws-button-primary' if period.view == 'month' else '' }}" {% if period.view == 'month' %}aria-current="page"{% endif %} href="{{ url_for('expenses.index', view='month', date=period.anchor.isoformat(), tag=tag) }}">{{ 'Tháng' if ui_locale=='vi' else 'Month' }}</a>
+  <a class="ws-button {{ 'ws-button-primary' if period.view == 'year' else '' }}" {% if period.view == 'year' %}aria-current="page"{% endif %} href="{{ url_for('expenses.index', view='year', date=period.anchor.isoformat(), tag=tag) }}">{{ 'Năm' if ui_locale=='vi' else 'Year' }}</a>
+  <a class="ws-button" href="{{ url_for('expenses.index',view='day',date=today.isoformat()) }}">{{ 'Hôm nay' if ui_locale=='vi' else 'Today' }}</a>
+  <a class="ws-button" href="{{ url_for('expenses.history',start=period.start.isoformat(),end=period.end.isoformat()) }}">{{ 'Lịch sử' if ui_locale=='vi' else 'History' }}</a>
+</nav></header>
 {% if period.view == 'day' or period.view == 'month' %}
 <div class="row g-4 mb-4">
   <div class="col-12 col-lg-5">

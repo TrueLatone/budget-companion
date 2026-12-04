@@ -440,13 +440,36 @@ def history():
         label=f"{start:%d/%m/%Y} - {end:%d/%m/%Y}",
     )
     summary = services.build_summary(user_id, period)
+    q = (request.args.get("q") or "").strip()
+    category_id = (request.args.get("category_id") or "").strip()
+    record_type = (request.args.get("record_type") or "").strip().upper()
+    if record_type not in ("", "PLANNED", "UNEXPECTED"):
+        record_type = ""
+
+    records = summary["records"]
+    if q:
+        q_lower = q.lower()
+        records = [
+            r for r in records
+            if q_lower in (r.title or "").lower()
+            or q_lower in (r.note or "").lower()
+            or q_lower in (r.category_name or "").lower()
+        ]
+    if category_id:
+        records = [r for r in records if str(r.category_id or "") == category_id]
+    if record_type:
+        records = [r for r in records if r.record_type == record_type]
+
     return render_template(
         "pages/expense_history.html",
         summary=summary,
-        records=summary["records"],
+        records=records,
         start=start,
         end=end,
-        total=summary["actual_total"],
+        q=q,
+        category_id=category_id,
+        record_type=record_type,
+        total=sum(r.amount for r in records),
         selected_month=services.find_month(user_id, end),
         categories=services.list_categories(user_id), priority_labels=PRIORITY_LABELS,
     )
