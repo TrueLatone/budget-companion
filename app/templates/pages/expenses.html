@@ -211,8 +211,8 @@
               </div>
               <div class="text-end">
                 <span class="badge text-bg-{{ task.display_status|status_class }}">{{ task.display_status|status_label }}</span>
-                <div class="small mt-1">KH: <strong>{{ task.planned_amount|vnd }}</strong></div>
-                <div class="small">TT: {{ record.amount|vnd if record else ('0 ₫' if task.task_status == 'NO_EXPENSE' else '—') }}</div>
+                <div class="small mt-1">{{ 'KH:' if ui_locale=='vi' else 'Plan:' }} <strong>{{ task.planned_amount|vnd }}</strong></div>
+                <div class="small">{{ 'TT:' if ui_locale=='vi' else 'Actual:' }} {{ record.amount|vnd if record else ('0 ₫' if task.task_status == 'NO_EXPENSE' else '—') }}</div>
                 {{ render_payment(task, period, tag) }}
               </div>
             </div>
