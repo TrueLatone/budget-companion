@@ -402,6 +402,7 @@ def test_dashboard_compares_equal_calendar_dates_and_separates_full_month_total(
     previous_month = client.get(f"/dashboard?budget_month_id={june_id}&lang=vi").get_data(as_text=True)
     assert "Tổng chi tháng này · Tháng 6 2026" in previous_month
     assert 'data-db-value="monthly-spent">300.000 ₫</strong>' in previous_month
+    assert "Cùng kỳ từ ngày 1 đến ngày 10" in markup
     assert "Tăng 20.000 ₫ so với cùng kỳ tháng trước" in markup
     assert re.search(
         r'<a class="db-metric-comparison" href="#db-balance"[^>]*data-spending-change="up">\s*'
@@ -445,6 +446,105 @@ def test_dashboard_compares_equal_calendar_dates_and_separates_full_month_total(
     assert spending["delta"] is None
     assert spending["same_period"]["points"][-1]["same"] == 100_000
     assert spending["same_period"]["points"][-1]["comparison_status"] == "incomplete"
+
+
+def complete_comparison_month(user_id, key, purchases):
+    month = create_budget_month(user_id, key, 5_000_000)
+    for name in ("Rent", "Electricity", "Water"):
+        budgets.save_expense(user_id, month.id, dict(
+            expense_name=name, category_name=name, priority="P0",
+            allocation_frequency="MONTHLY", estimated_amount=100_000, due_day=31,
+        ))
+    plan = budgets.generate_budget_plans(user_id, month.id)[0]
+    budgets.confirm_plan(user_id, month.id, plan.id)
+    for task in expenses.ensure_tasks_for_month(user_id, month.id):
+        expenses.checkin_task(user_id, task.id, action="no_expense")
+    for day, amount in purchases:
+        dashboard_unexpected(user_id, month.id, f"{key}-{day:02}", amount)
+    return month
+
+
+@pytest.mark.parametrize(("today", "prior", "selected", "comparison_day"), [
+    (date(2026, 8, 1), "2026-06", "2026-07", 30),
+    (date(2026, 4, 1), "2026-02", "2026-03", 28),
+    (date(2024, 4, 1), "2024-02", "2024-03", 29),
+], ids=["31-vs-30", "common-year", "leap-year"])
+def test_dashboard_shorter_previous_month_uses_equal_days(
+    app, client, setup, monkeypatch, today, prior, selected, comparison_day,
+):
+    monkeypatch.setattr(expenses, "today_vn", lambda: today)
+    monkeypatch.setattr(presentation, "now_utc", lambda: datetime(today.year, today.month, today.day, 12))
+    user_id = setup["user"]
+    with app.app_context():
+        complete_comparison_month(user_id, prior, [(comparison_day, 300_000)])
+        month = complete_comparison_month(user_id, selected, [
+            (comparison_day, 250_000), (comparison_day + 1, 150_000),
+        ])
+        month_id = month.id
+
+    response, context = page(app, client, f"/dashboard?budget_month_id={month_id}&lang=en")
+    view = context["view"]
+    spending = view["spending"]
+    older, current = spending["same_period"]["points"][-2:]
+    assert spending["comparison_day"] == comparison_day
+    assert spending["delta"] == -50_000
+    assert (older["total"], older["same"]) == (300_000, 300_000)
+    assert (current["total"], current["same"]) == (400_000, 250_000)
+    assert view["spent"] == spending["trend"]["points"][-1]["observed"] == 400_000
+    markup = response.get_data(as_text=True)
+    assert f"Comparing days 1–{comparison_day} of each month" in markup
+    assert 'data-db-delta="-50000"' in markup
+
+
+def test_dashboard_balance_scroll_keeps_anchor_cutoff_and_skips_shorter_months(app, client, setup, monkeypatch):
+    today = date(2026, 8, 1)
+    monkeypatch.setattr(expenses, "today_vn", lambda: today)
+    monkeypatch.setattr(presentation, "now_utc", lambda: datetime(2026, 8, 1, 12))
+    user_id = setup["user"]
+    with app.app_context():
+        complete_comparison_month(user_id, "2026-01", [(30, 42_000), (31, 58_000)])
+        complete_comparison_month(user_id, "2026-02", [(28, 150_000)])
+        june = complete_comparison_month(user_id, "2026-06", [(30, 300_000)])
+        july = complete_comparison_month(user_id, "2026-07", [(30, 250_000), (31, 150_000)])
+        june_id, july_id = june.id, july.id
+        late_task = next(task for task in expenses.list_tasks(user_id, date(2026, 7, 1), date(2026, 7, 31))
+                         if task.payment_due_date == date(2026, 7, 31))
+        late_task.raw_task.task_status = "PENDING"
+        db.session.commit()
+
+    url = f"/dashboard?budget_month_id={july_id}&lang=vi"
+    _, context = page(app, client, url)
+    view = context["view"]
+    spanning = view["spending"]["same_period"]["points"]
+    february, *_, current = spanning
+    assert february["start"] == date(2026, 2, 1)
+    assert (february["same"], february["total"], february["comparison_status"]) == (None, 150_000, "short_month")
+    assert (current["same"], current["comparison_status"]) == (250_000, "complete")
+    assert view["spending"]["delta"] == -50_000
+    assert view["spent"] == 400_000
+
+    nav_response, nav_context = page(app, client, url + "&history_offset=1")
+    fragment = f"/dashboard/balance-window?budget_month_id={july_id}&lang=vi&offset=1"
+    ajax_response, ajax_context = page(app, client, fragment)
+    assert ajax_context["chart"] == nav_context["view"]["spending"]["same_period"]
+    assert "Cùng kỳ từ ngày 1 đến ngày 30" in nav_response.get_data(as_text=True)
+    assert "Không đủ số ngày" in ajax_response.get_data(as_text=True)
+    points = ajax_context["chart"]["points"]
+    assert len(points) == 6
+    assert (points[0]["start"], points[-1]["start"]) == (date(2026, 1, 1), date(2026, 6, 1))
+    assert (points[0]["same"], points[0]["total"]) == (42_000, 100_000)
+    assert points[1]["same"] is None
+    assert points[-1]["same"] == 300_000
+
+    with app.app_context():
+        due_task = next(task for task in expenses.list_tasks(user_id, date(2026, 6, 1), date(2026, 6, 30))
+                        if task.payment_due_date == date(2026, 6, 30))
+        assert due_task.raw_task.allocation.plan.budget_month_id == june_id
+        due_task.raw_task.task_status = "PENDING"
+        db.session.commit()
+    response, context = page(app, client, url)
+    assert context["view"]["spending"]["delta"] is None
+    assert "Chưa đủ dữ liệu để so sánh cùng kỳ" in response.get_data(as_text=True)
 
 
 def test_dashboard_trend_scroll_uses_three_owned_calendar_months(app, client, setup):

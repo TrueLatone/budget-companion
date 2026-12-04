@@ -12,6 +12,7 @@
     {% set top = total if total is not none else same %}
     {% set top_height = point.heights[main_series] if total is not none else point.heights.get('same', 0) %}
     {% set status = point.comparison_status if compare else point.status %}
+    {% set status_label = 'dash_comparison_short_month' if status == 'short_month' else 'dash_comparison_incomplete' %}
     {% set tooltip_id = 'db-month-details-' ~ kind ~ '-' ~ loop.index %}
     <li class="db-month-column" data-month="{{ point.start.isoformat() }}" data-month-status="{{ status }}"
         data-total="{{ total if total is not none else '' }}"{% if compare %} data-same-period="{{ same if same is not none else '' }}"{% endif %}>
@@ -27,12 +28,12 @@
           <strong>{{ month_name(point.start) }}</strong>
           {% if total is not none %}<span>{{ t('dash_month_total' if compare else 'dash_recorded_spending') }} · {{ workspace_money(total) }}</span>{% endif %}
           {% if same is not none %}<span>{{ t('dash_same_spending') }} · {{ workspace_money(same) }}</span>{% endif %}
-          {% if status != 'complete' %}<span>{{ t('dash_comparison_incomplete') }}</span>{% endif %}
+          {% if status != 'complete' %}<span>{{ t(status_label) }}</span>{% endif %}
         </div>
         {% endif %}
       </div>
       <span class="db-month-label" title="{{ month_name(point.start) }}">{{ t('dash_short_month').format(month=point.start.month) }}</span>
-      {% if status != 'complete' %}<span class="db-month-status">{{ t('dash_comparison_incomplete') }}</span>{% endif %}
+      {% if status != 'complete' %}<span class="db-month-status">{{ t(status_label) }}</span>{% endif %}
     </li>
     {% endfor %}
   </ul>

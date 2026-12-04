@@ -255,6 +255,9 @@
             {% if history.delta %}{{ icon('arrow-up-right' if history.delta > 0 else 'arrow-down', 'ws-icon') }}{% endif %}
             {{ spending_delta(history.delta) }}
           </span>
+          {% if history.comparison_day is not none %}
+          <span>{{ t('dash_comparison_range').format(day=history.comparison_day) }}</span>
+          {% endif %}
         </div>
       </div>
       <div class="db-balance-tools">
