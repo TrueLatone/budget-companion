@@ -1372,3 +1372,47 @@ def test_history_search_and_filter_by_keyword_category_and_type(app, setup, sign
     body_type = res_type.get_data(as_text=True)
     assert "Pho bo" in body_type
     assert "Emergency Medicine" not in body_type
+
+    with app.app_context():
+        health = next(item for item in services.list_categories(setup["user"]) if item.category_name == "Health")
+        category_id = str(health.id)
+    history = "/expenses/history?start=2026-10-01&end=2026-10-31&lang=en"
+    for query in ("q=Pharmacy", "q=Health", f"category_id={category_id}",
+                  f"q=Medicine&category_id={category_id}&record_type=UNEXPECTED"):
+        response = signed_client.get(f"{history}&{query}")
+        assert response.status_code == 200
+        markup = response.get_data(as_text=True)
+        assert "Emergency Medicine" in markup and "Pho bo" not in markup
+        assert "Filtered total: 120.000 \u20ab" in markup
+        assert "Planned spending: 35.000 \u20ab" in markup
+        assert "Unexpected spending: 120.000 \u20ab" in markup
+
+    mismatch = signed_client.get(f"{history}&category_id={category_id}&record_type=PLANNED")
+    assert b"No matching transactions found." in mismatch.data
+    assert b">Reset<" in mismatch.data
+
+
+def test_expense_view_navigation_keeps_date_and_year_schedule_filter(app, setup, signed_client):
+    with app.app_context():
+        schedule(setup)
+    for view in ("year", "day", "month"):
+        response = signed_client.get(f"/expenses?view={view}&date=2026-10-19&tag=MONTHLY&lang=en")
+        assert response.status_code == 200
+        html = response.get_data(as_text=True)
+        for target in ("day", "month", "year"):
+            assert f'/expenses?view={target}&amp;date=2026-10-19&amp;tag=MONTHLY' in html
+        if view == "day":
+            assert "Food" in html  # Carry the year filter without filtering daily tasks.
+
+
+def test_expense_checkin_actions_use_current_workspace_language(app, setup, signed_client):
+    with app.app_context():
+        schedule(setup)
+    for language, labels in (
+        ("en", ("Confirm check-in", "Enter actual amount", "No expense", 'aria-label="Close"')),
+        ("vi", ("Xác nhận check-in", "Nhập số tiền thực tế", "Không phát sinh", 'aria-label="Đóng"')),
+    ):
+        response = signed_client.get(f"/expenses?view=day&date=2026-10-15&lang={language}")
+        assert response.status_code == 200
+        html = response.get_data(as_text=True)
+        assert all(label in html for label in labels)

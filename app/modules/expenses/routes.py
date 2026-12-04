@@ -439,7 +439,7 @@ def index():
             f"{period.anchor:%d/%m/%Y}"
         ),
         month_title=f"Tháng {period.anchor.month}/{period.anchor.year}",
-        tag=schedule_filter,
+        tag=raw_tag,
         tag_label=(SCHEDULE_LABELS_EN if _is_en() else SCHEDULE_LABELS).get(schedule_filter, "All" if _is_en() else "Tất cả"),
         schedule_labels=SCHEDULE_LABELS_EN if _is_en() else SCHEDULE_LABELS,
         priority_labels=PRIORITY_LABELS_EN if _is_en() else PRIORITY_LABELS,

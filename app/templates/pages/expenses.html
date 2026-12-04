@@ -48,6 +48,7 @@
 {% endmacro %}
 
 {% macro render_checkin_modal(entry, summary, period, tag) %}
+{% set vi = ui_locale == 'vi' %}
 {% set task = entry.task %}
 {% set record = summary.planned_by_task.get(task.task_id) %}
 {% set default_action = 'no_expense' if task.task_status == 'NO_EXPENSE' else ('actual' if record else 'planned') %}
@@ -59,59 +60,59 @@
         <input type="hidden" name="submission_token" value="{{ checkin_tokens[task.task_id] }}">
         <div class="modal-header">
           <div>
-            <h2 class="modal-title h5" id="checkinLabel{{ task.task_id }}">Check-in task</h2>
+            <h2 class="modal-title h5" id="checkinLabel{{ task.task_id }}">{{ 'Ghi nhận khoản chi' if vi else 'Check-in task' }}</h2>
             <div class="small text-secondary">{{ task|budget_task_label }} · {{ task.assigned_date|date_vn }}</div>
           </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ 'Đóng' if vi else 'Close' }}"></button>
         </div>
         <div class="modal-body">
           <input type="hidden" name="view" value="{{ period.view }}">
           <input type="hidden" name="date" value="{{ period.anchor.isoformat() }}">
           <input type="hidden" name="tag" value="{{ tag }}">
           <div class="alert alert-light border py-2 small mb-3">
-            {% if task.period_end != task.assigned_date %}<p>Period: {{ task.assigned_date|date_vn }} - {{ task.period_end|date_vn }}. NO_EXPENSE confirms no spending for this entire period, not just the selected day.</p>{% endif %}
-            Kế hoạch: <strong>{{ task.planned_amount|vnd }}</strong>
-            {% if task.payment_due_date %}<span class="ms-2">· Hạn thanh toán: <strong>{{ task.payment_due_date|date_vn }}</strong></span>{% endif %}{% if task.payment_status %}<span class="ms-2">· Thanh toán: <strong>{{ "Đã thanh toán (tự ghi)" if task.payment_status == "PAID" else "Chưa thanh toán" }}</strong></span>{% endif %}
+            {% if task.period_end != task.assigned_date %}<p>{{ 'Kỳ' if vi else 'Period' }}: {{ task.assigned_date|date_vn }} – {{ task.period_end|date_vn }}. {{ 'Không phát sinh xác nhận không có chi tiêu trong cả kỳ.' if vi else 'No expense confirms no spending for the entire period.' }}</p>{% endif %}
+            {{ 'Kế hoạch' if vi else 'Planned' }}: <strong>{{ task.planned_amount|vnd }}</strong>
+            {% if task.payment_due_date %}<span class="ms-2">· {{ 'Hạn thanh toán' if vi else 'Payment due' }}: <strong>{{ task.payment_due_date|date_vn }}</strong></span>{% endif %}{% if task.payment_status %}<span class="ms-2">· {{ 'Thanh toán' if vi else 'Payment' }}: <strong>{{ ('Đã thanh toán (tự ghi)' if vi else 'Paid (self-reported)') if task.payment_status == 'PAID' else ('Chưa thanh toán' if vi else 'Unpaid') }}</strong></span>{% endif %}
           </div>
 
           <div class="form-check border rounded-3 p-2 mb-2">
             <input class="form-check-input" type="radio" name="action" id="planned-{{ task.task_id }}" value="planned" {% if default_action == 'planned' %}checked{% endif %}>
-            <label class="form-check-label" for="planned-{{ task.task_id }}">Theo kế hoạch ({{ task.planned_amount|vnd }})</label>
+            <label class="form-check-label" for="planned-{{ task.task_id }}">{{ 'Theo kế hoạch' if vi else 'Use planned amount' }} ({{ task.planned_amount|vnd }})</label>
           </div>
           <div class="form-check border rounded-3 p-2 mb-2">
             <input class="form-check-input" type="radio" name="action" id="actual-{{ task.task_id }}" value="actual" {% if default_action == 'actual' %}checked{% endif %}>
-            <label class="form-check-label" for="actual-{{ task.task_id }}">Nhập số tiền thực tế</label>
+            <label class="form-check-label" for="actual-{{ task.task_id }}">{{ 'Nhập số tiền thực tế' if vi else 'Enter actual amount' }}</label>
             <div class="mt-2">
-              <label class="visually-hidden" for="amount-{{ task.task_id }}">Số tiền thực tế</label>
-              <input type="number" id="amount-{{ task.task_id }}" name="amount" class="form-control" min="1" step="1" placeholder="New purchase amount (VND)">
+              <label class="visually-hidden" for="amount-{{ task.task_id }}">{{ 'Số tiền thực tế' if vi else 'Actual amount' }}</label>
+              <input type="number" id="amount-{{ task.task_id }}" name="amount" class="form-control" min="1" step="1" placeholder="{{ 'Số tiền giao dịch (VND)' if vi else 'New purchase amount (VND)' }}">
             </div>
           </div>
           <div class="form-check border rounded-3 p-2 mb-3">
             <input class="form-check-input" type="radio" name="action" id="no-expense-{{ task.task_id }}" value="no_expense" {% if default_action == 'no_expense' %}checked{% endif %}>
-            <label class="form-check-label" for="no-expense-{{ task.task_id }}">Không phát sinh</label>
+            <label class="form-check-label" for="no-expense-{{ task.task_id }}">{{ 'Không phát sinh' if vi else 'No expense' }}</label>
           </div>
 
           <div class="row g-2">
             <div class="col-12 col-sm-6">
-              <label for="expense-date-{{ task.task_id }}" class="form-label small">Ngày phát sinh</label>
+              <label for="expense-date-{{ task.task_id }}" class="form-label small">{{ 'Ngày phát sinh' if vi else 'Expense date' }}</label>
               <input type="date" id="expense-date-{{ task.task_id }}" name="expense_date" class="form-control form-control-sm" min="{{ task.assigned_date }}" max="{{ [task.period_end, today]|min }}" value="{{ (period.anchor if task.assigned_date <= period.anchor <= task.period_end else task.assigned_date).isoformat() }}">
             </div>
             <div class="col-12 col-sm-6">
-              <label for="category-{{ task.task_id }}" class="form-label small">Danh mục</label>
-              <input type="text" id="category-{{ task.task_id }}" name="category" class="form-control form-control-sm" maxlength="100" placeholder="Leave blank to use the budget category">
+              <label for="category-{{ task.task_id }}" class="form-label small">{{ 'Danh mục' if vi else 'Category' }}</label>
+              <input type="text" id="category-{{ task.task_id }}" name="category" class="form-control form-control-sm" maxlength="100" placeholder="{{ 'Để trống để dùng danh mục đã lập' if vi else 'Leave blank to use the budget category' }}">
             </div>
             <div class="col-12">
-              <label for="note-{{ task.task_id }}" class="form-label small">Ghi chú</label>
-              <input type="text" id="note-{{ task.task_id }}" name="note" class="form-control form-control-sm" maxlength="2000" placeholder="Tùy chọn">
+              <label for="note-{{ task.task_id }}" class="form-label small">{{ 'Ghi chú' if vi else 'Note' }}</label>
+              <input type="text" id="note-{{ task.task_id }}" name="note" class="form-control form-control-sm" maxlength="2000" placeholder="{{ 'Tùy chọn' if vi else 'Optional' }}">
             </div>
           </div>
           {% if task.display_status == 'UNRECORDED' %}
-          <div class="small text-danger mt-2">Task đã quá hạn check-in. Hãy xác nhận “Không phát sinh” hoặc nhập số tiền thực tế.</div>
+          <div class="small text-danger mt-2">{{ 'Khoản chi đã quá hạn ghi nhận. Hãy xác nhận “Không phát sinh” hoặc nhập số tiền thực tế.' if vi else 'This check-in is overdue. Confirm no expense or enter the actual amount.' }}</div>
           {% endif %}
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
-          <button type="submit" class="btn btn-primary">Xác nhận check-in</button>
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{ t('cancel') }}</button>
+          <button type="submit" class="btn btn-primary">{{ 'Xác nhận check-in' if vi else 'Confirm check-in' }}</button>
         </div>
       </form>
     </div>
@@ -145,7 +146,7 @@
   <a class="ws-button {{ 'ws-button-primary' if period.view == 'day' else '' }}" {% if period.view == 'day' %}aria-current="page"{% endif %} href="{{ url_for('expenses.index', view='day', date=period.anchor.isoformat(), tag=tag) }}">{{ 'Ngày' if ui_locale=='vi' else 'Day' }}</a>
   <a class="ws-button {{ 'ws-button-primary' if period.view == 'month' else '' }}" {% if period.view == 'month' %}aria-current="page"{% endif %} href="{{ url_for('expenses.index', view='month', date=period.anchor.isoformat(), tag=tag) }}">{{ 'Tháng' if ui_locale=='vi' else 'Month' }}</a>
   <a class="ws-button {{ 'ws-button-primary' if period.view == 'year' else '' }}" {% if period.view == 'year' %}aria-current="page"{% endif %} href="{{ url_for('expenses.index', view='year', date=period.anchor.isoformat(), tag=tag) }}">{{ 'Năm' if ui_locale=='vi' else 'Year' }}</a>
-  <a class="ws-button" href="{{ url_for('expenses.index',view='day',date=today.isoformat()) }}">{{ 'Hôm nay' if ui_locale=='vi' else 'Today' }}</a>
+  <a class="ws-button" href="{{ url_for('expenses.index',view='day',date=today.isoformat(),tag=tag) }}">{{ 'Hôm nay' if ui_locale=='vi' else 'Today' }}</a>
   <a class="ws-button" href="{{ url_for('expenses.history',start=period.start.isoformat(),end=period.end.isoformat()) }}">{{ 'Lịch sử' if ui_locale=='vi' else 'History' }}</a>
 </nav></header>
 {% if period.view == 'day' or period.view == 'month' %}
@@ -195,7 +196,7 @@
           {% set task = entry.task %}
           {% set record = summary.planned_by_task.get(task.task_id) %}
           <div class="list-group-item px-0 py-3">
-            <div class="d-flex justify-content-between align-items-start gap-3">
+            <div class="d-flex justify-content-between align-items-start gap-3 expense-obligation">
               <div>
                 <a class="fw-semibold text-decoration-none" href="{{ url_for('expenses.index', view='day', date=(task.payment_due_date if not entry.assigned_in_period and task.payment_due_date else task.assigned_date).isoformat(), tag=tag) }}">{{ task|budget_task_label }}</a>
                 <div class="small text-secondary">
@@ -284,7 +285,7 @@
             {% if card.highlights %}
             <ul class="list-unstyled small mb-0">
               {% for task in (card.highlights if tag else card.highlights[:4]) %}
-              <li class="d-flex justify-content-between gap-2 py-1 border-top">
+              <li class="expense-obligation d-flex justify-content-between gap-2 py-1 border-top">
                 <a class="text-decoration-none" href="{{ url_for('expenses.index', view='day', date=task.assigned_date.isoformat(), tag=tag) }}">{{ task|budget_task_label }}</a>
                 <span class="text-secondary text-nowrap">{{ task.assigned_date|date_vn }}</span>
               </li>
