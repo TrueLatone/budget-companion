@@ -16,6 +16,7 @@ IDs and record titles in them are synthetic.
 | [History filter](59edced-TC-UC19-UI06.png) | Reset restored both synthetic purchases. |
 | [Original History form](59edced-KAN87-X11-fail.png) | English form labels under VI. |
 | [History form localization retest](7443a93-KAN87-X11.png) | The rendered edit form follows the locale. |
+| [Native History dialog retest](kan87-x13-retest/README.md) | Selected record, native EN and VI dialogs, and actual edit and delete submissions. |
 
 ## Procedure corrections
 

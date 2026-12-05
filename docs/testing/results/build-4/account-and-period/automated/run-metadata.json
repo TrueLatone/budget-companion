@@ -8,7 +8,7 @@
     "tree": "6e739d65f91cc6d127fbb03ddf40bc0d9aa91ba6"
   },
   "unique_case_count": 66,
-  "execution_rows": 74,
+  "execution_rows": 75,
   "primary": {
     "UC01": {
       "PASS": 5
@@ -36,8 +36,7 @@
     }
   },
   "latest_all": {
-    "PASS": 65,
-    "BLOCKED": 1
+    "PASS": 66
   },
   "candidate_counts": {
     "PASS": 63,
@@ -70,7 +69,14 @@
     "time": "727.875",
     "timestamp": "2026-12-05T11:48:21.002226+07:00"
   },
-  "open": {
-    "KAN87-X13": "BLOCKED"
+  "open": {},
+  "history_dialog_retest": {
+    "id": "KAN87-X13",
+    "commit": "29a9df589870f47ea9fea404e8e7f47028861ee8",
+    "tree": "cb8b5c608eca2a99b14994ee701dcb52a7da206b",
+    "date": "2026-12-05",
+    "status": "PASS",
+    "bootstrap_version": "5.3.3",
+    "evidence": "evidence/kan87-x13-retest/result.json"
   }
 }

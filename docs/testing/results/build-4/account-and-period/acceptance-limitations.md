@@ -36,8 +36,9 @@ UC04 saves the preferred plan. Plan preselection has no approved requirement.
 
 ## Execution constraints
 
-Testing used synthetic accounts and disposable SQLite. Chrome permitted
-loopback requests only. CDN-dependent modal activation was blocked. Chrome
-verified the History filters, inspected the rendered edit form, and submitted
-its edit and delete actions with their rendered fields and session. Cloud
-deployment and live PostgreSQL acceptance remain outside this execution.
+Testing used synthetic accounts and disposable SQLite. The initial
+loopback-only browser could not load Bootstrap. The targeted retest used
+verified local copies of the pinned assets and passed native History dialog
+activation and submission. Browser checks of History filtering and the
+earlier edit and delete submissions remain in the original execution record.
+Cloud deployment and live PostgreSQL acceptance remain outside this execution.

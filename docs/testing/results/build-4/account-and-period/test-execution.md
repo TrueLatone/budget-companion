@@ -35,10 +35,23 @@ outcomes. This work records new executions and appends the two defect retests.
 The 25 supporting cases include overlapping budget-period designs, mobile
 and locale checks, and the cross-module scenarios. The case register marks
 these separately so they do not inflate primary design counts. The latest
-result for each unique case is **65 PASS, 0 FAIL, 1 BLOCKED and 0 NOT RUN**.
+result for each unique case is **66 PASS, 0 FAIL, 0 BLOCKED and 0 NOT RUN**.
 The candidate had two genuine supporting failures. Both remain in the CSV
-at the original SHA and have named PASS retests at the fix SHA. The open
-browser environment blocker is KAN87-X13.
+at the original SHA and have named PASS retests at the fix SHA.
+
+## Targeted History dialog retest
+
+KAN87-X13 passed on `29a9df589870f47ea9fea404e8e7f47028861ee8`
+(tree `cb8b5c608eca2a99b14994ee701dcb52a7da206b`). Chrome used verified
+local copies of the app's pinned Bootstrap 5.3.3 CSS and JavaScript.
+The native Edit / Delete dialog opened for the selected transaction in
+EN and VI. Cancel, Escape and Close dismissed it without a write. Save
+updated only the selected amount. Cancelled deletion kept both synthetic
+rows, and confirmed deletion removed just the selected row.
+
+The original BLOCKED result remains in the register. This targeted
+retest changed no application source and reused the existing full
+regression result. [Screenshots and execution evidence](evidence/kan87-x13-retest/README.md)
 
 ## Automated execution
 
@@ -76,10 +89,9 @@ python "$kan87Package/reproduction/kan87_browser.py" "$kan87Output/modal" --suit
 ## Conclusions and evidence
 
 UC31 passed under the current implementation policy. The four provisional
-policy decisions and Dashboard acceptance remain open. Native History
-modal activation requires an environment with its Bootstrap assets. History
-filtering, rendered form edits and deletes, totals and the rest of the
-scoped design checks were exercised locally.
+policy decisions and Dashboard acceptance remain open. History filtering,
+native dialog interaction, edit and delete submissions, totals, and the rest
+of the scoped design checks were exercised locally.
 
 - [Test case inventory](test-cases.csv) and [case-level execution rows](test-results.csv)
 - [Cross-module summary](cross-module-summary.md) and [defect records](defects.md)
