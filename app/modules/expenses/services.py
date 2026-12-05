@@ -311,6 +311,7 @@ def checkin_task(user_id, task_id, *, action, amount_raw=None, expense_date_raw=
                  category=None, note=None, title=None, idempotency_key=None):
     task = _get_task(task_id, user_id)
     month_id = task.allocation.plan.budget_month_id
+    initial_status = task.task_status
     with _write_month(user_id, month_id) as month:
         task = _get_task(task_id, user_id)
         if task.assigned_date > today_vn():
@@ -322,6 +323,8 @@ def checkin_task(user_id, task_id, *, action, amount_raw=None, expense_date_raw=
         else:
             if action not in {"planned", "actual"}:
                 raise ValidationError("Choose planned, actual or no_expense.")
+            if task.task_status == "NO_EXPENSE" and initial_status != "NO_EXPENSE":
+                raise ExpenseConflict("No expense was confirmed during this check-in. Reload the task and try again.")
             amount = parse_amount(task.current_limit if action == "planned" else amount_raw)
             expense_date = parse_optional_date(expense_date_raw) or task.assigned_date
             _valid_date(month, expense_date, task)

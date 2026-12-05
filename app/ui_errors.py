@@ -32,6 +32,7 @@ VI = {
     "This task has actual transactions. Remove or correct them before confirming NO_EXPENSE.": "Khoản này đã có giao dịch. Hãy sửa hoặc xóa giao dịch trước khi chọn không phát sinh.",
     "This task already has spending. Add a separate actual purchase or edit a transaction.": "Khoản này đã ghi nhận chi tiêu. Hãy nhập giao dịch mới hoặc sửa giao dịch hiện có.",
     "Only bill tasks have a payment status.": "Chỉ hóa đơn mới có trạng thái thanh toán.",
+    "No expense was confirmed during this check-in. Reload the task and try again.": "Khoản chi đã được xác nhận không phát sinh trong khi bạn ghi nhận. Hãy tải lại và thử lại.",
     "Notes must be at most 2000 characters.": "Ghi chú tối đa 2.000 ký tự.",
     "Titles must be at most 120 characters.": "Tên khoản chi tối đa 120 ký tự.",
     "Invalid budget impact scope.": "Phạm vi ảnh hưởng ngân sách không hợp lệ.",

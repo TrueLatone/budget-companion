@@ -503,7 +503,8 @@ def history():
         record_type=record_type,
         total=sum(r.amount for r in records),
         selected_month=services.find_month(user_id, end),
-        categories=services.list_categories(user_id), priority_labels=PRIORITY_LABELS,
+        categories=services.list_categories(user_id),
+        priority_labels=PRIORITY_LABELS_EN if _is_en() else PRIORITY_LABELS,
     )
 
 
