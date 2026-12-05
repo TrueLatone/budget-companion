@@ -45,6 +45,12 @@ def index():
         user_id, month.id, months=months, history_offset=history_offset, trend_offset=trend_offset,
         progress_day=progress_day,
     ) if month else None
+    preference = g.current_user.preference if month else None
+    payment_reminders = (
+        services.list_payment_reminders(user_id, month, view["today"])
+        if month and (preference is None or preference.payment_reminders_enabled)
+        else None
+    )
 
     def dashboard_url(anchor, **changes):
         parameters = {
@@ -62,6 +68,7 @@ def index():
         "pages/dashboard.html", month=month, months=months, view=view,
         chart_tab=chart_tab, progress_tab=progress_tab,
         dashboard_url=dashboard_url, compact_money=_compact_money,
+        payment_reminders=payment_reminders,
     )
 
 

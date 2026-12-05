@@ -67,6 +67,9 @@
     <div class="card h-100 border-0 shadow-sm"><div class="card-body">
       <div class="text-secondary small">{{ 'Chi tiêu đã ghi nhận' if vi else 'Recorded spending only' }}</div>
       <div class="h5 mb-0">{{ summary.actual_total|vnd }}</div>
+      {% set unexpected_total = summary.unexpected_records|sum(attribute='amount') %}
+      <div class="small">{{ 'Theo kế hoạch' if vi else 'Planned spending' }}: {{ (summary.actual_total - unexpected_total)|vnd }}</div>
+      <div class="small">{{ 'Bất ngờ' if vi else 'Unexpected spending' }}: {{ unexpected_total|vnd }}</div>
     </div></div>
   </div>
   <div class="col-6 col-lg-3">
@@ -125,7 +128,11 @@
 <section class="card border-0 shadow-sm">
   <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
     <span class="small text-secondary">{{ start|date_vn }} — {{ end|date_vn }}</span>
+    {% if q or category_id or record_type %}
+    <strong>{{ 'Tổng kết quả lọc' if vi else 'Filtered total' }}: {{ total|vnd }}</strong>
+    {% else %}
     <strong>{{ 'Tổng' if vi else 'Total' }}: {{ total|vnd }}</strong>
+    {% endif %}
   </div>
   <div class="card-body">
     {% if records %}

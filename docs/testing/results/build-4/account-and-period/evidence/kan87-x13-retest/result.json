@@ -1,0 +1,30 @@
+{
+  "id": "KAN87-X13",
+  "commit": "29a9df589870f47ea9fea404e8e7f47028861ee8",
+  "status": "PASS",
+  "expected": "The edit dialog opens and exposes controls for the selected transaction.",
+  "sqlite_version": "3.54.1",
+  "observations": [
+    "EN row actions opened only the selected transaction. Cancel and Escape dismissed the dialog and made no writes.",
+    "VI displayed localized dialogs, fields and actions for the selected record. Close dismissed without a write.",
+    "Save clicked the rendered form, returned HTTP 302 to the same date range and changed only the selected amount from 50,000 to 75,000 VND.",
+    "Dismissed delete confirmation preserved both records. Accepted confirmation returned HTTP 302 and deleted only the selected row."
+  ],
+  "bootstrap_assets": {
+    "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css": "sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH",
+    "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js": "sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+  },
+  "migration": "19a01e000004",
+  "browser": "Chrome 158.0.8127.38",
+  "bootstrap_version": "5.3.3",
+  "focus_timing": "The visible fade started before Bootstrap transferred focus into the dialog.",
+  "screenshots": [
+    "01-history-dialog-en.png",
+    "02-history-dialog-vi.png",
+    "03-history-after-save.png",
+    "04-history-after-delete.png"
+  ],
+  "tree": "cb8b5c608eca2a99b14994ee701dcb52a7da206b",
+  "execution_date": "2026-12-05",
+  "timezone": "Asia/Bangkok"
+}

@@ -15,6 +15,7 @@ from flask import (
     url_for,
 )
 
+from app.i18n import translate
 from app.modules.expenses import duplicates, services
 from app.modules.accounts.auth import login_required
 from app.modules.budget_periods.services import list_budget_months
@@ -439,7 +440,7 @@ def index():
             f"{period.anchor:%d/%m/%Y}"
         ),
         month_title=f"Tháng {period.anchor.month}/{period.anchor.year}",
-        tag=schedule_filter,
+        tag=raw_tag,
         tag_label=(SCHEDULE_LABELS_EN if _is_en() else SCHEDULE_LABELS).get(schedule_filter, "All" if _is_en() else "Tất cả"),
         schedule_labels=SCHEDULE_LABELS_EN if _is_en() else SCHEDULE_LABELS,
         priority_labels=PRIORITY_LABELS_EN if _is_en() else PRIORITY_LABELS,
@@ -502,7 +503,8 @@ def history():
         record_type=record_type,
         total=sum(r.amount for r in records),
         selected_month=services.find_month(user_id, end),
-        categories=services.list_categories(user_id), priority_labels=PRIORITY_LABELS,
+        categories=services.list_categories(user_id),
+        priority_labels=PRIORITY_LABELS_EN if _is_en() else PRIORITY_LABELS,
     )
 
 
@@ -531,7 +533,7 @@ def checkin(task_id: str):
 @login_required
 def set_payment_status(task_id: str):
     services.set_payment_status(_user_id(), task_id, request.form.get("payment_status"))
-    flash("Đã cập nhật trạng thái thanh toán tự ghi nhận.", "success")
+    flash(translate("expense_payment_status_saved"), "success")
     return _back_url()
 
 

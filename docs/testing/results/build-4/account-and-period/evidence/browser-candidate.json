@@ -1,0 +1,367 @@
+[
+  {
+    "id": "TC-UC01-01",
+    "method": "Chrome + SQLite inspection",
+    "actual": "Registration redirected to Login and stored one normalized address and a verified password hash.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC01-02",
+    "method": "Chrome + SQLite inspection",
+    "actual": "Blank and malformed email each produced validation feedback and no account.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC01-03",
+    "method": "Chrome + SQLite inspection",
+    "actual": "Lengths 8 and 128 registered. Lengths 7 and 129 returned validation and stored no users.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC01-04",
+    "method": "Chrome + SQLite inspection",
+    "actual": "Mismatched confirmation was rejected. Correcting the field created one account and opened Login.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC01-05",
+    "method": "Chrome + SQLite inspection",
+    "actual": "A case and whitespace variant was rejected. The original account and hash were preserved.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC02-02",
+    "method": "Chrome + SQLite inspection",
+    "actual": "Wrong password, blank email and blank password all produced feedback and protected Account redirects.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC02-03",
+    "method": "Chrome + SQLite inspection",
+    "actual": "The inactive account with valid credentials received login feedback and no Account access.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC02-04",
+    "method": "Chrome + SQLite inspection",
+    "actual": "Checked Remember created a persistent session cookie. Unchecked created a session cookie. Both opened Account and logged out.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC02-01",
+    "method": "Chrome + SQLite inspection",
+    "actual": "Valid credentials opened the owner's Account and the owned Budget Period Management list.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC02-05",
+    "method": "Chrome + SQLite inspection",
+    "actual": "Visiting Login with an active session redirected to the same authenticated Account.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC03-01",
+    "method": "Chrome + SQLite inspection",
+    "actual": "Account sign-out opened Login. The former private session was invalid and database rows were unchanged.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC03-02",
+    "method": "Chrome + SQLite inspection",
+    "actual": "After logout, revisiting the saved Account URL required Login and did not display the owner.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC03-03",
+    "method": "Chrome + SQLite inspection",
+    "actual": "The owned Dashboard worked before logout and required Login after logout and reload.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC03-04",
+    "method": "Chrome + SQLite inspection",
+    "actual": "Submitting an existing logout form after deleting its session cookie opened Login. Account and Dashboard stayed protected.",
+    "status": "PASS",
+    "screenshot": "59edced-TC-UC03-04.png",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC03-05",
+    "method": "Chrome + SQLite inspection",
+    "actual": "Account required sign-in after logout and accepted a fresh valid authentication.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC06-01",
+    "method": "Chrome + SQLite inspection",
+    "actual": "Only owned months were in the selector. Opening November selected it and displayed the seeded 100,000 VND.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC06-02",
+    "method": "Chrome + SQLite inspection",
+    "actual": "My Budget, Expenses, Spending Tips and Overview all kept the October ID and loaded successfully.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC06-04",
+    "method": "Chrome + SQLite inspection",
+    "actual": "August was absent from the owner's period list. The Create budget month form opened.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "BP-04",
+    "method": "Chrome + SQLite inspection",
+    "actual": "Selecting December and January showed the corresponding 4,700,000 and 4,000,000 VND funds and preserved financial rows.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC06-06",
+    "method": "Chrome + SQLite inspection",
+    "actual": "At 360 × 780 the sidebar opened, closed with Escape, and kept October on navigation. Dashboard had no horizontal overflow.",
+    "status": "PASS",
+    "screenshot": "59edced-TC-UC06-06.png",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC06-07",
+    "method": "Chrome + SQLite inspection",
+    "actual": "EN persisted into Expense Planning. October and the English previous/next-month labels were present.",
+    "status": "PASS",
+    "screenshot": "59edced-TC-UC06-07.png",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC06-03",
+    "method": "Chrome + SQLite inspection",
+    "actual": "A newly registered account saw a Create action and an empty Dashboard without financial metrics.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "KAN87-X01",
+    "method": "Chrome + SQLite inspection",
+    "actual": "An account registered through Chrome signed in, created its December period with 7,000,000 VND and reached My Budget with zero plans.",
+    "status": "PASS",
+    "screenshot": "59edced-KAN87-X01.png",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC31-01",
+    "method": "Chrome and SQLite inspection",
+    "actual": "Due today and the upcoming one-off showed name, ISO date, Unpaid, and labeled planned VND. The read preserved every database row.",
+    "status": "PASS",
+    "screenshot": "59edced-TC-UC31-01.png",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC31-03",
+    "method": "Chrome and SQLite inspection",
+    "actual": "The undated bill was absent. The eligible comparison bill remained visible and all rows matched the pre-read snapshot.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC31-04",
+    "method": "Chrome and SQLite inspection",
+    "actual": "The paid bill was absent. Marking today's remaining bill Paid in Expense Planning removed its reminder, with no expense record or task-status change.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC31-05",
+    "method": "Chrome and SQLite inspection",
+    "actual": "An authenticated foreign month request returned 404 and North utility remained private. No rows changed.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC31-02",
+    "method": "Chrome and SQLite inspection",
+    "actual": "The empty reminder message appeared when no unpaid bills met the active window. No rows changed.",
+    "status": "PASS",
+    "screenshot": "59edced-TC-UC31-02.png",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "KAN87-X06",
+    "method": "Chrome and SQLite inspection",
+    "actual": "December 30 showed the December 31 bill. Selecting January showed January 2 at +3 and excluded January 3 at +4. Each month displayed its own bills.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "KAN87-X07",
+    "method": "Chrome and SQLite inspection",
+    "actual": "In VI, reminders showed due date and VND at 320 and 390 px without page overflow. Saving off hid the panel while recorded spending remained visible. Re-enabling restored it.",
+    "status": "PASS",
+    "screenshot": "59edced-KAN87-X07.png",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC04-02",
+    "method": "Chrome and SQLite inspection",
+    "actual": "BALANCED persisted after reload. All monthly funds and the other user's settings were unchanged.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC04-04",
+    "method": "Chrome and SQLite inspection",
+    "actual": "Cancelling edited values reopened the saved email and plan choice without a write.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC07-01",
+    "method": "Chrome and SQLite inspection",
+    "actual": "Previously disabled budget alerts saved as enabled and reloaded. The reminder choice and the other account stayed unchanged.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC07-02",
+    "method": "Chrome and SQLite inspection",
+    "actual": "The originally checked reminder category saved as off and remained off after fresh authentication.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC07-03",
+    "method": "Chrome and SQLite inspection",
+    "actual": "Both settings changed in one submit and persisted independently. Financial data matched the pre-submit snapshot.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC07-04",
+    "method": "Chrome and SQLite inspection",
+    "actual": "Leaving without saving preserved the saved toggle values and all database rows.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC04-01",
+    "method": "Chrome and SQLite inspection",
+    "actual": "Changing the normalized email with the current password persisted the update, preserved the other account and allowed login only with the new email.",
+    "status": "PASS",
+    "screenshot": "59edced-TC-UC04-01.png",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC04-03",
+    "method": "Chrome and SQLite inspection",
+    "actual": "Submitting an invalid plan selection displayed field validation and preserved BALANCED without a write.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "BP-03",
+    "method": "Chrome and SQLite inspection",
+    "actual": "Both invalid month combinations displayed validation. The new account still had no owned periods.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "BP-01",
+    "method": "Chrome and SQLite inspection",
+    "actual": "The form created one selected November 2026 period with 7,000,000 VND. Reload kept the selected period. Plan and task counts stayed at zero for the period.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "BP-02",
+    "method": "Chrome and SQLite inspection",
+    "actual": "Repeating the same November submission showed the duplicate message and an Open month link. All saved rows remained unchanged.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "BP-28",
+    "method": "Chrome and SQLite inspection",
+    "actual": "Original Day, Week and Month opened in Chrome. After a balanced synthetic fixture adjustment, original Day still showed 90,000 VND while active Expense Planning showed 100,000 VND. Both allocation sums stayed exact.",
+    "status": "PASS",
+    "screenshot": "59edced-BP-28.png",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-INT-IT01",
+    "method": "Chrome, rendered form POSTs and SQLite inspection",
+    "actual": "Confirm generated 30 Food tasks totaling 3,000,000 VND. Check-in recorded 90,000 VND on Day 1 and a confirmed zero on Day 2. Dashboard showed the purchase once and withheld remaining while coverage was incomplete.",
+    "status": "PASS",
+    "screenshot": "59edced-TC-INT-IT01.png",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-INT-IT05",
+    "method": "Chrome, rendered form POSTs and SQLite inspection",
+    "actual": "A 100,000 VND check-in appeared immediately. Editing through the rendered History form changed Dashboard to 150,000 VND. Deleting that record returned the total to zero.",
+    "status": "PASS",
+    "screenshot": "59edced-TC-INT-IT05.png",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-UC19-UI06",
+    "method": "Chrome and SQLite inspection",
+    "actual": "Keyword, Health category and Unexpected type filtered to one record and 120,000 VND. Reset restored both records and 155,000 VND. The database snapshot stayed identical.",
+    "status": "PASS",
+    "screenshot": "59edced-TC-UC19-UI06.png",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "KAN87-X11",
+    "method": "Chrome DOM inspection",
+    "actual": "VI History edit labels were ['Edit transaction', 'Transaction title', 'Delete transaction'].",
+    "status": "FAIL",
+    "step": "/expenses/history",
+    "screenshot": "59edced-KAN87-X11-fail.png",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "KAN87-X12",
+    "method": "Chrome navigation",
+    "actual": "Day, Month and Year switches opened in both EN and VI with the selected language and date context.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-INT-IT04",
+    "method": "Authenticated budget-confirm form and SQLite inspection",
+    "actual": "30 scheduled daily tasks split 1,000,000 VND exactly, with two integer limit values and no rounding loss.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-INT-IT02",
+    "method": "Two authenticated Flask clients, ordered lock overlap and SQLite inspection",
+    "actual": "Observed order, HTTP [No Expense, Actual], final task and amounts: [('no_expense', [302, 302], 'RECORDED', [90000]), ('actual', [409, 302], 'RECORDED', [90000])].",
+    "status": "FAIL",
+    "step": "/budget/bcc39c48-58c4-43b8-912f-f47345ac52b2/plans/d3c08838-c57c-4402-a4fe-41abe054e0bf",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  },
+  {
+    "id": "TC-INT-IT03",
+    "method": "Chrome session, authenticated Flask HTTP and SQLite inspection",
+    "actual": "The other account received 404 for the foreign Expense plan, check-in, edit and delete. Every database row matched the pre-request snapshot.",
+    "status": "PASS",
+    "commit": "59edced067564e240714701f9c41c5541c697dd8"
+  }
+]

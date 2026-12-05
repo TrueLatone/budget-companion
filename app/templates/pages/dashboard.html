@@ -282,6 +282,27 @@
       </div>
       <a class="db-text-link db-progress-link" href="{{ workspace_urls.budgets }}">{{ t('live_review_budget') }} {{ icon('arrow-right', 'ws-icon') }}</a>
     </section>
+    {% if payment_reminders is not none %}
+    <section class="ws-card db-reminders" id="db-payment-reminders" aria-labelledby="db-reminders-title">
+      <h2 class="db-card-title" id="db-reminders-title">{{ t('account_payment_reminders') }}</h2>
+      {% if payment_reminders %}
+      <ul class="db-reminder-list">
+        {% for task in payment_reminders %}
+        <li class="db-reminder">
+          <div>
+            <a class="db-reminder-link db-text-link" href="{{ url_for('expenses.index', budget_month_id=month.id, view='day', date=task.payment_due_date, lang=ui_locale, _anchor='payment-' ~ task.task_id) }}">{{ task|budget_task_label }}</a>
+            <span class="db-reminder-status">{{ t('dash_reminder_unpaid') }}</span>
+          </div>
+          <div>{{ t('dash_reminder_due_today' if task.payment_due_date == view.today else 'dash_reminder_due') }} {{ dashboard_date(task.payment_due_date) }}</div>
+          <div>{{ t('dash_reminder_planned') }} <strong>{{ workspace_money(task.planned_amount) }}</strong></div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="db-caption db-empty">{{ t('dash_reminder_empty') }}</p>
+      {% endif %}
+    </section>
+    {% endif %}
     <section class="ws-card db-expenses-card" aria-labelledby="db-recent-title">
       <header class="db-card-heading"><h2 class="db-card-title" id="db-recent-title">{{ t('dash_recent_title') }}</h2></header>
       <div id="db-recent-list">{% for record in view.recent %}{{ expense_row(record) }}{% else %}<p class="db-caption db-empty">{{ t('dash_recent_empty') }}</p>{% endfor %}</div>

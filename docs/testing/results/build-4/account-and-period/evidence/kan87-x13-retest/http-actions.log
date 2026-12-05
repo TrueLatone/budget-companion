@@ -1,0 +1,3 @@
+Sanitized extract from the successful loopback access log.
+POST /expenses/records/<synthetic-record>/edit HTTP/1.1 302
+POST /expenses/records/<synthetic-record>/delete HTTP/1.1 302

@@ -1,0 +1,82 @@
+{
+  "candidate": {
+    "commit": "59edced067564e240714701f9c41c5541c697dd8",
+    "tree": "13b6cfdb391ffd4aef95323e9dc1586d523c9418"
+  },
+  "fix": {
+    "commit": "7443a938546c89f515503d630240df4d224e8e9b",
+    "tree": "6e739d65f91cc6d127fbb03ddf40bc0d9aa91ba6"
+  },
+  "unique_case_count": 66,
+  "execution_rows": 75,
+  "primary": {
+    "UC01": {
+      "PASS": 5
+    },
+    "UC02": {
+      "PASS": 5
+    },
+    "UC03": {
+      "PASS": 5
+    },
+    "UC04": {
+      "PASS": 5
+    },
+    "UC07": {
+      "PASS": 5
+    },
+    "UC31": {
+      "PASS": 5
+    },
+    "UC05": {
+      "PASS": 5
+    },
+    "UC06": {
+      "PASS": 6
+    }
+  },
+  "latest_all": {
+    "PASS": 66
+  },
+  "candidate_counts": {
+    "PASS": 63,
+    "FAIL": 2
+  },
+  "candidate_pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "69",
+    "time": "60.464",
+    "timestamp": "2026-12-05T11:36:52.845610+07:00"
+  },
+  "fix_focused_pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "143",
+    "time": "174.603",
+    "timestamp": "2026-12-05T11:48:21.007226+07:00"
+  },
+  "fix_full_pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "738",
+    "time": "727.875",
+    "timestamp": "2026-12-05T11:48:21.002226+07:00"
+  },
+  "open": {},
+  "history_dialog_retest": {
+    "id": "KAN87-X13",
+    "commit": "29a9df589870f47ea9fea404e8e7f47028861ee8",
+    "tree": "cb8b5c608eca2a99b14994ee701dcb52a7da206b",
+    "date": "2026-12-05",
+    "status": "PASS",
+    "bootstrap_version": "5.3.3",
+    "evidence": "evidence/kan87-x13-retest/result.json"
+  }
+}
