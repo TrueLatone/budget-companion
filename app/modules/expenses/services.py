@@ -231,10 +231,12 @@ def list_tasks(user_id, start, end, *, schedule_tag=None):
     ))]
 
 
-def list_due_tasks(user_id, start, end, *, schedule_tag=None):
+def list_due_tasks(user_id, start, end, *, schedule_tag=None, month_id=None):
     statement = _task_statement(user_id).where(
         AssignedExpenseTask.payment_due_date >= start, AssignedExpenseTask.payment_due_date <= end,
     )
+    if month_id is not None:
+        statement = statement.where(BudgetMonth.id == to_uuid(month_id))
     if schedule_tag:
         statement = _apply_schedule_filter(statement, schedule_tag)
     return [ExpenseTaskAdapter(task) for task in db.session.scalars(statement.order_by(

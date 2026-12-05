@@ -287,8 +287,8 @@ def notification_selections(response):
 
 
 @pytest.mark.parametrize(("lang", "labels"), [
-    ("en", ("Notification preferences", "Budget alerts", "Recurring expense reminders", "Save preferences")),
-    ("vi", ("Tùy chọn thông báo", "Cảnh báo ngân sách", "Nhắc thanh toán khoản chi định kỳ", "Lưu tùy chọn")),
+    ("en", ("Notification preferences", "Budget alerts", "Payment reminders", "Save preferences")),
+    ("vi", ("Tùy chọn thông báo", "Cảnh báo ngân sách", "Nhắc thanh toán", "Lưu tùy chọn")),
 ])
 def test_notification_defaults_are_enabled_and_opening_settings_does_not_create_a_row(
     client, app, account_settings, lang, labels,
