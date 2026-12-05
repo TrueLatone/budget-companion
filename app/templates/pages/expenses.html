@@ -124,7 +124,7 @@
 {% if task.payment_due_date %}
   {% set paid = task.payment_status == 'PAID' %}
   {% set vi = ui_locale == 'vi' %}
-  <form id="payment-{{ task.task_id }}" method="post" action="{{ url_for('expenses.set_payment_status', task_id=task.task_id) }}" class="d-grid gap-1 mt-1" data-no-double-submit>
+  <form method="post" action="{{ url_for('expenses.set_payment_status', task_id=task.task_id) }}" id="payment-{{ task.task_id }}" class="d-grid gap-1 mt-1" data-no-double-submit>
     <span class="badge {{ 'text-bg-success' if paid else 'text-bg-warning' }}">{{ ('Đã thanh toán' if paid else 'Chưa thanh toán') if vi else ('Paid' if paid else 'Unpaid') }}</span>
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <input type="hidden" name="view" value="{{ period.view }}">
