@@ -7,6 +7,7 @@ from uuid import uuid4
 from flask import (
     Blueprint,
     flash,
+    g,
     redirect,
     render_template,
     request,
@@ -50,6 +51,15 @@ WEEKDAY_LABELS = (
     "Thứ Bảy",
     "Chủ nhật",
 )
+WEEKDAY_LABELS_EN = (
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun",
+)
 
 STATUS_LABELS = {
     STATUS_PENDING: "Chưa xác nhận",
@@ -57,6 +67,13 @@ STATUS_LABELS = {
     STATUS_NO_EXPENSE: "Không phát sinh",
     STATUS_WITHIN_BUDGET: "Trong kế hoạch",
     STATUS_OVER_BUDGET: "Vượt kế hoạch",
+}
+STATUS_LABELS_EN = {
+    STATUS_PENDING: "Pending",
+    STATUS_UNRECORDED: "Unrecorded (overdue)",
+    STATUS_NO_EXPENSE: "No expense",
+    STATUS_WITHIN_BUDGET: "Within budget",
+    STATUS_OVER_BUDGET: "Over budget",
 }
 
 STATUS_CLASSES = {
@@ -68,6 +85,7 @@ STATUS_CLASSES = {
 }
 
 PRIORITY_LABELS = {"P0": "P0 — bắt buộc", "P1": "P1 — thiết yếu", "P2": "P2 — linh hoạt"}
+PRIORITY_LABELS_EN = {"P0": "P0 — Mandatory", "P1": "P1 — Essential", "P2": "P2 — Flexible"}
 
 SCHEDULE_LABELS = {
     "DAILY": "Hằng ngày",
@@ -75,6 +93,16 @@ SCHEDULE_LABELS = {
     "MONTHLY": "Cuối mỗi tháng",
     "DAY_OF_MONTH": "Ngày cố định trong tháng",
 }
+SCHEDULE_LABELS_EN = {
+    "DAILY": "Daily",
+    "WEEKLY": "Weekly",
+    "MONTHLY": "Monthly",
+    "DAY_OF_MONTH": "Fixed day of month",
+}
+
+
+def _is_en() -> bool:
+    return getattr(g, "ui_locale", "vi") == "en"
 
 
 @bp.app_template_filter("vnd")
@@ -121,7 +149,8 @@ def status_label(value) -> str:
         value = services.get_task_status(value)
     elif hasattr(value, "display_status"):
         value = value.display_status
-    return STATUS_LABELS.get(value, str(value))
+    labels = STATUS_LABELS_EN if _is_en() else STATUS_LABELS
+    return labels.get(value, str(value))
 
 
 @bp.app_template_filter("status_class")
@@ -135,12 +164,14 @@ def status_class(value) -> str:
 
 @bp.app_template_filter("priority_label")
 def priority_label(value) -> str:
-    return PRIORITY_LABELS.get(value, value)
+    labels = PRIORITY_LABELS_EN if _is_en() else PRIORITY_LABELS
+    return labels.get(value, value)
 
 
 @bp.app_template_filter("schedule_label")
 def schedule_label(value) -> str:
-    return SCHEDULE_LABELS.get(value, value)
+    labels = SCHEDULE_LABELS_EN if _is_en() else SCHEDULE_LABELS
+    return labels.get(value, value)
 
 
 def _user_id() -> str:
@@ -409,10 +440,10 @@ def index():
         ),
         month_title=f"Tháng {period.anchor.month}/{period.anchor.year}",
         tag=schedule_filter,
-        tag_label=SCHEDULE_LABELS.get(schedule_filter, "Tất cả"),
-        schedule_labels=SCHEDULE_LABELS,
-        priority_labels=PRIORITY_LABELS,
-        weekday_labels=WEEKDAY_LABELS,
+        tag_label=(SCHEDULE_LABELS_EN if _is_en() else SCHEDULE_LABELS).get(schedule_filter, "All" if _is_en() else "Tất cả"),
+        schedule_labels=SCHEDULE_LABELS_EN if _is_en() else SCHEDULE_LABELS,
+        priority_labels=PRIORITY_LABELS_EN if _is_en() else PRIORITY_LABELS,
+        weekday_labels=WEEKDAY_LABELS_EN if _is_en() else WEEKDAY_LABELS,
     )
 
 
@@ -440,13 +471,36 @@ def history():
         label=f"{start:%d/%m/%Y} - {end:%d/%m/%Y}",
     )
     summary = services.build_summary(user_id, period)
+    q = (request.args.get("q") or "").strip()
+    category_id = (request.args.get("category_id") or "").strip()
+    record_type = (request.args.get("record_type") or "").strip().upper()
+    if record_type not in ("", "PLANNED", "UNEXPECTED"):
+        record_type = ""
+
+    records = summary["records"]
+    if q:
+        q_lower = q.lower()
+        records = [
+            r for r in records
+            if q_lower in (r.title or "").lower()
+            or q_lower in (r.note or "").lower()
+            or q_lower in (r.category_name or "").lower()
+        ]
+    if category_id:
+        records = [r for r in records if str(r.category_id or "") == category_id]
+    if record_type:
+        records = [r for r in records if r.record_type == record_type]
+
     return render_template(
         "pages/expense_history.html",
         summary=summary,
-        records=summary["records"],
+        records=records,
         start=start,
         end=end,
-        total=summary["actual_total"],
+        q=q,
+        category_id=category_id,
+        record_type=record_type,
+        total=sum(r.amount for r in records),
         selected_month=services.find_month(user_id, end),
         categories=services.list_categories(user_id), priority_labels=PRIORITY_LABELS,
     )

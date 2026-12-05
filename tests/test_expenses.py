@@ -1324,3 +1324,51 @@ def test_concurrent_expense_retries_share_one_persisted_record(tmp_path, monkeyp
         assert _record_count() == 1
         db.session.remove()
         db.engine.dispose()
+
+
+
+def test_expenses_header_includes_day_month_year_view_switcher(app, setup, signed_client):
+    with app.app_context():
+        schedule(setup)
+    response = signed_client.get("/expenses?view=day&date=2026-10-15")
+    assert response.status_code == 200
+    body = response.get_data(as_text=True)
+    assert "view=day" in body
+    assert "view=month" in body
+    assert "view=year" in body
+
+
+def test_history_search_and_filter_by_keyword_category_and_type(app, setup, signed_client):
+    with app.app_context():
+        task = food_task(schedule(setup))
+        services.checkin_task(
+            setup["user"], task.id, action="actual", amount_raw="35000",
+            expense_date_raw="2026-10-15", note="Pho bo", idempotency_key="hist-planned-1",
+        )
+        services.create_unexpected_record(
+            setup["user"],
+            dict(
+                budget_month_id=str(setup["month"]),
+                title="Emergency Medicine",
+                amount="120000",
+                expense_date="2026-10-16",
+                category="Health",
+                priority="P0",
+                note="Pharmacy",
+                idempotency_key="hist-unexp-1",
+            ),
+        )
+
+    # Keyword search
+    res_q = signed_client.get("/expenses/history?start=2026-10-01&end=2026-10-31&q=Medicine")
+    assert res_q.status_code == 200
+    body_q = res_q.get_data(as_text=True)
+    assert "Emergency Medicine" in body_q
+    assert "Pho bo" not in body_q
+
+    # Record type filter
+    res_type = signed_client.get("/expenses/history?start=2026-10-01&end=2026-10-31&record_type=PLANNED")
+    assert res_type.status_code == 200
+    body_type = res_type.get_data(as_text=True)
+    assert "Pho bo" in body_type
+    assert "Emergency Medicine" not in body_type
