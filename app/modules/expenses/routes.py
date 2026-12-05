@@ -15,6 +15,7 @@ from flask import (
     url_for,
 )
 
+from app.i18n import translate
 from app.modules.expenses import duplicates, services
 from app.modules.accounts.auth import login_required
 from app.modules.budget_periods.services import list_budget_months
@@ -531,7 +532,7 @@ def checkin(task_id: str):
 @login_required
 def set_payment_status(task_id: str):
     services.set_payment_status(_user_id(), task_id, request.form.get("payment_status"))
-    flash("Đã cập nhật trạng thái thanh toán tự ghi nhận.", "success")
+    flash(translate("expense_payment_status_saved"), "success")
     return _back_url()
 
 

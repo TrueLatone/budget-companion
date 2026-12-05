@@ -462,6 +462,7 @@
 #db-plan-source { margin-top: 10px; font-size: 10px; }
 .db-expenses-card, .db-checkin-card { min-height: 220px; }
 .db-grid > .db-reminders { grid-column: 1 / -1; }
+.db-reminders .db-card-title { letter-spacing: normal; }
 .db-reminder-list { margin: 8px 0 0; padding: 0; list-style: none; }
 .db-reminder {
   display: grid;
@@ -474,7 +475,7 @@
   font-size: 13px;
   overflow-wrap: anywhere;
 }
-.db-reminder-link { display: inline; font-size: inherit; font-weight: 600; text-align: start; text-decoration: underline; }
+.db-reminder .db-reminder-link { display: inline; font-size: inherit; font-weight: 600; text-align: start; text-decoration: underline; }
 .db-reminder-status { display: block; font-size: 12px; }
 @media (max-width: 599px) {
   .db-reminder { grid-template-columns: minmax(0, 1fr); gap: 4px; }
