@@ -1,0 +1,15 @@
+{
+  "commit": "59edced067564e240714701f9c41c5541c697dd8",
+  "tree": "13b6cfdb391ffd4aef95323e9dc1586d523c9418",
+  "archive_manifest_files": 19,
+  "archive_folder": "2026-12-05-59edced",
+  "alembic_head": "19a01e000004",
+  "preserved_baseline_nodes": 727,
+  "new_uc31_nodes": 11,
+  "full": 738,
+  "focused": 231,
+  "full_warnings": 376,
+  "focused_warnings": 26,
+  "full_junit_sha256": "c3ab52f5ef2a77146fefd2233bc4160cfb26747242973e2c3483b90997b00697",
+  "focused_junit_sha256": "4942dfed934f8dfda393e1111855a2955596b1b0d2707613cb85950280b214da"
+}

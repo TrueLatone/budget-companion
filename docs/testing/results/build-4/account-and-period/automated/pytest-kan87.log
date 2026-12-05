@@ -1,0 +1,99 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- <verified-venv>\Scripts\python.exe
+rootdir: <integration-worktree>
+collecting ... collected 69 items
+
+tests/test_accounts.py::test_profile_save_failure_rolls_back_both_changes_and_can_retry PASSED [  1%]
+tests/test_accounts.py::test_notification_save_failure_rolls_back_and_can_retry PASSED [  2%]
+tests/test_accounts.py::test_invalid_notification_submission_preserves_saved_settings[invalid-value] PASSED [  4%]
+tests/test_accounts.py::test_invalid_notification_submission_preserves_saved_settings[duplicate-value] PASSED [  5%]
+tests/test_accounts.py::test_invalid_notification_submission_preserves_saved_settings[unknown-category] PASSED [  7%]
+tests/test_accounts.py::test_invalid_notification_submission_preserves_saved_settings[profile-fields] PASSED [  8%]
+tests/test_accounts.py::test_invalid_notification_submission_preserves_saved_settings[foreign-owner] PASSED [ 10%]
+tests/test_accounts.py::test_invalid_notification_submission_preserves_saved_settings[duplicate-marker] PASSED [ 11%]
+tests/test_accounts.py::test_active_logout_still_requires_valid_csrf PASSED [ 13%]
+tests/test_accounts.py::test_notification_write_requires_authenticated_owner_and_valid_csrf PASSED [ 14%]
+tests/test_sprint4_budget_planning.py::test_BP_01_create_budget_month PASSED [ 15%]
+tests/test_sprint4_budget_planning.py::test_BP_02_prevent_duplicate_month PASSED [ 17%]
+tests/test_sprint4_budget_planning.py::test_BP_03_reject_invalid_month PASSED [ 18%]
+tests/test_sprint4_budget_planning.py::test_BP_31_zero_funds PASSED      [ 20%]
+tests/test_sprint4_budget_planning.py::test_BP_32_reject_fraction_of_planning_unit PASSED [ 21%]
+tests/test_sprint4_budget_planning.py::test_BP_33_no_months PASSED       [ 23%]
+tests/test_sprint4_budget_planning.py::test_BP_34_foreign_month_selection PASSED [ 24%]
+tests/test_sprint4_budget_planning.py::test_BP_35_missing_month PASSED   [ 26%]
+tests/test_sprint4_budget_planning.py::test_BP_36_year_filter PASSED     [ 27%]
+tests/test_sprint4_budget_planning.py::test_BP_39_confirm_generates_schedule PASSED [ 28%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-44] PASSED [ 30%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-45] PASSED [ 31%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-46] PASSED [ 33%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-47] PASSED [ 34%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-48] PASSED [ 36%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-49] PASSED [ 37%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-50] PASSED [ 39%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-51] PASSED [ 40%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-52] PASSED [ 42%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-53] PASSED [ 43%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-54] PASSED [ 44%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-55] PASSED [ 46%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-56] PASSED [ 47%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-57] PASSED [ 49%]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-58] PASSED [ 50%]
+tests/test_budget_customization.py::test_t2_budget_schedule_displays_original_not_adjusted_limits PASSED [ 52%]
+tests/test_budget_customization.py::test_f06_csrf_confirm_and_explicit_schedule_http_flow PASSED [ 53%]
+tests/test_expenses.py::test_replay_survives_session_metadata_loss_and_duplicate_actions_require_csrf PASSED [ 55%]
+tests/test_expenses.py::test_confirming_the_duplicate_adds_exactly_one_copy_and_is_single_use PASSED [ 56%]
+tests/test_expenses.py::test_history_edit_updates_real_dashboard_totals_and_preserves_budget PASSED [ 57%]
+tests/test_expenses.py::test_history_search_and_filter_by_keyword_category_and_type PASSED [ 59%]
+tests/test_dashboard.py::test_workspace_login_csrf_budget_confirmation_schedule_and_dashboard_refresh PASSED [ 60%]
+tests/test_dashboard.py::test_dashboard_provisional_difference_and_warnings_are_localized[previous] PASSED [ 62%]
+tests/test_dashboard.py::test_dashboard_provisional_difference_and_warnings_are_localized[selected] PASSED [ 63%]
+tests/test_dashboard.py::test_dashboard_provisional_difference_and_warnings_are_localized[both-no-change] PASSED [ 65%]
+tests/test_dashboard.py::test_workspace_navigation_preserves_owned_selected_month_on_all_four_pages[/dashboard] PASSED [ 66%]
+tests/test_dashboard.py::test_workspace_navigation_preserves_owned_selected_month_on_all_four_pages[/budget] PASSED [ 68%]
+tests/test_dashboard.py::test_workspace_navigation_preserves_owned_selected_month_on_all_four_pages[/expenses] PASSED [ 69%]
+tests/test_dashboard.py::test_workspace_navigation_preserves_owned_selected_month_on_all_four_pages[/recommendations] PASSED [ 71%]
+tests/test_dashboard_payment_reminders.py::test_UC31_01_lists_due_tasks_in_order_and_dashboard_get_is_read_only PASSED [ 72%]
+tests/test_dashboard_payment_reminders.py::test_UC31_02_empty_month_has_no_reminders PASSED [ 73%]
+tests/test_dashboard_payment_reminders.py::test_UC31_03_excludes_missing_and_out_of_window_due_dates PASSED [ 75%]
+tests/test_dashboard_payment_reminders.py::test_UC31_04_existing_payment_status_action_hides_paid_bill PASSED [ 76%]
+tests/test_dashboard_payment_reminders.py::test_UC31_05_foreign_month_is_denied_and_lists_are_isolated PASSED [ 78%]
+tests/test_dashboard_payment_reminders.py::test_payment_reminder_checkbox_controls_dashboard_without_changing_financial_data PASSED [ 79%]
+tests/test_dashboard_payment_reminders.py::test_payment_reminder_localization[en-Payment reminders-Unpaid-Due today-2026-12-05-Planned amount-111,000 \u20ab] PASSED [ 81%]
+tests/test_dashboard_payment_reminders.py::test_payment_reminder_localization[vi-Nh\u1eafc thanh to\xe1n-Ch\u01b0a thanh to\xe1n-\u0110\u1ebfn h\u1ea1n h\xf4m nay-05/12/2026-S\u1ed1 ti\u1ec1n d\u1ef1 ki\u1ebfn-111.000 \u20ab] PASSED [ 82%]
+tests/test_dashboard_payment_reminders.py::test_payment_reminder_window_crosses_month_and_year_with_selected_month_scope[today0-2026-12-2027-01] PASSED [ 84%]
+tests/test_dashboard_payment_reminders.py::test_payment_reminder_window_crosses_month_and_year_with_selected_month_scope[today1-2028-02-2028-03] PASSED [ 85%]
+tests/test_dashboard_payment_reminders.py::test_reminder_day_rolls_over_at_vietnam_midnight PASSED [ 86%]
+tests/test_recommendations.py::test_kan65_f18_05_exact_readiness_thresholds[10-3-30-None] PASSED [ 88%]
+tests/test_recommendations.py::test_kan65_f18_05_exact_readiness_thresholds[9-3-30-minimum_complete_transactions] PASSED [ 89%]
+tests/test_recommendations.py::test_kan65_f18_05_exact_readiness_thresholds[10-2-30-minimum_categories] PASSED [ 91%]
+tests/test_recommendations.py::test_kan65_f18_05_exact_readiness_thresholds[10-3-29-minimum_coverage_days] PASSED [ 92%]
+tests/test_recommendations.py::test_kan65_f18_05_rate_gate_includes_invalid_records_in_denominator[3-0.8-True] PASSED [ 94%]
+tests/test_recommendations.py::test_kan65_f18_05_rate_gate_includes_invalid_records_in_denominator[4-0.75-False] PASSED [ 95%]
+tests/test_recommendations.py::test_kan65_f17_01_explanation_and_rejection_are_read_only PASSED [ 97%]
+tests/test_build1_integration.py::test_build1_registration_to_recommendation_survives_replay_and_restart PASSED [ 98%]
+tests/test_pa4_integration.py::test_build3_customized_budget_to_checkin_history_dashboard_and_restart PASSED [100%]
+
+============================== warnings summary ===============================
+tests/test_sprint4_budget_planning.py: 4 warnings
+tests/test_monthly_setup_reuse.py: 30 warnings
+tests/test_budget_customization.py: 2 warnings
+tests/test_dashboard.py: 12 warnings
+tests/test_build1_integration.py: 18 warnings
+tests/test_pa4_integration.py: 4 warnings
+  <verified-venv>\Lib\site-packages\wtforms\fields\core.py:427: DeprecationWarning: Passing SelectField choices as tuples is deprecated and will be removed in wtforms 3.4. Please use SelectChoice instead.
+    return self.field_class(*self.args, **kw)
+
+tests/test_build1_integration.py::test_build1_registration_to_recommendation_survives_replay_and_restart
+tests/test_build1_integration.py::test_build1_registration_to_recommendation_survives_replay_and_restart
+tests/test_build1_integration.py::test_build1_registration_to_recommendation_survives_replay_and_restart
+tests/test_build1_integration.py::test_build1_registration_to_recommendation_survives_replay_and_restart
+tests/test_pa4_integration.py::test_build3_customized_budget_to_checkin_history_dashboard_and_restart
+tests/test_pa4_integration.py::test_build3_customized_budget_to_checkin_history_dashboard_and_restart
+tests/test_pa4_integration.py::test_build3_customized_budget_to_checkin_history_dashboard_and_restart
+tests/test_pa4_integration.py::test_build3_customized_budget_to_checkin_history_dashboard_and_restart
+  <integration-worktree>\migrations\env.py:21: DeprecationWarning: 'get_engine' is deprecated and will be removed in Flask-SQLAlchemy 3.2. Use 'engine' or 'engines[key]' instead. If you're using Flask-Migrate or Alembic, you'll need to update your 'env.py' file.
+    return current_app.extensions['migrate'].db.get_engine()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: <evidence-staging>\pytest-kan87.xml -
+================= 69 passed, 78 warnings in 60.46s (0:01:00) ==================

@@ -1,0 +1,76 @@
+{
+  "candidate": {
+    "commit": "59edced067564e240714701f9c41c5541c697dd8",
+    "tree": "13b6cfdb391ffd4aef95323e9dc1586d523c9418"
+  },
+  "fix": {
+    "commit": "7443a938546c89f515503d630240df4d224e8e9b",
+    "tree": "6e739d65f91cc6d127fbb03ddf40bc0d9aa91ba6"
+  },
+  "unique_case_count": 66,
+  "execution_rows": 74,
+  "primary": {
+    "UC01": {
+      "PASS": 5
+    },
+    "UC02": {
+      "PASS": 5
+    },
+    "UC03": {
+      "PASS": 5
+    },
+    "UC04": {
+      "PASS": 5
+    },
+    "UC07": {
+      "PASS": 5
+    },
+    "UC31": {
+      "PASS": 5
+    },
+    "UC05": {
+      "PASS": 5
+    },
+    "UC06": {
+      "PASS": 6
+    }
+  },
+  "latest_all": {
+    "PASS": 65,
+    "BLOCKED": 1
+  },
+  "candidate_counts": {
+    "PASS": 63,
+    "FAIL": 2
+  },
+  "candidate_pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "69",
+    "time": "60.464",
+    "timestamp": "2026-12-05T11:36:52.845610+07:00"
+  },
+  "fix_focused_pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "143",
+    "time": "174.603",
+    "timestamp": "2026-12-05T11:48:21.007226+07:00"
+  },
+  "fix_full_pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "738",
+    "time": "727.875",
+    "timestamp": "2026-12-05T11:48:21.002226+07:00"
+  },
+  "open": {
+    "KAN87-X13": "BLOCKED"
+  }
+}
