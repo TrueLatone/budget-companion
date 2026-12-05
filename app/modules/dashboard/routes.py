@@ -38,10 +38,12 @@ def index():
     history_offset = request.args.get("history_offset", type=int)
     if history_offset is None:
         history_offset = request.args.get("history_page", 0, type=int) * services.BALANCE_MONTHS
+    trend_offset = request.args.get("trend_offset", 0, type=int)
     chart_tab = "breakdown" if request.args.get("chart") == "breakdown" else "trend"
     progress_tab = "day" if request.args.get("progress") == "day" else "month"
     view = services.build_dashboard(
-        user_id, month.id, months=months, history_offset=history_offset, progress_day=progress_day,
+        user_id, month.id, months=months, history_offset=history_offset, trend_offset=trend_offset,
+        progress_day=progress_day,
     ) if month else None
 
     def dashboard_url(anchor, **changes):
@@ -51,6 +53,7 @@ def index():
             "progress": progress_tab,
             "date": view["progress_day"] if progress_tab == "day" else None,
             "history_offset": view["spending"]["history_offset"] or None,
+            "trend_offset": view["spending"]["trend_offset"] or None,
             "lang": request.args.get("lang"),
         }
         return url_for("dashboard.index", _anchor=anchor, **(parameters | changes))

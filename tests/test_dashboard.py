@@ -80,6 +80,8 @@ def test_dashboard_no_confirmation_never_uses_drafts_or_sample_finances(app, cli
     response, _ = page(app, client, "/dashboard")
     assert b"Example data" not in response.data and b"Browser preview" not in response.data
     assert b"workspace.css" in response.data and b"dashboard.css" in response.data
+    assert b'data-db-funding-notice="unallocated"' in response.data
+    assert "You have 5,000,000 ₫ in unallocated funds." in response.get_data(as_text=True)
     with app.app_context():
         assert snapshot() == before
 
@@ -90,6 +92,8 @@ def test_confirm_schedule_and_calendar_connect_to_dashboard(app, client, setup):
     assert context["view"]["schedule_state"].code == "READY"
     assert context["view"]["planned"] == 4_360_000
     assert context["view"]["savings"] == 640_000 and context["view"]["remaining"] is None
+    assert context["view"]["unallocated"] == 0
+    assert b"data-db-funding-notice" not in response.data
     assert client.post(f"/expenses/months/{setup['month']}/schedule").status_code == 302
     _, context = page(app, client, "/dashboard")
     assert context["view"]["task_count"] == 24 and context["view"]["missing"] == 24
@@ -113,6 +117,7 @@ def test_checkins_unexpected_and_funds_additions_update_real_dashboard_correctly
     response, context = page(app, client, "/dashboard")
     view = context["view"]
     assert view["spent"] == 123 and view["remaining"] is None
+    assert view["unallocated"] == 0 and b"data-db-funding-notice" not in response.data
     assert {row["priority"]: row["spent"] for row in view["groups"]} == {"P0": 0, "P1": 100, "P2": 23}
     assert len(view["records"]) == 2 and sum(row["amount"] for row in view["breakdown"]) == 123
     assert sum(row["share"] for row in view["breakdown"]) == 1000
@@ -134,25 +139,61 @@ def test_explicit_no_expense_and_recorded_status_enable_known_balance_only_when_
         assert view["completeness"]["status"] == "INSUFFICIENT"  # F18 readiness is a different question.
 
 
-def test_savings_and_unallocated_funds_never_double_count_saved_plan(app, setup):
+def test_savings_and_unallocated_funds_never_double_count_saved_plan(app, client, setup):
     with app.app_context():
         tasks = schedule(setup)
-        actual(setup, tasks[0])
         month = budgets.get_month(setup["user"], setup["month"])
         # Historical data from before the funding lock.
         month.available_vnd = 6_000_000
         db.session.commit()
         view = services.build_dashboard(setup["user"], setup["month"])
+        assert view["spent"] == 0 and view["unallocated"] == 1_000_000
+        actual(setup, tasks[0])
+        view = services.build_dashboard(setup["user"], setup["month"])
         assert view["planned"] == 4_360_000 and view["saved_total"] == 5_000_000
         assert view["savings"] == 640_000 and view["available"] == 6_000_000
-        assert view["unallocated"] == 1_000_000 and view["funding_shortfall"] == 0
+        assert view["spent"] == 100 and view["unallocated"] == 1_000_000 and view["funding_shortfall"] == 0
         assert view["remaining"] is None  # 6M funding is not a spending balance.
+
+    url = f"/dashboard?budget_month_id={setup['month']}"
+    response, _ = page(app, client, url + "&lang=vi")
+    markup = response.get_data(as_text=True)
+    assert "Bạn có 1.000.000 ₫ chưa phân bổ." in markup
+    assert "Khoản tiền này nằm ngoài kế hoạch tháng đã xác nhận." in markup
+    assert "Hãy lập và xác nhận kế hoạch ngân sách tháng." not in markup
+    assert "Xem kế hoạch đã xác nhận" in markup
+    link = WorkspaceLinks(markup).funding_link
+    target = urlsplit(link)
+    assert target.path == "/budget"
+    assert parse_qs(target.query) == {"budget_month_id": [str(setup["month"])], "lang": ["vi"]}
+    locked = client.get(link)
+    assert locked.status_code == 200 and b"bp-confirmed" in locked.data
+
+    response, _ = page(app, client, url + "&lang=en")
+    markup = response.get_data(as_text=True)
+    assert "You have 1,000,000 ₫ in unallocated funds." in markup
+    assert "These funds are outside the confirmed monthly plan." in markup
+    assert "View confirmed plan" in markup and "Set up budget" not in markup
+
+    with app.app_context():
+        month = budgets.get_month(setup["user"], setup["month"])
         # Historical data from before the funding lock.
         month.available_vnd = 4_000_000
         db.session.commit()
-        view = services.build_dashboard(setup["user"], setup["month"])
+
+    for locale, message in (
+        ("vi", "Nguồn tiền thiếu 1.000.000 ₫ so với kế hoạch đã xác nhận."),
+        ("en", "Available funds are 1,000,000 ₫ below the confirmed plan."),
+    ):
+        response, context = page(app, client, url + f"&lang={locale}")
+        view = context["view"]
         assert view["funding_shortfall"] == 1_000_000 and view["unallocated"] == 0
         assert view["saved_total"] == 5_000_000
+        markup = response.get_data(as_text=True)
+        assert message in markup
+        assert 'data-db-funding-notice="shortfall"' in markup
+        assert 'data-db-funding-notice="unallocated"' not in markup
+        assert WorkspaceLinks(markup).funding_link is None
 
 
 def test_dashboard_missing_tasks_and_unknown_checkins_never_produce_zero_remaining(app, setup):
@@ -196,6 +237,7 @@ class WorkspaceLinks(HTMLParser):
         super().__init__()
         self.links = {}
         self.language_links = []
+        self.funding_link = None
         self.feed(html)
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
@@ -203,6 +245,35 @@ class WorkspaceLinks(HTMLParser):
             self.links[attrs["data-workspace-page"]] = attrs["href"]
         if tag == "a" and attrs.get("hreflang") in ("en", "vi"):
             self.language_links.append(attrs["href"])
+        if tag == "a" and "db-funding-link" in attrs.get("class", "").split():
+            self.funding_link = attrs["href"]
+
+
+@pytest.mark.parametrize(("locale", "heading", "description", "link_text"), [
+    ("vi", "Bạn có 500.003 ₫ chưa phân bổ.", "Hãy lập và xác nhận kế hoạch ngân sách tháng.", "Lập kế hoạch ngân sách"),
+    ("en", "You have 500,003 ₫ in unallocated funds.", "Create and confirm your monthly budget plan.", "Set up budget"),
+])
+def test_dashboard_unallocated_setup_link_follows_month_and_language(
+    app, client, setup, locale, heading, description, link_text,
+):
+    # The session starts in October with generated drafts. November has funds only.
+    response, context = page(app, client, f"/dashboard?budget_month_id={setup['later']}&lang={locale}")
+    view = context["view"]
+    assert view["plan"] is None and view["planned"] is None
+    assert view["schedule_state"].code == "NO_EXPENSES"
+    assert view["unallocated"] == 500_003
+    markup = response.get_data(as_text=True)
+    assert heading in markup and description in markup and link_text in markup
+    assert re.findall(r'data-db-value="(planned|spent|remaining)"', markup) == ["planned", "spent", "remaining"]
+    assert markup.index('class="ws-card db-metrics"') < markup.index('data-db-funding-notice') < markup.index('class="db-grid"')
+
+    funding_link = WorkspaceLinks(markup).funding_link
+    target = urlsplit(funding_link)
+    assert target.path == "/budget"
+    assert parse_qs(target.query) == {"budget_month_id": [str(setup["later"])], "lang": [locale]}
+    budget, budget_context = page(app, client, funding_link)
+    assert budget_context["month"].id == setup["later"] and not budget_context["locked"]
+    assert f'<html lang="{locale}">'.encode() in budget.data
 
 
 @pytest.mark.parametrize("path", ["/dashboard", "/budget", "/expenses", "/recommendations"])
@@ -240,6 +311,58 @@ def test_workspace_dashboard_and_budget_preserve_language_and_month(client, setu
     assert ("Expense name" if locale == "en" else "Tên khoản chi").encode() in response.data
 
 
+def test_dashboard_language_switch_keeps_selected_month_day_and_chart_windows(app, client, setup):
+    with app.app_context():
+        create_budget_month(setup["user"], "2026-04", 0)
+
+    month_id = setup["later"]
+    url = f"/dashboard?budget_month_id={month_id}&chart=trend&progress=day&date=2026-11-02"
+    vietnamese, context = page(app, client, url + "&history_offset=1&trend_offset=2&lang=vi")
+    vi_markup = vietnamese.get_data(as_text=True)
+    lang_links = WorkspaceLinks(vi_markup).language_links
+    en_url = next(href for href in lang_links if parse_qs(urlsplit(href).query)["lang"] == ["en"])
+    assert parse_qs(urlsplit(en_url).query) == {
+        "budget_month_id": [str(month_id)], "chart": ["trend"], "progress": ["day"],
+        "date": ["2026-11-02"], "history_offset": ["1"], "trend_offset": ["2"], "lang": ["en"],
+    }
+    english, en_context = page(app, client, en_url)
+    spending = context["view"]["spending"]
+    assert en_context["view"]["spending"] == spending
+    assert en_context["view"]["progress_day"] == date(2026, 11, 2)
+    assert (en_context["chart_tab"], en_context["progress_tab"]) == ("trend", "day")
+    en_markup = english.get_data(as_text=True)
+    assert 'aria-valuetext="Tháng 7 2026 – Tháng 9 2026"' in vi_markup
+    assert 'aria-valuetext="July 2026 – September 2026"' in en_markup
+    assert 'aria-valuetext="May 2026 – October 2026"' in en_markup
+    assert 'name="lang" value="en"' in en_markup
+
+
+@pytest.mark.parametrize(("locale", "display_date", "tracking_date", "status", "measure"), [
+    ("vi", "20/10/2026", "15/10/2026", "đã xác nhận không phát sinh", "giao dịch"),
+    ("en", "2026-10-20", "2026-10-15", "confirmed no spending", "transactions"),
+])
+def test_dashboard_localizes_system_copy_without_changing_user_text(
+    app, client, setup, locale, display_date, tracking_date, status, measure,
+):
+    with app.app_context():
+        tasks = schedule(setup)
+        expenses.checkin_task(setup["user"], tasks[0].id, action="no_expense")
+        expenses.create_unexpected_record(setup["user"], {
+            "budget_month_id": str(setup["month"]), "title": "Cà phê buổi sáng", "category": "Quán quen",
+            "priority": "P2", "amount": "60", "expense_date": "2026-10-20", "idempotency_key": uuid4().hex,
+        })
+
+    response, context = page(app, client, f"/dashboard?budget_month_id={setup['month']}&lang={locale}")
+    markup = response.get_data(as_text=True)
+    assert "Cà phê buổi sáng" in markup and "Quán quen" in markup
+    assert f'<time datetime="2026-10-20">{display_date}</time>' in markup
+    assert f'<time datetime="2026-10-15">{tracking_date}</time>' in markup
+    assert f"1 {status}" in markup and f"/10 {measure}" in markup
+    assert "UNRECORDED" not in markup and "NO_EXPENSE" not in markup and "F18:" not in markup
+    rate = str(context["view"]["completeness"]["completeness_rate"] * 100)
+    assert (rate.replace(".", ",") if locale == "vi" else rate) + "%" in markup
+
+
 def test_zero_data_account_and_empty_owned_month_render_no_demo(client, app):
     with app.app_context():
         owner = User(email="empty-workspace@example.com", password_hash="test-only")
@@ -254,6 +377,7 @@ def test_zero_data_account_and_empty_owned_month_render_no_demo(client, app):
         month_id = month.id
     response, context = page(app, client, f"/dashboard?budget_month_id={month_id}")
     assert context["view"]["available"] == 0 and context["view"]["remaining"] is None
+    assert context["view"]["unallocated"] == 0 and b"data-db-funding-notice" not in response.data
     assert context["view"]["records"] == [] and b"Example data" not in response.data
 
 
@@ -402,9 +526,10 @@ def test_dashboard_compares_equal_calendar_dates_and_separates_full_month_total(
     previous_month = client.get(f"/dashboard?budget_month_id={june_id}&lang=vi").get_data(as_text=True)
     assert "Tổng chi tháng này · Tháng 6 2026" in previous_month
     assert 'data-db-value="monthly-spent">300.000 ₫</strong>' in previous_month
+    assert "Cùng kỳ từ ngày 1 đến ngày 10" in markup
     assert "Tăng 20.000 ₫ so với cùng kỳ tháng trước" in markup
     assert re.search(
-        r'<a class="db-metric-comparison" href="#db-balance"[^>]*data-spending-change="up">\s*'
+        r'<a class="db-metric-comparison" href="#db-balance"[^>]*data-spending-change="up"[^>]*>\s*'
         r'<span><strong>Tăng 20\.000 ₫</strong> so với cùng kỳ tháng trước</span>',
         markup,
     )
@@ -435,16 +560,221 @@ def test_dashboard_compares_equal_calendar_dates_and_separates_full_month_total(
 
     with app.app_context():
         due_task = next(task for task in expenses.list_tasks(user_id, today, today))
+        due_task_id = due_task.id
         due_task.raw_task.task_status = "PENDING"
         db.session.commit()
     incomplete, context = page(app, client, url)
     incomplete_markup = incomplete.get_data(as_text=True)
-    assert 'data-spending-change="neutral"' in incomplete_markup
+    assert incomplete_markup.count('data-spending-quality="provisional"') == 2
+    assert incomplete_markup.count("Tạm tính: Giảm 25.000 ₫") == 2
+    assert incomplete_markup.count("Tháng đang xem còn khoản chưa check-in.") == 2
     assert 'data-db-value="monthly-spent">100.000 ₫</strong>' in incomplete_markup
     spending = context["view"]["spending"]
     assert spending["delta"] is None
+    assert spending["provisional_delta"] == -25_000
     assert spending["same_period"]["points"][-1]["same"] == 100_000
-    assert spending["same_period"]["points"][-1]["comparison_status"] == "incomplete"
+    assert spending["same_period"]["points"][-1]["comparison_status"] == "partial"
+
+    with app.app_context():
+        expenses.checkin_task(user_id, due_task_id, action="actual", amount_raw="30000", idempotency_key=uuid4().hex)
+    response, context = page(app, client, url)
+    assert context["view"]["spending"]["delta"] == 5_000
+    assert context["view"]["spending"]["provisional_delta"] is None
+    assert "Tăng 5.000 ₫ so với cùng kỳ tháng trước" in response.get_data(as_text=True)
+
+
+def complete_comparison_month(user_id, key, purchases, *, unchecked=(), tracking_start=None, due_day=31):
+    month = create_budget_month(user_id, key, 5_000_000, tracking_start)
+    for name in ("Rent", "Electricity", "Water"):
+        budgets.save_expense(user_id, month.id, dict(
+            expense_name=name, category_name=name, priority="P0",
+            allocation_frequency="MONTHLY", estimated_amount=100_000, due_day=due_day,
+        ))
+    plan = budgets.generate_budget_plans(user_id, month.id)[0]
+    budgets.confirm_plan(user_id, month.id, plan.id)
+    for task in expenses.ensure_tasks_for_month(user_id, month.id):
+        if task.allocation.budget_expense.expense_name not in unchecked:
+            expenses.checkin_task(user_id, task.id, action="no_expense")
+    for day, amount in purchases:
+        dashboard_unexpected(user_id, month.id, f"{key}-{day:02}", amount)
+    return month
+
+
+@pytest.mark.parametrize(("today", "prior", "selected", "comparison_day"), [
+    (date(2026, 8, 1), "2026-06", "2026-07", 30),
+    (date(2026, 4, 1), "2026-02", "2026-03", 28),
+    (date(2024, 4, 1), "2024-02", "2024-03", 29),
+], ids=["31-vs-30", "common-year", "leap-year"])
+def test_dashboard_shorter_previous_month_uses_equal_days(
+    app, client, setup, monkeypatch, today, prior, selected, comparison_day,
+):
+    monkeypatch.setattr(expenses, "today_vn", lambda: today)
+    monkeypatch.setattr(presentation, "now_utc", lambda: datetime(today.year, today.month, today.day, 12))
+    user_id = setup["user"]
+    with app.app_context():
+        complete_comparison_month(user_id, prior, [(comparison_day, 300_000)])
+        month = complete_comparison_month(user_id, selected, [
+            (comparison_day, 250_000), (comparison_day + 1, 150_000),
+        ])
+        month_id = month.id
+
+    response, context = page(app, client, f"/dashboard?budget_month_id={month_id}&lang=en")
+    view = context["view"]
+    spending = view["spending"]
+    older, current = spending["same_period"]["points"][-2:]
+    assert spending["comparison_day"] == comparison_day
+    assert spending["delta"] == -50_000
+    assert (older["total"], older["same"]) == (300_000, 300_000)
+    assert (current["total"], current["same"]) == (400_000, 250_000)
+    assert view["spent"] == spending["trend"]["points"][-1]["observed"] == 400_000
+    markup = response.get_data(as_text=True)
+    assert f"Comparing days 1–{comparison_day} of each month" in markup
+    assert 'data-db-delta="-50000"' in markup
+
+
+def test_dashboard_balance_scroll_keeps_anchor_cutoff_and_skips_shorter_months(app, client, setup, monkeypatch):
+    today = date(2026, 8, 1)
+    monkeypatch.setattr(expenses, "today_vn", lambda: today)
+    monkeypatch.setattr(presentation, "now_utc", lambda: datetime(2026, 8, 1, 12))
+    user_id = setup["user"]
+    with app.app_context():
+        complete_comparison_month(user_id, "2026-01", [(30, 42_000), (31, 58_000)])
+        complete_comparison_month(user_id, "2026-02", [(28, 150_000)])
+        june = complete_comparison_month(user_id, "2026-06", [(30, 300_000)])
+        july = complete_comparison_month(user_id, "2026-07", [(30, 250_000), (31, 150_000)])
+        june_id, july_id = june.id, july.id
+        late_task = next(task for task in expenses.list_tasks(user_id, date(2026, 7, 1), date(2026, 7, 31))
+                         if task.payment_due_date == date(2026, 7, 31))
+        late_task.raw_task.task_status = "PENDING"
+        db.session.commit()
+
+    url = f"/dashboard?budget_month_id={july_id}&lang=vi"
+    _, context = page(app, client, url)
+    view = context["view"]
+    spanning = view["spending"]["same_period"]["points"]
+    february, *_, current = spanning
+    assert february["start"] == date(2026, 2, 1)
+    assert (february["same"], february["total"], february["comparison_status"]) == (None, 150_000, "short_month")
+    assert (current["same"], current["comparison_status"]) == (250_000, "complete")
+    assert (current["total"], current["total_status"]) == (None, "incomplete")
+    assert view["spending"]["delta"] == -50_000
+    assert view["spending"]["provisional_delta"] is None
+    assert view["spent"] == 400_000
+
+    nav_response, nav_context = page(app, client, url + "&history_offset=1")
+    fragment = f"/dashboard/balance-window?budget_month_id={july_id}&lang=vi&offset=1"
+    ajax_response, ajax_context = page(app, client, fragment)
+    assert ajax_context["chart"] == nav_context["view"]["spending"]["same_period"]
+    assert "Cùng kỳ từ ngày 1 đến ngày 30" in nav_response.get_data(as_text=True)
+    assert "Không đủ số ngày" in ajax_response.get_data(as_text=True)
+    points = ajax_context["chart"]["points"]
+    assert len(points) == 6
+    assert (points[0]["start"], points[-1]["start"]) == (date(2026, 1, 1), date(2026, 6, 1))
+    assert (points[0]["same"], points[0]["total"]) == (42_000, 100_000)
+    assert points[1]["same"] is None
+    assert points[-1]["same"] == 300_000
+
+    with app.app_context():
+        due_task = next(task for task in expenses.list_tasks(user_id, date(2026, 6, 1), date(2026, 6, 30))
+                        if task.payment_due_date == date(2026, 6, 30))
+        assert due_task.raw_task.allocation.plan.budget_month_id == june_id
+        due_task.raw_task.task_status = "PENDING"
+        db.session.commit()
+    response, context = page(app, client, url)
+    assert context["view"]["spending"]["delta"] is None
+    assert context["view"]["spending"]["provisional_delta"] == -50_000
+    markup = response.get_data(as_text=True)
+    assert "Tháng trước còn khoản chưa check-in." in markup
+    assert "Tháng đang xem còn khoản chưa check-in." not in markup
+    assert "Thiếu dữ liệu cả tháng" in markup
+
+
+@pytest.mark.parametrize(("prior_missing", "current_missing", "prior_amount", "current_amount", "expected", "vi", "en"), [
+    (True, False, 120_000, 180_000, "previous", "Tạm tính: Tăng 60.000 ₫", "Provisional: Up 60,000 ₫"),
+    (False, True, 180_000, 120_000, "selected", "Tạm tính: Giảm 60.000 ₫", "Provisional: Down 60,000 ₫"),
+    (True, True, 120_000, 120_000, "both", "Tạm tính: Không thay đổi", "Provisional: No change"),
+], ids=["previous", "selected", "both-no-change"])
+def test_dashboard_provisional_difference_and_warnings_are_localized(
+    app, client, setup, prior_missing, current_missing, prior_amount, current_amount, expected, vi, en,
+):
+    user_id = setup["user"]
+    with app.app_context():
+        complete_comparison_month(user_id, "2026-06", [(30, prior_amount)],
+                                  unchecked=("Water",) if prior_missing else ())
+        july = complete_comparison_month(user_id, "2026-07", [(30, current_amount)], due_day=30,
+                                         unchecked=("Water",) if current_missing else ())
+        month_id = july.id
+
+    warnings = {
+        "previous": ("Tháng trước còn khoản chưa check-in.", "Some check-ins are missing for the previous month."),
+        "selected": ("Tháng đang xem còn khoản chưa check-in.", "Some check-ins are missing for the month being viewed."),
+        "both": ("Cả hai tháng còn khoản chưa check-in.", "Some check-ins are missing for both months."),
+    }
+    for index, (locale, result) in enumerate((("vi", vi), ("en", en))):
+        response, context = page(app, client, f"/dashboard?budget_month_id={month_id}&lang={locale}")
+        spending = context["view"]["spending"]
+        assert spending["delta"] is None
+        assert spending["provisional_delta"] == current_amount - prior_amount
+        assert spending["missing_checkins"] == expected
+        markup = response.get_data(as_text=True)
+        assert markup.count(result) == 2
+        assert markup.count(warnings[expected][index]) == 2
+        notice = ("Kết quả dựa trên chi tiêu đã ghi nhận và có thể thay đổi.",
+                  "This result is based on recorded spending and may change.")[index]
+        assert markup.count(notice) == 2
+        assert markup.count("db-month-bar-partial") == prior_missing + current_missing
+
+
+@pytest.mark.parametrize("prior_state", ["absent", "unchecked-zero", "confirmed-zero"])
+def test_dashboard_distinguishes_confirmed_zero_from_unknown(app, client, setup, prior_state):
+    user_id = setup["user"]
+    with app.app_context():
+        if prior_state != "absent":
+            complete_comparison_month(user_id, "2026-06", [],
+                                      unchecked=("Water",) if prior_state == "unchecked-zero" else ())
+        july = complete_comparison_month(user_id, "2026-07", [(30, 200_000)], due_day=30, unchecked=("Water",))
+        month_id = july.id
+
+    url = f"/dashboard?budget_month_id={month_id}&lang=en"
+    response, context = page(app, client, url)
+    markup = response.get_data(as_text=True)
+    spending = context["view"]["spending"]
+    previous = spending["same_period"]["points"][-2]
+    assert spending["delta"] is None
+    if prior_state == "confirmed-zero":
+        assert (previous["same"], previous["comparison_status"]) == (0, "complete")
+        assert 'data-same-period="0"' in markup
+        assert "Provisional: Up 200,000 ₫" in markup
+        assert spending["provisional_delta"] == 200_000
+    else:
+        assert previous["same"] is None
+        assert spending["provisional_delta"] is None
+        assert markup.count("Insufficient data to calculate spending changes") == 2
+        assert "Some check-ins are missing for" not in markup
+
+
+@pytest.mark.parametrize("coverage", ["no-schedule", "late-start", "late-and-unchecked"])
+def test_dashboard_tracking_gap_prevents_provisional_comparison(app, client, setup, coverage):
+    user_id = setup["user"]
+    with app.app_context():
+        if coverage == "no-schedule":
+            june = create_budget_month(user_id, "2026-06", 5_000_000)
+            dashboard_unexpected(user_id, june.id, "2026-06-30", 100_000)
+        else:
+            complete_comparison_month(user_id, "2026-06", [(30, 100_000)], tracking_start=date(2026, 6, 5),
+                                      unchecked=("Water",) if coverage == "late-and-unchecked" else ())
+        july = complete_comparison_month(user_id, "2026-07", [(30, 250_000)], due_day=30, unchecked=("Water",))
+        month_id = july.id
+
+    response, context = page(app, client, f"/dashboard?budget_month_id={month_id}&lang=vi")
+    spending = context["view"]["spending"]
+    previous = spending["same_period"]["points"][-2]
+    assert (previous["same"], previous["comparison_status"], previous["tracking_gap"]) == (100_000, "partial", True)
+    assert spending["delta"] is spending["provisional_delta"] is None
+    markup = response.get_data(as_text=True)
+    assert markup.count("Chưa đủ dữ liệu để tính biến động") == 2
+    assert "Dữ liệu theo dõi chưa đầy đủ." in markup
+    assert "còn khoản chưa check-in." not in markup
 
 
 def test_dashboard_trend_scroll_uses_three_owned_calendar_months(app, client, setup):
@@ -525,7 +855,7 @@ def test_dashboard_balance_scroll_uses_six_calendar_months_and_preserves_coverag
     assert re.findall(r'data-month="([^"]+)"', same) == [
         f"2026-{number:02d}-01" for number in range(5, 11)
     ]
-    assert "data-same-period=" in same and "Chưa đủ dữ liệu" in same
+    assert "data-same-period=" in same and "Dữ liệu theo dõi chưa đầy đủ." in same
     assert client.get(fragment + "&period=full").get_data(as_text=True) == same
     assert client.get(f"/dashboard/balance-window?budget_month_id={foreign_id}").status_code == 404
 
@@ -649,13 +979,21 @@ def test_live_assets_never_activate_browser_financial_persistence():
     assert not Path("app/ui_demo.py").exists()
 
 
-def test_invalid_confirmed_snapshot_does_not_present_saved_savings_as_unallocated_cash(app, setup):
+def test_invalid_confirmed_snapshot_does_not_present_saved_savings_as_unallocated_cash(app, client, setup):
     with app.app_context():
         month = create_budget_month(setup["user"], "2026-09", 1000, planning_unit=1)
         # Legacy/incomplete imported state, never produced by Budget confirmation.
         db.session.add(BudgetPlan(budget_month_id=month.id, plan_type="MANUAL", status="CONFIRMED", planned_savings=1000))
         db.session.commit()
+        month_id = month.id
         view = services.build_dashboard(setup["user"], month.id)
         assert view["schedule_state"].code == "NO_ALLOCATIONS"
         assert view["savings"] == 1000
         assert view["saved_total"] is view["unallocated"] is view["remaining"] is None
+    for locale, message in (("vi", "Không thể xác định tiền chưa phân bổ."),
+                            ("en", "Unable to determine unallocated funds.")):
+        response, _ = page(app, client, f"/dashboard?budget_month_id={month_id}&lang={locale}")
+        markup = response.get_data(as_text=True)
+        assert message in markup and 'data-db-funding-notice="unknown"' in markup
+        assert 'data-db-funding-notice="unallocated"' not in markup
+        assert WorkspaceLinks(markup).funding_link is None

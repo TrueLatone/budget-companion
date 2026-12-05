@@ -2,7 +2,7 @@
 
 from calendar import monthrange
 from collections import defaultdict
-from datetime import date
+from datetime import date, timedelta
 
 from app.modules.budget_periods.services import list_budget_months
 from app.modules.budgets import services as budgets
@@ -40,15 +40,28 @@ def _chart(points, series):
     }
 
 
-def _spending_point(user_id, start, month, today, day, selected_data=None):
-    point = dict(start=start, observed=None, total=None, same=None, same_known=False,
-                 status="incomplete", comparison_status="incomplete")
+def _comparison_day(month_start, cutoff):
+    if cutoff < month_start:
+        return None
+    if month_start == date.min:
+        return cutoff.day
+    previous_end = month_start - timedelta(days=1)
+    return min(cutoff.day, previous_end.day)
+
+
+def _spending_point(user_id, start, month, today, comparison_day, selected_data=None):
+    point = dict(start=start, observed=None, total=None, same=None, missing_checkins=False, tracking_gap=False,
+                 status="incomplete", total_status="unavailable", comparison_status="incomplete")
     if month is None or start > today:
         return point
 
     end = start.replace(day=monthrange(start.year, start.month)[1])
     recorded_until = min(end, today)
-    matching_day = min(start.replace(day=min(day, end.day)), today)
+    short_month = comparison_day is not None and comparison_day > end.day
+    matching_day = (
+        start.replace(day=comparison_day)
+        if comparison_day is not None and comparison_day <= recorded_until.day else None
+    )
     if selected_data is None:
         tasks = expenses.list_tasks(user_id, start, end)
         records = expenses.list_records(user_id, start, recorded_until)
@@ -66,24 +79,45 @@ def _spending_point(user_id, start, month, today, day, selected_data=None):
     full_coverage = month.tracking_start_date == start
     tracked = month.tracking_start_date <= recorded_until
     known_to_date = ready and tracked and all(due > recorded_until for due in unconfirmed_due)
-    known_same = (
-        ready and full_coverage and all(due > matching_day for due in unconfirmed_due)
-    )
+    missing_checkins = matching_day is not None and any(due <= matching_day for due in unconfirmed_due)
+    tracking_gap = matching_day is not None and not (ready and full_coverage)
+    known_same = matching_day is not None and not tracking_gap and not missing_checkins
 
     observed = sum(record.amount for record in records if record.expense_date <= recorded_until)
-    same = sum(record.amount for record in records if record.expense_date <= matching_day)
+    same_records = [record for record in records if record.expense_date <= matching_day] if matching_day else []
+    same = sum(record.amount for record in same_records) if same_records or known_same else None
     full_known = full_coverage and known_to_date and end < today
     current = start == today.replace(day=1)
+    known_so_far = current and known_to_date and full_coverage
+    comparison_status = "complete" if known_same else "partial" if same is not None else "incomplete"
+    if short_month:
+        comparison_status = "short_month"
     return point | dict(
         observed=observed if observed or (known_to_date and full_coverage) else None,
         total=observed if full_known else None,
-        same=same if same or known_same else None,
-        same_known=known_same,
-        status=("complete" if full_known or (current and known_to_date and full_coverage)
-                else "incomplete"),
-        comparison_status=("complete" if full_known or (current and known_same)
-                           else "incomplete"),
+        same=same,
+        missing_checkins=missing_checkins,
+        tracking_gap=tracking_gap,
+        status="complete" if full_known or known_so_far else "incomplete",
+        total_status="complete" if full_known else "open" if known_so_far else "incomplete",
+        comparison_status=comparison_status,
     )
+
+
+def _spending_change(selected, prior):
+    if prior is None or selected["same"] is None or prior["same"] is None:
+        return None, None, None
+    # A tracking gap makes the amounts incomparable even if individual check-ins are also missing.
+    if selected["tracking_gap"] or prior["tracking_gap"]:
+        return None, None, None
+
+    amount = selected["same"] - prior["same"]
+    if not (selected["missing_checkins"] or prior["missing_checkins"]):
+        return amount, None, None
+
+    if selected["missing_checkins"] and prior["missing_checkins"]:
+        return None, amount, "both"
+    return None, amount, "selected" if selected["missing_checkins"] else "previous"
 
 
 def _window_months(end, size):
@@ -94,16 +128,18 @@ def _max_window_offset(anchor, oldest, size):
     return max(0, anchor - oldest - size + 1)
 
 
-def _spending_window(user_id, month, offset, size):
+def _spending_window(user_id, month, offset, size, *, compare=False):
     owned = {_month_number(item.month_start): item for item in list_budget_months(user_id)}
     anchor = _month_number(month.month_start)
     oldest = min(owned, default=anchor)
     offset = min(max(0, offset), _max_window_offset(anchor, oldest, size))
     today = expenses.today_vn()
-    period = expenses.resolve_period("month", month.month_start.isoformat())
-    day = min(today, period.end).day
+    comparison_day = None
+    if compare:
+        period = expenses.resolve_period("month", month.month_start.isoformat())
+        comparison_day = _comparison_day(month.month_start, min(today, period.end))
     return [
-        _spending_point(user_id, _month_start(number), owned.get(number), today, day)
+        _spending_point(user_id, _month_start(number), owned.get(number), today, comparison_day)
         for number in _window_months(anchor - offset, size)
     ]
 
@@ -113,40 +149,44 @@ def build_trend_window(user_id, month, offset):
 
 
 def build_balance_window(user_id, month, offset):
-    return _chart(_spending_window(user_id, month, offset, BALANCE_MONTHS), ("total", "same"))
+    points = _spending_window(user_id, month, offset, BALANCE_MONTHS, compare=True)
+    return _chart(points, ("total", "same"))
 
 
-def _spending_history(user_id, month, months, today, cutoff, summary, state, history_offset):
+def _spending_history(user_id, month, months, today, cutoff, summary, state, history_offset, trend_offset):
     anchor = _month_number(month.month_start)
     owned = {_month_number(item.month_start): item for item in months}
     oldest = min(anchor, min(owned, default=anchor))
     history_max = _max_window_offset(anchor, oldest, BALANCE_MONTHS)
     offset = min(max(0, history_offset), history_max)
-    trend_numbers = _window_months(anchor, TREND_MONTHS)
+    trend_max = _max_window_offset(anchor, oldest, TREND_MONTHS)
+    trend_offset = min(max(0, trend_offset), trend_max)
+    trend_numbers = _window_months(anchor - trend_offset, TREND_MONTHS)
     history_numbers = _window_months(anchor - offset, BALANCE_MONTHS)
-    numbers = set(trend_numbers) | set(history_numbers)
+    numbers = {anchor, *trend_numbers, *history_numbers}
     previous = anchor - 1
     if previous >= 0:
         numbers.add(previous)
+    comparison_day = _comparison_day(month.month_start, cutoff)
     points = {
         number: _spending_point(
-            user_id, _month_start(number), owned.get(number), today, cutoff.day,
+            user_id, _month_start(number), owned.get(number), today, comparison_day,
             (summary["tasks"], summary["records"], state) if number == anchor else None,
         )
         for number in sorted(numbers)
     }
-    selected = points[anchor]
-    prior = points.get(previous)
-    delta = (
-        selected["same"] - prior["same"]
-        if prior and selected["same_known"] and prior["same_known"] else None
-    )
+    selected, prior = points[anchor], points.get(previous)
+    delta, provisional_delta, missing = _spending_change(selected, prior)
     history = [points[number] for number in history_numbers]
     return dict(
         trend=_chart([points[number] for number in trend_numbers], ("observed",)),
-        trend_max_offset=_max_window_offset(anchor, oldest, TREND_MONTHS),
+        trend_offset=trend_offset, trend_max_offset=trend_max,
         same_period=_chart(history, ("total", "same")),
+        comparison_day=comparison_day,
         delta=delta,
+        provisional_delta=provisional_delta,
+        missing_checkins=missing,
+        tracking_gap=selected["tracking_gap"] or bool(prior and prior["tracking_gap"]),
         history_offset=offset, history_max_offset=history_max,
         older_offset=min(offset + BALANCE_MONTHS, history_max) if offset < history_max else None,
         newer_offset=max(0, offset - BALANCE_MONTHS) if offset > 0 else None,
@@ -207,7 +247,7 @@ def _daily_progress(summary, day):
     return sorted(rows, key=lambda row: not row["pending"])
 
 
-def build_dashboard(user_id, month_id, *, months=None, history_offset=0, progress_day=None):
+def build_dashboard(user_id, month_id, *, months=None, history_offset=0, trend_offset=0, progress_day=None):
     month = budgets.get_month(user_id, month_id)
     if months is None:
         months = list_budget_months(user_id)
@@ -269,7 +309,7 @@ def build_dashboard(user_id, month_id, *, months=None, history_offset=0, progres
     return dict(
         month=month, plan=plan, schedule_state=state, completeness=completeness,
         planned=planned, savings=savings, saved_total=saved_total, spent=actual,
-        spending=_spending_history(user_id, month, months, today, cutoff, summary, state, history_offset),
+        spending=_spending_history(user_id, month, months, today, cutoff, summary, state, history_offset, trend_offset),
         monthly_progress=monthly_progress, daily_progress=daily_progress, unexpected=unexpected,
         progress_day=day if has_progress_day else None,
         remaining=planned - actual if known else None, data_complete=known,

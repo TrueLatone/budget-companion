@@ -15,6 +15,7 @@
 
     function setOpen(next, restoreFocus = true) {
       open = Boolean(next && mobile.matches);
+      if (open) returnFocus = document.activeElement;
       document.body.classList.toggle("ws-sidebar-open", open);
       toggles.forEach((toggle) => toggle.setAttribute("aria-expanded", String(open)));
       sidebar.inert = mobile.matches && !open;
@@ -26,8 +27,9 @@
         overlay.setAttribute("aria-hidden", String(!open));
       }
       if (open) {
-        returnFocus = document.activeElement;
-        queueMicrotask(() => (focusable()[0] || sidebar).focus());
+        requestAnimationFrame(() => {
+          if (open) (focusable()[0] || sidebar).focus({ preventScroll: true });
+        });
       } else if (restoreFocus && returnFocus?.isConnected) {
         returnFocus.focus();
         returnFocus = null;

@@ -25,11 +25,21 @@
 
   const historyNav = dashboard.querySelector("[data-history-url]");
 
-  function historyUrl(href, offset) {
+  function offsetUrl(href, parameter, offset) {
     const url = new URL(href, window.location.href);
-    if (offset > 0) url.searchParams.set("history_offset", String(offset));
-    else url.searchParams.delete("history_offset");
-    return url.href;
+    if (parameter === "history_offset") url.searchParams.delete("history_page");
+    if (offset > 0) url.searchParams.set(parameter, String(offset));
+    else url.searchParams.delete(parameter);
+    return url;
+  }
+
+  function syncLanguageLinks(plot, parameter, offset) {
+    const section = plot.closest("section[id]");
+    document.querySelectorAll(".ws-language-switcher a[hreflang]").forEach((link) => {
+      const url = offsetUrl(link.href, parameter, offset);
+      if (section) url.hash = section.id;
+      link.href = url.href;
+    });
   }
 
   function syncBalanceControls(offset, maximum, range) {
@@ -44,7 +54,7 @@
         link.removeAttribute("href");
         link.setAttribute("aria-disabled", "true");
       } else {
-        link.href = historyUrl(historyNav.dataset.historyUrl, target);
+        link.href = offsetUrl(historyNav.dataset.historyUrl, "history_offset", target).href;
         link.removeAttribute("aria-disabled");
       }
     }
@@ -90,7 +100,9 @@
           closeDetails();
           plot.replaceChildren(chart);
           scrollbar.setAttribute("aria-valuetext", chart.dataset.chartRange);
-          if (plot.hasAttribute("data-balance-swipe")) syncBalanceControls(offset, maximum, chart.dataset.chartRange);
+          const isBalance = plot.hasAttribute("data-balance-swipe");
+          if (isBalance) syncBalanceControls(offset, maximum, chart.dataset.chartRange);
+          syncLanguageLinks(plot, isBalance ? "history_offset" : "trend_offset", offset);
           displayed = position;
         } catch {
           if (!request.signal.aborted) scrollbar.value = displayed;
