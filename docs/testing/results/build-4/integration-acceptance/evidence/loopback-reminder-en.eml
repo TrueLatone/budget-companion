@@ -1,0 +1,24 @@
+From: reminders@example.test
+To: kan92-capture@example.com
+Subject: Budget Companion | Upcoming payment reminders
+Date: Wed, 09 Dec 2026 03:14:35 -0000
+Message-ID: <a7fe91d53dc04a149aea3c02628a6a36@example.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Budget Companion
+
+Upcoming payments
+
+- Synthetic water bill
+  Due date: 2026-12-31 | Planned amount: 120,000 VND | Unpaid
+
+- Synthetic January internet
+  Due date: 2027-01-02 | Planned amount: 120,000 VND | Unpaid
+
+Open Budget Companion: https://budget.example.test/dashboard?lang=3Den
+
+To stop these emails, clear Email payment reminders in Account Settings and s=
+ave your preferences.
+https://budget.example.test/account?lang=3Den#account-notification-preferences

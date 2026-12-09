@@ -1,0 +1,67 @@
+python.exe : INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+At line:2 char:192
++ ... kage/dist'; & $kan92Python tools/kan92/capture_reminders.py --chrome  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO  [alembic....mpl SQLiteImpl.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> de12e989405f, create users and budget months
+INFO  [alembic.runtime.migration] Running upgrade de12e989405f -> 19a01e000001, KAN-19: expand budget months with an
+optional tracking start date.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000001 -> 19a01e000002, KAN-19: finalize tracking and create
+the 13-entity shared core.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000002 -> 19a01e000003, Keep previous distributions exact
+without changing existing financial data.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000003 -> 19a01e000004, Optional monthly planning choices.
+Existing months retain their original setup.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000004 -> 19a01e000005, Add opt-in email reminders and durable
+per-bill delivery claims.
+Chromium 158.0.8127.108
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:30] "GET /login?lang=en HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:30] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:30] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:32] "POST /login?lang=en HTTP/1.1" 302 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:32] "GET /account HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:32] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:32] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:32] "GET /account?lang=en HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:32] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:32] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:33] "POST /account/notification-preferences?lang=en
+HTTP/1.1" 303 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:33] "GET /account?lang=en HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:33] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:33] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:34] "GET /dashboard?lang=en HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:34] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:34] "GET /static/css/workspace.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:34] "GET /static/css/dashboard.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:34] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:34] "GET /static/js/workspace.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:34] "GET /static/js/dashboard.js HTTP/1.1" 200 -
+Payment reminder digests for 2026-12-30 (Vietnam) — accepted: 1, skipped: 0, rejected: 0, uncertain: 0.
+Payment reminder digests for 2026-12-30 (Vietnam) — accepted: 0, skipped: 1, rejected: 0, uncertain: 0.
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:37] "GET /login?lang=vi HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:37] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:37] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:39] "POST /login?lang=vi HTTP/1.1" 302 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:39] "GET /account HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:39] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:39] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:39] "GET /account?lang=vi HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:39] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:39] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:40] "POST /account/notification-preferences?lang=vi
+HTTP/1.1" 303 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:40] "GET /account?lang=vi HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:40] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:40] "GET /static/js/app.js HTTP/1.1" 200 -
+Payment reminder digests for 2026-12-31 (Vietnam) — accepted: 1, skipped: 0, rejected: 0, uncertain: 0.
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:43] "POST /account/notification-preferences?lang=vi
+HTTP/1.1" 303 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:43] "GET /account?lang=vi HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:43] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:14:43] "GET /static/js/app.js HTTP/1.1" 200 -
+Payment reminder digests for 2026-12-31 (Vietnam) — accepted: 0, skipped: 0, rejected: 0, uncertain: 0.
+PASS Account Settings, reauthentication, responsive EN/VI controls and two loopback SMTP captures.

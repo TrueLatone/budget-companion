@@ -1,0 +1,54 @@
+[
+  {
+    "id": "TC-INT-IT01",
+    "method": "Chrome, rendered form POSTs and SQLite inspection",
+    "actual": "Confirm generated 30 Food tasks totaling 3,000,000 VND. Check-in recorded 90,000 VND on Day 1 and a confirmed zero on Day 2. Dashboard showed the purchase once and withheld remaining while coverage was incomplete.",
+    "status": "PASS",
+    "screenshot": "TC-INT-IT01.png"
+  },
+  {
+    "id": "TC-INT-IT05",
+    "method": "Chrome, rendered form POSTs and SQLite inspection",
+    "actual": "A 100,000 VND check-in appeared immediately. Editing through the rendered History form changed Dashboard to 150,000 VND. Deleting that record returned the total to zero.",
+    "status": "PASS",
+    "screenshot": "TC-INT-IT05.png"
+  },
+  {
+    "id": "TC-UC19-UI06",
+    "method": "Chrome and SQLite inspection",
+    "actual": "Keyword, Health category and Unexpected type filtered to one record and 120,000 VND. Reset restored both records and 155,000 VND. The database snapshot stayed identical.",
+    "status": "PASS",
+    "screenshot": "TC-UC19-UI06.png"
+  },
+  {
+    "id": "KAN87-X11",
+    "method": "Chrome DOM inspection",
+    "actual": "The rendered History edit form used Vietnamese heading, title label and delete action under VI, then the corresponding English text under EN.",
+    "status": "PASS",
+    "screenshot": "KAN87-X11.png"
+  },
+  {
+    "id": "KAN87-X12",
+    "method": "Chrome navigation",
+    "actual": "Day, Month and Year switches opened in both EN and VI with the selected language and date context.",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-INT-IT04",
+    "method": "Authenticated budget-confirm form and SQLite inspection",
+    "actual": "30 scheduled daily tasks split 1,000,000 VND exactly, with two integer limit values and no rounding loss.",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-INT-IT02",
+    "method": "Two authenticated Flask clients, ordered lock overlap and SQLite inspection",
+    "actual": "Both lock orders returned one HTTP 302 and one 409 and preserved the winner's committed state. A fresh Actual submission after confirmed No Expense still succeeded.",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-INT-IT03",
+    "method": "Chrome session, authenticated Flask HTTP and SQLite inspection",
+    "actual": "The other account received 404 for the foreign Expense plan, check-in, edit and delete. Every database row matched the pre-request snapshot.",
+    "status": "PASS"
+  }
+]

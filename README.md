@@ -1,10 +1,11 @@
 # Budget Companion — Group 10
 
 **Project:** Responsive web application for student renters to plan and monitor living expenses.  
-**Status (28 November 2026):** PR #20 established main at `440b3f7`. The local
-PA4 candidate integrates the Dashboard and member testing and recorded
-**633 passing tracked tests**. Beta publication awaits approval and evidence
-review. See [verification and limitations](docs/build3-verification.md).
+**Status (9 December 2026)** Build 4 integration and KAN-92 are ready for review.
+The full local regression passed **769 tests**, preserving all 738 baseline test
+IDs. KAN-93 covers Supabase configuration and validation on a separate test
+database. KAN-94 covers release deployment, scheduled delivery and external
+mail verification. See [Build 4 verification](docs/build4-verification.md).
 
 | Build | Verified source/history | Status |
 |---|---|---|
@@ -12,6 +13,7 @@ review. See [verification and limitations](docs/build3-verification.md).
 | Build 2 Core Alpha | Main `871aee6`, 7 November; planned milestone 15 November | [Retrospective](docs/build2-retrospective.md), no published Release |
 | Build 3 Beta candidate | `440b3f7` baseline plus Dashboard and testing integrations, 28 November | [Verification and limitations](docs/build3-verification.md) |
 | Build 4 Budget Planning package | `499e660` base with KAN-83 changes verified by KAN-88, 1 December | [Build 4 verification](docs/build4-verification.md) |
+| Build 4 integration acceptance | `6b283d2` baseline with the KAN-92 email payment reminder extension | [KAN-92 verification](docs/testing/results/build-4/integration-acceptance/README.md) |
 
 KAN-21/23/25/27 plus KAN-71/63 and KAN-59 share authenticated ownership and
 the canonical database. See the [changelog](CHANGELOG.md) and
@@ -23,7 +25,7 @@ the canonical database. See the [changelog](CHANGELOG.md) and
 - Frontend: Jinja2 + Bootstrap 5 + vanilla JavaScript.
 - ORM: Flask-SQLAlchemy; migrations: Flask-Migrate.
 - Database: PostgreSQL managed by Supabase (`DATABASE_URL`).
-- Local verification: SQLite; live PostgreSQL/Supabase testing remains a deployment gate.
+- Local verification: SQLite and disposable PostgreSQL for KAN-92. Supabase test integration and deployment verification are tracked in KAN-93 and KAN-94.
 - Testing: pytest. No GitHub Actions workflow is configured in this repository yet.
 
 ## Getting started
@@ -78,17 +80,15 @@ python -m flask --app app run --debug
 
 Visit `http://127.0.0.1:5000`. Run migrations against the intended database before
 startup; application startup does not create tables or seed financial records.
-The candidate has one migration head, `19a01e000003`. It assigns legacy months
-`planning_unit=1` and defaults new periods to `1000`, preserving saved funds,
-plans, tasks and transactions. Verify migrations on disposable SQLite or an
-authorized PostgreSQL staging database before deployment. Never use the live
-team database for test resets/seeds. `run-local.cmd` also invokes a bulk schedule
+The candidate has one migration head, `19a01e000005`. The latest revision adds
+opt-in email preferences and a delivery ledger. Use disposable SQLite or an
+authorized PostgreSQL test database for migration verification. `run-local.cmd` also invokes a bulk schedule
 completion command; the explicit commands above provide the reviewed setup path.
 
 ### 4. Basic verification
 
 ```bash
-python -m pytest -q
+python -m pytest -q tests
 python -m pytest -q tests/test_pa4_integration.py tests/test_migrations.py tests/test_build1_integration.py
 ```
 
@@ -96,18 +96,30 @@ The suite uses disposable databases. The Build 1 acceptance test also migrates a
 fresh file, exercises authenticated forms with CSRF enabled, restarts the factory
 against that file and verifies record preservation. It never resets live data.
 
+### Email payment reminders
+
+Account Settings has separate controls for Dashboard reminders and email. Email
+starts disabled and uses the registered address and the language shown when
+notification preferences were saved. The scheduler sends a digest of upcoming
+unpaid scheduled bills across owned months within the inclusive Vietnam D+0–D+3 window.
+
+Configure `PAYMENT_REMINDERS_*` from `.env.example`, migrate the database and run
+`python -m flask --app app send-payment-reminders` from a separate scheduled
+process. The proposed daily schedule is **08:00 Asia/Ho_Chi_Minh**. See the
+[KAN-94 runbook](docs/testing/results/build-4/integration-acceptance/kan-94-scheduler.md).
+
 ## Current implementation status
 
 | Area | Status | Available behavior / boundary |
 |---|---|---|
-| Accounts and months | Core available | Register/login/logout, owned UUID periods, new-period 1,000-VND planning increments, funds locked after generating plans |
-| Budget (KAN-21/KAN-71) | Core verified | Suggested/custom entries, three plans, separate MANUAL draft, immutable confirmation with atomic automatic scheduling; actual purchases remain integer VND |
-| Expenses (KAN-23) | Core verified with UI limitations | Payment controls in Day and Month, optional impact scope, newest-first History, repeat-safe check-in and corrections. The complete Day/Month/Year switcher and History month boundary remain open. |
+| Accounts and months | Core available | Register/login/logout, profile and notification settings, owned UUID periods, new-period 1,000-VND planning increments, funds locked after generating plans |
+| Budget (KAN-21/KAN-71/KAN-83) | Core verified | Suggested/custom entries, three plans, optional savings target, prior-month expense reuse, MANUAL draft, immutable confirmation and atomic scheduling |
+| Expenses (KAN-23/KAN-84) | Core verified with UI limitations | Day, Month and Year views, payment controls, optional impact scope, repeat-safe check-in and filterable History. Explicit History date ranges can span owned months. |
 | Recommendations (KAN-27/KAN-59) | Partial product scope | F18 10/3/30/80% gates; incomplete records reported/excluded; sufficient valid evidence can personalize; ACCEPT changes status only |
-| Workspace and Dashboard (KAN-25/KAN-73) | UC22 and UC30 core verified | Owned periods, category details, trends, same-period comparison, and Day/Month progress with a daily goal |
+| Workspace and Dashboard (KAN-25/KAN-73/KAN-92) | UC22, UC30 and UC31 core verified | Owned periods, categories, trends, same-period comparison, Day/Month progress, funding differences and upcoming payment reminders |
 | EN/VI | Partial | Shared navigation, Dashboard and Budget translated; some Expense/Recommendation/validation prose remains mixed |
 | Prototype examples | Illustrative only | Suggested expense estimates start blank; optional meals subdivide Food without extra records; no live financial localStorage/ui_demo |
-| Later functions | Planned or out of scope | Funds additions, automatic reallocation, alerts, previous-month expense reuse, optional savings targets, LLM advice, bank integration and Help |
+| Later functions | Planned or out of scope | Funds additions, automatic reallocation, proactive budget alerts, LLM advice, bank integration and Help |
 
 Available:
 - `GET /` — landing page.
@@ -119,10 +131,6 @@ Available:
 - `/expenses`, `/expenses/history` — authenticated scheduling, spending, check-ins and history (KAN-23).
 - `/recommendations` — authenticated spending analysis, F18 completeness and read-only guidance (KAN-27).
 - `/dashboard` — authenticated monthly overview, real spending, savings, check-in completeness and owned recent transactions (KAN-25).
-
-**Not implemented:** automatic reallocation, funds additions, alerts,
-cross-month dashboard reports, LLM recommendations, and cross-month recurring bill copying. Do not
-represent these as completed.
 
 Budget Planning persists UUID-linked plans and integer VND allocations in the
 shared database. Open **Plan budget** from a budget month to begin. See the
@@ -138,7 +146,7 @@ for the selected month. Record purchases or explicitly confirm **NO_EXPENSE**.
 Repeat confirmation preserves task IDs and recorded activity; a scheduling
 failure rolls back confirmation. The explicit schedule POST remains available
 for verification/completion of legacy confirmed months. See the
-[current API contract](docs/architecture/api-contracts.md) for the approved Build 3 behavior.
+[current API contract](docs/architecture/api-contracts.md) for the approved behavior.
 
 Confirming a plan now opens its Expense month with explicit schedule-state
 guidance. Daily expenses appear in the calendar/month list; weekly/monthly
@@ -171,7 +179,7 @@ separately in restricted project storage. See the [pytest guide](tests/README.md
 
 - [Architecture](docs/architecture/architecture.md)
 - [Database design](docs/architecture/database-design.md)
-- [Entity dictionary — 13 shared entities](docs/architecture/entity-dictionary.md)
+- [Entity dictionary](docs/architecture/entity-dictionary.md)
 - [API contracts — implemented routes and separate proposals](docs/architecture/api-contracts.md)
 - [Build 1 verification and limitations](docs/build1-verification.md)
 - [Build 2 retrospective](docs/build2-retrospective.md)
@@ -187,7 +195,8 @@ The integrated candidate supports monthly budget setup, P0 mandatory bills, P1 e
 flexible spending, manual expense/check-in, plan versus observed actual and
 rule-based guidance. Unknown is not zero. Planned savings are not verified bank
 savings, and available funds are user-entered funding rather than a bank balance.
-Month-over-month reports and shared-living expenses remain later work.
+The Dashboard also compares equivalent periods across months. Shared-living
+expenses remain later work.
 
 ## Team ownership
 

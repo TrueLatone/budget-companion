@@ -1,6 +1,7 @@
 # Budget Companion — implemented entity dictionary
 
-KAN-19 implements these 13 entities in `app/models/`. All `id` columns are
+This dictionary covers the 13 KAN-19 entities and the Build 4 delivery ledger
+in `app/models/`. All `id` columns are
 application-generated UUID primary keys; all FKs use UUID. Money is integer VND
 BIGINT. All columns are required unless marked NULL; defaults permit omission
 on insertion where stated. Relationships listed below are ORM attributes, not
@@ -25,15 +26,17 @@ Relationships: many budget months/categories; zero or one preference.
 
 ## 2. UserPreference — `user_preferences`
 
-Stores optional budgeting strategy and in-app notification choices.
+Stores optional budgeting strategy and notification choices.
 
 | Attribute | Type / constraint | Description |
 |---|---|---|
 | `id` | UUID, PK | Preference identifier. |
 | `user_id` | UUID, unique FK → users.id | Account owning these choices. |
 | `preferred_plan_type` | VARCHAR(20), NULL | SAVING, BALANCED, LIFESTYLE or MANUAL. |
-| `budget_alerts_enabled` | BOOLEAN, default true | Enables reported-spending warnings. |
-| `payment_reminders_enabled` | BOOLEAN, default true | Enables derived upcoming-payment reminders. |
+| `budget_alerts_enabled` | BOOLEAN, default true | Stores the future budget-alert preference. |
+| `payment_reminders_enabled` | BOOLEAN, default true | Shows upcoming-payment reminders on the Dashboard. |
+| `email_reminders_enabled` | BOOLEAN, default false | Opts the user in to scheduled reminder email. |
+| `email_reminder_locale` | VARCHAR(2), NULL | Application language saved with notification settings. Email defaults to English when unset. |
 
 ## 3. BudgetMonth — `budget_months`
 
@@ -207,3 +210,14 @@ Stores optional monthly user feedback. Financial summaries remain derived.
 | `budget_month_id` | UUID, unique FK → budget_months.id | Month reviewed. |
 | `rating` | SMALLINT 1–5, NULL | Optional satisfaction score. |
 | `comment` | TEXT, NULL | Optional written feedback. |
+
+## 14. PaymentReminderDelivery — `payment_reminder_deliveries`
+
+Records the daily delivery claim for a scheduled bill.
+
+| Attribute | Type / constraint | Description |
+|---|---|---|
+| `task_id` | UUID, PK component, FK → assigned_expense_tasks.id | Scheduled bill. Removing the task removes its claims. |
+| `reminder_date` | DATE, PK component | Vietnam calendar date of the attempt. |
+| `status` | VARCHAR(10), check constraint | CLAIMED, SENT, REJECTED or UNCERTAIN. |
+| `claimed_at` | TIMESTAMP with timezone, default now | Time of the current claim. |

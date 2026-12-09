@@ -3,6 +3,15 @@
 **Date:** 20/10/2026.
 **Note:** Propose base structure
 
+## Build 4 reminder extension
+
+The web process saves authenticated Account Settings and serves the Dashboard.
+An externally scheduled Flask command reads the same owned expense schedule,
+claims opted-in reminders in SQLite or PostgreSQL, and submits localized
+digests over SMTP. Local verification includes disposable PostgreSQL and a
+loopback SMTP capture. KAN-93 tracks Supabase test integration, and KAN-94
+tracks deployment and provider verification. [Reminder component](components/kan92-payment-reminders.md) · [Build 4 verification](../build4-verification.md)
+
 ## 1. Context
 
 Budget Companion is a responsive web application. The app release should track personal budgeting manually by user.
