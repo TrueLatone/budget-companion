@@ -311,8 +311,11 @@ class Workflows:
             browser = playwright.chromium.launch(executable_path=self.chrome)
             base = f"http://127.0.0.1:{port}"
             session = browser.new_page(viewport={"width": 1440, "height": 950})
+            # A live database can add latency to authenticated page requests.
+            session.set_default_timeout(90_000)
+            session.set_default_navigation_timeout(90_000)
             session.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base + "/") else route.abort())
-            session.goto(base + "/login?lang=en")
+            session.goto(base + "/login?lang=en", wait_until="domcontentloaded")
             session.locator("#email").fill(self.changed_address)
             session.locator("#password").fill(PASSWORD)
             session.locator("#submit").click()
@@ -321,7 +324,7 @@ class Workflows:
                 ("expense-schedule", f"/expenses?budget_month_id={self.month}&view=month&lang=en", "body"),
                 ("dashboard", f"/dashboard?budget_month_id={self.month}&lang=en", "body"),
             ):
-                assert session.goto(base + path).status == 200 and "/login" not in session.url
+                assert session.goto(base + path, wait_until="domcontentloaded").status == 200 and "/login" not in session.url
                 session.locator(selector).screenshot(path=directory / f"{name}.png")
             browser.close()
 
