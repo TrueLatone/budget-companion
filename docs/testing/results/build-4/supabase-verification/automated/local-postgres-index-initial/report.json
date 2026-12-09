@@ -1,0 +1,21 @@
+{
+  "run_id": "898638d0e20c",
+  "utc": "2026-12-09T05:24:45.502823+00:00",
+  "cases": [],
+  "environment": "local PostgreSQL",
+  "mode": "loopback direct",
+  "tls": "local only",
+  "postgresql_version": "17.12",
+  "database_name_verified": true,
+  "schema": "public",
+  "role_kind": "non-postgres login",
+  "backend_tls": false,
+  "initial_revisions": [],
+  "application_tables": [],
+  "other_public_table_count": 0,
+  "extension_public_table_count": 0,
+  "isolation": "application tables empty apart from built-in categories; no Auth users found",
+  "data_api_roles": [],
+  "status": "BLOCKED",
+  "detail": "Alembic comparison found schema differences. Review the categorized differences."
+}

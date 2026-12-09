@@ -1,0 +1,8 @@
+Sanitized observations from DNS and connection probes, 9 December 2026 (Vietnam).
+Configured URI: valid direct Supabase hostname format, port 5432, no sslmode set.
+Synthetic URL-encoded password round trip: PASS.
+Control DNS lookup: supabase.com A returned one record.
+Configured endpoint DNS: A NoAnswer, AAAA returned one record.
+Windows getaddrinfo: socket code 11004.
+Explicit IPv6 TCP probe to the resolved endpoint: socket code 10051 (no network route).
+SQL authentication, certificate validation and database metadata: not reached. No writes.

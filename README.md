@@ -70,6 +70,12 @@ For first boot, the example uses **local SQLite only**. For PostgreSQL, set
 `.env` must never be committed. For HTTPS deployment, disable debug mode and set
 `SESSION_COOKIE_SECURE=true`.
 
+For the Supabase test project, copy its **Direct** URI when IPv6 is reachable or
+its **Session pooler** URI on an IPv4-only network. Use port `5432` for
+Flask-Migrate and the verification harness. Percent-encode the password component
+and set `sslmode=verify-full` with the project CA. Keep these values in the local
+`.env` or a secret store. See the [KAN-93 connection and test guide](docs/testing/results/build-4/supabase-verification/reproduction.md).
+
 ### 3. Migrate and run application
 
 ```bash
@@ -95,6 +101,10 @@ python -m pytest -q tests/test_pa4_integration.py tests/test_migrations.py tests
 The suite uses disposable databases. The Build 1 acceptance test also migrates a
 fresh file, exercises authenticated forms with CSRF enabled, restarts the factory
 against that file and verifies record preservation. It never resets live data.
+The normal pytest entry point forces a disposable fallback and disables dotenv
+loading. Supabase verification uses the separate KAN-93 harness. For a running
+app, `/api/health/database` returns `200` with a connected database or `503` when
+unavailable. [Verification report](docs/testing/results/build-4/supabase-verification/README.md)
 
 ### Email payment reminders
 

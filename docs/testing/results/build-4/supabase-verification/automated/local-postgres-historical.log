@@ -1,0 +1,20 @@
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> de12e989405f, create users and budget months
+INFO  [alembic.runtime.migration] Running upgrade de12e989405f -> 19a01e000001, KAN-19: expand budget months with an optional tracking start date.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000001 -> 19a01e000002, KAN-19: finalize tracking and create the 13-entity shared core.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000002 -> 19a01e000003, Keep previous distributions exact without changing existing financial data.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000003 -> 19a01e000004, Optional monthly planning choices. Existing months retain their original setup.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000004 -> 19a01e000005, Add opt-in email reminders and durable per-bill delivery claims.
+PASS PostgreSQL fresh migration, opt-in defaults, mocked CLI and repeated-run deduplication.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> de12e989405f, create users and budget months
+INFO  [alembic.runtime.migration] Running upgrade de12e989405f -> 19a01e000001, KAN-19: expand budget months with an optional tracking start date.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000001 -> 19a01e000002, KAN-19: finalize tracking and create the 13-entity shared core.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000002 -> 19a01e000003, Keep previous distributions exact without changing existing financial data.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000003 -> 19a01e000004, Optional monthly planning choices. Existing months retain their original setup.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000004 -> 19a01e000005, Add opt-in email reminders and durable per-bill delivery claims.
+PASS PostgreSQL previous Build 4 upgrade and row preservation, opt-in defaults, mocked CLI and repeated-run deduplication.

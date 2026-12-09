@@ -3,6 +3,11 @@
 Dates use Asia/Bangkok (UTC+07). Build names describe milestones; they do not
 imply that a GitHub Release or tag was published.
 
+## KAN-93 PostgreSQL verification — 9 December 2026
+
+- Added a scoped PostgreSQL acceptance harness and a disposable fallback for the ordinary pytest suite. The harness checks test target identity, protocol, migration state and exposure risks before synthetic fixture writes.
+- Recorded the Supabase direct endpoint's IPv6 connectivity blocker, disposable database verification, and test environment and deployment handoffs. [KAN-93 evidence](docs/testing/results/build-4/supabase-verification/README.md)
+
 ## Build 4 integration acceptance — 9 December 2026
 
 - KAN-92 adds opt-in scheduled English and Vietnamese email payment reminders to the independent Dashboard preference. The CLI sends to the registered address using the approved Vietnam calendar window and includes eligible bills across adjacent owned budget periods.

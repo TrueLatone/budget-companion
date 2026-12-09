@@ -12,6 +12,14 @@ preserved all 738 baseline test IDs. Earlier Budget Planning and Account
 evidence records their original runs. KAN-93 tracks Supabase test integration.
 KAN-94 tracks release deployment, scheduled delivery and external inbox checks.
 
+## KAN-93 database verification
+
+The scoped [KAN-93 report](testing/results/build-4/supabase-verification/README.md)
+records separate SQLite, disposable PostgreSQL and Supabase outcomes. The
+configured Supabase direct endpoint requires IPv6, and the workstation has no
+route to it. Live migration and workflow verification remain open pending a
+reachable connection to the authorized test project.
+
 ## Budget Planning verification
 
 The KAN-83 package uses `main` at `499e66083820f3859abdf46c386fd6442ad84a83` as its base, with selected PR #19 changes from `dd6779c` and local fixes for the original schedule. KAN-88 verified the packaged source on 1 December 2026 with synthetic accounts and data.

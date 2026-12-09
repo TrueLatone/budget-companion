@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="local PostgreSQL" tests="1"><testcase name="preflight" classname="kan93.postgresql"><skipped message="Alembic comparison found schema differences. Review the categorized differences." /></testcase></testsuite>

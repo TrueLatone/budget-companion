@@ -16,6 +16,17 @@ Fresh migration and upgrade from `19a01e000004` ran on SQLite and disposable
 PostgreSQL, including preservation of existing account and financial data.
 [Migration evidence](../testing/results/build-4/integration-acceptance/migration-verification.md)
 
+## Supabase connection and isolation
+
+Flask uses psycopg 3 and SQLAlchemy over PostgreSQL. Flask sessions, CSRF and
+service-level ownership authorize application requests. The KAN-93 harness
+checks the authorized test target separately from ordinary pytest. For server
+processes and migrations use a verified TLS direct connection, or the Session
+pooler when the network only supports IPv4. Review DB grants and Data API
+exposure before inserting fixtures. Use a migration role for schema ownership
+and a minimally privileged runtime role for deployment.
+[KAN-93 security and environment review](../testing/results/build-4/supabase-verification/security-verification.md)
+
 ## Build 3 planning-unit migration — 26 November 2026
 
 Verified head is `19a01e000003`, following `19a01e000002` on the single Alembic
