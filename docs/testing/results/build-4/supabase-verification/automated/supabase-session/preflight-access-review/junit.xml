@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="Supabase" tests="1"><testcase name="preflight" classname="kan93.postgresql"><skipped message="Default table grants can expose new tables to API roles. Review test-project grants before running migrations." /></testcase></testsuite>

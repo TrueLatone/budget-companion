@@ -16,3 +16,14 @@ checks did not execute. [Per-environment results](test-results.csv)
 Application source and migration source are unchanged from the merged baseline.
 The execution record identifies the verification-tool commit, tree and runtime.
 [Execution metadata](automated/run-metadata.json)
+
+## Session pooler retest
+
+The new dotenv URL was checked in a fresh Flask process. IPv4 DNS and TCP
+passed. Certificate verification succeeded with the provider CA after the
+system trust store rejected the chain. The live read-only catalog and both
+HTTP health endpoints confirmed the PostgreSQL 17.12 test database. PG-01
+passed, PG-02 is blocked on default table grants, and PG-03–PG-15 were not run.
+Application and migration sources remain byte-equivalent to the source used
+for the 769-test regression. The harness-only changes were retested separately
+on disposable PostgreSQL. [Live health JUnit](automated/supabase-session/health-junit.xml) · [Live access check](automated/supabase-session/preflight-access-review/report.json) · [Disposable harness retest](automated/session-harness-local-retest/results/junit.xml)

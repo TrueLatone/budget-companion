@@ -1,0 +1,12 @@
+{
+  "run_id": "3f97af9a9029",
+  "utc": "2026-12-09T05:51:08.667816+00:00",
+  "cases": [],
+  "environment": "Supabase",
+  "mode": "session pooler",
+  "target_fingerprint": "fa35499278534995",
+  "configured_sslmode": "unset",
+  "tls": "verify-full requested; connection unverified",
+  "status": "BLOCKED",
+  "detail": "TLS certificate or hostname verification failed"
+}

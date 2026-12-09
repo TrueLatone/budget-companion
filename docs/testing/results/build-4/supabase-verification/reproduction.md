@@ -8,6 +8,10 @@ this harness. Copy the exact project host and username into the ignored local
 and leave the URI separators intact. Supply the project CA through `sslrootcert`
 or the harness option `--ca-file`. [Supabase connection guide](https://supabase.com/docs/guides/database/connecting-to-postgres)
 
+For this Session pooler retest, the official CA linked in Supabase's docs was
+downloaded to a temporary local path and passed as `--ca-file`. A fresh Flask
+process reloads the dotenv configuration. [Supabase CA download reference](https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration/database-token-access-for-trusted-partners#step-4-connect)
+
 Placeholder only:
 
 ```dotenv

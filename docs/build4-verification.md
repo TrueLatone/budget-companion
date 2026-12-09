@@ -16,9 +16,9 @@ KAN-94 tracks release deployment, scheduled delivery and external inbox checks.
 
 The scoped [KAN-93 report](testing/results/build-4/supabase-verification/README.md)
 records separate SQLite, disposable PostgreSQL and Supabase outcomes. The
-configured Supabase direct endpoint requires IPv6, and the workstation has no
-route to it. Live migration and workflow verification remain open pending a
-reachable connection to the authorized test project.
+Supabase Session pooler passed client TLS verification, authenticated to
+PostgreSQL 17.12 and passed Flask health checks. Default grants to API roles
+block live migration and workflow verification on the empty test database.
 
 ## Budget Planning verification
 

@@ -1,0 +1,22 @@
+{
+  "case": "PG-01",
+  "scope": "actual Supabase",
+  "status": "PASS",
+  "/api/health": {
+    "status_code": 200,
+    "response": {
+      "service": "budget-companion",
+      "status": "ok"
+    }
+  },
+  "/api/health/database": {
+    "status_code": 200,
+    "response": {
+      "database": "connected",
+      "status": "ok"
+    }
+  },
+  "detail": "Loopback Flask process served application and database health; pre-ping recovered a closed pooled connection.",
+  "tls": "verify-full with Supabase published CA",
+  "writes": 0
+}

@@ -1,0 +1,35 @@
+{
+  "date_vietnam": "2026-12-09",
+  "baseline_application_commit": "810ba4e262319a7917be1737d47e9729da60a3f2",
+  "harness_commit": "c3294d24e0f6a1b93efcf3c0d82a2b4773e1e069",
+  "harness_tree": "2ff2676103046af54ff6160bd2ed24becf5af119",
+  "regression_evidence": {
+    "reused_from": "automated/run-metadata.json",
+    "passed": 769,
+    "baseline_ids_retained": 769,
+    "reason": "Application, migrations, tested dependencies and the ordinary pytest suite are unchanged."
+  },
+  "live": {
+    "environment": "authorized Supabase test project",
+    "mode": "IPv4 Session pooler",
+    "target_fingerprint": "fa35499278534995",
+    "postgresql_version": "17.12",
+    "tls_client": "verify-full with Supabase published CA",
+    "tls_backend": false,
+    "database_connected": true,
+    "application_table_count": 0,
+    "alembic_revision": null,
+    "schema_expected_head": "19a01e000005",
+    "pg_01": "PASS",
+    "pg_02": "BLOCKED",
+    "pg_03_to_pg_15": "NOT RUN",
+    "writes": 0
+  },
+  "disposable_harness_retest": {
+    "version": "17.12",
+    "revision": "19a01e000005",
+    "passed": 15,
+    "same_schema_after_repeat_upgrade": true,
+    "model_schema_differences": 0
+  }
+}
