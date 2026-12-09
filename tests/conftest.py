@@ -1,6 +1,12 @@
+import os
+
 import pytest
 from app import create_app
 from app.extensions import db
+
+# Collection and app factories in this suite must never pick up a live DSN.
+os.environ["DATABASE_URL"] = "sqlite://"
+os.environ["PYTHON_DOTENV_DISABLED"] = "1"
 
 
 @pytest.fixture()
