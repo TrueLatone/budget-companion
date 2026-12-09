@@ -10,8 +10,8 @@ these routes as PA4 acceptance expectations.
 
 ## Build 1 status and boundaries
 
-This section records the earlier baseline. The final section below defines the
-approved Build 3 changes and takes precedence for the current candidate.
+This section records the earlier baseline. The verified Build 3 and Build 4
+sections below describe the later contracts.
 
 Budget setup/three-plan confirmation, explicit Expense scheduling/check-ins,
 and the monthly Dashboard are implemented core flows. Recommendation analysis
@@ -328,3 +328,19 @@ is authorized by a recommendation decision.
 
 Verification and unresolved UI/report limitations are in
 [Build 3 verification](../build3-verification.md).
+
+## Build 4 KAN-92 notifications and scheduled delivery
+
+`GET /account` shows the saved settings. `POST /account/notification-preferences`
+requires authentication, CSRF and `notification_settings=1`. Checkbox fields
+`budget_alerts_enabled`, `payment_reminders_enabled` and `email_reminders_enabled`
+use `y` when checked and omission when clear. Successful saves redirect with
+303. Invalid forms return 400 and database failures return 503. The server
+derives ownership and the supported email locale from the session and current UI.
+
+`GET /dashboard` uses the in-app preference and the selected owned Budget
+Period. The separate `send-payment-reminders` Flask command uses the email
+preference and searches eligible tasks across owned periods. The command loads
+the current registered address, submits a digest to the configured SMTP service,
+and reports aggregate outcomes and an exit status. See the
+[payment reminder component](components/kan92-payment-reminders.md).

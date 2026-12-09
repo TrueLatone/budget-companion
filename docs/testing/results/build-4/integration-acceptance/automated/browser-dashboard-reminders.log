@@ -1,0 +1,114 @@
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> de12e989405f, create users and budget months
+INFO  [alembic.runtime.migration] Running upgrade de12e989405f -> 19a01e000001, KAN-19: expand budget months with an optional tracking start date.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000001 -> 19a01e000002, KAN-19: finalize tracking and create the 13-entity shared core.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000002 -> 19a01e000003, Keep previous distributions exact without changing existing financial data.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000003 -> 19a01e000004, Optional monthly planning choices. Existing months retain their original setup.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000004 -> 19a01e000005, Add opt-in email reminders and durable per-bill delivery claims.
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:46] "GET /login?lang=en HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:47] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:47] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:48] "POST /login?lang=en HTTP/1.1" 302 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:48] "GET /account HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:48] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:48] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:49] "GET /dashboard?budget_month_id=7e76bdee-4ffa-4eb4-a637-260e37b6810a&lang=en HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:49] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:49] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:49] "GET /static/css/dashboard.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:49] "GET /static/css/workspace.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:49] "GET /static/js/workspace.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:49] "GET /static/js/dashboard.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:49] "GET /dashboard?budget_month_id=7e76bdee-4ffa-4eb4-a637-260e37b6810a&lang=vi HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:50] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:50] "GET /static/css/workspace.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:50] "GET /static/css/dashboard.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:50] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:50] "GET /static/js/workspace.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:50] "GET /static/js/dashboard.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:50] "GET /dashboard?budget_month_id=7e76bdee-4ffa-4eb4-a637-260e37b6810a&lang=vi HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:50] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:50] "GET /static/css/workspace.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:50] "GET /static/css/dashboard.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:50] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:50] "GET /static/js/workspace.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:50] "GET /static/js/dashboard.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:50] "GET /account?lang=vi HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:51] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:51] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:51] "POST /account/notification-preferences?lang=vi HTTP/1.1" 303 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:51] "GET /account?lang=vi HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:51] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:51] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:51] "GET /dashboard?budget_month_id=7e76bdee-4ffa-4eb4-a637-260e37b6810a&lang=vi HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:51] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:51] "GET /static/css/workspace.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:51] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:51] "GET /static/css/dashboard.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:51] "GET /static/js/workspace.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:51] "GET /static/js/dashboard.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:51] "GET /account?lang=en HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:51] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:51] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:52] "POST /account/notification-preferences?lang=en HTTP/1.1" 303 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:52] "GET /account?lang=en HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:52] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:52] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:52] "GET /dashboard?budget_month_id=7e76bdee-4ffa-4eb4-a637-260e37b6810a&lang=en HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:52] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:52] "GET /static/css/workspace.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:52] "GET /static/css/dashboard.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:52] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:52] "GET /static/js/workspace.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:52] "GET /static/js/dashboard.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:53] "GET /expenses?budget_month_id=7e76bdee-4ffa-4eb4-a637-260e37b6810a&view=day&date=2026-12-05&lang=en HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:53] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:53] "GET /static/css/workspace.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:53] "GET /static/css/expenses.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:53] "GET /static/js/workspace.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:53] "GET /static/js/expenses.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:53] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:54] "POST /expenses/tasks/ff3960ab-23c4-4373-bf4f-3c753a53674c/payment-status HTTP/1.1" 302 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:54] "GET /expenses?view=day&date=2026-12-05 HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:54] "GET /static/css/workspace.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:54] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:54] "GET /static/css/expenses.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:54] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:54] "GET /static/js/workspace.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:54] "GET /static/js/expenses.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:54] "GET /dashboard?budget_month_id=7e76bdee-4ffa-4eb4-a637-260e37b6810a&lang=en HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:55] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:55] "GET /static/css/workspace.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:55] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:55] "GET /static/css/dashboard.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:55] "GET /static/js/workspace.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:55] "GET /static/js/dashboard.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:55] "GET /login?lang=en HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:55] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:55] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:56] "POST /login?lang=en HTTP/1.1" 302 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:56] "GET /account HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:56] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:56] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:56] "GET /dashboard?budget_month_id=38932eac-bc08-4728-a3fb-f6026ed10c77&lang=en HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:57] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:57] "GET /static/css/workspace.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:57] "GET /static/css/dashboard.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:57] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:57] "GET /static/js/workspace.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:57] "GET /static/js/dashboard.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:57] "GET /dashboard?budget_month_id=7e76bdee-4ffa-4eb4-a637-260e37b6810a HTTP/1.1" 404 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:57] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:57] "GET /static/css/workspace.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:57] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:28:57] "GET /static/js/workspace.js HTTP/1.1" 200 -
+Fresh SQLite migrated to 19a01e000005
+Chrome 158.0.8127.108, loopback requests only
+PASS: default enabled, due today, upcoming, planned VND, and owner isolation
+PASS: EN and VI localization and no horizontal overflow at 320 and 390 px
+PASS: Account disables and re-enables reminders independently of budget alerts and spending
+PASS: reminder links to Expense Planning and disappears after Mark paid
+PASS: second account sees its own reminders and gets 404 for the owner's month

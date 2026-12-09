@@ -1,8 +1,8 @@
 # Functional and quality requirements
 
-This is the public technical summary of Vision v1.2 (27 November 2026). The Vision assigns priorities, and the Use-Case Model supplies the labeled links. A dash in **Model UCs** marks a feature without an explicit model link. Prose links and mapping gaps are explained in the [use-case index](use-case-index.md#traceability-gaps). See the [baseline review](baseline-review.md) for discrepancies.
+This is the public technical summary of Vision v1.2 (27 November 2026). The Vision assigns priorities, and the Use-Case Model supplies the labeled links. A dash in **Model UCs** marks a feature without an explicit model link. Status entries describe the Build 3 baseline unless marked Build 4. See the [use-case index](use-case-index.md#traceability-gaps) and the [baseline review](baseline-review.md).
 
-| ID | Feature | Vision priority | Model UCs | Build 3 status | Scope or implementation boundary |
+| ID | Feature | Vision priority | Model UCs | Implementation status | Scope or implementation boundary |
 | --- | --- | --- | --- | --- | --- |
 | F01 | Income setup | MUST | UC05, UC08 | Verified | Month-owned available funds. New-month inputs use the configured planning unit. |
 | F02 | Expense prioritization | MUST | UC08 | Verified | P0/P1/P2, exact P0 reservations and user-defined P1 minima. |
@@ -36,12 +36,12 @@ This is the public technical summary of Vision v1.2 (27 November 2026). The Visi
 | F30 | Spending statistics | MUST | UC22, UC30 | Partial | Selected-month category breakdown is implemented. Trends across calendar months are absent. |
 | F31 | Month-over-month comparison | MUST | UC22, UC30 | Planned · MUST gap | Same-period comparison and six-month history need implementation and a defined completeness policy. |
 | F32 | Budget alerts | SHOULD | — | Partial | Over-budget task indicators exist. Proactive near-limit alerts have no dedicated UC or workflow. |
-| F33 | Payment reminders | MUST | UC31 | Planned · MUST gap | In-app upcoming unpaid reminders. Delivery by push is outside UC31. |
+| F33 | Payment reminders | MUST | UC31 | Implemented in Build 4 | In-app reminders for the selected owned budget period. The approved extension adds scheduled, opt-in email across owned periods. Both use the inclusive Vietnam D+0–D+3 unpaid bill window. |
 | F34 | Monthly spending report | MUST | UC26 | Verified core | Dashboard and F19 provide on-screen summaries. Vision also links UC22. No export is required. |
 | F35 | Registration and login | MUST | UC01, UC02, UC03 | Verified core | Registration, sign-in and sign-out tested. Remember-me persistence is source-reviewed without a dedicated end-to-end check. |
 | F36 | Profile management | MUST | UC04 | Planned · MUST gap | No user-facing profile or budgeting-preference write flow. |
 | F37 | Budget period management | MUST | UC05, UC06 | Verified | Owned calendar-month creation and selection, tracking start, and protected funds editing. |
-| F38 | Notification preferences | SHOULD | UC07 | Planned | No saved alert/reminder category settings workflow. Notification delivery is separate. |
+| F38 | Notification preferences | SHOULD | UC07 | Implemented in Build 4 | Account Settings saves budget alerts, Dashboard payment reminders and opt-in email payment reminders. The reminder controls operate independently. |
 
 ## Key business rules
 

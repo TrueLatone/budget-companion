@@ -1,0 +1,11 @@
+Budget Companion
+
+Upcoming payments
+{% for bill in bills %}
+- {{ bill.title }}
+  Due date: {{ bill.payment_due_date.isoformat() }} | Planned amount: {{ money(bill.current_limit) }} VND | Unpaid
+{% endfor %}
+Open Budget Companion: {{ application_url }}/dashboard?lang=en
+
+To stop these emails, clear Email payment reminders in Account Settings and save your preferences.
+{{ application_url }}/account?lang=en#account-notification-preferences

@@ -62,6 +62,8 @@ def notification_preferences():
                 g.current_user,
                 budget_alerts_enabled=form.budget_alerts_enabled.data,
                 payment_reminders_enabled=form.payment_reminders_enabled.data,
+                email_reminders_enabled=form.email_reminders_enabled.data,
+                email_reminder_locale=get_ui_language(),
             )
         except SQLAlchemyError as error:
             current_app.logger.warning("Notification preferences save failed (%s)", type(error).__name__)

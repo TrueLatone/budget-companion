@@ -1,4 +1,18 @@
-# Build 4 Budget Planning verification
+# Build 4 verification
+
+## KAN-92 integration acceptance
+
+KAN-92 uses the integrated Build 4 baseline at `6b283d2`. The team confirmed
+the Payment Reminder, Notification Preference and Dashboard rules and approved
+scheduled email as a UCS v1.2 extension. The
+[integration acceptance package](testing/results/build-4/integration-acceptance/README.md)
+contains case results, migration checks, browser and SMTP evidence, defect
+retests and the KAN-94 handoff. The final regression passed 769 tests and
+preserved all 738 baseline test IDs. Earlier Budget Planning and Account
+evidence records their original runs. KAN-93 tracks Supabase test integration.
+KAN-94 tracks release deployment, scheduled delivery and external inbox checks.
+
+## Budget Planning verification
 
 The KAN-83 package uses `main` at `499e66083820f3859abdf46c386fd6442ad84a83` as its base, with selected PR #19 changes from `dd6779c` and local fixes for the original schedule. KAN-88 verified the packaged source on 1 December 2026 with synthetic accounts and data.
 

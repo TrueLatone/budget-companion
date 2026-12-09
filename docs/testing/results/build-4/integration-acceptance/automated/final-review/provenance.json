@@ -1,0 +1,16 @@
+{
+  "baseline_commit": "6b283d2ecd0c0a5ba233df13bd76eb8471c94841",
+  "verified_source_commit": "1c90743eb56e2449a5e10eb279f8226075b6ae50",
+  "verified_source_tree": "45fd6f18a3cdd2752888ad5e5f2f213d438936b6",
+  "environment": "Windows, Python 3.12.12, pytest 9.2.0, six xdist workers, disposable SQLite",
+  "test_command": "python -m pytest -p xdist.plugin -n 6 -v -ra tests --junitxml=pytest-final.xml",
+  "baseline_collected": 738,
+  "baseline_missing_from_candidate": 0,
+  "added_node_ids": 31,
+  "candidate_collected": 769,
+  "junit_passed": 769,
+  "junit_failed": 0,
+  "junit_errors": 0,
+  "junit_skipped": 0,
+  "evidence_redactions": "Local filesystem paths and test host name; test node IDs, outcomes, and synthetic captures preserved."
+}

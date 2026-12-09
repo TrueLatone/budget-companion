@@ -1,0 +1,11 @@
+Budget Companion
+
+Các khoản thanh toán sắp đến hạn
+{% for bill in bills %}
+- {{ bill.title }}
+  Hạn thanh toán: {{ bill.payment_due_date.strftime('%d/%m/%Y') }} | Số tiền dự kiến: {{ money(bill.current_limit) }} VND | Chưa thanh toán
+{% endfor %}
+Mở Budget Companion: {{ application_url }}/dashboard?lang=vi
+
+Để ngừng nhận email, bỏ chọn Nhắc thanh toán qua email trong Cài đặt tài khoản rồi lưu tùy chọn.
+{{ application_url }}/account?lang=vi#account-notification-preferences

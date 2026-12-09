@@ -1,0 +1,75 @@
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> de12e989405f, create users and budget months
+INFO  [alembic.runtime.migration] Running upgrade de12e989405f -> 19a01e000001, KAN-19: expand budget months with an optional tracking start date.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000001 -> 19a01e000002, KAN-19: finalize tracking and create the 13-entity shared core.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000002 -> 19a01e000003, Keep previous distributions exact without changing existing financial data.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000003 -> 19a01e000004, Optional monthly planning choices. Existing months retain their original setup.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000004 -> 19a01e000005, Add opt-in email reminders and durable per-bill delivery claims.
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:46] "GET /login?lang=en HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:46] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:46] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:49] "POST /login?lang=en HTTP/1.1" 302 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:49] "GET /account HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:49] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:49] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:51] "GET /dashboard?budget_month_id=adbb3081-83f4-4e96-bc11-70cf682c4af7&lang=en HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:51] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:51] "GET /static/css/workspace.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:51] "GET /static/css/dashboard.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:51] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:51] "GET /static/js/dashboard.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:51] "GET /static/js/workspace.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:52] "GET /dashboard?budget_month_id=adbb3081-83f4-4e96-bc11-70cf682c4af7&lang=vi HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:52] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:52] "GET /static/css/workspace.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:52] "GET /static/css/dashboard.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:52] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:52] "GET /static/js/workspace.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:52] "GET /static/js/dashboard.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:53] "GET /dashboard?budget_month_id=adbb3081-83f4-4e96-bc11-70cf682c4af7&lang=vi HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:53] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:53] "GET /static/css/workspace.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:53] "GET /static/css/dashboard.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:53] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:53] "GET /static/js/workspace.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:53] "GET /static/js/dashboard.js HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:54] "GET /account?lang=vi HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:54] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO  [werkzeug] 127.0.0.1 - - [09/Dec/2026 10:26:54] "GET /static/js/app.js HTTP/1.1" 200 -
+Fresh SQLite migrated to 19a01e000005
+Chrome 158.0.8127.108, loopback requests only
+PASS: default enabled, due today, upcoming, planned VND, and owner isolation
+PASS: EN and VI localization and no horizontal overflow at 320 and 390 px
+Traceback (most recent call last):
+  File "[repository]\tools\check_payment_reminders.py", line 173, in <module>
+    main()
+  File "[repository]\tools\check_payment_reminders.py", line 169, in main
+    run_browser(app, evidence)
+  File "[repository]\tools\check_payment_reminders.py", line 137, in run_browser
+    check_owner(owner_context.new_page(), base, own_month, tasks[TODAY], evidence)
+  File "[repository]\tools\check_payment_reminders.py", line 76, in check_owner
+    expect(setting).to_be_checked()
+  File "[test temp]\kan92-venv\Lib\site-packages\playwright\sync_api\_generated.py", line 14579, in to_be_checked
+    self._sync(
+  File "[test temp]\kan92-venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "[test temp]\kan92-venv\Lib\site-packages\playwright\_impl\assertions.py", line 727, in to_be_checked
+    await self._expect_impl(
+  File "[test temp]\kan92-venv\Lib\site-packages\playwright\_impl\assertions.py", line 122, in _expect_impl
+    _record_soft_or_raise(
+  File "[test temp]\kan92-venv\Lib\site-packages\playwright\_impl\_assertions.py", line 50, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be checked
+Actual value: None
+Error: strict mode violation: get_by_role("checkbox", name="Nhắc thanh toán") resolved to 2 elements:
+    1) <input checked value="y" type="checkbox" class="bc-check-input" id="payment_reminders_enabled" name="payment_reminders_enabled"/> aka get_by_role("checkbox", name="Nhắc thanh toán trên Tổng quan")
+    2) <input value="y" type="checkbox" class="bc-check-input" id="email_reminders_enabled" name="email_reminders_enabled"/> aka get_by_role("checkbox", name="Nhắc thanh toán qua email")
+
+Call log:
+  - Expect "to_be_checked" get_by_role("checkbox", name="Nhắc thanh toán") with timeout 5000ms
+  - waiting for get_by_role("checkbox", name="Nhắc thanh toán")
+System.Management.Automation.RemoteException

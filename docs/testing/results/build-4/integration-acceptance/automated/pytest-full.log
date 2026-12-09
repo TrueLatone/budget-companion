@@ -1,0 +1,1600 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- [test temp]\kan92-venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: [repository]
+plugins: xdist-3.8.0
+created: 6/6 workers
+6 workers [769 items]
+
+scheduling tests via LoadScheduling
+
+tests/test_budget_setup_parity.py::test_meal_guidance_uses_current_daily_limit_only[DAILY]
+tests/test_budget_rules.py::test_invalid_money_is_rejected[1,000]
+tests/test_budget_setup_parity.py::test_invalid_batch_rolls_back_every_created_expense_and_category[selected5-values5]
+tests/test_accounts.py::test_registration_normalizes_email_and_hashes_password
+[gw3] [  0%] PASSED tests/test_budget_rules.py::test_invalid_money_is_rejected[1,000]
+tests/test_budget_periods.py::test_negative_available_funds_are_rejected
+tests/test_budget_rules.py::test_invalid_money_is_rejected[-1]
+tests/test_accounts.py::test_invalid_notification_submission_preserves_saved_settings[duplicate-marker]
+[gw3] [  0%] PASSED tests/test_budget_rules.py::test_invalid_money_is_rejected[-1]
+tests/test_budget_rules.py::test_invalid_money_is_rejected[9223372036854775808]
+[gw3] [  0%] PASSED tests/test_budget_rules.py::test_invalid_money_is_rejected[9223372036854775808]
+tests/test_budget_rules.py::test_invalid_money_is_rejected[value8]
+[gw3] [  0%] PASSED tests/test_budget_rules.py::test_invalid_money_is_rejected[value8]
+tests/test_budget_rules.py::test_unknown_and_zero_are_distinct
+[gw3] [  0%] PASSED tests/test_budget_rules.py::test_unknown_and_zero_are_distinct
+tests/test_budget_rules.py::test_invalid_allocations_are_rejected[negative]
+[gw3] [  0%] PASSED tests/test_budget_rules.py::test_invalid_allocations_are_rejected[negative]
+tests/test_budget_rules.py::test_invalid_allocations_are_rejected[zero]
+[gw3] [  0%] PASSED tests/test_budget_rules.py::test_invalid_allocations_are_rejected[zero]
+tests/test_budget_rules.py::test_invalid_allocations_are_rejected[float]
+[gw3] [  1%] PASSED tests/test_budget_rules.py::test_invalid_allocations_are_rejected[float]
+tests/test_budget_rules.py::test_invalid_allocations_are_rejected[bool]
+[gw3] [  1%] PASSED tests/test_budget_rules.py::test_invalid_allocations_are_rejected[bool]
+tests/test_budget_rules.py::test_invalid_allocations_are_rejected[p0]
+[gw3] [  1%] PASSED tests/test_budget_rules.py::test_invalid_allocations_are_rejected[p0]
+tests/test_budget_rules.py::test_invalid_allocations_are_rejected[minimum]
+[gw3] [  1%] PASSED tests/test_budget_rules.py::test_invalid_allocations_are_rejected[minimum]
+tests/test_budget_rules.py::test_invalid_allocations_are_rejected[missing]
+[gw3] [  1%] PASSED tests/test_budget_rules.py::test_invalid_allocations_are_rejected[missing]
+tests/test_budget_rules.py::test_invalid_allocations_are_rejected[duplicate]
+[gw3] [  1%] PASSED tests/test_budget_rules.py::test_invalid_allocations_are_rejected[duplicate]
+tests/test_budget_rules.py::test_invalid_allocations_are_rejected[foreign]
+[gw3] [  1%] PASSED tests/test_budget_rules.py::test_invalid_allocations_are_rejected[foreign]
+tests/test_budget_rules.py::test_invalid_allocations_are_rejected[total]
+[gw3] [  1%] PASSED tests/test_budget_rules.py::test_invalid_allocations_are_rejected[total]
+tests/test_budget_rules.py::test_invalid_allocations_are_rejected[savings]
+[gw3] [  2%] PASSED tests/test_budget_rules.py::test_invalid_allocations_are_rejected[savings]
+tests/test_budget_rules.py::test_tiny_remainder_still_funds_every_included_item
+[gw3] [  2%] PASSED tests/test_budget_rules.py::test_tiny_remainder_still_funds_every_included_item
+tests/test_budget_rules.py::test_savings_target_uses_flexible_surplus_before_essentials
+[gw3] [  2%] PASSED tests/test_budget_rules.py::test_savings_target_uses_flexible_surplus_before_essentials
+tests/test_budget_setup_parity.py::test_suggested_list_matches_prototype_core_defaults
+[gw3] [  2%] PASSED tests/test_budget_setup_parity.py::test_suggested_list_matches_prototype_core_defaults
+tests/test_budget_setup_parity.py::test_gets_show_unsaved_suggestions_without_seeding
+[gw5] [  2%] PASSED tests/test_budget_setup_parity.py::test_invalid_batch_rolls_back_every_created_expense_and_category[selected5-values5]
+tests/test_budget_setup_parity.py::test_invalid_batch_rolls_back_every_created_expense_and_category[selected6-values6]
+[gw4] [  2%] PASSED tests/test_budget_setup_parity.py::test_meal_guidance_uses_current_daily_limit_only[DAILY]
+tests/test_budget_setup_parity.py::test_meal_guidance_uses_current_daily_limit_only[WEEKLY]
+[gw5] [  2%] PASSED tests/test_budget_setup_parity.py::test_invalid_batch_rolls_back_every_created_expense_and_category[selected6-values6]
+tests/test_budget_setup_parity.py::test_invalid_batch_rolls_back_every_created_expense_and_category[selected7-values7]
+[gw5] [  2%] PASSED tests/test_budget_setup_parity.py::test_invalid_batch_rolls_back_every_created_expense_and_category[selected7-values7]
+tests/test_budget_setup_parity.py::test_invalid_batch_rolls_back_every_created_expense_and_category[selected8-values8]
+[gw5] [  3%] PASSED tests/test_budget_setup_parity.py::test_invalid_batch_rolls_back_every_created_expense_and_category[selected8-values8]
+tests/test_budget_setup_parity.py::test_invalid_batch_rolls_back_every_created_expense_and_category[selected9-values9]
+[gw5] [  3%] PASSED tests/test_budget_setup_parity.py::test_invalid_batch_rolls_back_every_created_expense_and_category[selected9-values9]
+tests/test_budget_setup_parity.py::test_invalid_batch_keeps_original_drafts
+[gw4] [  3%] PASSED tests/test_budget_setup_parity.py::test_meal_guidance_uses_current_daily_limit_only[WEEKLY]
+tests/test_budget_setup_parity.py::test_meal_guidance_uses_current_daily_limit_only[MONTHLY]
+[gw5] [  3%] PASSED tests/test_budget_setup_parity.py::test_invalid_batch_keeps_original_drafts
+tests/test_budget_setup_parity.py::test_database_failure_rolls_back_whole_initialization
+[gw4] [  3%] PASSED tests/test_budget_setup_parity.py::test_meal_guidance_uses_current_daily_limit_only[MONTHLY]
+tests/test_budget_setup_parity.py::test_zero_food_allowance_is_guidance_not_a_zero_spending_checkin
+[gw5] [  3%] PASSED tests/test_budget_setup_parity.py::test_database_failure_rolls_back_whole_initialization
+tests/test_budget_setup_parity.py::test_example_setup_generates_three_unchanged_algorithms_and_breakdowns
+[gw3] [  3%] PASSED tests/test_budget_setup_parity.py::test_gets_show_unsaved_suggestions_without_seeding
+tests/test_budget_setup_parity.py::test_blank_suggestions_preserve_unknown_and_require_p0_amounts
+[gw4] [  4%] PASSED tests/test_budget_setup_parity.py::test_zero_food_allowance_is_guidance_not_a_zero_spending_checkin
+tests/test_budget_setup_parity.py::test_generate_from_visible_setup_is_atomic
+[gw3] [  4%] PASSED tests/test_budget_setup_parity.py::test_blank_suggestions_preserve_unknown_and_require_p0_amounts
+tests/test_budget_setup_parity.py::test_only_explicitly_selected_expenses_are_created[selected0]
+[gw3] [  4%] PASSED tests/test_budget_setup_parity.py::test_only_explicitly_selected_expenses_are_created[selected0]
+tests/test_budget_setup_parity.py::test_only_explicitly_selected_expenses_are_created[selected1]
+[gw5] [  4%] PASSED tests/test_budget_setup_parity.py::test_example_setup_generates_three_unchanged_algorithms_and_breakdowns
+tests/test_budget_setup_parity.py::test_suggestion_post_is_authenticated_csrf_protected_and_retry_safe
+[gw3] [  4%] PASSED tests/test_budget_setup_parity.py::test_only_explicitly_selected_expenses_are_created[selected1]
+tests/test_budget_setup_parity.py::test_only_explicitly_selected_expenses_are_created[selected2]
+[gw3] [  4%] PASSED tests/test_budget_setup_parity.py::test_only_explicitly_selected_expenses_are_created[selected2]
+tests/test_budget_setup_parity.py::test_only_explicitly_selected_expenses_are_created[selected3]
+[gw4] [  4%] PASSED tests/test_budget_setup_parity.py::test_generate_from_visible_setup_is_atomic
+tests/test_budget_setup_parity.py::test_vietnamese_errors_stay_on_budget_page_and_hide_category
+[gw3] [  4%] PASSED tests/test_budget_setup_parity.py::test_only_explicitly_selected_expenses_are_created[selected3]
+tests/test_budget_setup_parity.py::test_repeated_initialization_skips_existing_user_values_and_preserves_drafts
+[gw5] [  5%] PASSED tests/test_budget_setup_parity.py::test_suggestion_post_is_authenticated_csrf_protected_and_retry_safe
+tests/test_budget_setup_parity.py::test_cross_user_month_is_hidden_for_service_and_route
+[gw3] [  5%] PASSED tests/test_budget_setup_parity.py::test_repeated_initialization_skips_existing_user_values_and_preserves_drafts
+tests/test_budget_setup_parity.py::test_explicit_values_frequency_and_optional_minimums_use_canonical_validation
+[gw4] [  5%] PASSED tests/test_budget_setup_parity.py::test_vietnamese_errors_stay_on_budget_page_and_hide_category
+tests/test_budgets.py::test_generate_save_and_load_in_new_session
+[gw3] [  5%] PASSED tests/test_budget_setup_parity.py::test_explicit_values_frequency_and_optional_minimums_use_canonical_validation
+tests/test_budget_setup_parity.py::test_invalid_batch_rolls_back_every_created_expense_and_category[selected0-None]
+[gw5] [  5%] PASSED tests/test_budget_setup_parity.py::test_cross_user_month_is_hidden_for_service_and_route
+tests/test_budget_setup_parity.py::test_confirmed_plan_and_spending_remain_unchanged[suggestions]
+[gw3] [  5%] PASSED tests/test_budget_setup_parity.py::test_invalid_batch_rolls_back_every_created_expense_and_category[selected0-None]
+tests/test_budget_setup_parity.py::test_invalid_batch_rolls_back_every_created_expense_and_category[selected1-None]
+[gw4] [  5%] PASSED tests/test_budgets.py::test_generate_save_and_load_in_new_session
+tests/test_budgets.py::test_expense_crud_preserves_unknown_and_zero_and_invalidates_drafts
+[gw3] [  5%] PASSED tests/test_budget_setup_parity.py::test_invalid_batch_rolls_back_every_created_expense_and_category[selected1-None]
+tests/test_budget_setup_parity.py::test_invalid_batch_rolls_back_every_created_expense_and_category[selected2-None]
+[gw0] [  6%] PASSED tests/test_accounts.py::test_registration_normalizes_email_and_hashes_password
+tests/test_accounts.py::test_duplicate_email_is_rejected_case_insensitively
+[gw4] [  6%] PASSED tests/test_budgets.py::test_expense_crud_preserves_unknown_and_zero_and_invalidates_drafts
+tests/test_budgets.py::test_edit_form_loads_saved_integer_amounts_and_round_trips_null_and_zero[0]
+[gw2] [  6%] PASSED tests/test_budget_periods.py::test_negative_available_funds_are_rejected
+[gw3] [  6%] PASSED tests/test_budget_setup_parity.py::test_invalid_batch_rolls_back_every_created_expense_and_category[selected2-None]
+tests/test_budget_periods.py::test_user_cannot_edit_or_select_another_users_period
+tests/test_budget_setup_parity.py::test_invalid_batch_rolls_back_every_created_expense_and_category[rent-None]
+[gw5] [  6%] PASSED tests/test_budget_setup_parity.py::test_confirmed_plan_and_spending_remain_unchanged[suggestions]
+tests/test_budget_setup_parity.py::test_confirmed_plan_and_spending_remain_unchanged[generate]
+[gw3] [  6%] PASSED tests/test_budget_setup_parity.py::test_invalid_batch_rolls_back_every_created_expense_and_category[rent-None]
+tests/test_budget_setup_parity.py::test_invalid_batch_rolls_back_every_created_expense_and_category[selected4-values4]
+[gw4] [  6%] PASSED tests/test_budgets.py::test_edit_form_loads_saved_integer_amounts_and_round_trips_null_and_zero[0]
+tests/test_budgets.py::test_edit_form_loads_saved_integer_amounts_and_round_trips_null_and_zero[1]
+[gw3] [  7%] PASSED tests/test_budget_setup_parity.py::test_invalid_batch_rolls_back_every_created_expense_and_category[selected4-values4]
+tests/test_budgets.py::test_http_budget_flow
+[gw4] [  7%] PASSED tests/test_budgets.py::test_edit_form_loads_saved_integer_amounts_and_round_trips_null_and_zero[1]
+tests/test_budgets.py::test_edit_form_loads_saved_integer_amounts_and_round_trips_null_and_zero[2]
+[gw5] [  7%] PASSED tests/test_budget_setup_parity.py::test_confirmed_plan_and_spending_remain_unchanged[generate]
+tests/test_budget_setup_parity.py::test_confirmed_plan_and_spending_remain_unchanged[edit]
+[gw4] [  7%] PASSED tests/test_budgets.py::test_edit_form_loads_saved_integer_amounts_and_round_trips_null_and_zero[2]
+tests/test_budgets.py::test_edit_form_loads_saved_integer_amounts_and_round_trips_null_and_zero[3]
+[gw1] [  7%] PASSED tests/test_accounts.py::test_invalid_notification_submission_preserves_saved_settings[duplicate-marker]
+tests/test_accounts.py::test_empty_notification_post_does_not_disable_preferences
+[gw3] [  7%] PASSED tests/test_budgets.py::test_http_budget_flow
+tests/test_budgets.py::test_cross_user_routes_never_authorize_posted_user_id
+[gw4] [  7%] PASSED tests/test_budgets.py::test_edit_form_loads_saved_integer_amounts_and_round_trips_null_and_zero[3]
+tests/test_budgets.py::test_edit_form_loads_saved_integer_amounts_and_round_trips_null_and_zero[4]
+[gw5] [  7%] PASSED tests/test_budget_setup_parity.py::test_confirmed_plan_and_spending_remain_unchanged[edit]
+tests/test_budget_setup_parity.py::test_confirmed_plan_and_spending_remain_unchanged[delete]
+[gw4] [  8%] PASSED tests/test_budgets.py::test_edit_form_loads_saved_integer_amounts_and_round_trips_null_and_zero[4]
+tests/test_budgets.py::test_builtin_category_is_allowed_and_private_category_is_not
+[gw3] [  8%] PASSED tests/test_budgets.py::test_cross_user_routes_never_authorize_posted_user_id
+tests/test_budgets.py::test_foreign_expense_and_plan_under_owned_month_are_hidden
+[gw4] [  8%] PASSED tests/test_budgets.py::test_builtin_category_is_allowed_and_private_category_is_not
+tests/test_budgets.py::test_invalid_expense_leaves_existing_drafts_untouched[changes0]
+[gw3] [  8%] PASSED tests/test_budgets.py::test_foreign_expense_and_plan_under_owned_month_are_hidden
+tests/test_budgets.py::test_csrf_required_and_valid_form_token_works
+[gw4] [  8%] PASSED tests/test_budgets.py::test_invalid_expense_leaves_existing_drafts_untouched[changes0]
+[gw5] [  8%] PASSED tests/test_budget_setup_parity.py::test_confirmed_plan_and_spending_remain_unchanged[delete]
+tests/test_budgets.py::test_invalid_expense_leaves_existing_drafts_untouched[changes1]
+tests/test_budget_setup_parity.py::test_confirmed_plan_and_spending_remain_unchanged[confirm_other]
+[gw4] [  8%] PASSED tests/test_budgets.py::test_invalid_expense_leaves_existing_drafts_untouched[changes1]
+tests/test_budgets.py::test_invalid_expense_leaves_existing_drafts_untouched[changes2]
+[gw0] [  8%] PASSED tests/test_accounts.py::test_duplicate_email_is_rejected_case_insensitively
+tests/test_accounts.py::test_login_and_logout
+[gw4] [  9%] PASSED tests/test_budgets.py::test_invalid_expense_leaves_existing_drafts_untouched[changes2]
+tests/test_budgets.py::test_invalid_expense_leaves_existing_drafts_untouched[changes3]
+[gw3] [  9%] PASSED tests/test_budgets.py::test_csrf_required_and_valid_form_token_works
+tests/test_budgets.py::test_unauthenticated_and_malformed_identifiers
+[gw4] [  9%] PASSED tests/test_budgets.py::test_invalid_expense_leaves_existing_drafts_untouched[changes3]
+tests/test_budgets.py::test_invalid_expense_leaves_existing_drafts_untouched[changes4]
+[gw5] [  9%] PASSED tests/test_budget_setup_parity.py::test_confirmed_plan_and_spending_remain_unchanged[confirm_other]
+tests/test_budget_setup_parity.py::test_meal_guidance_conserves_every_vnd_without_float_rounding[0]
+[gw5] [  9%] PASSED tests/test_budget_setup_parity.py::test_meal_guidance_conserves_every_vnd_without_float_rounding[0]
+tests/test_budget_setup_parity.py::test_meal_guidance_conserves_every_vnd_without_float_rounding[1]
+[gw5] [  9%] PASSED tests/test_budget_setup_parity.py::test_meal_guidance_conserves_every_vnd_without_float_rounding[1]
+tests/test_budget_setup_parity.py::test_meal_guidance_conserves_every_vnd_without_float_rounding[2]
+[gw5] [  9%] PASSED tests/test_budget_setup_parity.py::test_meal_guidance_conserves_every_vnd_without_float_rounding[2]
+tests/test_budget_setup_parity.py::test_meal_guidance_conserves_every_vnd_without_float_rounding[3]
+[gw5] [ 10%] PASSED tests/test_budget_setup_parity.py::test_meal_guidance_conserves_every_vnd_without_float_rounding[3]
+tests/test_budget_setup_parity.py::test_meal_guidance_conserves_every_vnd_without_float_rounding[7]
+[gw5] [ 10%] PASSED tests/test_budget_setup_parity.py::test_meal_guidance_conserves_every_vnd_without_float_rounding[7]
+tests/test_budget_setup_parity.py::test_meal_guidance_conserves_every_vnd_without_float_rounding[10]
+[gw5] [ 10%] PASSED tests/test_budget_setup_parity.py::test_meal_guidance_conserves_every_vnd_without_float_rounding[10]
+tests/test_budget_setup_parity.py::test_meal_guidance_conserves_every_vnd_without_float_rounding[100003]
+[gw5] [ 10%] PASSED tests/test_budget_setup_parity.py::test_meal_guidance_conserves_every_vnd_without_float_rounding[100003]
+tests/test_budget_setup_parity.py::test_meal_guidance_conserves_every_vnd_without_float_rounding[9223372036854775807]
+[gw5] [ 10%] PASSED tests/test_budget_setup_parity.py::test_meal_guidance_conserves_every_vnd_without_float_rounding[9223372036854775807]
+tests/test_budget_setup_parity.py::test_meal_guidance_does_not_turn_unknown_or_invalid_data_into_zero[None]
+[gw5] [ 10%] PASSED tests/test_budget_setup_parity.py::test_meal_guidance_does_not_turn_unknown_or_invalid_data_into_zero[None]
+tests/test_budget_setup_parity.py::test_meal_guidance_does_not_turn_unknown_or_invalid_data_into_zero[True]
+[gw5] [ 10%] PASSED tests/test_budget_setup_parity.py::test_meal_guidance_does_not_turn_unknown_or_invalid_data_into_zero[True]
+tests/test_budget_setup_parity.py::test_meal_guidance_does_not_turn_unknown_or_invalid_data_into_zero[-1]
+[gw5] [ 10%] PASSED tests/test_budget_setup_parity.py::test_meal_guidance_does_not_turn_unknown_or_invalid_data_into_zero[-1]
+[gw3] [ 11%] PASSED tests/test_budgets.py::test_unauthenticated_and_malformed_identifiers
+tests/test_budget_setup_parity.py::test_meal_guidance_does_not_turn_unknown_or_invalid_data_into_zero[1.1]
+[gw5] [ 11%] PASSED tests/test_budget_setup_parity.py::test_meal_guidance_does_not_turn_unknown_or_invalid_data_into_zero[1.1]
+tests/test_budget_setup_parity.py::test_meal_guidance_does_not_turn_unknown_or_invalid_data_into_zero[9223372036854775808]
+[gw5] [ 11%] PASSED tests/test_budget_setup_parity.py::test_meal_guidance_does_not_turn_unknown_or_invalid_data_into_zero[9223372036854775808]
+tests/test_budget_setup_parity.py::test_food_meals_sum_to_original_schedule_without_creating_financial_rows[2026-10-15-17]
+tests/test_budgets.py::test_regeneration_replaces_only_drafts_and_rollback_keeps_them
+[gw4] [ 11%] PASSED tests/test_budgets.py::test_invalid_expense_leaves_existing_drafts_untouched[changes4]
+tests/test_budgets.py::test_invalid_expense_leaves_existing_drafts_untouched[changes5]
+[gw4] [ 11%] PASSED tests/test_budgets.py::test_invalid_expense_leaves_existing_drafts_untouched[changes5]
+[gw3] [ 11%] PASSED tests/test_budgets.py::test_regeneration_replaces_only_drafts_and_rollback_keeps_them
+tests/test_budgets.py::test_database_failure_rolls_back_replacement_and_all_allocations
+tests/test_budgets.py::test_invalid_expense_leaves_existing_drafts_untouched[changes6]
+[gw5] [ 11%] PASSED tests/test_budget_setup_parity.py::test_food_meals_sum_to_original_schedule_without_creating_financial_rows[2026-10-15-17]
+tests/test_budget_setup_parity.py::test_food_meals_sum_to_original_schedule_without_creating_financial_rows[2027-02-1-28]
+[gw3] [ 11%] PASSED tests/test_budgets.py::test_database_failure_rolls_back_replacement_and_all_allocations
+tests/test_budgets.py::test_budget_flow_on_migrated_database
+[gw4] [ 12%] PASSED tests/test_budgets.py::test_invalid_expense_leaves_existing_drafts_untouched[changes6]
+[gw2] [ 12%] PASSED tests/test_budget_periods.py::test_user_cannot_edit_or_select_another_users_period
+tests/test_budgets.py::test_invalid_expense_leaves_existing_drafts_untouched[changes7]
+tests/test_budget_periods.py::test_update_available_funds_does_not_replace_period
+[gw4] [ 12%] PASSED tests/test_budgets.py::test_invalid_expense_leaves_existing_drafts_untouched[changes7]
+tests/test_budgets.py::test_invalid_expense_leaves_existing_drafts_untouched[changes8]
+[gw5] [ 12%] PASSED tests/test_budget_setup_parity.py::test_food_meals_sum_to_original_schedule_without_creating_financial_rows[2027-02-1-28]
+tests/test_budget_setup_parity.py::test_food_meals_sum_to_original_schedule_without_creating_financial_rows[2028-02-1-29]
+[gw4] [ 12%] PASSED tests/test_budgets.py::test_invalid_expense_leaves_existing_drafts_untouched[changes8]
+tests/test_budgets.py::test_invalid_expense_leaves_existing_drafts_untouched[changes9]
+[gw3] [ 12%] PASSED tests/test_budgets.py::test_budget_flow_on_migrated_database
+tests/test_budgets.py::test_no_months_offers_month_creation
+[gw4] [ 12%] PASSED tests/test_budgets.py::test_invalid_expense_leaves_existing_drafts_untouched[changes9]
+tests/test_budgets.py::test_confirmation_is_idempotent_locks_setup_and_keeps_original_funds
+[gw5] [ 13%] PASSED tests/test_budget_setup_parity.py::test_food_meals_sum_to_original_schedule_without_creating_financial_rows[2028-02-1-29]
+tests/test_budget_setup_parity.py::test_complete_setup_compare_confirm_schedule_and_food_display
+[gw4] [ 13%] PASSED tests/test_budgets.py::test_confirmation_is_idempotent_locks_setup_and_keeps_original_funds
+[gw3] [ 13%] PASSED tests/test_budgets.py::test_no_months_offers_month_creation
+tests/test_budgets.py::test_confirmation_revalidates_saved_data[funds]
+tests/test_budgets.py::test_pretracking_dates_do_not_get_scheduled_by_budget
+[gw4] [ 13%] PASSED tests/test_budgets.py::test_confirmation_revalidates_saved_data[funds]
+tests/test_budgets.py::test_confirmation_revalidates_saved_data[allocation]
+[gw4] [ 13%] PASSED tests/test_budgets.py::test_confirmation_revalidates_saved_data[allocation]
+[gw3] [ 13%] PASSED tests/test_budgets.py::test_pretracking_dates_do_not_get_scheduled_by_budget
+tests/test_budgets.py::test_confirmation_revalidates_saved_data[missing]
+tests/test_budgets.py::test_corrupt_cross_owner_reference_does_not_expose_private_category
+[gw0] [ 13%] PASSED tests/test_accounts.py::test_login_and_logout
+tests/test_accounts.py::test_login_rejects_wrong_password
+[gw1] [ 13%] PASSED tests/test_accounts.py::test_empty_notification_post_does_not_disable_preferences
+tests/test_accounts.py::test_existing_notification_selections_are_preserved_when_leaving_without_saving
+[gw4] [ 14%] PASSED tests/test_budgets.py::test_confirmation_revalidates_saved_data[missing]
+tests/test_budgets.py::test_confirmation_revalidates_saved_data[foreign_expense]
+[gw3] [ 14%] PASSED tests/test_budgets.py::test_corrupt_cross_owner_reference_does_not_expose_private_category
+tests/test_budgets.py::test_expense_handoff_excludes_all_unconfirmed_allocations
+[gw4] [ 14%] PASSED tests/test_budgets.py::test_confirmation_revalidates_saved_data[foreign_expense]
+tests/test_budgets.py::test_confirmation_revalidates_saved_data[minimum]
+[gw3] [ 14%] PASSED tests/test_budgets.py::test_expense_handoff_excludes_all_unconfirmed_allocations
+tests/test_budgets.py::test_expense_handoff_returns_only_owned_confirmed_month_with_uuid_links
+[gw4] [ 14%] PASSED tests/test_budgets.py::test_confirmation_revalidates_saved_data[minimum]
+tests/test_budgets.py::test_confirmation_revalidates_saved_data[category]
+[gw3] [ 14%] PASSED tests/test_budgets.py::test_expense_handoff_returns_only_owned_confirmed_month_with_uuid_links
+tests/test_budgets.py::test_expense_handoff_rejects_corrupt_cross_user_categories
+[gw4] [ 14%] PASSED tests/test_budgets.py::test_confirmation_revalidates_saved_data[category]
+tests/test_budgets.py::test_drafts_with_tasks_cannot_be_replaced
+[gw3] [ 14%] PASSED tests/test_budgets.py::test_expense_handoff_rejects_corrupt_cross_user_categories
+tests/test_budgets.py::test_every_budget_mutation_requires_csrf[create]
+[gw5] [ 15%] PASSED tests/test_budget_setup_parity.py::test_complete_setup_compare_confirm_schedule_and_food_display
+tests/test_dashboard.py::test_explicit_no_expense_and_recorded_status_enable_known_balance_only_when_complete
+[gw4] [ 15%] PASSED tests/test_budgets.py::test_drafts_with_tasks_cannot_be_replaced
+tests/test_dashboard.py::test_dashboard_provisional_difference_and_warnings_are_localized[selected]
+[gw2] [ 15%] PASSED tests/test_budget_periods.py::test_update_available_funds_does_not_replace_period
+tests/test_budget_periods.py::test_budget_month_page_uses_vietnamese_copy_and_formatting
+[gw3] [ 15%] PASSED tests/test_budgets.py::test_every_budget_mutation_requires_csrf[create]
+tests/test_budgets.py::test_every_budget_mutation_requires_csrf[edit]
+[gw3] [ 15%] PASSED tests/test_budgets.py::test_every_budget_mutation_requires_csrf[edit]
+tests/test_budgets.py::test_every_budget_mutation_requires_csrf[delete]
+[gw3] [ 15%] PASSED tests/test_budgets.py::test_every_budget_mutation_requires_csrf[delete]
+tests/test_budgets.py::test_every_budget_mutation_requires_csrf[generate]
+[gw3] [ 15%] PASSED tests/test_budgets.py::test_every_budget_mutation_requires_csrf[generate]
+tests/test_budgets.py::test_every_budget_mutation_requires_csrf[confirm]
+[gw3] [ 15%] PASSED tests/test_budgets.py::test_every_budget_mutation_requires_csrf[confirm]
+tests/test_build1_integration.py::test_build1_models_routes_and_single_migration_head
+[gw0] [ 16%] PASSED tests/test_accounts.py::test_login_rejects_wrong_password
+tests/test_accounts.py::test_login_does_not_redirect_to_external_next_url
+[gw3] [ 16%] PASSED tests/test_build1_integration.py::test_build1_models_routes_and_single_migration_head
+tests/test_build1_integration.py::test_build1_real_http_startup_uses_only_disposable_database
+[gw5] [ 16%] PASSED tests/test_dashboard.py::test_explicit_no_expense_and_recorded_status_enable_known_balance_only_when_complete
+tests/test_dashboard.py::test_savings_and_unallocated_funds_never_double_count_saved_plan
+[gw4] [ 16%] PASSED tests/test_dashboard.py::test_dashboard_provisional_difference_and_warnings_are_localized[selected]
+tests/test_dashboard.py::test_dashboard_provisional_difference_and_warnings_are_localized[both-no-change]
+[gw2] [ 16%] PASSED tests/test_budget_periods.py::test_budget_month_page_uses_vietnamese_copy_and_formatting
+tests/test_budget_periods.py::test_create_month_accepts_mid_month_tracking_start
+[gw1] [ 16%] PASSED tests/test_accounts.py::test_existing_notification_selections_are_preserved_when_leaving_without_saving
+tests/test_accounts.py::test_notification_save_failure_rolls_back_and_can_retry
+[gw3] [ 16%] PASSED tests/test_build1_integration.py::test_build1_real_http_startup_uses_only_disposable_database
+tests/test_build1_integration.py::test_build1_registration_to_recommendation_survives_replay_and_restart
+[gw0] [ 17%] PASSED tests/test_accounts.py::test_login_does_not_redirect_to_external_next_url
+tests/test_accounts.py::test_login_rejects_ambiguous_scheme_relative_next_url
+[gw4] [ 17%] PASSED tests/test_dashboard.py::test_dashboard_provisional_difference_and_warnings_are_localized[both-no-change]
+tests/test_dashboard.py::test_dashboard_distinguishes_confirmed_zero_from_unknown[absent]
+[gw2] [ 17%] PASSED tests/test_budget_periods.py::test_create_month_accepts_mid_month_tracking_start
+tests/test_budget_periods.py::test_create_month_rejects_invalid_tracking_start[2026-09-30]
+[gw5] [ 17%] PASSED tests/test_dashboard.py::test_savings_and_unallocated_funds_never_double_count_saved_plan
+tests/test_dashboard.py::test_dashboard_missing_tasks_and_unknown_checkins_never_produce_zero_remaining
+[gw0] [ 17%] PASSED tests/test_accounts.py::test_login_rejects_ambiguous_scheme_relative_next_url
+tests/test_accounts.py::test_invalid_session_user_is_cleared
+[gw0] [ 17%] PASSED tests/test_accounts.py::test_invalid_session_user_is_cleared
+tests/test_accounts.py::test_csrf_rejects_unprotected_registration
+[gw0] [ 17%] PASSED tests/test_accounts.py::test_csrf_rejects_unprotected_registration
+tests/test_accounts.py::test_profile_saves_normalized_email_with_current_password
+[gw1] [ 17%] PASSED tests/test_accounts.py::test_notification_save_failure_rolls_back_and_can_retry
+tests/test_accounts.py::test_notification_write_requires_authenticated_owner_and_valid_csrf
+[gw4] [ 18%] PASSED tests/test_dashboard.py::test_dashboard_distinguishes_confirmed_zero_from_unknown[absent]
+tests/test_dashboard.py::test_dashboard_distinguishes_confirmed_zero_from_unknown[unchecked-zero]
+[gw2] [ 18%] PASSED tests/test_budget_periods.py::test_create_month_rejects_invalid_tracking_start[2026-09-30]
+tests/test_budget_periods.py::test_create_month_rejects_invalid_tracking_start[2026-11-01]
+[gw5] [ 18%] PASSED tests/test_dashboard.py::test_dashboard_missing_tasks_and_unknown_checkins_never_produce_zero_remaining
+tests/test_dashboard.py::test_recent_transactions_are_owned_sorted_and_escaped
+[gw4] [ 18%] PASSED tests/test_dashboard.py::test_dashboard_distinguishes_confirmed_zero_from_unknown[unchecked-zero]
+tests/test_dashboard.py::test_dashboard_distinguishes_confirmed_zero_from_unknown[confirmed-zero]
+[gw2] [ 18%] PASSED tests/test_budget_periods.py::test_create_month_rejects_invalid_tracking_start[2026-11-01]
+tests/test_budget_periods.py::test_create_month_rejects_invalid_tracking_start[2025-10-15]
+[gw1] [ 18%] PASSED tests/test_accounts.py::test_notification_write_requires_authenticated_owner_and_valid_csrf
+[gw5] [ 18%] PASSED tests/test_dashboard.py::test_recent_transactions_are_owned_sorted_and_escaped
+tests/test_dashboard.py::test_dashboard_rejects_invalid_or_unowned_months_without_sample_fallback[month=2026-13]
+tests/test_budget_customization.py::test_f06_manual_persists_without_rewriting_original_candidates[SAVING]
+[gw1] [ 18%] PASSED tests/test_budget_customization.py::test_f06_manual_persists_without_rewriting_original_candidates[SAVING]
+tests/test_budget_customization.py::test_f06_manual_persists_without_rewriting_original_candidates[BALANCED]
+[gw1] [ 19%] PASSED tests/test_budget_customization.py::test_f06_manual_persists_without_rewriting_original_candidates[BALANCED]
+tests/test_budget_customization.py::test_f06_manual_persists_without_rewriting_original_candidates[LIFESTYLE]
+[gw1] [ 19%] PASSED tests/test_budget_customization.py::test_f06_manual_persists_without_rewriting_original_candidates[LIFESTYLE]
+tests/test_budget_customization.py::test_f06_newer_manual_draft_rejects_stale_generated_tab
+[gw1] [ 19%] PASSED tests/test_budget_customization.py::test_f06_newer_manual_draft_rejects_stale_generated_tab
+tests/test_budget_customization.py::test_f06_bad_amounts_never_create_partial_draft[]
+[gw5] [ 19%] PASSED tests/test_dashboard.py::test_dashboard_rejects_invalid_or_unowned_months_without_sample_fallback[month=2026-13]
+tests/test_dashboard.py::test_dashboard_rejects_invalid_or_unowned_months_without_sample_fallback[month=bad]
+[gw4] [ 19%] PASSED tests/test_dashboard.py::test_dashboard_distinguishes_confirmed_zero_from_unknown[confirmed-zero]
+[gw1] [ 19%] PASSED tests/test_budget_customization.py::test_f06_bad_amounts_never_create_partial_draft[]
+tests/test_dashboard.py::test_dashboard_tracking_gap_prevents_provisional_comparison[no-schedule]
+tests/test_budget_customization.py::test_f06_bad_amounts_never_create_partial_draft[-1]
+[gw1] [ 19%] PASSED tests/test_budget_customization.py::test_f06_bad_amounts_never_create_partial_draft[-1]
+tests/test_budget_customization.py::test_f06_bad_amounts_never_create_partial_draft[0]
+[gw2] [ 20%] PASSED tests/test_budget_periods.py::test_create_month_rejects_invalid_tracking_start[2025-10-15]
+tests/test_budget_periods.py::test_create_month_rejects_invalid_tracking_start[not-a-date]
+[gw1] [ 20%] PASSED tests/test_budget_customization.py::test_f06_bad_amounts_never_create_partial_draft[0]
+tests/test_budget_customization.py::test_f06_bad_amounts_never_create_partial_draft[not-number]
+[gw1] [ 20%] PASSED tests/test_budget_customization.py::test_f06_bad_amounts_never_create_partial_draft[not-number]
+tests/test_budget_customization.py::test_f06_bad_amounts_never_create_partial_draft[1.5_0]
+[gw0] [ 20%] PASSED tests/test_accounts.py::test_profile_saves_normalized_email_with_current_password
+tests/test_accounts.py::test_budget_preference_saves_and_clears_without_changing_funds_or_notifications
+[gw1] [ 20%] PASSED tests/test_budget_customization.py::test_f06_bad_amounts_never_create_partial_draft[1.5_0]
+tests/test_budget_customization.py::test_f06_bad_amounts_never_create_partial_draft[999999999999999999999999999999]
+[gw1] [ 20%] PASSED tests/test_budget_customization.py::test_f06_bad_amounts_never_create_partial_draft[999999999999999999999999999999]
+tests/test_budget_customization.py::test_f06_bad_amounts_never_create_partial_draft[True]
+[gw5] [ 20%] PASSED tests/test_dashboard.py::test_dashboard_rejects_invalid_or_unowned_months_without_sample_fallback[month=bad]
+tests/test_dashboard.py::test_dashboard_rejects_invalid_or_unowned_months_without_sample_fallback[budget_month_id=bad]
+[gw1] [ 20%] PASSED tests/test_budget_customization.py::test_f06_bad_amounts_never_create_partial_draft[True]
+tests/test_budget_customization.py::test_f06_bad_amounts_never_create_partial_draft[1.5_1]
+[gw1] [ 21%] PASSED tests/test_budget_customization.py::test_f06_bad_amounts_never_create_partial_draft[1.5_1]
+tests/test_budget_customization.py::test_f06_rejects_below_minimum_overbudget_missing_or_injected_p0
+[gw1] [ 21%] PASSED tests/test_budget_customization.py::test_f06_rejects_below_minimum_overbudget_missing_or_injected_p0
+tests/test_budget_customization.py::test_f06_missing_stale_or_changed_fund_token_rejected
+[gw4] [ 21%] PASSED tests/test_dashboard.py::test_dashboard_tracking_gap_prevents_provisional_comparison[no-schedule]
+tests/test_dashboard.py::test_dashboard_tracking_gap_prevents_provisional_comparison[late-start]
+[gw1] [ 21%] PASSED tests/test_budget_customization.py::test_f06_missing_stale_or_changed_fund_token_rejected
+tests/test_budget_customization.py::test_f06_post_guards_p0_duplicates_and_invalid_form
+[gw5] [ 21%] PASSED tests/test_dashboard.py::test_dashboard_rejects_invalid_or_unowned_months_without_sample_fallback[budget_month_id=bad]
+tests/test_dashboard.py::test_dashboard_rejects_invalid_or_unowned_months_without_sample_fallback[month=2025-01]
+[gw1] [ 21%] PASSED tests/test_budget_customization.py::test_f06_post_guards_p0_duplicates_and_invalid_form
+tests/test_budget_customization.py::test_f06_confirms_once_and_prevents_any_further_budget_changes
+[gw2] [ 21%] PASSED tests/test_budget_periods.py::test_create_month_rejects_invalid_tracking_start[not-a-date]
+tests/test_budget_periods.py::test_tracking_date_validation_is_translated[2026-11-01-Ng\xe0y b\u1eaft \u0111\u1ea7u theo d\xf5i ph\u1ea3i thu\u1ed9c th\xe1ng \u0111\xe3 ch\u1ecdn.]
+[gw1] [ 21%] PASSED tests/test_budget_customization.py::test_f06_confirms_once_and_prevents_any_further_budget_changes
+tests/test_budget_customization.py::test_f06_manual_confirm_requires_current_saved_snapshot
+[gw1] [ 22%] PASSED tests/test_budget_customization.py::test_f06_manual_confirm_requires_current_saved_snapshot
+tests/test_budget_customization.py::test_schedule_handoff_persists_only_confirmed_uuid_allocations_and_rounding
+[gw1] [ 22%] PASSED tests/test_budget_customization.py::test_schedule_handoff_persists_only_confirmed_uuid_allocations_and_rounding
+[gw5] [ 22%] PASSED tests/test_dashboard.py::test_dashboard_rejects_invalid_or_unowned_months_without_sample_fallback[month=2025-01]
+tests/test_dashboard.py::test_dashboard_unallocated_setup_link_follows_month_and_language[vi-B\u1ea1n c\xf3 500.003 \u20ab ch\u01b0a ph\xe2n b\u1ed5.-H\xe3y l\u1eadp v\xe0 x\xe1c nh\u1eadn k\u1ebf ho\u1ea1ch ng\xe2n s\xe1ch th\xe1ng.-L\u1eadp k\u1ebf ho\u1ea1ch ng\xe2n s\xe1ch]
+tests/test_budget_customization.py::test_f06_ownership_and_authentication
+[gw1] [ 22%] PASSED tests/test_budget_customization.py::test_f06_ownership_and_authentication
+[gw4] [ 22%] PASSED tests/test_dashboard.py::test_dashboard_tracking_gap_prevents_provisional_comparison[late-start]
+tests/test_budget_customization.py::test_f06_csrf_confirm_and_explicit_schedule_http_flow
+tests/test_dashboard.py::test_dashboard_tracking_gap_prevents_provisional_comparison[late-and-unchecked]
+[gw0] [ 22%] PASSED tests/test_accounts.py::test_budget_preference_saves_and_clears_without_changing_funds_or_notifications
+tests/test_accounts.py::test_profile_validation_leaves_saved_settings_unchanged[data0-en-Invalid email address.]
+[gw2] [ 22%] PASSED tests/test_budget_periods.py::test_tracking_date_validation_is_translated[2026-11-01-Ng\xe0y b\u1eaft \u0111\u1ea7u theo d\xf5i ph\u1ea3i thu\u1ed9c th\xe1ng \u0111\xe3 ch\u1ecdn.]
+tests/test_budget_periods.py::test_tracking_date_validation_is_translated[not-a-date-Vui l\xf2ng nh\u1eadp ng\xe0y h\u1ee3p l\u1ec7.]
+[gw5] [ 23%] PASSED tests/test_dashboard.py::test_dashboard_unallocated_setup_link_follows_month_and_language[vi-B\u1ea1n c\xf3 500.003 \u20ab ch\u01b0a ph\xe2n b\u1ed5.-H\xe3y l\u1eadp v\xe0 x\xe1c nh\u1eadn k\u1ebf ho\u1ea1ch ng\xe2n s\xe1ch th\xe1ng.-L\u1eadp k\u1ebf ho\u1ea1ch ng\xe2n s\xe1ch]
+tests/test_dashboard.py::test_dashboard_unallocated_setup_link_follows_month_and_language[en-You have 500,003 \u20ab in unallocated funds.-Create and confirm your monthly budget plan.-Set up budget]
+[gw1] [ 23%] PASSED tests/test_budget_customization.py::test_f06_csrf_confirm_and_explicit_schedule_http_flow
+tests/test_budget_customization.py::test_f06_dashboard_and_recommendations_consume_manual_snapshot
+[gw4] [ 23%] PASSED tests/test_dashboard.py::test_dashboard_tracking_gap_prevents_provisional_comparison[late-and-unchecked]
+tests/test_dashboard.py::test_dashboard_trend_scroll_uses_three_owned_calendar_months
+[gw1] [ 23%] PASSED tests/test_budget_customization.py::test_f06_dashboard_and_recommendations_consume_manual_snapshot
+tests/test_budget_customization.py::test_f06_simultaneous_saves_and_restart_preserve_one_manual_draft
+[gw2] [ 23%] PASSED tests/test_budget_periods.py::test_tracking_date_validation_is_translated[not-a-date-Vui l\xf2ng nh\u1eadp ng\xe0y h\u1ee3p l\u1ec7.]
+tests/test_budget_periods.py::test_service_rejects_invalid_tracking_before_database_write
+[gw1] [ 23%] PASSED tests/test_budget_customization.py::test_f06_simultaneous_saves_and_restart_preserve_one_manual_draft
+tests/test_budget_customization.py::test_t2_budget_schedule_displays_original_not_adjusted_limits
+[gw0] [ 23%] PASSED tests/test_accounts.py::test_profile_validation_leaves_saved_settings_unchanged[data0-en-Invalid email address.]
+tests/test_accounts.py::test_profile_validation_leaves_saved_settings_unchanged[data1-vi-Vui l\xf2ng ch\u1ecdn m\u1ed9t gi\xe1 tr\u1ecb trong danh s\xe1ch.]
+[gw1] [ 23%] PASSED tests/test_budget_customization.py::test_t2_budget_schedule_displays_original_not_adjusted_limits
+tests/test_budget_periods.py::test_budget_periods_require_login
+[gw1] [ 24%] PASSED tests/test_budget_periods.py::test_budget_periods_require_login
+tests/test_budget_periods.py::test_create_budget_month_accepts_zero_and_selects_it
+[gw5] [ 24%] PASSED tests/test_dashboard.py::test_dashboard_unallocated_setup_link_follows_month_and_language[en-You have 500,003 \u20ab in unallocated funds.-Create and confirm your monthly budget plan.-Set up budget]
+tests/test_dashboard.py::test_workspace_navigation_preserves_owned_selected_month_on_all_four_pages[/dashboard]
+[gw2] [ 24%] PASSED tests/test_budget_periods.py::test_service_rejects_invalid_tracking_before_database_write
+tests/test_budget_periods.py::test_month_picker_day_and_legacy_date_agree
+[gw4] [ 24%] PASSED tests/test_dashboard.py::test_dashboard_trend_scroll_uses_three_owned_calendar_months
+tests/test_dashboard.py::test_dashboard_balance_scroll_uses_six_calendar_months_and_preserves_coverage
+[gw1] [ 24%] PASSED tests/test_budget_periods.py::test_create_budget_month_accepts_zero_and_selects_it
+tests/test_budget_periods.py::test_duplicate_budget_month_is_rejected
+[gw5] [ 24%] PASSED tests/test_dashboard.py::test_workspace_navigation_preserves_owned_selected_month_on_all_four_pages[/dashboard]
+[gw2] [ 24%] PASSED tests/test_budget_periods.py::test_month_picker_day_and_legacy_date_agree
+tests/test_budget_periods.py::test_month_picker_rejects_invalid_start[2041-02-29]
+tests/test_dashboard.py::test_workspace_navigation_preserves_owned_selected_month_on_all_four_pages[/budget]
+[gw0] [ 24%] PASSED tests/test_accounts.py::test_profile_validation_leaves_saved_settings_unchanged[data1-vi-Vui l\xf2ng ch\u1ecdn m\u1ed9t gi\xe1 tr\u1ecb trong danh s\xe1ch.]
+tests/test_accounts.py::test_profile_validation_leaves_saved_settings_unchanged[data2-en-This field is required.]
+[gw4] [ 25%] PASSED tests/test_dashboard.py::test_dashboard_balance_scroll_uses_six_calendar_months_and_preserves_coverage
+tests/test_dashboard.py::test_dashboard_day_progress_links_to_the_matching_expense_checkin
+[gw1] [ 25%] PASSED tests/test_budget_periods.py::test_duplicate_budget_month_is_rejected
+tests/test_budget_periods.py::test_same_calendar_month_is_allowed_for_different_users
+[gw2] [ 25%] PASSED tests/test_budget_periods.py::test_month_picker_rejects_invalid_start[2041-02-29]
+tests/test_budget_periods.py::test_month_picker_rejects_invalid_start[2040-02-]
+[gw5] [ 25%] PASSED tests/test_dashboard.py::test_workspace_navigation_preserves_owned_selected_month_on_all_four_pages[/budget]
+tests/test_dashboard.py::test_workspace_navigation_preserves_owned_selected_month_on_all_four_pages[/expenses]
+[gw3] [ 25%] PASSED tests/test_build1_integration.py::test_build1_registration_to_recommendation_survives_replay_and_restart
+tests/test_dashboard.py::test_dashboard_no_confirmation_never_uses_drafts_or_sample_finances
+[gw4] [ 25%] PASSED tests/test_dashboard.py::test_dashboard_day_progress_links_to_the_matching_expense_checkin
+tests/test_dashboard.py::test_dashboard_day_goal_divides_start_of_day_balance_and_keeps_period_spending
+[gw0] [ 25%] PASSED tests/test_accounts.py::test_profile_validation_leaves_saved_settings_unchanged[data2-en-This field is required.]
+tests/test_accounts.py::test_profile_validation_leaves_saved_settings_unchanged[data3-en-Enter your correct current password]
+[gw2] [ 26%] PASSED tests/test_budget_periods.py::test_month_picker_rejects_invalid_start[2040-02-]
+tests/test_budget_periods.py::test_month_picker_rejects_invalid_start[2000-02-15]
+[gw3] [ 26%] PASSED tests/test_dashboard.py::test_dashboard_no_confirmation_never_uses_drafts_or_sample_finances
+tests/test_dashboard.py::test_confirm_schedule_and_calendar_connect_to_dashboard
+[gw5] [ 26%] PASSED tests/test_dashboard.py::test_workspace_navigation_preserves_owned_selected_month_on_all_four_pages[/expenses]
+tests/test_dashboard.py::test_workspace_navigation_preserves_owned_selected_month_on_all_four_pages[/recommendations]
+[gw4] [ 26%] PASSED tests/test_dashboard.py::test_dashboard_day_goal_divides_start_of_day_balance_and_keeps_period_spending
+tests/test_dashboard.py::test_dashboard_day_goal_carries_prior_spending_across_daily_tasks
+[gw1] [ 26%] PASSED tests/test_budget_periods.py::test_same_calendar_month_is_allowed_for_different_users
+tests/test_email_payment_reminders.py::test_ER_13_dashboard_and_email_preferences_are_independent
+[gw2] [ 26%] PASSED tests/test_budget_periods.py::test_month_picker_rejects_invalid_start[2000-02-15]
+tests/test_budget_rules.py::test_plans_conserve_every_vnd_and_protect_minimums[1000]
+[gw2] [ 26%] PASSED tests/test_budget_rules.py::test_plans_conserve_every_vnd_and_protect_minimums[1000]
+tests/test_budget_rules.py::test_plans_conserve_every_vnd_and_protect_minimums[601]
+[gw2] [ 26%] PASSED tests/test_budget_rules.py::test_plans_conserve_every_vnd_and_protect_minimums[601]
+tests/test_budget_rules.py::test_plans_conserve_every_vnd_and_protect_minimums[9223372036854775807]
+[gw2] [ 27%] PASSED tests/test_budget_rules.py::test_plans_conserve_every_vnd_and_protect_minimums[9223372036854775807]
+tests/test_budget_rules.py::test_prototype_strategy_targets_apply_after_p0
+[gw2] [ 27%] PASSED tests/test_budget_rules.py::test_prototype_strategy_targets_apply_after_p0
+tests/test_budget_rules.py::test_minimums_take_discretionary_surplus_before_savings
+[gw2] [ 27%] PASSED tests/test_budget_rules.py::test_minimums_take_discretionary_surplus_before_savings
+tests/test_budget_rules.py::test_p0_only_moves_unselected_groups_to_savings
+[gw2] [ 27%] PASSED tests/test_budget_rules.py::test_p0_only_moves_unselected_groups_to_savings
+tests/test_budget_rules.py::test_required_p0_unknown_and_zero_both_block_generation[None]
+[gw2] [ 27%] PASSED tests/test_budget_rules.py::test_required_p0_unknown_and_zero_both_block_generation[None]
+tests/test_budget_rules.py::test_required_p0_unknown_and_zero_both_block_generation[0]
+[gw2] [ 27%] PASSED tests/test_budget_rules.py::test_required_p0_unknown_and_zero_both_block_generation[0]
+tests/test_budget_rules.py::test_mandatory_name_must_be_p0[P1]
+[gw2] [ 27%] PASSED tests/test_budget_rules.py::test_mandatory_name_must_be_p0[P1]
+tests/test_budget_rules.py::test_mandatory_name_must_be_p0[P2]
+[gw2] [ 27%] PASSED tests/test_budget_rules.py::test_mandatory_name_must_be_p0[P2]
+tests/test_budget_rules.py::test_shortfall_saves_no_unrealistic_plan
+[gw2] [ 28%] PASSED tests/test_budget_rules.py::test_shortfall_saves_no_unrealistic_plan
+tests/test_budget_rules.py::test_invalid_money_is_rejected[True]
+[gw2] [ 28%] PASSED tests/test_budget_rules.py::test_invalid_money_is_rejected[True]
+tests/test_budget_rules.py::test_invalid_money_is_rejected[False]
+[gw2] [ 28%] PASSED tests/test_budget_rules.py::test_invalid_money_is_rejected[False]
+tests/test_budget_rules.py::test_invalid_money_is_rejected[1.5_0]
+[gw2] [ 28%] PASSED tests/test_budget_rules.py::test_invalid_money_is_rejected[1.5_0]
+tests/test_budget_rules.py::test_invalid_money_is_rejected[1.5_1]
+[gw2] [ 28%] PASSED tests/test_budget_rules.py::test_invalid_money_is_rejected[1.5_1]
+tests/test_budget_rules.py::test_invalid_money_is_rejected[1e3]
+[gw2] [ 28%] PASSED tests/test_budget_rules.py::test_invalid_money_is_rejected[1e3]
+tests/test_expenses.py::test_invalid_actual_amount_is_not_zero_and_never_saved[]
+[gw3] [ 28%] PASSED tests/test_dashboard.py::test_confirm_schedule_and_calendar_connect_to_dashboard
+tests/test_dashboard.py::test_checkins_unexpected_and_funds_additions_update_real_dashboard_correctly
+[gw5] [ 28%] PASSED tests/test_dashboard.py::test_workspace_navigation_preserves_owned_selected_month_on_all_four_pages[/recommendations]
+tests/test_dashboard.py::test_workspace_month_alias_and_date_history_keep_the_same_context
+[gw4] [ 29%] PASSED tests/test_dashboard.py::test_dashboard_day_goal_carries_prior_spending_across_daily_tasks
+tests/test_dashboard.py::test_dashboard_month_switch_preserves_day_tab_and_uses_the_new_month_date
+[gw0] [ 29%] PASSED tests/test_accounts.py::test_profile_validation_leaves_saved_settings_unchanged[data3-en-Enter your correct current password]
+tests/test_accounts.py::test_profile_validation_leaves_saved_settings_unchanged[data4-vi-Nh\u1eadp \u0111\xfang m\u1eadt kh\u1ea9u hi\u1ec7n t\u1ea1i]
+[gw2] [ 29%] PASSED tests/test_expenses.py::test_invalid_actual_amount_is_not_zero_and_never_saved[]
+tests/test_expenses.py::test_invalid_actual_amount_is_not_zero_and_never_saved[0]
+[gw1] [ 29%] PASSED tests/test_email_payment_reminders.py::test_ER_13_dashboard_and_email_preferences_are_independent
+tests/test_email_payment_reminders.py::test_ER_14_localized_digest_content[en-expected0]
+[gw4] [ 29%] PASSED tests/test_dashboard.py::test_dashboard_month_switch_preserves_day_tab_and_uses_the_new_month_date
+[gw2] [ 29%] PASSED tests/test_expenses.py::test_invalid_actual_amount_is_not_zero_and_never_saved[0]
+tests/test_dashboard.py::test_bigint_dashboard_totals_and_chart_shares_remain_exact
+tests/test_expenses.py::test_invalid_actual_amount_is_not_zero_and_never_saved[-1]
+[gw3] [ 29%] PASSED tests/test_dashboard.py::test_checkins_unexpected_and_funds_additions_update_real_dashboard_correctly
+tests/test_expenses.py::test_invalid_unexpected_expense_never_creates_funds_or_months[changes7]
+[gw5] [ 30%] PASSED tests/test_dashboard.py::test_workspace_month_alias_and_date_history_keep_the_same_context
+tests/test_dashboard.py::test_workspace_dashboard_and_budget_preserve_language_and_month[en]
+[gw3] [ 30%] PASSED tests/test_expenses.py::test_invalid_unexpected_expense_never_creates_funds_or_months[changes7]
+tests/test_expenses.py::test_invalid_unexpected_expense_never_creates_funds_or_months[changes8]
+[gw2] [ 30%] PASSED tests/test_expenses.py::test_invalid_actual_amount_is_not_zero_and_never_saved[-1]
+tests/test_expenses.py::test_invalid_actual_amount_is_not_zero_and_never_saved[1.5]
+[gw4] [ 30%] PASSED tests/test_dashboard.py::test_bigint_dashboard_totals_and_chart_shares_remain_exact
+tests/test_dashboard.py::test_workspace_login_csrf_budget_confirmation_schedule_and_dashboard_refresh
+[gw5] [ 30%] PASSED tests/test_dashboard.py::test_workspace_dashboard_and_budget_preserve_language_and_month[en]
+tests/test_dashboard.py::test_workspace_dashboard_and_budget_preserve_language_and_month[vi]
+[gw1] [ 30%] PASSED tests/test_email_payment_reminders.py::test_ER_14_localized_digest_content[en-expected0]
+tests/test_email_payment_reminders.py::test_ER_14_localized_digest_content[vi-expected1]
+[gw2] [ 30%] PASSED tests/test_expenses.py::test_invalid_actual_amount_is_not_zero_and_never_saved[1.5]
+tests/test_expenses.py::test_invalid_actual_amount_is_not_zero_and_never_saved[True]
+[gw3] [ 30%] PASSED tests/test_expenses.py::test_invalid_unexpected_expense_never_creates_funds_or_months[changes8]
+tests/test_expenses.py::test_cross_user_and_malformed_resource_access_is_rejected
+[gw0] [ 31%] PASSED tests/test_accounts.py::test_profile_validation_leaves_saved_settings_unchanged[data4-vi-Nh\u1eadp \u0111\xfang m\u1eadt kh\u1ea9u hi\u1ec7n t\u1ea1i]
+tests/test_accounts.py::test_profile_validation_leaves_saved_settings_unchanged[data5-en-already exists]
+[gw2] [ 31%] PASSED tests/test_expenses.py::test_invalid_actual_amount_is_not_zero_and_never_saved[True]
+tests/test_expenses.py::test_invalid_actual_amount_is_not_zero_and_never_saved[1,000]
+[gw3] [ 31%] PASSED tests/test_expenses.py::test_cross_user_and_malformed_resource_access_is_rejected
+tests/test_expenses.py::test_summary_pending_is_unknown_and_funds_additions_are_not_spending
+[gw5] [ 31%] PASSED tests/test_dashboard.py::test_workspace_dashboard_and_budget_preserve_language_and_month[vi]
+tests/test_dashboard.py::test_dashboard_language_switch_keeps_selected_month_day_and_chart_windows
+[gw1] [ 31%] PASSED tests/test_email_payment_reminders.py::test_ER_14_localized_digest_content[vi-expected1]
+tests/test_email_payment_reminders.py::test_ER_15_email_crosses_month_boundary_dashboard_uses_selected_month
+[gw4] [ 31%] PASSED tests/test_dashboard.py::test_workspace_login_csrf_budget_confirmation_schedule_and_dashboard_refresh
+tests/test_dashboard.py::test_live_assets_never_activate_browser_financial_persistence
+[gw4] [ 31%] PASSED tests/test_dashboard.py::test_live_assets_never_activate_browser_financial_persistence
+tests/test_dashboard.py::test_invalid_confirmed_snapshot_does_not_present_saved_savings_as_unallocated_cash
+[gw2] [ 31%] PASSED tests/test_expenses.py::test_invalid_actual_amount_is_not_zero_and_never_saved[1,000]
+tests/test_expenses.py::test_invalid_actual_amount_is_not_zero_and_never_saved[amount7]
+[gw3] [ 32%] PASSED tests/test_expenses.py::test_summary_pending_is_unknown_and_funds_additions_are_not_spending
+tests/test_expenses.py::test_complete_budget_to_expense_http_workflow_with_csrf
+[gw5] [ 32%] PASSED tests/test_dashboard.py::test_dashboard_language_switch_keeps_selected_month_day_and_chart_windows
+tests/test_dashboard.py::test_dashboard_localizes_system_copy_without_changing_user_text[vi-20/10/2026-15/10/2026-\u0111\xe3 x\xe1c nh\u1eadn kh\xf4ng ph\xe1t sinh-giao d\u1ecbch]
+[gw2] [ 32%] PASSED tests/test_expenses.py::test_invalid_actual_amount_is_not_zero_and_never_saved[amount7]
+tests/test_expenses.py::test_actual_record_edits_and_deletes_recalculate_from_all_purchases
+[gw4] [ 32%] PASSED tests/test_dashboard.py::test_invalid_confirmed_snapshot_does_not_present_saved_savings_as_unallocated_cash
+tests/test_dashboard_payment_reminders.py::test_UC31_01_lists_due_tasks_in_order_and_dashboard_get_is_read_only
+[gw0] [ 32%] PASSED tests/test_accounts.py::test_profile_validation_leaves_saved_settings_unchanged[data5-en-already exists]
+tests/test_accounts.py::test_cancel_profile_changes_renders_saved_settings_without_a_write
+[gw1] [ 32%] PASSED tests/test_email_payment_reminders.py::test_ER_15_email_crosses_month_boundary_dashboard_uses_selected_month
+tests/test_email_payment_reminders.py::test_ER_16_delivery_changes_only_the_delivery_ledger
+[gw5] [ 32%] PASSED tests/test_dashboard.py::test_dashboard_localizes_system_copy_without_changing_user_text[vi-20/10/2026-15/10/2026-\u0111\xe3 x\xe1c nh\u1eadn kh\xf4ng ph\xe1t sinh-giao d\u1ecbch]
+tests/test_dashboard.py::test_dashboard_localizes_system_copy_without_changing_user_text[en-2026-10-20-2026-10-15-confirmed no spending-transactions]
+[gw2] [ 33%] PASSED tests/test_expenses.py::test_actual_record_edits_and_deletes_recalculate_from_all_purchases
+tests/test_expenses.py::test_daily_transactions_stay_in_the_task_period[2026-10-14]
+[gw4] [ 33%] PASSED tests/test_dashboard_payment_reminders.py::test_UC31_01_lists_due_tasks_in_order_and_dashboard_get_is_read_only
+tests/test_dashboard_payment_reminders.py::test_UC31_02_empty_month_has_no_reminders
+[gw2] [ 33%] PASSED tests/test_expenses.py::test_daily_transactions_stay_in_the_task_period[2026-10-14]
+tests/test_expenses.py::test_daily_transactions_stay_in_the_task_period[2026-10-16]
+[gw4] [ 33%] PASSED tests/test_dashboard_payment_reminders.py::test_UC31_02_empty_month_has_no_reminders
+tests/test_dashboard_payment_reminders.py::test_UC31_03_excludes_missing_and_out_of_window_due_dates
+[gw5] [ 33%] PASSED tests/test_dashboard.py::test_dashboard_localizes_system_copy_without_changing_user_text[en-2026-10-20-2026-10-15-confirmed no spending-transactions]
+tests/test_dashboard.py::test_zero_data_account_and_empty_owned_month_render_no_demo
+[gw1] [ 33%] PASSED tests/test_email_payment_reminders.py::test_ER_16_delivery_changes_only_the_delivery_ledger
+[gw3] [ 33%] PASSED tests/test_expenses.py::test_complete_budget_to_expense_http_workflow_with_csrf
+tests/test_email_payment_reminders.py::test_ER_17_uses_email_changed_in_account_settings
+tests/test_expenses.py::test_expense_mutations_require_csrf[schedule]
+[gw5] [ 33%] PASSED tests/test_dashboard.py::test_zero_data_account_and_empty_owned_month_render_no_demo
+tests/test_dashboard.py::test_dashboard_donut_uses_only_selected_month_spending_and_localizes_shares
+[gw4] [ 34%] PASSED tests/test_dashboard_payment_reminders.py::test_UC31_03_excludes_missing_and_out_of_window_due_dates
+tests/test_dashboard_payment_reminders.py::test_UC31_04_existing_payment_status_action_hides_paid_bill
+[gw2] [ 34%] PASSED tests/test_expenses.py::test_daily_transactions_stay_in_the_task_period[2026-10-16]
+tests/test_expenses.py::test_daily_transactions_stay_in_the_task_period[2026-11-01]
+[gw0] [ 34%] PASSED tests/test_accounts.py::test_cancel_profile_changes_renders_saved_settings_without_a_write
+[gw3] [ 34%] PASSED tests/test_expenses.py::test_expense_mutations_require_csrf[schedule]
+tests/test_accounts.py::test_profile_save_failure_rolls_back_both_changes_and_can_retry
+tests/test_expenses.py::test_expense_mutations_require_csrf[checkin]
+[gw4] [ 34%] PASSED tests/test_dashboard_payment_reminders.py::test_UC31_04_existing_payment_status_action_hides_paid_bill
+tests/test_dashboard_payment_reminders.py::test_UC31_05_foreign_month_is_denied_and_lists_are_isolated
+[gw2] [ 34%] PASSED tests/test_expenses.py::test_daily_transactions_stay_in_the_task_period[2026-11-01]
+tests/test_expenses.py::test_daily_transactions_stay_in_the_task_period[2026-09-30]
+[gw5] [ 34%] PASSED tests/test_dashboard.py::test_dashboard_donut_uses_only_selected_month_spending_and_localizes_shares
+tests/test_dashboard.py::test_dashboard_category_details_show_all_actual_categories_behind_disclosure
+[gw4] [ 34%] PASSED tests/test_dashboard_payment_reminders.py::test_UC31_05_foreign_month_is_denied_and_lists_are_isolated
+tests/test_dashboard_payment_reminders.py::test_payment_reminder_checkbox_controls_dashboard_without_changing_financial_data
+[gw3] [ 35%] PASSED tests/test_expenses.py::test_expense_mutations_require_csrf[checkin]
+tests/test_expenses.py::test_expense_mutations_require_csrf[payment]
+[gw2] [ 35%] PASSED tests/test_expenses.py::test_daily_transactions_stay_in_the_task_period[2026-09-30]
+tests/test_expenses.py::test_zero_task_allowance_stays_unknown_until_explicit_checkin
+[gw1] [ 35%] PASSED tests/test_email_payment_reminders.py::test_ER_17_uses_email_changed_in_account_settings
+tests/test_email_payment_reminders.py::test_notification_csrf_is_enforced
+[gw4] [ 35%] PASSED tests/test_dashboard_payment_reminders.py::test_payment_reminder_checkbox_controls_dashboard_without_changing_financial_data
+tests/test_dashboard_payment_reminders.py::test_payment_reminder_localization[en-Payment reminders-Unpaid-Due today-2026-12-05-Planned amount-111,000 \u20ab]
+[gw3] [ 35%] PASSED tests/test_expenses.py::test_expense_mutations_require_csrf[payment]
+tests/test_expenses.py::test_expense_mutations_require_csrf[unexpected]
+[gw5] [ 35%] PASSED tests/test_dashboard.py::test_dashboard_category_details_show_all_actual_categories_behind_disclosure
+tests/test_dashboard.py::test_dashboard_category_transactions_include_every_selected_month_record
+[gw2] [ 35%] PASSED tests/test_expenses.py::test_zero_task_allowance_stays_unknown_until_explicit_checkin
+tests/test_expenses.py::test_unexpected_spending_is_month_scoped_and_retry_payload_is_checked
+[gw4] [ 36%] PASSED tests/test_dashboard_payment_reminders.py::test_payment_reminder_localization[en-Payment reminders-Unpaid-Due today-2026-12-05-Planned amount-111,000 \u20ab]
+tests/test_dashboard_payment_reminders.py::test_payment_reminder_localization[vi-Nh\u1eafc thanh to\xe1n-Ch\u01b0a thanh to\xe1n-\u0110\u1ebfn h\u1ea1n h\xf4m nay-05/12/2026-S\u1ed1 ti\u1ec1n d\u1ef1 ki\u1ebfn-111.000 \u20ab]
+[gw3] [ 36%] PASSED tests/test_expenses.py::test_expense_mutations_require_csrf[unexpected]
+tests/test_expenses.py::test_expense_mutations_require_csrf[edit]
+[gw2] [ 36%] PASSED tests/test_expenses.py::test_unexpected_spending_is_month_scoped_and_retry_payload_is_checked
+tests/test_expenses.py::test_invalid_unexpected_expense_never_creates_funds_or_months[changes0]
+[gw1] [ 36%] PASSED tests/test_email_payment_reminders.py::test_notification_csrf_is_enforced
+tests/test_email_payment_reminders.py::test_claim_is_revalidated_before_delivery[opt-out]
+[gw5] [ 36%] PASSED tests/test_dashboard.py::test_dashboard_category_transactions_include_every_selected_month_record
+tests/test_dashboard.py::test_dashboard_compares_equal_calendar_dates_and_separates_full_month_total
+[gw4] [ 36%] PASSED tests/test_dashboard_payment_reminders.py::test_payment_reminder_localization[vi-Nh\u1eafc thanh to\xe1n-Ch\u01b0a thanh to\xe1n-\u0110\u1ebfn h\u1ea1n h\xf4m nay-05/12/2026-S\u1ed1 ti\u1ec1n d\u1ef1 ki\u1ebfn-111.000 \u20ab]
+tests/test_dashboard_payment_reminders.py::test_payment_reminder_window_crosses_month_and_year_with_selected_month_scope[today0-2026-12-2027-01]
+[gw0] [ 36%] PASSED tests/test_accounts.py::test_profile_save_failure_rolls_back_both_changes_and_can_retry
+tests/test_accounts.py::test_profile_posts_require_login_and_valid_csrf
+[gw2] [ 36%] PASSED tests/test_expenses.py::test_invalid_unexpected_expense_never_creates_funds_or_months[changes0]
+tests/test_expenses.py::test_invalid_unexpected_expense_never_creates_funds_or_months[changes1]
+[gw3] [ 37%] PASSED tests/test_expenses.py::test_expense_mutations_require_csrf[edit]
+tests/test_expenses.py::test_expense_mutations_require_csrf[delete]
+[gw4] [ 37%] PASSED tests/test_dashboard_payment_reminders.py::test_payment_reminder_window_crosses_month_and_year_with_selected_month_scope[today0-2026-12-2027-01]
+tests/test_dashboard_payment_reminders.py::test_payment_reminder_window_crosses_month_and_year_with_selected_month_scope[today1-2028-02-2028-03]
+[gw4] [ 37%] PASSED tests/test_dashboard_payment_reminders.py::test_payment_reminder_window_crosses_month_and_year_with_selected_month_scope[today1-2028-02-2028-03]
+[gw2] [ 37%] PASSED tests/test_expenses.py::test_invalid_unexpected_expense_never_creates_funds_or_months[changes1]
+tests/test_dashboard_payment_reminders.py::test_reminder_day_rolls_over_at_vietnam_midnight
+tests/test_expenses.py::test_invalid_unexpected_expense_never_creates_funds_or_months[changes2]
+[gw1] [ 37%] PASSED tests/test_email_payment_reminders.py::test_claim_is_revalidated_before_delivery[opt-out]
+tests/test_email_payment_reminders.py::test_claim_is_revalidated_before_delivery[paid]
+[gw3] [ 37%] PASSED tests/test_expenses.py::test_expense_mutations_require_csrf[delete]
+tests/test_expenses.py::test_no_anonymous_demo_identity_or_cleanup
+[gw4] [ 37%] PASSED tests/test_dashboard_payment_reminders.py::test_reminder_day_rolls_over_at_vietnam_midnight
+tests/test_email_payment_reminders.py::test_ER_01_email_disabled_by_default
+[gw2] [ 37%] PASSED tests/test_expenses.py::test_invalid_unexpected_expense_never_creates_funds_or_months[changes2]
+tests/test_expenses.py::test_invalid_unexpected_expense_never_creates_funds_or_months[changes3]
+[gw3] [ 38%] PASSED tests/test_expenses.py::test_no_anonymous_demo_identity_or_cleanup
+tests/test_expenses.py::test_integrated_workflow_on_migrated_schema
+[gw0] [ 38%] PASSED tests/test_accounts.py::test_profile_posts_require_login_and_valid_csrf
+tests/test_accounts.py::test_logout_with_expired_session_and_stale_token_redirects_to_local_login
+[gw3] [ 38%] PASSED tests/test_expenses.py::test_integrated_workflow_on_migrated_schema
+tests/test_expenses.py::test_complete_summary_requires_every_scheduled_period_and_matching_dates
+[gw2] [ 38%] PASSED tests/test_expenses.py::test_invalid_unexpected_expense_never_creates_funds_or_months[changes3]
+tests/test_expenses.py::test_invalid_unexpected_expense_never_creates_funds_or_months[changes4]
+[gw1] [ 38%] PASSED tests/test_email_payment_reminders.py::test_claim_is_revalidated_before_delivery[paid]
+tests/test_email_payment_reminders.py::test_claim_is_revalidated_before_delivery[address]
+[gw5] [ 38%] PASSED tests/test_dashboard.py::test_dashboard_compares_equal_calendar_dates_and_separates_full_month_total
+tests/test_dashboard.py::test_dashboard_shorter_previous_month_uses_equal_days[31-vs-30]
+[gw4] [ 38%] PASSED tests/test_email_payment_reminders.py::test_ER_01_email_disabled_by_default
+tests/test_email_payment_reminders.py::test_ER_02_opt_in_persists_on_reload_and_reauthentication
+[gw2] [ 39%] PASSED tests/test_expenses.py::test_invalid_unexpected_expense_never_creates_funds_or_months[changes4]
+tests/test_expenses.py::test_invalid_unexpected_expense_never_creates_funds_or_months[changes5]
+[gw3] [ 39%] PASSED tests/test_expenses.py::test_complete_summary_requires_every_scheduled_period_and_matching_dates
+tests/test_expenses.py::test_draft_tasks_are_never_listed_or_checkable
+[gw2] [ 39%] PASSED tests/test_expenses.py::test_invalid_unexpected_expense_never_creates_funds_or_months[changes5]
+tests/test_expenses.py::test_invalid_unexpected_expense_never_creates_funds_or_months[changes6]
+[gw5] [ 39%] PASSED tests/test_dashboard.py::test_dashboard_shorter_previous_month_uses_equal_days[31-vs-30]
+tests/test_dashboard.py::test_dashboard_shorter_previous_month_uses_equal_days[common-year]
+[gw0] [ 39%] PASSED tests/test_accounts.py::test_logout_with_expired_session_and_stale_token_redirects_to_local_login
+tests/test_accounts.py::test_active_logout_still_requires_valid_csrf
+[gw1] [ 39%] PASSED tests/test_email_payment_reminders.py::test_claim_is_revalidated_before_delivery[address]
+tests/test_email_payment_reminders.py::test_claim_is_revalidated_before_delivery[midnight]
+[gw3] [ 39%] PASSED tests/test_expenses.py::test_draft_tasks_are_never_listed_or_checkable
+tests/test_expenses.py::test_future_tasks_cannot_be_converted_to_no_expense
+[gw2] [ 39%] PASSED tests/test_expenses.py::test_invalid_unexpected_expense_never_creates_funds_or_months[changes6]
+tests/test_expenses.py::test_conflicting_calendar_schedule_is_explained_and_not_overwritten
+[gw4] [ 40%] PASSED tests/test_email_payment_reminders.py::test_ER_02_opt_in_persists_on_reload_and_reauthentication
+tests/test_email_payment_reminders.py::test_ER_03_opt_out_suppresses_subsequent_delivery
+[gw3] [ 40%] PASSED tests/test_expenses.py::test_future_tasks_cannot_be_converted_to_no_expense
+[gw5] [ 40%] PASSED tests/test_dashboard.py::test_dashboard_shorter_previous_month_uses_equal_days[common-year]
+tests/test_expenses.py::test_retry_tokens_cannot_be_omitted_or_reused_for_a_different_record_type
+tests/test_dashboard.py::test_dashboard_shorter_previous_month_uses_equal_days[leap-year]
+[gw1] [ 40%] PASSED tests/test_email_payment_reminders.py::test_claim_is_revalidated_before_delivery[midnight]
+tests/test_email_payment_reminders.py::test_uses_vietnam_day_and_suppresses_empty_digests
+[gw2] [ 40%] PASSED tests/test_expenses.py::test_conflicting_calendar_schedule_is_explained_and_not_overwritten
+tests/test_expenses.py::test_calendar_readiness_and_display_never_include_other_users_data
+[gw0] [ 40%] PASSED tests/test_accounts.py::test_active_logout_still_requires_valid_csrf
+tests/test_accounts.py::test_notification_defaults_are_enabled_and_opening_settings_does_not_create_a_row[en-labels0]
+[gw3] [ 40%] PASSED tests/test_expenses.py::test_retry_tokens_cannot_be_omitted_or_reused_for_a_different_record_type
+tests/test_expenses.py::test_task_record_adapter_does_not_expose_a_foreign_category
+[gw5] [ 40%] PASSED tests/test_dashboard.py::test_dashboard_shorter_previous_month_uses_equal_days[leap-year]
+tests/test_dashboard.py::test_dashboard_balance_scroll_keeps_anchor_cutoff_and_skips_shorter_months
+[gw4] [ 41%] PASSED tests/test_email_payment_reminders.py::test_ER_03_opt_out_suppresses_subsequent_delivery
+tests/test_email_payment_reminders.py::test_email_eligibility[ER-04]
+[gw3] [ 41%] PASSED tests/test_expenses.py::test_task_record_adapter_does_not_expose_a_foreign_category
+tests/test_expenses.py::test_integer_bigint_schedule_survives_database_round_trip
+[gw1] [ 41%] PASSED tests/test_email_payment_reminders.py::test_uses_vietnam_day_and_suppresses_empty_digests
+tests/test_email_payment_reminders.py::test_ambiguous_provider_outcome_retains_claims
+[gw2] [ 41%] PASSED tests/test_expenses.py::test_calendar_readiness_and_display_never_include_other_users_data
+tests/test_expenses.py::test_confirmed_plan_without_allocations_explains_corrupt_handoff
+[gw3] [ 41%] PASSED tests/test_expenses.py::test_integer_bigint_schedule_survives_database_round_trip
+tests/test_expenses.py::test_http_cross_user_posts_do_not_trust_submitted_identity
+[gw0] [ 41%] PASSED tests/test_accounts.py::test_notification_defaults_are_enabled_and_opening_settings_does_not_create_a_row[en-labels0]
+tests/test_accounts.py::test_notification_defaults_are_enabled_and_opening_settings_does_not_create_a_row[vi-labels1]
+[gw2] [ 41%] PASSED tests/test_expenses.py::test_confirmed_plan_without_allocations_explains_corrupt_handoff
+[gw4] [ 42%] PASSED tests/test_email_payment_reminders.py::test_email_eligibility[ER-04]
+tests/test_email_payment_reminders.py::test_email_eligibility[ER-05]
+tests/test_expenses.py::test_ownership_date_filter_cannot_disguise_a_conflicting_saved_schedule
+[gw5] [ 42%] PASSED tests/test_dashboard.py::test_dashboard_balance_scroll_keeps_anchor_cutoff_and_skips_shorter_months
+tests/test_dashboard.py::test_dashboard_provisional_difference_and_warnings_are_localized[previous]
+[gw1] [ 42%] PASSED tests/test_email_payment_reminders.py::test_ambiguous_provider_outcome_retains_claims
+tests/test_email_payment_reminders.py::test_acceptance_followed_by_database_failure_cannot_resend
+[gw3] [ 42%] PASSED tests/test_expenses.py::test_http_cross_user_posts_do_not_trust_submitted_identity
+tests/test_expenses.py::test_calendar_diagnosis_before_and_after_explicit_scheduling
+[gw2] [ 42%] PASSED tests/test_expenses.py::test_ownership_date_filter_cannot_disguise_a_conflicting_saved_schedule
+tests/test_expenses.py::test_confirmation_and_schedule_roll_back_together_and_allow_retry
+[gw5] [ 42%] PASSED tests/test_dashboard.py::test_dashboard_provisional_difference_and_warnings_are_localized[previous]
+tests/test_expenses.py::test_history_search_and_filter_by_keyword_category_and_type
+[gw4] [ 42%] PASSED tests/test_email_payment_reminders.py::test_email_eligibility[ER-05]
+tests/test_email_payment_reminders.py::test_email_eligibility[ER-06]
+[gw0] [ 42%] PASSED tests/test_accounts.py::test_notification_defaults_are_enabled_and_opening_settings_does_not_create_a_row[vi-labels1]
+tests/test_accounts.py::test_unchecked_notification_defaults_can_both_be_disabled_and_persist_after_login
+[gw1] [ 43%] PASSED tests/test_email_payment_reminders.py::test_acceptance_followed_by_database_failure_cannot_resend
+tests/test_email_payment_reminders.py::test_concurrent_runs_do_not_both_attempt_delivery
+[gw3] [ 43%] PASSED tests/test_expenses.py::test_calendar_diagnosis_before_and_after_explicit_scheduling
+tests/test_expenses.py::test_confirmation_guides_to_owned_month_and_safe_csrf_post
+[gw1] [ 43%] PASSED tests/test_email_payment_reminders.py::test_concurrent_runs_do_not_both_attempt_delivery
+tests/test_email_payment_reminders.py::test_smtp_distinguishes_rejection_from_lost_acknowledgment[smtp_error0-DeliveryRejected]
+[gw2] [ 43%] PASSED tests/test_expenses.py::test_confirmation_and_schedule_roll_back_together_and_allow_retry
+[gw1] [ 43%] PASSED tests/test_email_payment_reminders.py::test_smtp_distinguishes_rejection_from_lost_acknowledgment[smtp_error0-DeliveryRejected]
+tests/test_email_payment_reminders.py::test_smtp_distinguishes_rejection_from_lost_acknowledgment[smtp_error1-DeliveryUncertain]
+[gw1] [ 43%] PASSED tests/test_email_payment_reminders.py::test_smtp_distinguishes_rejection_from_lost_acknowledgment[smtp_error1-DeliveryUncertain]
+tests/test_expense_presentation.py::test_year_period_and_navigation_boundaries
+tests/test_expenses.py::test_multiple_planned_records_aggregate_against_current_limit
+[gw1] [ 43%] PASSED tests/test_expense_presentation.py::test_year_period_and_navigation_boundaries
+tests/test_expense_presentation.py::test_week_navigation_moves_by_seven_days
+[gw1] [ 43%] PASSED tests/test_expense_presentation.py::test_week_navigation_moves_by_seven_days
+tests/test_expense_presentation.py::test_navigation_at_supported_date_boundaries[day-0001-01-01]
+[gw1] [ 44%] PASSED tests/test_expense_presentation.py::test_navigation_at_supported_date_boundaries[day-0001-01-01]
+tests/test_expense_presentation.py::test_navigation_at_supported_date_boundaries[day-9999-12-31]
+[gw1] [ 44%] PASSED tests/test_expense_presentation.py::test_navigation_at_supported_date_boundaries[day-9999-12-31]
+tests/test_expense_presentation.py::test_navigation_at_supported_date_boundaries[week-0001-01-01]
+[gw1] [ 44%] PASSED tests/test_expense_presentation.py::test_navigation_at_supported_date_boundaries[week-0001-01-01]
+tests/test_expense_presentation.py::test_navigation_at_supported_date_boundaries[week-9999-12-31]
+[gw1] [ 44%] PASSED tests/test_expense_presentation.py::test_navigation_at_supported_date_boundaries[week-9999-12-31]
+tests/test_expense_presentation.py::test_navigation_at_supported_date_boundaries[month-0001-01-01]
+[gw1] [ 44%] PASSED tests/test_expense_presentation.py::test_navigation_at_supported_date_boundaries[month-0001-01-01]
+tests/test_expense_presentation.py::test_navigation_at_supported_date_boundaries[month-9999-12-31]
+[gw1] [ 44%] PASSED tests/test_expense_presentation.py::test_navigation_at_supported_date_boundaries[month-9999-12-31]
+tests/test_expense_presentation.py::test_navigation_at_supported_date_boundaries[year-0001-01-01]
+[gw1] [ 44%] PASSED tests/test_expense_presentation.py::test_navigation_at_supported_date_boundaries[year-0001-01-01]
+tests/test_expense_presentation.py::test_navigation_at_supported_date_boundaries[year-9999-12-31]
+[gw1] [ 44%] PASSED tests/test_expense_presentation.py::test_navigation_at_supported_date_boundaries[year-9999-12-31]
+tests/test_expenses.py::test_drafts_never_schedule_and_reads_do_not_write
+[gw4] [ 45%] PASSED tests/test_email_payment_reminders.py::test_email_eligibility[ER-06]
+tests/test_email_payment_reminders.py::test_email_eligibility[ER-07]
+[gw5] [ 45%] PASSED tests/test_expenses.py::test_history_search_and_filter_by_keyword_category_and_type
+tests/test_expenses.py::test_expense_view_navigation_keeps_date_and_year_schedule_filter
+[gw2] [ 45%] PASSED tests/test_expenses.py::test_multiple_planned_records_aggregate_against_current_limit
+tests/test_expenses.py::test_editing_planned_record_changes_expense_date_not_assigned_date
+[gw1] [ 45%] PASSED tests/test_expenses.py::test_drafts_never_schedule_and_reads_do_not_write
+tests/test_expenses.py::test_schedule_conserves_each_monthly_allocation_and_uses_canonical_dates
+[gw3] [ 45%] PASSED tests/test_expenses.py::test_confirmation_guides_to_owned_month_and_safe_csrf_post
+tests/test_expenses.py::test_calendar_empty_states_are_actionable_and_read_only[empty-NO_EXPENSES-No budget expenses or plan exist]
+[gw0] [ 45%] PASSED tests/test_accounts.py::test_unchecked_notification_defaults_can_both_be_disabled_and_persist_after_login
+tests/test_accounts.py::test_notification_choices_save_independently_and_preserve_profile_and_month[True-False]
+[gw2] [ 45%] PASSED tests/test_expenses.py::test_editing_planned_record_changes_expense_date_not_assigned_date
+tests/test_expenses.py::test_editing_unexpected_record_updates_priority_scope_and_keeps_task_null
+[gw4] [ 46%] PASSED tests/test_email_payment_reminders.py::test_email_eligibility[ER-07]
+tests/test_email_payment_reminders.py::test_email_eligibility[ER-08]
+[gw5] [ 46%] PASSED tests/test_expenses.py::test_expense_view_navigation_keeps_date_and_year_schedule_filter
+[gw1] [ 46%] PASSED tests/test_expenses.py::test_schedule_conserves_each_monthly_allocation_and_uses_canonical_dates
+tests/test_expenses.py::test_expense_checkin_actions_use_current_workspace_language
+tests/test_expenses.py::test_scheduling_handles_leap_year_single_day_and_partial_weeks[2028-02-tracking0-29]
+[gw3] [ 46%] PASSED tests/test_expenses.py::test_calendar_empty_states_are_actionable_and_read_only[empty-NO_EXPENSES-No budget expenses or plan exist]
+tests/test_expenses.py::test_calendar_empty_states_are_actionable_and_read_only[setup-NO_PLAN-No budget plan exists]
+[gw2] [ 46%] PASSED tests/test_expenses.py::test_editing_unexpected_record_updates_priority_scope_and_keeps_task_null
+tests/test_expenses.py::test_deleting_final_planned_record_resets_to_pending_and_derives_unrecorded
+[gw1] [ 46%] PASSED tests/test_expenses.py::test_scheduling_handles_leap_year_single_day_and_partial_weeks[2028-02-tracking0-29]
+tests/test_expenses.py::test_scheduling_handles_leap_year_single_day_and_partial_weeks[2027-02-tracking1-28]
+[gw2] [ 46%] PASSED tests/test_expenses.py::test_deleting_final_planned_record_resets_to_pending_and_derives_unrecorded
+tests/test_expenses.py::test_payment_status_is_independent_of_checkin_edit_and_delete
+[gw4] [ 46%] PASSED tests/test_email_payment_reminders.py::test_email_eligibility[ER-08]
+tests/test_email_payment_reminders.py::test_email_eligibility[ER-09]
+[gw5] [ 47%] PASSED tests/test_expenses.py::test_expense_checkin_actions_use_current_workspace_language
+tests/test_i18n.py::test_english_is_default_without_persisting_an_unmade_choice
+[gw0] [ 47%] PASSED tests/test_accounts.py::test_notification_choices_save_independently_and_preserve_profile_and_month[True-False]
+[gw3] [ 47%] PASSED tests/test_expenses.py::test_calendar_empty_states_are_actionable_and_read_only[setup-NO_PLAN-No budget plan exists]
+tests/test_accounts.py::test_notification_choices_save_independently_and_preserve_profile_and_month[False-True]
+tests/test_expenses.py::test_calendar_empty_states_are_actionable_and_read_only[draft-UNCONFIRMED-No confirmed plan exists]
+[gw5] [ 47%] PASSED tests/test_i18n.py::test_english_is_default_without_persisting_an_unmade_choice
+tests/test_i18n.py::test_vietnamese_choice_is_remembered_across_pages_and_refreshes
+[gw5] [ 47%] PASSED tests/test_i18n.py::test_vietnamese_choice_is_remembered_across_pages_and_refreshes
+tests/test_i18n.py::test_explicit_choice_takes_precedence_and_can_switch_back_to_english
+[gw1] [ 47%] PASSED tests/test_expenses.py::test_scheduling_handles_leap_year_single_day_and_partial_weeks[2027-02-tracking1-28]
+tests/test_expenses.py::test_scheduling_handles_leap_year_single_day_and_partial_weeks[2026-12-tracking2-31]
+[gw5] [ 47%] PASSED tests/test_i18n.py::test_explicit_choice_takes_precedence_and_can_switch_back_to_english
+tests/test_i18n.py::test_remembered_language_applies_to_all_module_pages[/login]
+[gw5] [ 47%] PASSED tests/test_i18n.py::test_remembered_language_applies_to_all_module_pages[/login]
+tests/test_i18n.py::test_remembered_language_applies_to_all_module_pages[/register]
+[gw5] [ 48%] PASSED tests/test_i18n.py::test_remembered_language_applies_to_all_module_pages[/register]
+tests/test_i18n.py::test_remembered_language_applies_to_all_module_pages[/budget]
+[gw5] [ 48%] PASSED tests/test_i18n.py::test_remembered_language_applies_to_all_module_pages[/budget]
+tests/test_i18n.py::test_remembered_language_applies_to_all_module_pages[/expenses]
+[gw2] [ 48%] PASSED tests/test_expenses.py::test_payment_status_is_independent_of_checkin_edit_and_delete
+tests/test_expenses.py::test_bill_payment_controls_in_active_views[day-en-labels0]
+[gw5] [ 48%] PASSED tests/test_i18n.py::test_remembered_language_applies_to_all_module_pages[/expenses]
+tests/test_i18n.py::test_remembered_language_applies_to_all_module_pages[/dashboard]
+[gw5] [ 48%] PASSED tests/test_i18n.py::test_remembered_language_applies_to_all_module_pages[/dashboard]
+tests/test_i18n.py::test_remembered_language_applies_to_all_module_pages[/recommendations]
+[gw5] [ 48%] PASSED tests/test_i18n.py::test_remembered_language_applies_to_all_module_pages[/recommendations]
+tests/test_i18n.py::test_protected_account_redirect_keeps_the_remembered_language
+[gw3] [ 48%] PASSED tests/test_expenses.py::test_calendar_empty_states_are_actionable_and_read_only[draft-UNCONFIRMED-No confirmed plan exists]
+tests/test_expenses.py::test_calendar_empty_states_are_actionable_and_read_only[confirmed-NOT_SCHEDULED-schedule has not been created]
+[gw5] [ 49%] PASSED tests/test_i18n.py::test_protected_account_redirect_keeps_the_remembered_language
+tests/test_i18n.py::test_auth_form_labels_and_validation_are_translated
+[gw1] [ 49%] PASSED tests/test_expenses.py::test_scheduling_handles_leap_year_single_day_and_partial_weeks[2026-12-tracking2-31]
+tests/test_expenses.py::test_scheduling_handles_leap_year_single_day_and_partial_weeks[2026-09-tracking3-30]
+[gw5] [ 49%] PASSED tests/test_i18n.py::test_auth_form_labels_and_validation_are_translated
+tests/test_i18n.py::test_unsupported_query_uses_existing_preference_without_overwriting_it[fr]
+[gw4] [ 49%] PASSED tests/test_email_payment_reminders.py::test_email_eligibility[ER-09]
+tests/test_email_payment_reminders.py::test_email_eligibility[legacy-status]
+[gw5] [ 49%] PASSED tests/test_i18n.py::test_unsupported_query_uses_existing_preference_without_overwriting_it[fr]
+tests/test_i18n.py::test_unsupported_query_uses_existing_preference_without_overwriting_it[VI]
+[gw5] [ 49%] PASSED tests/test_i18n.py::test_unsupported_query_uses_existing_preference_without_overwriting_it[VI]
+tests/test_i18n.py::test_unsupported_query_uses_existing_preference_without_overwriting_it[]
+[gw5] [ 49%] PASSED tests/test_i18n.py::test_unsupported_query_uses_existing_preference_without_overwriting_it[]
+tests/test_i18n.py::test_unsupported_query_uses_existing_preference_without_overwriting_it[<script>alert(1)</script>]
+[gw5] [ 49%] PASSED tests/test_i18n.py::test_unsupported_query_uses_existing_preference_without_overwriting_it[<script>alert(1)</script>]
+tests/test_i18n.py::test_unsupported_cookie_falls_back_to_english[fr]
+[gw5] [ 50%] PASSED tests/test_i18n.py::test_unsupported_cookie_falls_back_to_english[fr]
+tests/test_i18n.py::test_unsupported_cookie_falls_back_to_english[EN]
+[gw5] [ 50%] PASSED tests/test_i18n.py::test_unsupported_cookie_falls_back_to_english[EN]
+tests/test_i18n.py::test_unsupported_cookie_falls_back_to_english[arbitrary-unsupported-language]
+[gw0] [ 50%] PASSED tests/test_accounts.py::test_notification_choices_save_independently_and_preserve_profile_and_month[False-True]
+tests/test_accounts.py::test_notification_choices_save_independently_and_preserve_profile_and_month[True-True]
+[gw1] [ 50%] PASSED tests/test_expenses.py::test_scheduling_handles_leap_year_single_day_and_partial_weeks[2026-09-tracking3-30]
+tests/test_expenses.py::test_schedule_retry_preserves_transactions_adjustments_and_original_snapshot
+[gw5] [ 50%] PASSED tests/test_i18n.py::test_unsupported_cookie_falls_back_to_english[arbitrary-unsupported-language]
+tests/test_i18n.py::test_api_requests_do_not_change_language_preference[/api/health]
+[gw5] [ 50%] PASSED tests/test_i18n.py::test_api_requests_do_not_change_language_preference[/api/health]
+tests/test_i18n.py::test_api_requests_do_not_change_language_preference[/api/health/database]
+[gw3] [ 50%] PASSED tests/test_expenses.py::test_calendar_empty_states_are_actionable_and_read_only[confirmed-NOT_SCHEDULED-schedule has not been created]
+tests/test_expenses.py::test_calendar_without_owned_month_explains_and_links_setup
+[gw5] [ 50%] PASSED tests/test_i18n.py::test_api_requests_do_not_change_language_preference[/api/health/database]
+tests/test_i18n.py::test_api_query_does_not_create_a_preference_for_a_new_visitor
+[gw5] [ 51%] PASSED tests/test_i18n.py::test_api_query_does_not_create_a_preference_for_a_new_visitor
+tests/test_migrations.py::test_upgrade_preserves_existing_data_and_explicit_tracking_dates
+[gw2] [ 51%] PASSED tests/test_expenses.py::test_bill_payment_controls_in_active_views[day-en-labels0]
+tests/test_expenses.py::test_bill_payment_controls_in_active_views[month-vi-labels1]
+[gw4] [ 51%] PASSED tests/test_email_payment_reminders.py::test_email_eligibility[legacy-status]
+tests/test_email_payment_reminders.py::test_ER_10_repeated_runs_send_once_per_bill_per_local_day
+[gw1] [ 51%] PASSED tests/test_expenses.py::test_schedule_retry_preserves_transactions_adjustments_and_original_snapshot
+tests/test_expenses.py::test_scheduler_fills_missing_task_but_rejects_mismatched_history
+[gw5] [ 51%] PASSED tests/test_migrations.py::test_upgrade_preserves_existing_data_and_explicit_tracking_dates
+tests/test_migrations.py::test_empty_new_tables_can_round_trip_without_replacing_foundation
+[gw3] [ 51%] PASSED tests/test_expenses.py::test_calendar_without_owned_month_explains_and_links_setup
+tests/test_expenses.py::test_explicit_calendar_month_wins_over_stale_navigation_fields[date=2026-11-01]
+[gw5] [ 51%] PASSED tests/test_migrations.py::test_empty_new_tables_can_round_trip_without_replacing_foundation
+tests/test_migrations.py::test_postgresql_upgrade_sql_compiles_without_connecting
+[gw1] [ 52%] PASSED tests/test_expenses.py::test_scheduler_fills_missing_task_but_rejects_mismatched_history
+tests/test_expenses.py::test_scheduler_failure_is_atomic
+[gw5] [ 52%] PASSED tests/test_migrations.py::test_postgresql_upgrade_sql_compiles_without_connecting
+tests/test_migrations.py::test_append_only_migration_graph_has_one_head
+[gw0] [ 52%] PASSED tests/test_accounts.py::test_notification_choices_save_independently_and_preserve_profile_and_month[True-True]
+tests/test_accounts.py::test_invalid_notification_submission_preserves_saved_settings[invalid-value]
+[gw5] [ 52%] PASSED tests/test_migrations.py::test_append_only_migration_graph_has_one_head
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-46]
+[gw5] [ 52%] PASSED tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-46]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-47]
+[gw1] [ 52%] PASSED tests/test_expenses.py::test_scheduler_failure_is_atomic
+tests/test_expenses.py::test_actuals_are_multiple_transactions_with_payload_checked_retries
+[gw4] [ 52%] PASSED tests/test_email_payment_reminders.py::test_ER_10_repeated_runs_send_once_per_bill_per_local_day
+tests/test_email_payment_reminders.py::test_ER_11_digests_and_preferences_are_owned
+[gw5] [ 52%] PASSED tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-47]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-48]
+[gw5] [ 53%] PASSED tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-48]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-49]
+[gw2] [ 53%] PASSED tests/test_expenses.py::test_bill_payment_controls_in_active_views[month-vi-labels1]
+tests/test_expenses.py::test_canonical_schema_has_no_single_planned_record_per_task_constraint
+[gw3] [ 53%] PASSED tests/test_expenses.py::test_explicit_calendar_month_wins_over_stale_navigation_fields[date=2026-11-01]
+tests/test_expenses.py::test_explicit_calendar_month_wins_over_stale_navigation_fields[month=2026-11]
+[gw5] [ 53%] PASSED tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-49]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-50]
+[gw5] [ 53%] PASSED tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-50]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-51]
+[gw1] [ 53%] PASSED tests/test_expenses.py::test_actuals_are_multiple_transactions_with_payload_checked_retries
+tests/test_expenses.py::test_no_expense_is_explicit_repeat_safe_and_cannot_hide_actuals
+[gw5] [ 53%] PASSED tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-51]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-52]
+[gw5] [ 53%] PASSED tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-52]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-53]
+[gw2] [ 54%] PASSED tests/test_expenses.py::test_canonical_schema_has_no_single_planned_record_per_task_constraint
+tests/test_expenses.py::test_history_page_offers_edit_and_delete_for_every_transaction
+[gw5] [ 54%] PASSED tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-53]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-54]
+[gw5] [ 54%] PASSED tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-54]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-55]
+[gw0] [ 54%] PASSED tests/test_accounts.py::test_invalid_notification_submission_preserves_saved_settings[invalid-value]
+tests/test_accounts.py::test_invalid_notification_submission_preserves_saved_settings[duplicate-value]
+[gw5] [ 54%] PASSED tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-55]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-56]
+[gw1] [ 54%] PASSED tests/test_expenses.py::test_no_expense_is_explicit_repeat_safe_and_cannot_hide_actuals
+tests/test_expenses.py::test_invalid_actual_amount_is_not_zero_and_never_saved[None]
+[gw5] [ 54%] PASSED tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-56]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-57]
+[gw3] [ 55%] PASSED tests/test_expenses.py::test_explicit_calendar_month_wins_over_stale_navigation_fields[month=2026-11]
+tests/test_expenses.py::test_explicit_calendar_month_wins_over_stale_navigation_fields[year=2027]
+[gw5] [ 55%] PASSED tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-57]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-58]
+[gw4] [ 55%] PASSED tests/test_email_payment_reminders.py::test_ER_11_digests_and_preferences_are_owned
+tests/test_email_payment_reminders.py::test_ER_12_definite_provider_failure_can_retry
+[gw2] [ 55%] PASSED tests/test_expenses.py::test_history_page_offers_edit_and_delete_for_every_transaction
+tests/test_expenses.py::test_edit_from_history_returns_to_history_range
+[gw5] [ 55%] PASSED tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-58]
+tests/test_monthly_setup_reuse.py::test_schedule_handoff_language[BP-59]
+[gw1] [ 55%] PASSED tests/test_expenses.py::test_invalid_actual_amount_is_not_zero_and_never_saved[None]
+tests/test_migrations.py::test_build4_upgrade_keeps_preferences_accounts_and_financial_schedule
+[gw1] [ 55%] PASSED tests/test_migrations.py::test_build4_upgrade_keeps_preferences_accounts_and_financial_schedule
+tests/test_models.py::test_database_rejects_non_first_day_budget_month
+[gw5] [ 55%] PASSED tests/test_monthly_setup_reuse.py::test_schedule_handoff_language[BP-59]
+tests/test_monthly_setup_reuse.py::test_schedule_handoff_language[BP-60]
+[gw2] [ 56%] PASSED tests/test_expenses.py::test_edit_from_history_returns_to_history_range
+tests/test_expenses.py::test_day_view_edit_modal_also_offers_delete
+[gw0] [ 56%] PASSED tests/test_accounts.py::test_invalid_notification_submission_preserves_saved_settings[duplicate-value]
+tests/test_accounts.py::test_invalid_notification_submission_preserves_saved_settings[unknown-category]
+[gw3] [ 56%] PASSED tests/test_expenses.py::test_explicit_calendar_month_wins_over_stale_navigation_fields[year=2027]
+tests/test_expenses.py::test_continuing_periods_and_due_dates_do_not_repeat_financial_totals
+[gw1] [ 56%] PASSED tests/test_models.py::test_database_rejects_non_first_day_budget_month
+tests/test_models.py::test_database_rejects_non_normalized_email
+[gw5] [ 56%] PASSED tests/test_monthly_setup_reuse.py::test_schedule_handoff_language[BP-60]
+tests/test_monthly_setup_reuse.py::test_custom_name_collisions_keep_their_labels_in_both_schedules[en-Rent-Utilities]
+[gw1] [ 56%] PASSED tests/test_models.py::test_database_rejects_non_normalized_email
+tests/test_models.py::test_deleting_user_cascades_to_owned_budget_months
+[gw4] [ 56%] PASSED tests/test_email_payment_reminders.py::test_ER_12_definite_provider_failure_can_retry
+tests/test_recommendations.py::test_f18_exact_thresholds_and_coverage_are_not_silently_lowered
+[gw4] [ 56%] PASSED tests/test_recommendations.py::test_f18_exact_thresholds_and_coverage_are_not_silently_lowered
+tests/test_recommendations.py::test_incomplete_transaction_is_reported_but_does_not_override_the_80_percent_gate
+[gw4] [ 57%] PASSED tests/test_recommendations.py::test_incomplete_transaction_is_reported_but_does_not_override_the_80_percent_gate
+tests/test_recommendations.py::test_completeness_denominator_does_not_count_contradictory_no_expense_as_zero
+[gw4] [ 57%] PASSED tests/test_recommendations.py::test_completeness_denominator_does_not_count_contradictory_no_expense_as_zero
+tests/test_recommendations.py::test_pending_periods_are_missing_only_after_the_period_ends
+[gw4] [ 57%] PASSED tests/test_recommendations.py::test_pending_periods_are_missing_only_after_the_period_ends
+tests/test_recommendations.py::test_invalid_transaction_values_stay_incomplete[changes0]
+[gw4] [ 57%] PASSED tests/test_recommendations.py::test_invalid_transaction_values_stay_incomplete[changes0]
+tests/test_recommendations.py::test_invalid_transaction_values_stay_incomplete[changes1]
+[gw4] [ 57%] PASSED tests/test_recommendations.py::test_invalid_transaction_values_stay_incomplete[changes1]
+tests/test_recommendations.py::test_invalid_transaction_values_stay_incomplete[changes2]
+[gw4] [ 57%] PASSED tests/test_recommendations.py::test_invalid_transaction_values_stay_incomplete[changes2]
+tests/test_recommendations.py::test_invalid_transaction_values_stay_incomplete[changes3]
+[gw4] [ 57%] PASSED tests/test_recommendations.py::test_invalid_transaction_values_stay_incomplete[changes3]
+tests/test_recommendations.py::test_invalid_transaction_values_stay_incomplete[changes4]
+[gw4] [ 57%] PASSED tests/test_recommendations.py::test_invalid_transaction_values_stay_incomplete[changes4]
+tests/test_recommendations.py::test_invalid_transaction_values_stay_incomplete[changes5]
+[gw4] [ 58%] PASSED tests/test_recommendations.py::test_invalid_transaction_values_stay_incomplete[changes5]
+tests/test_recommendations.py::test_category_signals_use_exact_money_and_protect_p0[P0]
+[gw4] [ 58%] PASSED tests/test_recommendations.py::test_category_signals_use_exact_money_and_protect_p0[P0]
+tests/test_recommendations.py::test_category_signals_use_exact_money_and_protect_p0[P1]
+[gw4] [ 58%] PASSED tests/test_recommendations.py::test_category_signals_use_exact_money_and_protect_p0[P1]
+tests/test_recommendations.py::test_category_signals_use_exact_money_and_protect_p0[P2]
+[gw4] [ 58%] PASSED tests/test_recommendations.py::test_category_signals_use_exact_money_and_protect_p0[P2]
+tests/test_recommendations.py::test_category_proposals_protect_p0_p1_minimum_and_savings
+[gw4] [ 58%] PASSED tests/test_recommendations.py::test_category_proposals_protect_p0_p1_minimum_and_savings
+tests/test_recommendations.py::test_real_persisted_spending_readiness_and_analysis_do_not_write
+[gw5] [ 58%] PASSED tests/test_monthly_setup_reuse.py::test_custom_name_collisions_keep_their_labels_in_both_schedules[en-Rent-Utilities]
+tests/test_monthly_setup_reuse.py::test_custom_name_collisions_keep_their_labels_in_both_schedules[vi-Ti\u1ec1n tr\u1ecd-\u0110i\u1ec7n n\u01b0\u1edbc]
+[gw2] [ 58%] PASSED tests/test_expenses.py::test_day_view_edit_modal_also_offers_delete
+tests/test_expenses.py::test_creation_forms_render_one_fresh_opaque_token_per_form
+[gw1] [ 59%] PASSED tests/test_models.py::test_deleting_user_cascades_to_owned_budget_months
+tests/test_models.py::test_database_rejects_tracking_start_outside_month[tracking0]
+[gw3] [ 59%] PASSED tests/test_expenses.py::test_continuing_periods_and_due_dates_do_not_repeat_financial_totals
+tests/test_expenses.py::test_calendar_distinguishes_actual_pending_no_expense_and_unrecorded
+[gw5] [ 59%] PASSED tests/test_monthly_setup_reuse.py::test_custom_name_collisions_keep_their_labels_in_both_schedules[vi-Ti\u1ec1n tr\u1ecd-\u0110i\u1ec7n n\u01b0\u1edbc]
+tests/test_monthly_setup_reuse.py::test_copied_legacy_amounts_are_validated_before_savings_maximum
+[gw1] [ 59%] PASSED tests/test_models.py::test_database_rejects_tracking_start_outside_month[tracking0]
+tests/test_models.py::test_database_rejects_tracking_start_outside_month[tracking1]
+[gw0] [ 59%] PASSED tests/test_accounts.py::test_invalid_notification_submission_preserves_saved_settings[unknown-category]
+tests/test_accounts.py::test_invalid_notification_submission_preserves_saved_settings[profile-fields]
+[gw4] [ 59%] PASSED tests/test_recommendations.py::test_real_persisted_spending_readiness_and_analysis_do_not_write
+tests/test_recommendations.py::test_f16_01_generation_respects_cutoff_and_excludes_funds_added[2026-10-30-8-SKIPPED_INSUFFICIENT_DATA]
+[gw2] [ 59%] PASSED tests/test_expenses.py::test_creation_forms_render_one_fresh_opaque_token_per_form
+tests/test_expenses.py::test_replayed_checkin_token_prompts_with_saved_details_and_writes_nothing
+[gw5] [ 59%] PASSED tests/test_monthly_setup_reuse.py::test_copied_legacy_amounts_are_validated_before_savings_maximum
+tests/test_pa4_integration.py::test_build2_upgrade_preserves_financial_rows_and_legacy_units[4000000]
+[gw1] [ 60%] PASSED tests/test_models.py::test_database_rejects_tracking_start_outside_month[tracking1]
+tests/test_models.py::test_database_rejects_tracking_start_outside_month[tracking2]
+[gw5] [ 60%] PASSED tests/test_pa4_integration.py::test_build2_upgrade_preserves_financial_rows_and_legacy_units[4000000]
+tests/test_pa4_integration.py::test_build2_upgrade_preserves_financial_rows_and_legacy_units[5000000]
+[gw2] [ 60%] PASSED tests/test_expenses.py::test_replayed_checkin_token_prompts_with_saved_details_and_writes_nothing
+tests/test_expenses.py::test_confirming_the_duplicate_adds_exactly_one_copy_and_is_single_use
+[gw3] [ 60%] PASSED tests/test_expenses.py::test_calendar_distinguishes_actual_pending_no_expense_and_unrecorded
+tests/test_expenses.py::test_calendar_scheduling_retry_preserves_ids_actuals_and_adjusted_limits
+[gw1] [ 60%] PASSED tests/test_models.py::test_database_rejects_tracking_start_outside_month[tracking2]
+tests/test_monthly_setup_reuse.py::test_copy_confirmed_setup_into_empty_owned_month[all-expected0]
+[gw5] [ 60%] PASSED tests/test_pa4_integration.py::test_build2_upgrade_preserves_financial_rows_and_legacy_units[5000000]
+tests/test_pa4_integration.py::test_build2_upgrade_preserves_financial_rows_and_legacy_units[6000000]
+[gw4] [ 60%] PASSED tests/test_recommendations.py::test_f16_01_generation_respects_cutoff_and_excludes_funds_added[2026-10-30-8-SKIPPED_INSUFFICIENT_DATA]
+tests/test_recommendations.py::test_f16_01_generation_respects_cutoff_and_excludes_funds_added[2026-10-31-10-GENERATED]
+[gw1] [ 60%] PASSED tests/test_monthly_setup_reuse.py::test_copy_confirmed_setup_into_empty_owned_month[all-expected0]
+tests/test_monthly_setup_reuse.py::test_copy_confirmed_setup_into_empty_owned_month[recurring-expected1]
+[gw5] [ 61%] PASSED tests/test_pa4_integration.py::test_build2_upgrade_preserves_financial_rows_and_legacy_units[6000000]
+tests/test_pa4_integration.py::test_visible_custom_expense_without_category_controls[expenses/new]
+[gw1] [ 61%] PASSED tests/test_monthly_setup_reuse.py::test_copy_confirmed_setup_into_empty_owned_month[recurring-expected1]
+tests/test_monthly_setup_reuse.py::test_savings_goal_and_hints_through_budget_flow[en-Example per month-3,299,000 VND]
+[gw5] [ 61%] PASSED tests/test_pa4_integration.py::test_visible_custom_expense_without_category_controls[expenses/new]
+tests/test_pa4_integration.py::test_visible_custom_expense_without_category_controls[plans/generate]
+[gw1] [ 61%] PASSED tests/test_monthly_setup_reuse.py::test_savings_goal_and_hints_through_budget_flow[en-Example per month-3,299,000 VND]
+tests/test_monthly_setup_reuse.py::test_savings_goal_and_hints_through_budget_flow[vi-Tham kh\u1ea3o m\u1ed7i th\xe1ng-3.299.000 VND]
+[gw5] [ 61%] PASSED tests/test_pa4_integration.py::test_visible_custom_expense_without_category_controls[plans/generate]
+tests/test_pa4_integration.py::test_build3_customized_budget_to_checkin_history_dashboard_and_restart
+[gw0] [ 61%] PASSED tests/test_accounts.py::test_invalid_notification_submission_preserves_saved_settings[profile-fields]
+tests/test_accounts.py::test_invalid_notification_submission_preserves_saved_settings[foreign-owner]
+[gw2] [ 61%] PASSED tests/test_expenses.py::test_confirming_the_duplicate_adds_exactly_one_copy_and_is_single_use
+tests/test_expenses.py::test_identical_values_with_a_new_token_are_not_treated_as_duplicates
+[gw1] [ 62%] PASSED tests/test_monthly_setup_reuse.py::test_savings_goal_and_hints_through_budget_flow[vi-Tham kh\u1ea3o m\u1ed7i th\xe1ng-3.299.000 VND]
+tests/test_monthly_setup_reuse.py::test_blank_goal_restores_original_candidates
+[gw4] [ 62%] PASSED tests/test_recommendations.py::test_f16_01_generation_respects_cutoff_and_excludes_funds_added[2026-10-31-10-GENERATED]
+tests/test_recommendations.py::test_insufficient_data_returns_baseline_without_inventing_transactions
+[gw1] [ 62%] PASSED tests/test_monthly_setup_reuse.py::test_blank_goal_restores_original_candidates
+tests/test_monthly_setup_reuse.py::test_reuse_respects_ownership_calendar_and_csrf
+[gw3] [ 62%] PASSED tests/test_expenses.py::test_calendar_scheduling_retry_preserves_ids_actuals_and_adjusted_limits
+tests/test_expenses.py::test_calendar_partial_schedule_is_explicit_and_repaired_without_overwriting
+[gw1] [ 62%] PASSED tests/test_monthly_setup_reuse.py::test_reuse_respects_ownership_calendar_and_csrf
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-44]
+[gw1] [ 62%] PASSED tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-44]
+tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-45]
+[gw2] [ 62%] PASSED tests/test_expenses.py::test_identical_values_with_a_new_token_are_not_treated_as_duplicates
+tests/test_expenses.py::test_failed_validation_does_not_consume_the_submission_token
+[gw1] [ 62%] PASSED tests/test_monthly_setup_reuse.py::test_reviewed_planning_case[BP-45]
+tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[79999-REVIEW_UNDER_BUDGET-kan65_month1]
+[gw4] [ 63%] PASSED tests/test_recommendations.py::test_insufficient_data_returns_baseline_without_inventing_transactions
+tests/test_recommendations.py::test_early_category_signals_are_not_saved_when_f18_data_is_insufficient
+[gw1] [ 63%] PASSED tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[79999-REVIEW_UNDER_BUDGET-kan65_month1]
+tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[79999-REVIEW_UNDER_BUDGET-kan65_month2]
+[gw1] [ 63%] PASSED tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[79999-REVIEW_UNDER_BUDGET-kan65_month2]
+tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[80000-REVIEW_UNDER_BUDGET-kan65_month0]
+[gw3] [ 63%] PASSED tests/test_expenses.py::test_calendar_partial_schedule_is_explicit_and_repaired_without_overwriting
+tests/test_recommendations.py::test_invalid_month_and_cutoff_are_explicit[2026-10-2026-11-01]
+[gw2] [ 63%] PASSED tests/test_expenses.py::test_failed_validation_does_not_consume_the_submission_token
+tests/test_expenses.py::test_deleting_the_first_transaction_lets_the_same_token_submit_normally
+[gw0] [ 63%] PASSED tests/test_accounts.py::test_invalid_notification_submission_preserves_saved_settings[foreign-owner]
+tests/test_recommendations.py::test_every_mutation_requires_csrf[decision]
+[gw1] [ 63%] PASSED tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[80000-REVIEW_UNDER_BUDGET-kan65_month0]
+tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[80000-REVIEW_UNDER_BUDGET-kan65_month1]
+[gw1] [ 63%] PASSED tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[80000-REVIEW_UNDER_BUDGET-kan65_month1]
+tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[80000-REVIEW_UNDER_BUDGET-kan65_month2]
+[gw3] [ 64%] PASSED tests/test_recommendations.py::test_invalid_month_and_cutoff_are_explicit[2026-10-2026-11-01]
+tests/test_recommendations.py::test_invalid_month_and_cutoff_are_explicit[2026-10-2026-10-40]
+[gw2] [ 64%] PASSED tests/test_expenses.py::test_deleting_the_first_transaction_lets_the_same_token_submit_normally
+[gw1] [ 64%] PASSED tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[80000-REVIEW_UNDER_BUDGET-kan65_month2]
+tests/test_expenses.py::test_planned_checkin_replay_is_kept_to_one_transaction
+tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[80001-None-kan65_month0]
+[gw4] [ 64%] PASSED tests/test_recommendations.py::test_early_category_signals_are_not_saved_when_f18_data_is_insufficient
+tests/test_recommendations.py::test_no_expense_only_can_complete_review_without_personalization
+[gw5] [ 64%] PASSED tests/test_pa4_integration.py::test_build3_customized_budget_to_checkin_history_dashboard_and_restart
+tests/test_planning_revision.py::test_whole_thousands_month_to_schedule_and_deletion
+[gw1] [ 64%] PASSED tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[80001-None-kan65_month0]
+tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[80001-None-kan65_month1]
+[gw0] [ 64%] PASSED tests/test_recommendations.py::test_every_mutation_requires_csrf[decision]
+tests/test_recommendations.py::test_every_mutation_requires_csrf[feedback]
+[gw1] [ 65%] PASSED tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[80001-None-kan65_month1]
+tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[80001-None-kan65_month2]
+[gw3] [ 65%] PASSED tests/test_recommendations.py::test_invalid_month_and_cutoff_are_explicit[2026-10-2026-10-40]
+tests/test_recommendations.py::test_unauthenticated_html_redirects_and_json_returns_401
+[gw1] [ 65%] PASSED tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[80001-None-kan65_month2]
+tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[109999-None-kan65_month0]
+[gw4] [ 65%] PASSED tests/test_recommendations.py::test_no_expense_only_can_complete_review_without_personalization
+tests/test_recommendations.py::test_funds_added_never_inflate_spending_transactions_categories_or_coverage
+[gw5] [ 65%] PASSED tests/test_planning_revision.py::test_whole_thousands_month_to_schedule_and_deletion
+tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[110001-REVIEW_OVER_BUDGET-kan65_month2]
+[gw2] [ 65%] PASSED tests/test_expenses.py::test_planned_checkin_replay_is_kept_to_one_transaction
+tests/test_expenses.py::test_unexpected_replay_prompt_shows_the_saved_transaction_and_dismiss_keeps_one
+[gw3] [ 65%] PASSED tests/test_recommendations.py::test_unauthenticated_html_redirects_and_json_returns_401
+tests/test_recommendations.py::test_future_month_and_empty_account_produce_no_fabricated_history
+[gw1] [ 65%] PASSED tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[109999-None-kan65_month0]
+tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[109999-None-kan65_month1]
+[gw5] [ 66%] PASSED tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[110001-REVIEW_OVER_BUDGET-kan65_month2]
+tests/test_recommendations.py::test_kan65_f16_06_open_period_signal_waits_for_low_spend_closure[110000-REVIEW_OVER_BUDGET-kan65_month0]
+[gw0] [ 66%] PASSED tests/test_recommendations.py::test_every_mutation_requires_csrf[feedback]
+tests/test_recommendations.py::test_every_mutation_requires_csrf[analyze]
+[gw1] [ 66%] PASSED tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[109999-None-kan65_month1]
+tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[109999-None-kan65_month2]
+[gw1] [ 66%] PASSED tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[109999-None-kan65_month2]
+tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[110000-REVIEW_OVER_BUDGET-kan65_month0]
+[gw5] [ 66%] PASSED tests/test_recommendations.py::test_kan65_f16_06_open_period_signal_waits_for_low_spend_closure[110000-REVIEW_OVER_BUDGET-kan65_month0]
+tests/test_recommendations.py::test_kan65_f16_06_open_period_signal_waits_for_low_spend_closure[80000-None-kan65_month0]
+[gw3] [ 66%] PASSED tests/test_recommendations.py::test_future_month_and_empty_account_produce_no_fabricated_history
+tests/test_recommendations.py::test_eighty_percent_gate_is_preserved_alongside_source_consistency_checks
+[gw3] [ 66%] PASSED tests/test_recommendations.py::test_eighty_percent_gate_is_preserved_alongside_source_consistency_checks
+tests/test_recommendations.py::test_draft_tasks_are_not_a_fallback_source_for_analysis
+[gw2] [ 66%] PASSED tests/test_expenses.py::test_unexpected_replay_prompt_shows_the_saved_transaction_and_dismiss_keeps_one
+tests/test_expenses.py::test_duplicate_confirmation_is_scoped_to_its_owner
+[gw1] [ 67%] PASSED tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[110000-REVIEW_OVER_BUDGET-kan65_month0]
+tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[110000-REVIEW_OVER_BUDGET-kan65_month1]
+[gw4] [ 67%] PASSED tests/test_recommendations.py::test_funds_added_never_inflate_spending_transactions_categories_or_coverage
+tests/test_recommendations.py::test_generation_replay_reuses_uuid_and_dismissal_remains_dismissed
+[gw5] [ 67%] PASSED tests/test_recommendations.py::test_kan65_f16_06_open_period_signal_waits_for_low_spend_closure[80000-None-kan65_month0]
+[gw1] [ 67%] PASSED tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[110000-REVIEW_OVER_BUDGET-kan65_month1]
+tests/test_recommendations.py::test_kan65_f17_04_legacy_changes_are_withheld_and_refused
+tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[110000-REVIEW_OVER_BUDGET-kan65_month2]
+[gw0] [ 67%] PASSED tests/test_recommendations.py::test_every_mutation_requires_csrf[analyze]
+tests/test_recommendations.py::test_every_mutation_requires_csrf[dismiss]
+[gw1] [ 67%] PASSED tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[110000-REVIEW_OVER_BUDGET-kan65_month2]
+tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[110001-REVIEW_OVER_BUDGET-kan65_month0]
+[gw3] [ 67%] PASSED tests/test_recommendations.py::test_draft_tasks_are_not_a_fallback_source_for_analysis
+tests/test_recommendations.py::test_actual_overspending_changes_evidence_and_snapshot_without_adjustment
+[gw1] [ 68%] PASSED tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[110001-REVIEW_OVER_BUDGET-kan65_month0]
+tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[110001-REVIEW_OVER_BUDGET-kan65_month1]
+[gw2] [ 68%] PASSED tests/test_expenses.py::test_duplicate_confirmation_is_scoped_to_its_owner
+tests/test_expenses.py::test_smart_checkin_uses_real_records_and_unresolved_deadline
+[gw1] [ 68%] PASSED tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[110001-REVIEW_OVER_BUDGET-kan65_month1]
+tests/test_recommendations.py::test_kan65_f18_06_prerequisites_explain_insufficient_data[plan-confirmed_plan]
+[gw4] [ 68%] PASSED tests/test_recommendations.py::test_generation_replay_reuses_uuid_and_dismissal_remains_dismissed
+tests/test_recommendations.py::test_accept_and_reject_only_change_recommendation_status
+[gw5] [ 68%] PASSED tests/test_recommendations.py::test_kan65_f17_04_legacy_changes_are_withheld_and_refused
+tests/test_recommendations.py::test_kan65_f17_05_repeated_decisions_preserve_finances
+[gw1] [ 68%] PASSED tests/test_recommendations.py::test_kan65_f18_06_prerequisites_explain_insufficient_data[plan-confirmed_plan]
+tests/test_recommendations.py::test_kan65_f18_06_prerequisites_explain_insufficient_data[schedule-complete_schedule]
+[gw0] [ 68%] PASSED tests/test_recommendations.py::test_every_mutation_requires_csrf[dismiss]
+tests/test_recommendations.py::test_login_analyze_save_display_dismiss_and_json_csrf_flow
+[gw1] [ 68%] PASSED tests/test_recommendations.py::test_kan65_f18_06_prerequisites_explain_insufficient_data[schedule-complete_schedule]
+tests/test_recommendations.py::test_kan65_f18_06_prerequisites_explain_insufficient_data[tracking-tracking_started]
+[gw2] [ 69%] PASSED tests/test_expenses.py::test_smart_checkin_uses_real_records_and_unresolved_deadline
+tests/test_expenses.py::test_confirmation_is_durable_against_replayed_cookie_and_copies_saved_values
+[gw1] [ 69%] PASSED tests/test_recommendations.py::test_kan65_f18_06_prerequisites_explain_insufficient_data[tracking-tracking_started]
+tests/test_recommendations.py::test_kan65_f18_07_february_does_not_lower_coverage_requirement[kan65_month0]
+[gw3] [ 69%] PASSED tests/test_recommendations.py::test_actual_overspending_changes_evidence_and_snapshot_without_adjustment
+tests/test_recommendations.py::test_saved_guidance_is_withheld_when_current_evidence_becomes_insufficient
+[gw1] [ 69%] PASSED tests/test_recommendations.py::test_kan65_f18_07_february_does_not_lower_coverage_requirement[kan65_month0]
+tests/test_recommendations.py::test_kan65_f19_06_closed_no_expense_month_is_complete_without_personalization
+[gw2] [ 69%] PASSED tests/test_expenses.py::test_confirmation_is_durable_against_replayed_cookie_and_copies_saved_values
+tests/test_expenses.py::test_replay_survives_session_metadata_loss_and_duplicate_actions_require_csrf
+[gw4] [ 69%] PASSED tests/test_recommendations.py::test_accept_and_reject_only_change_recommendation_status
+tests/test_recommendations.py::test_stale_recommendation_cannot_be_accepted_after_source_expense_changes
+[gw1] [ 69%] PASSED tests/test_recommendations.py::test_kan65_f19_06_closed_no_expense_month_is_complete_without_personalization
+tests/test_recommendations.py::test_kan65_f19_07_last_day_is_not_a_closed_month
+[gw5] [ 69%] PASSED tests/test_recommendations.py::test_kan65_f17_05_repeated_decisions_preserve_finances
+tests/test_recommendations.py::test_kan65_f17_06_foreign_and_missing_recommendations_are_hidden[foreign]
+[gw1] [ 70%] PASSED tests/test_recommendations.py::test_kan65_f19_07_last_day_is_not_a_closed_month
+tests/test_recommendations.py::test_kan74_incomplete_data_is_visible_without_blocking_sufficient_history
+[gw3] [ 70%] PASSED tests/test_recommendations.py::test_saved_guidance_is_withheld_when_current_evidence_becomes_insufficient
+tests/test_recommendations.py::test_on_budget_history_does_not_invent_a_recommendation
+[gw2] [ 70%] PASSED tests/test_expenses.py::test_replay_survives_session_metadata_loss_and_duplicate_actions_require_csrf
+tests/test_expenses.py::test_history_edit_updates_real_dashboard_totals_and_preserves_budget
+[gw0] [ 70%] PASSED tests/test_recommendations.py::test_login_analyze_save_display_dismiss_and_json_csrf_flow
+tests/test_recommendations.py::test_feedback_rejects_invalid_values_without_writes[True-]
+[gw4] [ 70%] PASSED tests/test_recommendations.py::test_stale_recommendation_cannot_be_accepted_after_source_expense_changes
+tests/test_recommendations.py::test_unsafe_legacy_proposal_cannot_be_accepted_or_change_financial_data
+[gw5] [ 70%] PASSED tests/test_recommendations.py::test_kan65_f17_06_foreign_and_missing_recommendations_are_hidden[foreign]
+tests/test_recommendations.py::test_kan65_f17_06_foreign_and_missing_recommendations_are_hidden[missing]
+[gw0] [ 70%] PASSED tests/test_recommendations.py::test_feedback_rejects_invalid_values_without_writes[True-]
+tests/test_recommendations.py::test_feedback_rejects_invalid_values_without_writes[1.5-]
+[gw1] [ 71%] PASSED tests/test_recommendations.py::test_kan74_incomplete_data_is_visible_without_blocking_sufficient_history
+tests/test_recommendations.py::test_kan74_missing_expense_date_keeps_analysis_available
+[gw2] [ 71%] PASSED tests/test_expenses.py::test_history_edit_updates_real_dashboard_totals_and_preserves_budget
+tests/test_expenses.py::test_concurrent_expense_retries_share_one_persisted_record
+[gw3] [ 71%] PASSED tests/test_recommendations.py::test_on_budget_history_does_not_invent_a_recommendation
+tests/test_recommendations.py::test_invalid_decision_rolls_back_metadata[None]
+[gw2] [ 71%] PASSED tests/test_expenses.py::test_concurrent_expense_retries_share_one_persisted_record
+tests/test_expenses.py::test_expenses_header_includes_day_month_year_view_switcher
+[gw5] [ 71%] PASSED tests/test_recommendations.py::test_kan65_f17_06_foreign_and_missing_recommendations_are_hidden[missing]
+tests/test_recommendations.py::test_kan65_f18_01_incomplete_transaction_is_reported_without_blocking_valid_history
+[gw0] [ 71%] PASSED tests/test_recommendations.py::test_feedback_rejects_invalid_values_without_writes[1.5-]
+tests/test_recommendations.py::test_feedback_rejects_invalid_values_without_writes[3-]
+[gw4] [ 71%] PASSED tests/test_recommendations.py::test_unsafe_legacy_proposal_cannot_be_accepted_or_change_financial_data
+tests/test_recommendations.py::test_ownership_blocks_pages_generation_detail_decisions_and_feedback
+[gw5] [ 71%] PASSED tests/test_recommendations.py::test_kan65_f18_01_incomplete_transaction_is_reported_without_blocking_valid_history
+tests/test_recommendations.py::test_kan65_f18_02_overdue_active_and_no_expense_counters
+[gw5] [ 72%] PASSED tests/test_recommendations.py::test_kan65_f18_02_overdue_active_and_no_expense_counters
+tests/test_recommendations.py::test_kan65_f18_05_exact_readiness_thresholds[10-3-30-None]
+[gw1] [ 72%] PASSED tests/test_recommendations.py::test_kan74_missing_expense_date_keeps_analysis_available
+tests/test_recommendations.py::test_kan74_html_offers_dismissal_without_accepting_budget_changes
+[gw3] [ 72%] PASSED tests/test_recommendations.py::test_invalid_decision_rolls_back_metadata[None]
+tests/test_recommendations.py::test_invalid_decision_rolls_back_metadata[True]
+[gw0] [ 72%] PASSED tests/test_recommendations.py::test_feedback_rejects_invalid_values_without_writes[3-]
+tests/test_recommendations.py::test_feedback_rejects_invalid_values_without_writes[0-]
+[gw5] [ 72%] PASSED tests/test_recommendations.py::test_kan65_f18_05_exact_readiness_thresholds[10-3-30-None]
+tests/test_recommendations.py::test_kan65_f18_05_exact_readiness_thresholds[9-3-30-minimum_complete_transactions]
+[gw2] [ 72%] PASSED tests/test_expenses.py::test_expenses_header_includes_day_month_year_view_switcher
+tests/test_recommendations.py::test_kan65_f17_03_changed_source_refuses_stale_acceptance
+[gw5] [ 72%] PASSED tests/test_recommendations.py::test_kan65_f18_05_exact_readiness_thresholds[9-3-30-minimum_complete_transactions]
+tests/test_recommendations.py::test_kan65_f18_05_exact_readiness_thresholds[10-2-30-minimum_categories]
+[gw4] [ 72%] PASSED tests/test_recommendations.py::test_ownership_blocks_pages_generation_detail_decisions_and_feedback
+tests/test_recommendations.py::test_authenticated_user_id_cannot_be_replaced_in_generation_payload
+[gw0] [ 73%] PASSED tests/test_recommendations.py::test_feedback_rejects_invalid_values_without_writes[0-]
+tests/test_recommendations.py::test_feedback_rejects_invalid_values_without_writes[6-]
+[gw5] [ 73%] PASSED tests/test_recommendations.py::test_kan65_f18_05_exact_readiness_thresholds[10-2-30-minimum_categories]
+tests/test_recommendations.py::test_kan65_f18_05_exact_readiness_thresholds[10-3-29-minimum_coverage_days]
+[gw3] [ 73%] PASSED tests/test_recommendations.py::test_invalid_decision_rolls_back_metadata[True]
+tests/test_recommendations.py::test_invalid_decision_rolls_back_metadata[APPLY]
+[gw1] [ 73%] PASSED tests/test_recommendations.py::test_kan74_html_offers_dismissal_without_accepting_budget_changes
+tests/test_recommendations.py::test_kan65_f16_01_sufficient_recorded_expenses_generate_explained_guidance
+[gw5] [ 73%] PASSED tests/test_recommendations.py::test_kan65_f18_05_exact_readiness_thresholds[10-3-29-minimum_coverage_days]
+tests/test_recommendations.py::test_kan65_f18_05_rate_gate_includes_invalid_records_in_denominator[3-0.8-True]
+[gw0] [ 73%] PASSED tests/test_recommendations.py::test_feedback_rejects_invalid_values_without_writes[6-]
+tests/test_recommendations.py::test_feedback_rejects_invalid_values_without_writes[3-comment5]
+[gw2] [ 73%] PASSED tests/test_recommendations.py::test_kan65_f17_03_changed_source_refuses_stale_acceptance
+tests/test_recommendations.py::test_kan65_f18_03_no_expense_is_not_purchase_history
+[gw4] [ 73%] PASSED tests/test_recommendations.py::test_authenticated_user_id_cannot_be_replaced_in_generation_payload
+tests/test_recommendations.py::test_missing_schedule_and_missing_checkins_are_never_known_zero
+[gw5] [ 74%] PASSED tests/test_recommendations.py::test_kan65_f18_05_rate_gate_includes_invalid_records_in_denominator[3-0.8-True]
+tests/test_recommendations.py::test_kan65_f18_05_rate_gate_includes_invalid_records_in_denominator[4-0.75-False]
+[gw2] [ 74%] PASSED tests/test_recommendations.py::test_kan65_f18_03_no_expense_is_not_purchase_history
+tests/test_recommendations.py::test_kan65_f18_04_contradictory_no_expense_is_not_zero
+[gw0] [ 74%] PASSED tests/test_recommendations.py::test_feedback_rejects_invalid_values_without_writes[3-comment5]
+tests/test_recommendations.py::test_feedback_rejects_invalid_values_without_writes[3-comment6]
+[gw5] [ 74%] PASSED tests/test_recommendations.py::test_kan65_f18_05_rate_gate_includes_invalid_records_in_denominator[4-0.75-False]
+tests/test_recommendations.py::test_kan86_no_adjustment_signal_does_not_claim_spending_is_within_budget[kan65_month1-135000]
+[gw3] [ 74%] PASSED tests/test_recommendations.py::test_invalid_decision_rolls_back_metadata[APPLY]
+tests/test_recommendations.py::test_feedback_replay_upserts_only_owned_metadata
+[gw2] [ 74%] PASSED tests/test_recommendations.py::test_kan65_f18_04_contradictory_no_expense_is_not_zero
+tests/test_recommendations.py::test_kan65_f19_01_closed_resolved_month_has_supported_totals
+[gw1] [ 74%] PASSED tests/test_recommendations.py::test_kan65_f16_01_sufficient_recorded_expenses_generate_explained_guidance
+tests/test_recommendations.py::test_kan65_f16_03_no_confirmed_plan_blocks_personalization
+[gw5] [ 75%] PASSED tests/test_recommendations.py::test_kan86_no_adjustment_signal_does_not_claim_spending_is_within_budget[kan65_month1-135000]
+tests/test_recommendations.py::test_kan86_future_month_feedback_returns_to_provisional_review[kan65_month0]
+[gw0] [ 75%] PASSED tests/test_recommendations.py::test_feedback_rejects_invalid_values_without_writes[3-comment6]
+tests/test_recommendations.py::test_json_object_is_required[payload0]
+[gw5] [ 75%] PASSED tests/test_recommendations.py::test_kan86_future_month_feedback_returns_to_provisional_review[kan65_month0]
+tests/test_recommendations.py::test_kan86_invalid_feedback_cutoff_preserves_saved_response[2026-10-31-kan65_month0]
+[gw4] [ 75%] PASSED tests/test_recommendations.py::test_missing_schedule_and_missing_checkins_are_never_known_zero
+tests/test_recommendations.py::test_short_month_and_midmonth_history_do_not_reduce_coverage_threshold
+[gw3] [ 75%] PASSED tests/test_recommendations.py::test_feedback_replay_upserts_only_owned_metadata
+tests/test_recommendations.py::test_recommendation_persistence_on_migrated_schema
+[gw5] [ 75%] PASSED tests/test_recommendations.py::test_kan86_invalid_feedback_cutoff_preserves_saved_response[2026-10-31-kan65_month0]
+tests/test_recommendations.py::test_kan86_invalid_feedback_cutoff_preserves_saved_response[2026-11-16-kan65_month0]
+[gw1] [ 75%] PASSED tests/test_recommendations.py::test_kan65_f16_03_no_confirmed_plan_blocks_personalization
+tests/test_recommendations.py::test_kan65_f16_04_on_budget_history_requires_no_action
+[gw0] [ 75%] PASSED tests/test_recommendations.py::test_json_object_is_required[payload0]
+tests/test_recommendations.py::test_json_object_is_required[None]
+[gw2] [ 76%] PASSED tests/test_recommendations.py::test_kan65_f19_01_closed_resolved_month_has_supported_totals
+tests/test_recommendations.py::test_kan65_f19_02_missing_checkin_withholds_midmonth_balance[kan65_month0]
+[gw5] [ 76%] PASSED tests/test_recommendations.py::test_kan86_invalid_feedback_cutoff_preserves_saved_response[2026-11-16-kan65_month0]
+tests/test_recommendations.py::test_kan86_invalid_feedback_cutoff_preserves_saved_response[not-a-date-kan65_month0]
+[gw4] [ 76%] PASSED tests/test_recommendations.py::test_short_month_and_midmonth_history_do_not_reduce_coverage_threshold
+tests/test_recommendations.py::test_as_of_filters_future_records_without_claiming_historical_checkin_states
+[gw5] [ 76%] PASSED tests/test_recommendations.py::test_kan86_invalid_feedback_cutoff_preserves_saved_response[not-a-date-kan65_month0]
+tests/test_recommendations.py::test_kan86_oversized_form_rating_is_a_validation_error
+[gw2] [ 76%] PASSED tests/test_recommendations.py::test_kan65_f19_02_missing_checkin_withholds_midmonth_balance[kan65_month0]
+tests/test_recommendations.py::test_kan65_f19_03_no_plan_shows_only_observed_expenses
+[gw3] [ 76%] PASSED tests/test_recommendations.py::test_recommendation_persistence_on_migrated_schema
+tests/test_recommendations.py::test_observed_unexpected_spending_without_schedule_keeps_planned_amount_unknown
+[gw0] [ 76%] PASSED tests/test_recommendations.py::test_json_object_is_required[None]
+tests/test_recommendations.py::test_json_object_is_required[text]
+[gw5] [ 76%] PASSED tests/test_recommendations.py::test_kan86_oversized_form_rating_is_a_validation_error
+tests/test_recommendations.py::test_kan86_completed_protected_spending_does_not_claim_no_threshold_crossing[kan65_month0]
+[gw1] [ 77%] PASSED tests/test_recommendations.py::test_kan65_f16_04_on_budget_history_requires_no_action
+tests/test_recommendations.py::test_kan65_f17_01_explanation_and_rejection_are_read_only
+[gw5] [ 77%] PASSED tests/test_recommendations.py::test_kan86_completed_protected_spending_does_not_claim_no_threshold_crossing[kan65_month0]
+tests/test_recommendations.py::test_kan86_invalid_json_feedback_cutoff_preserves_saved_response[2026-10-31-kan65_month0]
+[gw2] [ 77%] PASSED tests/test_recommendations.py::test_kan65_f19_03_no_plan_shows_only_observed_expenses
+tests/test_recommendations.py::test_kan65_f19_04_no_purchases_with_pending_periods_are_incomplete
+[gw3] [ 77%] PASSED tests/test_recommendations.py::test_observed_unexpected_spending_without_schedule_keeps_planned_amount_unknown
+tests/test_recommendations.py::test_new_account_has_functional_page_without_creating_financial_data
+[gw0] [ 77%] PASSED tests/test_recommendations.py::test_json_object_is_required[text]
+tests/test_recommendations.py::test_json_object_is_required[3]
+[gw4] [ 77%] PASSED tests/test_recommendations.py::test_as_of_filters_future_records_without_claiming_historical_checkin_states
+tests/test_recommendations.py::test_current_month_does_not_compare_active_monthly_limits_with_partial_spending
+[gw5] [ 77%] PASSED tests/test_recommendations.py::test_kan86_invalid_json_feedback_cutoff_preserves_saved_response[2026-10-31-kan65_month0]
+tests/test_recommendations.py::test_kan86_invalid_json_feedback_cutoff_preserves_saved_response[2026-11-16-kan65_month0]
+[gw3] [ 78%] PASSED tests/test_recommendations.py::test_new_account_has_functional_page_without_creating_financial_data
+tests/test_recommendations.py::test_kan65_f16_02_nine_purchases_allow_only_provisional_guidance
+[gw5] [ 78%] PASSED tests/test_recommendations.py::test_kan86_invalid_json_feedback_cutoff_preserves_saved_response[2026-11-16-kan65_month0]
+tests/test_recommendations.py::test_kan86_invalid_json_feedback_cutoff_preserves_saved_response[not-a-date-kan65_month0]
+[gw2] [ 78%] PASSED tests/test_recommendations.py::test_kan65_f19_04_no_purchases_with_pending_periods_are_incomplete
+tests/test_recommendations.py::test_kan65_f19_05_feedback_boundaries_preserve_valid_response
+[gw3] [ 78%] PASSED tests/test_recommendations.py::test_kan65_f16_02_nine_purchases_allow_only_provisional_guidance
+tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[79999-REVIEW_UNDER_BUDGET-kan65_month0]
+[gw5] [ 78%] PASSED tests/test_recommendations.py::test_kan86_invalid_json_feedback_cutoff_preserves_saved_response[not-a-date-kan65_month0]
+tests/test_recommendations.py::test_kan86_invalid_json_feedback_cutoff_preserves_saved_response[-kan65_month0]
+[gw0] [ 78%] PASSED tests/test_recommendations.py::test_json_object_is_required[3]
+tests/test_recommendations.py::test_invalid_month_and_cutoff_are_explicit[2026-1-None]
+[gw2] [ 78%] PASSED tests/test_recommendations.py::test_kan65_f19_05_feedback_boundaries_preserve_valid_response
+tests/test_recommendations.py::test_kan65_ui_e2e_01_budget_expense_to_recommendations
+[gw3] [ 78%] PASSED tests/test_recommendations.py::test_kan65_f16_05_completed_period_boundaries_and_p0[79999-REVIEW_UNDER_BUDGET-kan65_month0]
+[gw5] [ 79%] PASSED tests/test_recommendations.py::test_kan86_invalid_json_feedback_cutoff_preserves_saved_response[-kan65_month0]
+tests/test_recommendations.py::test_kan86_invalid_json_feedback_cutoff_preserves_saved_response[None-kan65_month0]
+tests/test_recommendations.py::test_kan86_invalid_json_feedback_cutoff_preserves_saved_response[20261115-kan65_month0]
+[gw1] [ 79%] PASSED tests/test_recommendations.py::test_kan65_f17_01_explanation_and_rejection_are_read_only
+tests/test_recommendations.py::test_kan65_f17_02_accept_records_only_the_decision
+[gw3] [ 79%] PASSED tests/test_recommendations.py::test_kan86_invalid_json_feedback_cutoff_preserves_saved_response[20261115-kan65_month0]
+tests/test_schema_constraints.py::test_full_relationship_graph_round_trips[metadata]
+[gw4] [ 79%] PASSED tests/test_recommendations.py::test_current_month_does_not_compare_active_monthly_limits_with_partial_spending
+tests/test_recommendations.py::test_category_priority_groups_do_not_overwrite_p0_with_p1
+[gw5] [ 79%] PASSED tests/test_recommendations.py::test_kan86_invalid_json_feedback_cutoff_preserves_saved_response[None-kan65_month0]
+tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[metadata-changes6]
+[gw3] [ 79%] PASSED tests/test_schema_constraints.py::test_full_relationship_graph_round_trips[metadata]
+tests/test_schema_constraints.py::test_full_relationship_graph_round_trips[migrations]
+[gw0] [ 79%] PASSED tests/test_recommendations.py::test_invalid_month_and_cutoff_are_explicit[2026-1-None]
+tests/test_recommendations.py::test_invalid_month_and_cutoff_are_explicit[2026-13-None]
+[gw5] [ 79%] PASSED tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[metadata-changes6]
+tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[metadata-changes7]
+[gw3] [ 80%] PASSED tests/test_schema_constraints.py::test_full_relationship_graph_round_trips[migrations]
+tests/test_schema_constraints.py::test_multiple_planned_transactions_per_task_are_preserved[metadata]
+[gw5] [ 80%] PASSED tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[metadata-changes7]
+tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[metadata-changes8]
+[gw3] [ 80%] PASSED tests/test_schema_constraints.py::test_multiple_planned_transactions_per_task_are_preserved[metadata]
+tests/test_schema_constraints.py::test_multiple_planned_transactions_per_task_are_preserved[migrations]
+[gw5] [ 80%] PASSED tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[metadata-changes8]
+tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[metadata-changes9]
+[gw5] [ 80%] PASSED tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[metadata-changes9]
+tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[metadata-changes10]
+[gw0] [ 80%] PASSED tests/test_recommendations.py::test_invalid_month_and_cutoff_are_explicit[2026-13-None]
+tests/test_recommendations.py::test_invalid_month_and_cutoff_are_explicit[None-None]
+[gw3] [ 80%] PASSED tests/test_schema_constraints.py::test_multiple_planned_transactions_per_task_are_preserved[migrations]
+tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[metadata-changes0]
+[gw5] [ 81%] PASSED tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[metadata-changes10]
+tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[migrations-changes0]
+[gw3] [ 81%] PASSED tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[metadata-changes0]
+tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[metadata-changes1]
+[gw4] [ 81%] PASSED tests/test_recommendations.py::test_category_priority_groups_do_not_overwrite_p0_with_p1
+tests/test_recommendations.py::test_generation_rollback_preserves_finances_and_all_recommendations
+[gw1] [ 81%] PASSED tests/test_recommendations.py::test_kan65_f17_02_accept_records_only_the_decision
+tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[migrations-changes5]
+[gw5] [ 81%] PASSED tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[migrations-changes0]
+tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[migrations-changes1]
+[gw3] [ 81%] PASSED tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[metadata-changes1]
+tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[metadata-changes2]
+[gw1] [ 81%] PASSED tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[migrations-changes5]
+tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[migrations-changes6]
+[gw5] [ 81%] PASSED tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[migrations-changes1]
+tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[migrations-changes2]
+[gw3] [ 82%] PASSED tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[metadata-changes2]
+tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[metadata-changes3]
+[gw0] [ 82%] PASSED tests/test_recommendations.py::test_invalid_month_and_cutoff_are_explicit[None-None]
+tests/test_recommendations.py::test_invalid_month_and_cutoff_are_explicit[2026-10-bad]
+[gw2] [ 82%] PASSED tests/test_recommendations.py::test_kan65_ui_e2e_01_budget_expense_to_recommendations
+tests/test_recommendations.py::test_kan65_f19_08_open_month_feedback_preserves_provisional_review[kan65_month0]
+[gw1] [ 82%] PASSED tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[migrations-changes6]
+tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[migrations-changes7]
+[gw5] [ 82%] PASSED tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[migrations-changes2]
+tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[migrations-changes3]
+[gw3] [ 82%] PASSED tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[metadata-changes3]
+tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[metadata-changes4]
+[gw1] [ 82%] PASSED tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[migrations-changes7]
+tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[migrations-changes8]
+[gw3] [ 82%] PASSED tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[metadata-changes4]
+tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[metadata-changes5]
+[gw5] [ 83%] PASSED tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[migrations-changes3]
+tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[migrations-changes4]
+[gw2] [ 83%] PASSED tests/test_recommendations.py::test_kan65_f19_08_open_month_feedback_preserves_provisional_review[kan65_month0]
+tests/test_recommendations.py::test_kan86_empty_history_does_not_claim_purchases_or_active_tracking[kan65_month0]
+[gw1] [ 83%] PASSED tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[migrations-changes8]
+tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[migrations-changes9]
+[gw3] [ 83%] PASSED tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[metadata-changes5]
+tests/test_schema_constraints.py::test_unexpected_scope_and_funds_addition_are_representable[migrations-MONTHLY]
+[gw5] [ 83%] PASSED tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[migrations-changes4]
+tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[metadata-changes0]
+[gw0] [ 83%] PASSED tests/test_recommendations.py::test_invalid_month_and_cutoff_are_explicit[2026-10-bad]
+tests/test_schema_constraints.py::test_planned_transaction_requires_category[migrations]
+[gw2] [ 83%] PASSED tests/test_recommendations.py::test_kan86_empty_history_does_not_claim_purchases_or_active_tracking[kan65_month0]
+tests/test_recommendations.py::test_kan86_empty_history_does_not_claim_purchases_or_active_tracking[kan65_month1]
+[gw3] [ 84%] PASSED tests/test_schema_constraints.py::test_unexpected_scope_and_funds_addition_are_representable[migrations-MONTHLY]
+[gw1] [ 84%] PASSED tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[migrations-changes9]
+tests/test_schema_constraints.py::test_idempotency_is_scoped_to_budget_month[metadata]
+tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[migrations-changes10]
+[gw5] [ 84%] PASSED tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[metadata-changes0]
+tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[metadata-changes1]
+[gw0] [ 84%] PASSED tests/test_schema_constraints.py::test_planned_transaction_requires_category[migrations]
+tests/test_schema_constraints.py::test_unexpected_scope_and_funds_addition_are_representable[metadata-None]
+[gw2] [ 84%] PASSED tests/test_recommendations.py::test_kan86_empty_history_does_not_claim_purchases_or_active_tracking[kan65_month1]
+[gw3] [ 84%] PASSED tests/test_schema_constraints.py::test_idempotency_is_scoped_to_budget_month[metadata]
+tests/test_schema_constraints.py::test_idempotency_is_scoped_to_budget_month[migrations]
+tests/test_recommendations.py::test_kan86_no_adjustment_signal_does_not_claim_spending_is_within_budget[kan65_month0-105000]
+[gw5] [ 84%] PASSED tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[metadata-changes1]
+[gw1] [ 84%] PASSED tests/test_schema_constraints.py::test_invalid_transaction_shapes_are_rejected[migrations-changes10]
+tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[metadata-changes2]
+tests/test_schema_constraints.py::test_task_links_only_allow_planned_transactions[metadata]
+[gw4] [ 85%] PASSED tests/test_recommendations.py::test_generation_rollback_preserves_finances_and_all_recommendations
+tests/test_recommendations.py::test_every_mutation_requires_csrf[generate]
+[gw0] [ 85%] PASSED tests/test_schema_constraints.py::test_unexpected_scope_and_funds_addition_are_representable[metadata-None]
+tests/test_schema_constraints.py::test_unexpected_scope_and_funds_addition_are_representable[metadata-DAILY]
+[gw5] [ 85%] PASSED tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[metadata-changes2]
+[gw1] [ 85%] PASSED tests/test_schema_constraints.py::test_task_links_only_allow_planned_transactions[metadata]
+tests/test_schema_constraints.py::test_task_links_only_allow_planned_transactions[migrations]
+tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[metadata-changes3]
+[gw3] [ 85%] PASSED tests/test_schema_constraints.py::test_idempotency_is_scoped_to_budget_month[migrations]
+tests/test_schema_constraints.py::test_multiple_candidates_but_only_one_confirmed_plan[metadata]
+[gw5] [ 85%] PASSED tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[metadata-changes3]
+tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[metadata-changes4]
+[gw1] [ 85%] PASSED tests/test_schema_constraints.py::test_task_links_only_allow_planned_transactions[migrations]
+[gw3] [ 85%] PASSED tests/test_schema_constraints.py::test_multiple_candidates_but_only_one_confirmed_plan[metadata]
+tests/test_schema_constraints.py::test_planned_transaction_requires_category[metadata]
+tests/test_schema_constraints.py::test_multiple_candidates_but_only_one_confirmed_plan[migrations]
+[gw2] [ 86%] PASSED tests/test_recommendations.py::test_kan86_no_adjustment_signal_does_not_claim_spending_is_within_budget[kan65_month0-105000]
+tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[migrations-changes1]
+[gw0] [ 86%] PASSED tests/test_schema_constraints.py::test_unexpected_scope_and_funds_addition_are_representable[metadata-DAILY]
+tests/test_schema_constraints.py::test_unexpected_scope_and_funds_addition_are_representable[metadata-WEEKLY]
+[gw5] [ 86%] PASSED tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[metadata-changes4]
+tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[metadata-changes5]
+[gw1] [ 86%] PASSED tests/test_schema_constraints.py::test_planned_transaction_requires_category[metadata]
+tests/test_schema_constraints.py::test_categories_allow_separate_owner_and_builtin_namespaces[migrations]
+[gw3] [ 86%] PASSED tests/test_schema_constraints.py::test_multiple_candidates_but_only_one_confirmed_plan[migrations]
+tests/test_schema_constraints.py::test_unique_allocation_and_logical_task_period[metadata]
+[gw0] [ 86%] PASSED tests/test_schema_constraints.py::test_unexpected_scope_and_funds_addition_are_representable[metadata-WEEKLY]
+tests/test_schema_constraints.py::test_unexpected_scope_and_funds_addition_are_representable[metadata-MONTHLY]
+[gw2] [ 86%] PASSED tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[migrations-changes1]
+tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[migrations-changes2]
+[gw5] [ 86%] PASSED tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[metadata-changes5]
+tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[migrations-changes0]
+[gw1] [ 87%] PASSED tests/test_schema_constraints.py::test_categories_allow_separate_owner_and_builtin_namespaces[migrations]
+tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[metadata-priority-P3]
+[gw3] [ 87%] PASSED tests/test_schema_constraints.py::test_unique_allocation_and_logical_task_period[metadata]
+tests/test_schema_constraints.py::test_unique_allocation_and_logical_task_period[migrations]
+[gw0] [ 87%] PASSED tests/test_schema_constraints.py::test_unexpected_scope_and_funds_addition_are_representable[metadata-MONTHLY]
+tests/test_schema_constraints.py::test_unexpected_scope_and_funds_addition_are_representable[migrations-None]
+[gw2] [ 87%] PASSED tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[migrations-changes2]
+tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[migrations-changes3]
+[gw5] [ 87%] PASSED tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[migrations-changes0]
+tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[metadata-estimated_amount--1]
+[gw1] [ 87%] PASSED tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[metadata-priority-P3]
+tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[metadata-allocation_frequency-DATE]
+[gw3] [ 87%] PASSED tests/test_schema_constraints.py::test_unique_allocation_and_logical_task_period[migrations]
+tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[migrations-minimum_amount-0]
+[gw0] [ 88%] PASSED tests/test_schema_constraints.py::test_unexpected_scope_and_funds_addition_are_representable[migrations-None]
+tests/test_schema_constraints.py::test_unexpected_scope_and_funds_addition_are_representable[migrations-DAILY]
+[gw5] [ 88%] PASSED tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[metadata-estimated_amount--1]
+tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[metadata-due_day-0]
+[gw2] [ 88%] PASSED tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[migrations-changes3]
+tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[migrations-changes4]
+[gw3] [ 88%] PASSED tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[migrations-minimum_amount-0]
+tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[migrations-minimum_amount--1]
+[gw4] [ 88%] PASSED tests/test_recommendations.py::test_every_mutation_requires_csrf[generate]
+tests/test_schema_constraints.py::test_zero_limits_and_explicit_no_expense_are_representable[migrations]
+[gw5] [ 88%] PASSED tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[metadata-due_day-0]
+tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[metadata-due_day-32]
+[gw0] [ 88%] PASSED tests/test_schema_constraints.py::test_unexpected_scope_and_funds_addition_are_representable[migrations-DAILY]
+tests/test_schema_constraints.py::test_unexpected_scope_and_funds_addition_are_representable[migrations-WEEKLY]
+[gw1] [ 88%] PASSED tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[metadata-allocation_frequency-DATE]
+tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[metadata-minimum_amount-0]
+[gw2] [ 89%] PASSED tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[migrations-changes4]
+tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[migrations-changes5]
+[gw5] [ 89%] PASSED tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[metadata-due_day-32]
+tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[migrations-priority-P3]
+[gw1] [ 89%] PASSED tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[metadata-minimum_amount-0]
+tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[metadata-minimum_amount--1]
+[gw4] [ 89%] PASSED tests/test_schema_constraints.py::test_zero_limits_and_explicit_no_expense_are_representable[migrations]
+tests/test_schema_constraints.py::test_category_names_are_unique_after_trim_and_case_normalization[metadata-builtin]
+[gw0] [ 89%] PASSED tests/test_schema_constraints.py::test_unexpected_scope_and_funds_addition_are_representable[migrations-WEEKLY]
+tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[migrations-due_day-32]
+[gw2] [ 89%] PASSED tests/test_schema_constraints.py::test_task_limits_periods_and_stored_states[migrations-changes5]
+tests/test_schema_constraints.py::test_zero_limits_and_explicit_no_expense_are_representable[metadata]
+[gw3] [ 89%] PASSED tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[migrations-minimum_amount--1]
+tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[migrations-estimated_amount--1]
+[gw5] [ 89%] PASSED tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[migrations-priority-P3]
+tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[migrations-allocation_frequency-DATE]
+[gw1] [ 90%] PASSED tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[metadata-minimum_amount--1]
+tests/test_schema_constraints.py::test_rating_bounds[metadata-6]
+[gw4] [ 90%] PASSED tests/test_schema_constraints.py::test_category_names_are_unique_after_trim_and_case_normalization[metadata-builtin]
+tests/test_schema_constraints.py::test_category_names_are_unique_after_trim_and_case_normalization[metadata-owned]
+[gw2] [ 90%] PASSED tests/test_schema_constraints.py::test_zero_limits_and_explicit_no_expense_are_representable[metadata]
+[gw0] [ 90%] PASSED tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[migrations-due_day-32]
+tests/test_schema_constraints.py::test_recommendation_can_trigger_at_most_one_adjustment[migrations]
+tests/test_schema_constraints.py::test_preferences_and_reviews_are_one_per_parent[metadata]
+[gw1] [ 90%] PASSED tests/test_schema_constraints.py::test_rating_bounds[metadata-6]
+tests/test_schema_constraints.py::test_rating_bounds[migrations-0]
+[gw4] [ 90%] PASSED tests/test_schema_constraints.py::test_category_names_are_unique_after_trim_and_case_normalization[metadata-owned]
+tests/test_schema_constraints.py::test_category_names_are_unique_after_trim_and_case_normalization[migrations-builtin]
+[gw3] [ 90%] PASSED tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[migrations-estimated_amount--1]
+tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[migrations-due_day-0]
+[gw0] [ 91%] PASSED tests/test_schema_constraints.py::test_preferences_and_reviews_are_one_per_parent[metadata]
+tests/test_schema_constraints.py::test_preferences_and_reviews_are_one_per_parent[migrations]
+[gw2] [ 91%] PASSED tests/test_schema_constraints.py::test_recommendation_can_trigger_at_most_one_adjustment[migrations]
+tests/test_schema_constraints.py::test_adjustment_detail_uniqueness_and_limit_bounds[metadata]
+[gw1] [ 91%] PASSED tests/test_schema_constraints.py::test_rating_bounds[migrations-0]
+tests/test_schema_constraints.py::test_rating_bounds[migrations-6]
+[gw3] [ 91%] PASSED tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[migrations-due_day-0]
+tests/test_schema_constraints.py::test_referenced_financial_history_cannot_be_deleted[migrations]
+[gw4] [ 91%] PASSED tests/test_schema_constraints.py::test_category_names_are_unique_after_trim_and_case_normalization[migrations-builtin]
+tests/test_schema_constraints.py::test_category_names_are_unique_after_trim_and_case_normalization[migrations-owned]
+[gw5] [ 91%] PASSED tests/test_schema_constraints.py::test_invalid_planning_inputs_are_rejected[migrations-allocation_frequency-DATE]
+tests/test_schema_constraints.py::test_foreign_keys_reject_unknown_tasks[metadata]
+[gw0] [ 91%] PASSED tests/test_schema_constraints.py::test_preferences_and_reviews_are_one_per_parent[migrations]
+tests/test_schema_constraints.py::test_rating_bounds[metadata-0]
+[gw2] [ 91%] PASSED tests/test_schema_constraints.py::test_adjustment_detail_uniqueness_and_limit_bounds[metadata]
+tests/test_schema_constraints.py::test_adjustment_detail_uniqueness_and_limit_bounds[migrations]
+[gw3] [ 92%] PASSED tests/test_schema_constraints.py::test_referenced_financial_history_cannot_be_deleted[migrations]
+tests/test_schema_constraints.py::test_allocation_amount_and_plan_savings_bounds[metadata]
+[gw5] [ 92%] PASSED tests/test_schema_constraints.py::test_foreign_keys_reject_unknown_tasks[metadata]
+[gw1] [ 92%] PASSED tests/test_schema_constraints.py::test_rating_bounds[migrations-6]
+tests/test_schema_constraints.py::test_foreign_keys_reject_unknown_tasks[migrations]
+tests/test_schema_constraints.py::test_recommendation_can_trigger_at_most_one_adjustment[metadata]
+[gw0] [ 92%] PASSED tests/test_schema_constraints.py::test_rating_bounds[metadata-0]
+[gw4] [ 92%] PASSED tests/test_schema_constraints.py::test_category_names_are_unique_after_trim_and_case_normalization[migrations-owned]
+tests/test_schema_constraints.py::test_tracking_constraint_applies_to_both_schema_creation_paths[metadata]
+tests/test_schema_constraints.py::test_categories_allow_separate_owner_and_builtin_namespaces[metadata]
+[gw2] [ 92%] PASSED tests/test_schema_constraints.py::test_adjustment_detail_uniqueness_and_limit_bounds[migrations]
+tests/test_smoke.py::test_app_health
+[gw2] [ 92%] PASSED tests/test_smoke.py::test_app_health
+tests/test_smoke.py::test_database_health
+[gw3] [ 92%] PASSED tests/test_schema_constraints.py::test_allocation_amount_and_plan_savings_bounds[metadata]
+[gw1] [ 93%] PASSED tests/test_schema_constraints.py::test_recommendation_can_trigger_at_most_one_adjustment[metadata]
+tests/test_schema_constraints.py::test_allocation_amount_and_plan_savings_bounds[migrations]
+tests/test_smoke.py::test_dashboard_requires_login
+[gw2] [ 93%] PASSED tests/test_smoke.py::test_database_health
+[gw0] [ 93%] PASSED tests/test_schema_constraints.py::test_tracking_constraint_applies_to_both_schema_creation_paths[metadata]
+tests/test_smoke.py::test_account_requires_login
+tests/test_schema_constraints.py::test_tracking_constraint_applies_to_both_schema_creation_paths[migrations]
+[gw5] [ 93%] PASSED tests/test_schema_constraints.py::test_foreign_keys_reject_unknown_tasks[migrations]
+[gw4] [ 93%] PASSED tests/test_schema_constraints.py::test_categories_allow_separate_owner_and_builtin_namespaces[metadata]
+tests/test_smoke.py::test_budget_requires_login
+tests/test_schema_constraints.py::test_referenced_financial_history_cannot_be_deleted[metadata]
+[gw1] [ 93%] PASSED tests/test_smoke.py::test_dashboard_requires_login
+tests/test_smoke.py::test_recommendations_require_login
+[gw2] [ 93%] PASSED tests/test_smoke.py::test_account_requires_login
+tests/test_sprint4_budget_planning.py::test_BP_01_create_budget_month
+[gw4] [ 94%] PASSED tests/test_smoke.py::test_budget_requires_login
+tests/test_smoke.py::test_expenses_require_login
+[gw1] [ 94%] PASSED tests/test_smoke.py::test_recommendations_require_login
+tests/test_sprint4_budget_planning.py::test_BP_07_reject_noninteger_and_negative_amounts
+[gw4] [ 94%] PASSED tests/test_smoke.py::test_expenses_require_login
+tests/test_sprint4_budget_planning.py::test_BP_09_reject_invalid_due_day
+[gw5] [ 94%] PASSED tests/test_schema_constraints.py::test_referenced_financial_history_cannot_be_deleted[metadata]
+tests/test_sprint4_budget_planning.py::test_BP_05_persist_seven_expenses
+[gw1] [ 94%] PASSED tests/test_sprint4_budget_planning.py::test_BP_07_reject_noninteger_and_negative_amounts
+tests/test_sprint4_budget_planning.py::test_BP_10_generate_three_draft_plans
+[gw4] [ 94%] PASSED tests/test_sprint4_budget_planning.py::test_BP_09_reject_invalid_due_day
+tests/test_sprint4_budget_planning.py::test_BP_11_conserve_funds_and_respect_floors
+[gw0] [ 94%] PASSED tests/test_schema_constraints.py::test_tracking_constraint_applies_to_both_schema_creation_paths[migrations]
+tests/test_smoke.py::test_home_loads
+[gw3] [ 94%] PASSED tests/test_schema_constraints.py::test_allocation_amount_and_plan_savings_bounds[migrations]
+tests/test_sprint4_budget_planning.py::test_BP_02_prevent_duplicate_month
+[gw5] [ 95%] PASSED tests/test_sprint4_budget_planning.py::test_BP_05_persist_seven_expenses
+tests/test_sprint4_budget_planning.py::test_BP_06_reject_case_insensitive_duplicate
+[gw1] [ 95%] PASSED tests/test_sprint4_budget_planning.py::test_BP_10_generate_three_draft_plans
+tests/test_sprint4_budget_planning.py::test_BP_12_reject_missing_required_P0
+[gw4] [ 95%] PASSED tests/test_sprint4_budget_planning.py::test_BP_11_conserve_funds_and_respect_floors
+tests/test_sprint4_budget_planning.py::test_BP_13_reject_insufficient_funds
+[gw5] [ 95%] PASSED tests/test_sprint4_budget_planning.py::test_BP_06_reject_case_insensitive_duplicate
+tests/test_sprint4_budget_planning.py::test_BP_16_reject_P1_below_minimum
+[gw0] [ 95%] PASSED tests/test_smoke.py::test_home_loads
+tests/test_sprint4_budget_planning.py::test_BP_15_reject_forged_P0_field
+[gw1] [ 95%] PASSED tests/test_sprint4_budget_planning.py::test_BP_12_reject_missing_required_P0
+tests/test_sprint4_budget_planning.py::test_BP_17_reject_overbudget_MANUAL
+[gw4] [ 95%] PASSED tests/test_sprint4_budget_planning.py::test_BP_13_reject_insufficient_funds
+tests/test_sprint4_budget_planning.py::test_BP_18_reject_malformed_manual_submission
+[gw5] [ 95%] PASSED tests/test_sprint4_budget_planning.py::test_BP_16_reject_P1_below_minimum
+tests/test_sprint4_budget_planning.py::test_BP_19_reject_stale_manual_edit
+[gw0] [ 96%] PASSED tests/test_sprint4_budget_planning.py::test_BP_15_reject_forged_P0_field
+[gw1] [ 96%] PASSED tests/test_sprint4_budget_planning.py::test_BP_17_reject_overbudget_MANUAL
+tests/test_sprint4_budget_planning.py::test_BP_20_confirm_generated_and_reload
+tests/test_sprint4_budget_planning.py::test_BP_21_confirm_custom_plan_1250000_savings
+[gw4] [ 96%] PASSED tests/test_sprint4_budget_planning.py::test_BP_18_reject_malformed_manual_submission
+tests/test_sprint4_budget_planning.py::test_BP_22_reject_confirming_different_plan
+[gw5] [ 96%] PASSED tests/test_sprint4_budget_planning.py::test_BP_19_reject_stale_manual_edit
+tests/test_sprint4_budget_planning.py::test_BP_23_reject_financial_edits_after_confirmation
+[gw0] [ 96%] PASSED tests/test_sprint4_budget_planning.py::test_BP_20_confirm_generated_and_reload
+tests/test_sprint4_budget_planning.py::test_BP_24_block_scheduling_before_confirmation
+[gw1] [ 96%] PASSED tests/test_sprint4_budget_planning.py::test_BP_21_confirm_custom_plan_1250000_savings
+tests/test_sprint4_budget_planning.py::test_BP_25_generate_34_initial_tasks
+[gw4] [ 96%] PASSED tests/test_sprint4_budget_planning.py::test_BP_22_reject_confirming_different_plan
+tests/test_sprint4_budget_planning.py::test_BP_26_dates_due_day_and_exact_integer_split
+[gw5] [ 97%] PASSED tests/test_sprint4_budget_planning.py::test_BP_23_reject_financial_edits_after_confirmation
+tests/test_sprint4_budget_planning.py::test_BP_27_repeat_schedule_preserves_saved_tasks
+[gw0] [ 97%] PASSED tests/test_sprint4_budget_planning.py::test_BP_24_block_scheduling_before_confirmation
+tests/test_sprint4_budget_planning.py::test_BP_29_reject_cross_user_budget_access
+[gw1] [ 97%] PASSED tests/test_sprint4_budget_planning.py::test_BP_25_generate_34_initial_tasks
+tests/test_sprint4_budget_planning.py::test_BP_30_reject_cross_user_schedule_access
+[gw0] [ 97%] PASSED tests/test_sprint4_budget_planning.py::test_BP_29_reject_cross_user_budget_access
+tests/test_sprint4_budget_planning.py::test_BP_33_no_months
+[gw5] [ 97%] PASSED tests/test_sprint4_budget_planning.py::test_BP_27_repeat_schedule_preserves_saved_tasks
+tests/test_sprint4_budget_planning.py::test_BP_32_reject_fraction_of_planning_unit
+[gw1] [ 97%] PASSED tests/test_sprint4_budget_planning.py::test_BP_30_reject_cross_user_schedule_access
+tests/test_sprint4_budget_planning.py::test_BP_34_foreign_month_selection
+[gw2] [ 97%] PASSED tests/test_sprint4_budget_planning.py::test_BP_01_create_budget_month
+tests/test_sprint4_budget_planning.py::test_BP_08_reject_invalid_priority_and_frequency
+[gw4] [ 97%] PASSED tests/test_sprint4_budget_planning.py::test_BP_26_dates_due_day_and_exact_integer_split
+tests/test_sprint4_budget_planning.py::test_BP_31_zero_funds
+[gw1] [ 98%] PASSED tests/test_sprint4_budget_planning.py::test_BP_34_foreign_month_selection
+tests/test_sprint4_budget_planning.py::test_BP_37_regenerate_unconfirmed
+[gw2] [ 98%] PASSED tests/test_sprint4_budget_planning.py::test_BP_08_reject_invalid_priority_and_frequency
+tests/test_sprint4_budget_planning.py::test_BP_38_review_another_option
+[gw1] [ 98%] PASSED tests/test_sprint4_budget_planning.py::test_BP_37_regenerate_unconfirmed
+tests/test_sprint4_budget_planning.py::test_BP_40_schedule_before_confirmation
+[gw3] [ 98%] PASSED tests/test_sprint4_budget_planning.py::test_BP_02_prevent_duplicate_month
+tests/test_sprint4_budget_planning.py::test_BP_03_reject_invalid_month
+[gw2] [ 98%] PASSED tests/test_sprint4_budget_planning.py::test_BP_38_review_another_option
+tests/test_sprint4_budget_planning.py::test_BP_41_incomplete_original_schedule
+[gw1] [ 98%] PASSED tests/test_sprint4_budget_planning.py::test_BP_40_schedule_before_confirmation
+tests/test_sprint4_budget_planning.py::test_BP_42_clipped_week
+[gw2] [ 98%] PASSED tests/test_sprint4_budget_planning.py::test_BP_41_incomplete_original_schedule
+[gw1] [ 98%] PASSED tests/test_sprint4_budget_planning.py::test_BP_42_clipped_week
+[gw5] [ 99%] PASSED tests/test_sprint4_budget_planning.py::test_BP_32_reject_fraction_of_planning_unit
+[gw0] [ 99%] PASSED tests/test_sprint4_budget_planning.py::test_BP_33_no_months
+tests/test_sprint4_budget_planning.py::test_BP_36_year_filter
+tests/test_sprint4_budget_planning.py::test_BP_35_missing_month
+[gw4] [ 99%] PASSED tests/test_sprint4_budget_planning.py::test_BP_31_zero_funds
+tests/test_sprint4_budget_planning.py::test_BP_39_confirm_generates_schedule
+[gw5] [ 99%] PASSED tests/test_sprint4_budget_planning.py::test_BP_36_year_filter
+[gw0] [ 99%] PASSED tests/test_sprint4_budget_planning.py::test_BP_35_missing_month
+[gw3] [ 99%] PASSED tests/test_sprint4_budget_planning.py::test_BP_03_reject_invalid_month
+tests/test_sprint4_budget_planning.py::test_BP_43_month_original_total
+[gw3] [ 99%] PASSED tests/test_sprint4_budget_planning.py::test_BP_43_month_original_total
+[gw4] [100%] PASSED tests/test_sprint4_budget_planning.py::test_BP_39_confirm_generates_schedule
+
+============================== warnings summary ===============================
+tests/test_budget_setup_parity.py: 32 warnings
+tests/test_budgets.py: 40 warnings
+tests/test_dashboard.py: 24 warnings
+tests/test_budget_customization.py: 2 warnings
+tests/test_build1_integration.py: 18 warnings
+tests/test_monthly_setup_reuse.py: 82 warnings
+tests/test_pa4_integration.py: 12 warnings
+tests/test_planning_revision.py: 6 warnings
+tests/test_recommendations.py: 4 warnings
+tests/test_sprint4_budget_planning.py: 4 warnings
+  [test temp]\kan92-venv\Lib\site-packages\wtforms\fields\core.py:427: DeprecationWarning: Passing SelectField choices as tuples is deprecated and will be removed in wtforms 3.4. Please use SelectChoice instead.
+    return self.field_class(*self.args, **kw)
+
+tests/test_budgets.py: 2 warnings
+tests/test_build1_integration.py: 8 warnings
+tests/test_expenses.py: 2 warnings
+tests/test_migrations.py: 17 warnings
+tests/test_pa4_integration.py: 22 warnings
+tests/test_recommendations.py: 2 warnings
+tests/test_schema_constraints.py: 96 warnings
+  [repository]\migrations\env.py:21: DeprecationWarning: 'get_engine' is deprecated and will be removed in Flask-SQLAlchemy 3.2. Use 'engine' or 'engines[key]' instead. If you're using Flask-Migrate or Alembic, you'll need to update your 'env.py' file.
+    return current_app.extensions['migrate'].db.get_engine()
+
+tests/test_migrations.py::test_upgrade_preserves_existing_data_and_explicit_tracking_dates
+  [test temp]\kan92-venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: DeprecationWarning: The default date adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    cursor.execute(statement, parameters)
+
+tests/test_migrations.py::test_build4_upgrade_keeps_preferences_accounts_and_financial_schedule
+  [repository]\tests\test_migrations.py:166: SAWarning: Skipped unsupported reflection of expression-based index uq_expense_categories_builtin_name
+    old.reflect(bind=db.engine)
+
+tests/test_migrations.py::test_build4_upgrade_keeps_preferences_accounts_and_financial_schedule
+  [repository]\tests\test_migrations.py:166: SAWarning: Skipped unsupported reflection of expression-based index uq_expense_categories_owned_name
+    old.reflect(bind=db.engine)
+
+tests/test_pa4_integration.py::test_build2_upgrade_preserves_financial_rows_and_legacy_units[4000000]
+tests/test_pa4_integration.py::test_build2_upgrade_preserves_financial_rows_and_legacy_units[5000000]
+tests/test_pa4_integration.py::test_build2_upgrade_preserves_financial_rows_and_legacy_units[6000000]
+  [repository]\tests\test_pa4_integration.py:27: SAWarning: Skipped unsupported reflection of expression-based index uq_expense_categories_builtin_name
+    legacy.reflect(bind=db.engine)
+
+tests/test_pa4_integration.py::test_build2_upgrade_preserves_financial_rows_and_legacy_units[4000000]
+tests/test_pa4_integration.py::test_build2_upgrade_preserves_financial_rows_and_legacy_units[5000000]
+tests/test_pa4_integration.py::test_build2_upgrade_preserves_financial_rows_and_legacy_units[6000000]
+  [repository]\tests\test_pa4_integration.py:27: SAWarning: Skipped unsupported reflection of expression-based index uq_expense_categories_owned_name
+    legacy.reflect(bind=db.engine)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: [repository]\docs\testing\results\build-4\integration-acceptance\automated\pytest-parallel.xml -
+================ 769 passed, 382 warnings in 389.12s (0:06:29) ================

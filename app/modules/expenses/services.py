@@ -6,7 +6,7 @@ calendar code is selectively reused from KAN-8; legacy models are never loaded.
 
 from contextlib import contextmanager
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 import uuid
 
 from sqlalchemy.exc import IntegrityError
@@ -242,6 +242,17 @@ def list_due_tasks(user_id, start, end, *, schedule_tag=None, month_id=None):
     return [ExpenseTaskAdapter(task) for task in db.session.scalars(statement.order_by(
         AssignedExpenseTask.payment_due_date, AssignedExpenseTask.id,
     ))]
+
+
+def list_upcoming_unpaid_bills(user_id, today, *, month_id=None, start=None, end=None):
+    """Return eligible bills within the inclusive Vietnam reminder window."""
+    last_day = today + timedelta(days=3)
+    start = max(today, start) if start is not None else today
+    end = min(last_day, end) if end is not None else last_day
+    if start > end:
+        return []
+    return [task for task in list_due_tasks(user_id, start, end, month_id=month_id)
+            if task.payment_status != "PAID"]
 
 
 def _valid_date(month, expense_date, task=None):

@@ -99,7 +99,7 @@
       {% for error in notification_form.form_errors %}
         <p class="bc-alert is-warning" role="alert">{{ error }}</p>
       {% endfor %}
-      {% for field in (notification_form.budget_alerts_enabled, notification_form.payment_reminders_enabled) %}
+      {% for field in (notification_form.budget_alerts_enabled, notification_form.payment_reminders_enabled, notification_form.email_reminders_enabled) %}
         <label class="bc-check-row bc-notification-option">
           {{ field(class='bc-check-input', value='y', aria_invalid='true' if field.errors else false,
                    aria_describedby=field.id ~ '-errors' if field.errors else false) }}

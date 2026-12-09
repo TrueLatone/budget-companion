@@ -74,7 +74,7 @@ def test_upgrade_preserves_existing_data_and_explicit_tracking_dates(migration_a
         expected = date(2026, 10, 15) if period.id.hex == month_ids[1] else period.month_start
         assert period.tracking_start_date == expected
     assert set(sa.inspect(db.engine).get_table_names()) == set(db.metadata.tables) | {"alembic_version"}
-    assert len(db.metadata.tables) == 13
+    assert len(db.metadata.tables) == 14
 
     # Autogenerate does not compare SQLite expression indexes; behavioral tests
     # exercise their uniqueness and these assertions verify both were migrated.
@@ -139,10 +139,44 @@ def test_postgresql_upgrade_sql_compiles_without_connecting():
     assert "CREATE UNIQUE INDEX uq_budget_plans_confirmed_month" in sql
     assert "uq_expense_categories_builtin_name" in sql
     assert "EXTRACT(year FROM tracking_start_date)" in sql
+    assert "ADD COLUMN email_reminders_enabled BOOLEAN DEFAULT false NOT NULL" in sql
+    assert "CREATE TABLE payment_reminder_deliveries" in sql
+    assert "PRIMARY KEY (task_id, reminder_date)" in sql
 
 
 def test_append_only_migration_graph_has_one_head():
     scripts = ScriptDirectory("migrations")
-    assert scripts.get_heads() == ["19a01e000004"]
+    assert scripts.get_heads() == ["19a01e000005"]
+    assert scripts.get_revision("19a01e000005").down_revision == "19a01e000004"
     assert scripts.get_revision("19a01e000001").down_revision == "de12e989405f"
     assert scripts.get_revision("de12e989405f").down_revision is None
+
+
+def test_build4_upgrade_keeps_preferences_accounts_and_financial_schedule(migration_app):
+    from app.models import User, UserPreference
+    from test_dashboard_payment_reminders import seed_schedule
+
+    upgrade(revision="19a01e000004")
+    user = User(email="previous-build@example.test", password_hash="preserve-hash")
+    db.session.add(user)
+    db.session.commit()
+    user_id = user.id
+    seed_schedule(user_id, "2027-01", [("Earlier scheduled bill", 4, True)])
+    old = sa.MetaData()
+    old.reflect(bind=db.engine)
+    preferences = old.tables["user_preferences"]
+    with db.engine.begin() as connection:
+        connection.execute(preferences.insert().values(
+            id=uuid.uuid4().hex, user_id=user_id.hex, preferred_plan_type="SAVING",
+            budget_alerts_enabled=False, payment_reminders_enabled=False,
+        ))
+    accounts_before = table_rows(old.tables["users"])
+    tasks_before = table_rows(old.tables["assigned_expense_tasks"])
+    assert tasks_before
+
+    upgrade()
+    pref = db.session.scalar(db.select(UserPreference).where(UserPreference.user_id == user_id))
+    assert (pref.preferred_plan_type, pref.budget_alerts_enabled, pref.payment_reminders_enabled) == ("SAVING", False, False)
+    assert pref.email_reminders_enabled is False and pref.email_reminder_locale is None
+    assert table_rows(old.tables["users"]) == accounts_before
+    assert table_rows(old.tables["assigned_expense_tasks"]) == tasks_before

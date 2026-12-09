@@ -47,10 +47,24 @@ The Use-Case Specification v1.2 (27 November 2026) includes all 31 use cases in 
 
 See the [Budget Planning case results](../testing/results/build-4/budget-planning/test-results.csv) and [Build 4 verification](../build4-verification.md).
 
+## Build 4 KAN-92 acceptance
+
+| UC | Current behavior |
+| --- | --- |
+| UC04 · F36 | Account Settings saves the registered email and preferred budget plan. Changing email requires the current password. |
+| UC07 · F38 | The authenticated owner can save separate Dashboard and email payment reminder controls through a CSRF-protected Account Settings form. Email defaults to disabled. Notification settings and email language persist across sessions. The budget alerts preference remains stored. |
+| UC13 and UC19 | Expense Planning offers Day, Month and Year views. History filters owned transactions by date range, keyword, category and type. |
+| UC31 · F33 | The Dashboard lists upcoming unpaid scheduled bills in the selected owned period from today through today plus three Vietnam calendar days. The approved Build 4 email extension sends the same eligible bills across owned periods, including the next month when it intersects the window, through an external SMTP provider. |
+| UC22 and UC30 | Equivalent calendar periods use the shorter prior-month boundary. Usable incomplete check-ins show a provisional delta with a warning. Positive unallocated funds and funding shortfalls are shown separately. |
+
+UCS v1.2 specifies the in-app flow. The team approved scheduled email delivery
+as a Build 4 extension under the existing UC07 and UC31 IDs. See the
+[acceptance matrix](../testing/results/build-4/integration-acceptance/acceptance-matrix.md).
+
 ## Model relationships
 
 - UC16 and UC17 extend UC15. UC20 and UC21 extend UC19.
-- UC27 extends UC10. The proposed UC28 and UC29 extend UC08 and UC09, respectively.
+- UC27 extends UC10. UC28 and UC29 extend UC08 and UC09, respectively, and are implemented in Build 4.
 - UC30 extends UC22. UC23 includes UC25, and UC24 extends UC23.
 - The approved primary relationship is UC10 includes UC11. The archived v1.2 diagrams and prose need synchronization with this decision.
 

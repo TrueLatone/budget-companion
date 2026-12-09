@@ -1,8 +1,20 @@
 # Shared database design — KAN-19
 
-The canonical schema contains 13 entities and 17 foreign-key relationships.
+KAN-19 established the 13 shared entities. Build 4 adds a delivery ledger for
+scheduled payment reminders.
 Models live in `app/models/` and are exported through `app.models` for
 Flask-Migrate. See [the entity dictionary](entity-dictionary.md) for all attributes.
+
+## Build 4 email reminder migration
+
+The single Alembic head `19a01e000005` follows `19a01e000004`. It adds the
+default-off email opt-in and nullable locale to `user_preferences`. The new
+`payment_reminder_deliveries` table uses `(task_id, reminder_date)` as its
+primary key and references `assigned_expense_tasks` with `ON DELETE CASCADE`.
+The command reads financial tables and writes its delivery states in the ledger.
+Fresh migration and upgrade from `19a01e000004` ran on SQLite and disposable
+PostgreSQL, including preservation of existing account and financial data.
+[Migration evidence](../testing/results/build-4/integration-acceptance/migration-verification.md)
 
 ## Build 3 planning-unit migration — 26 November 2026
 

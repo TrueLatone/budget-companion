@@ -13,6 +13,7 @@ from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
 from alembic.migration import MigrationContext
+from alembic.script import ScriptDirectory
 from flask_migrate import upgrade
 from playwright.sync_api import expect, sync_playwright
 from sqlalchemy.pool import NullPool
@@ -536,7 +537,7 @@ def seed(app):
         upgrade(directory=str(ROOT / "migrations"))
         with db.engine.connect() as connection:
             revision = MigrationContext.configure(connection).get_current_revision()
-        assert revision == "19a01e000004"
+        assert [revision] == ScriptDirectory(str(ROOT / "migrations")).get_heads()
         print(f"Disposable SQLite migrated to {revision}")
         owner = register_user(OWNER, PASSWORD)
         other = register_user(OTHER, PASSWORD)

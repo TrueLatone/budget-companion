@@ -6,7 +6,7 @@ from app.extensions import db
 
 
 class UserPreference(db.Model):
-    """Optional persistent planning and in-app reminder preferences."""
+    """Optional persistent planning and notification preferences."""
 
     __tablename__ = "user_preferences"
 
@@ -22,6 +22,10 @@ class UserPreference(db.Model):
     payment_reminders_enabled = db.Column(
         db.Boolean, nullable=False, default=True, server_default=db.true(),
     )
+    email_reminders_enabled = db.Column(
+        db.Boolean, nullable=False, default=False, server_default=db.false(),
+    )
+    email_reminder_locale = db.Column(db.String(2), nullable=True)
 
     user = db.relationship("User", back_populates="preference")
 

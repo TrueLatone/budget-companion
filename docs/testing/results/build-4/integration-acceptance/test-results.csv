@@ -1,0 +1,18 @@
+Case,Result,Actual,Executed tests,Evidence
+ER-01,PASS,Email remains disabled and the provider receives no message,1,automated/pytest-focused.xml
+ER-02,PASS,The checkbox remains checked and the saved email locale is vi,1,automated/pytest-focused.xml
+ER-03,PASS,The following scheduled run makes no provider call,1,automated/pytest-focused.xml
+ER-04,PASS,The digest includes the recurring bill,1,automated/pytest-focused.xml
+ER-05,PASS,The digest includes the one-off bill,1,automated/pytest-focused.xml
+ER-06,PASS,The digest excludes that bill,1,automated/pytest-focused.xml
+ER-07,PASS,The digest excludes that bill,1,automated/pytest-focused.xml
+ER-08,PASS,The digest excludes that bill,1,automated/pytest-focused.xml
+ER-09,PASS,The digest excludes that expense,1,automated/pytest-focused.xml
+ER-10,PASS,Only one same-day digest is accepted and the next run reevaluates eligibility,1,automated/pytest-focused.xml
+ER-11,PASS,The form rejects the forged identity and each message contains only its recipient's bills,1,automated/pytest-focused.xml
+ER-12,PASS,The rejection is recorded and only one eventual acceptance occurs,1,automated/pytest-focused.xml
+ER-13,PASS,Each channel follows its own preference,1,automated/pytest-focused.xml
+ER-14,PASS,Subjects and bodies include localized status amounts dates and settings links,2,automated/pytest-focused.xml
+ER-15,PASS,The digest includes the January bill and the December Dashboard excludes it,1,automated/pytest-focused.xml
+ER-16,PASS,Only the delivery ledger changes,1,automated/pytest-focused.xml
+ER-17,PASS,The message uses the new registered email,1,automated/pytest-focused.xml

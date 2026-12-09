@@ -3,6 +3,13 @@
 Dates use Asia/Bangkok (UTC+07). Build names describe milestones; they do not
 imply that a GitHub Release or tag was published.
 
+## Build 4 integration acceptance — 9 December 2026
+
+- KAN-92 adds opt-in scheduled English and Vietnamese email payment reminders to the independent Dashboard preference. The CLI sends to the registered address using the approved Vietnam calendar window and includes eligible bills across adjacent owned budget periods.
+- Migration `19a01e000005` preserves saved preferences and financial rows. Per-bill, per-local-day delivery claims protect against overlapping runs and ambiguous SMTP outcomes.
+- The team confirmed the Dashboard reminder window, same-period spending comparison, shorter-month cutoff, provisional warnings and funding presentation. See the [decision and verification records](docs/testing/results/build-4/integration-acceptance/README.md).
+- Final review traced all 31 use cases and replayed the complete local pytest suite. All 769 tests passed, including every one of the 738 baseline node IDs. Supabase test integration is tracked in KAN-93. Deployment, scheduler activation and external inbox verification are tracked in KAN-94.
+
 ## Build 3 PA4 candidate — 28 November 2026
 
 - Integrated KAN-73 Dashboard category details, three-month trends, six-month comparisons, and Day/Month progress. The Dashboard opens the matching Expense check-in for an owned task.

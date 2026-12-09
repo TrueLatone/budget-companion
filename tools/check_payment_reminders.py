@@ -10,6 +10,7 @@ from unittest.mock import patch
 from urllib.parse import urlsplit
 
 from alembic.migration import MigrationContext
+from alembic.script import ScriptDirectory
 from flask_migrate import upgrade
 from playwright.sync_api import expect, sync_playwright
 from sqlalchemy.pool import NullPool
@@ -71,7 +72,7 @@ def check_owner(page, base, month, task_id, evidence):
     print("PASS: EN and VI localization and no horizontal overflow at 320 and 390 px")
 
     page.goto(f"{base}/account?lang=vi")
-    setting = page.get_by_role("checkbox", name="Nhắc thanh toán")
+    setting = page.get_by_role("checkbox", name="Nhắc thanh toán trên Tổng quan", exact=True)
     expect(setting).to_be_checked()
     setting.uncheck()
     page.get_by_role("button", name="Lưu tùy chọn").click()
@@ -83,7 +84,7 @@ def check_owner(page, base, month, task_id, evidence):
 
     page.goto(f"{base}/account?lang=en")
     page.get_by_role("checkbox", name="Budget alerts").uncheck()
-    page.get_by_role("checkbox", name="Payment reminders").check()
+    page.get_by_role("checkbox", name="Payment reminders on the Dashboard", exact=True).check()
     page.get_by_role("button", name="Save preferences").click()
     expect(page.get_by_role("status")).to_contain_text("Your notification preferences were saved.")
     page.goto(overview + "&lang=en")
@@ -117,7 +118,7 @@ def run_browser(app, evidence):
         upgrade(directory=str(ROOT / "migrations"))
         with db.engine.connect() as connection:
             revision = MigrationContext.configure(connection).get_current_revision()
-        assert revision == "19a01e000004"
+        assert [revision] == ScriptDirectory(str(ROOT / "migrations")).get_heads()
         print(f"Fresh SQLite migrated to {revision}")
         owner = register_user(OWNER, PASSWORD)
         other = register_user(OTHER, PASSWORD)

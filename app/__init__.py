@@ -11,6 +11,7 @@ def create_app(test_config=None):
 
     app = Flask(__name__)
     app.config.from_object(Config)
+    app.config.from_prefixed_env(prefix="PAYMENT_REMINDERS", loads=str)
     if test_config:
         app.config.update(test_config)
 
@@ -42,6 +43,9 @@ def create_app(test_config=None):
 
     from app.workspace import register_workspace
     register_workspace(app)
+
+    from app.modules.payment_reminders import send_payment_reminders
+    app.cli.add_command(send_payment_reminders)
 
     from werkzeug.exceptions import HTTPException
     from flask import request, render_template

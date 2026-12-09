@@ -1,0 +1,18 @@
+Case,Scenario,Procedure,Expected result,Pytest case
+ER-01,Default email preference,Create a user with no preference then materialize a default preference and run the command,Email remains disabled and the provider receives no message,test_ER_01_email_disabled_by_default
+ER-02,Opt-in persistence,Enable email in Vietnamese then sign out and sign in,The checkbox remains checked and the saved email locale is vi,test_ER_02_opt_in_persists_on_reload_and_reauthentication
+ER-03,Opt-out suppression,Opt in and run then opt out and advance the Vietnam date,The following scheduled run makes no provider call,test_ER_03_opt_out_suppresses_subsequent_delivery
+ER-04,Due today,Run with an unpaid recurring bill due today,The digest includes the recurring bill,test_email_eligibility[ER-04]
+ER-05,Third day inclusive,Run with an unpaid one-off bill due three calendar days from today,The digest includes the one-off bill,test_email_eligibility[ER-05]
+ER-06,Fourth day excluded,Run with an unpaid bill due four calendar days from today,The digest excludes that bill,test_email_eligibility[ER-06]
+ER-07,Overdue excluded,Run with an unpaid bill due before today,The digest excludes that bill,test_email_eligibility[ER-07]
+ER-08,Paid excluded,Mark an in-window bill paid through the Expense service then run,The digest excludes that bill,test_email_eligibility[ER-08]
+ER-09,Undated excluded,Run with a scheduled expense without a due date,The digest excludes that expense,test_email_eligibility[ER-09]
+ER-10,Repeated runs,Run twice on the same Vietnam date then run a day later,Only one same-day digest is accepted and the next run reevaluates eligibility,test_ER_10_repeated_runs_send_once_per_bill_per_local_day
+ER-11,Account isolation,Try a forged preference POST and run with two opted-in users,The form rejects the forged identity and each message contains only its recipient's bills,test_ER_11_digests_and_preferences_are_owned
+ER-12,Provider rejection and retry,Return a definite rejection then retry twice,The rejection is recorded and only one eventual acceptance occurs,test_ER_12_definite_provider_failure_can_retry
+ER-13,Independent channels,Enable one reminder channel at a time and exercise Dashboard and CLI,Each channel follows its own preference,test_ER_13_dashboard_and_email_preferences_are_independent
+ER-14,Localized digest,Save each supported locale then capture messages from the CLI,Subjects and bodies include localized status amounts dates and settings links,test_ER_14_localized_digest_content
+ER-15,Month and year boundary,Use an end-of-December window and a January bill due on day three,The digest includes the January bill and the December Dashboard excludes it,test_ER_15_email_crosses_month_boundary_dashboard_uses_selected_month
+ER-16,Financial records unchanged,Snapshot every table before and after sending,Only the delivery ledger changes,test_ER_16_delivery_changes_only_the_delivery_ledger
+ER-17,Updated recipient,Save a new email through Account Settings and run the command,The message uses the new registered email,test_ER_17_uses_email_changed_in_account_settings

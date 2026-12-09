@@ -98,12 +98,14 @@ class NotificationPreferencesForm(LocalizedForm):
     label_keys = {
         "budget_alerts_enabled": "account_budget_alerts",
         "payment_reminders_enabled": "account_payment_reminders",
+        "email_reminders_enabled": "account_email_reminders",
         "save_preferences": "account_save_notifications",
     }
 
     notification_settings = HiddenField(default="1")
     budget_alerts_enabled = BooleanField(default=True, validators=[_validate_notification_checkbox])
     payment_reminders_enabled = BooleanField(default=True, validators=[_validate_notification_checkbox])
+    email_reminders_enabled = BooleanField(default=False, validators=[_validate_notification_checkbox])
     save_preferences = SubmitField("Save preferences")
 
     def validate_submission(self, submitted):
