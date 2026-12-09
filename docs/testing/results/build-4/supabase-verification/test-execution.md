@@ -1,29 +1,24 @@
 # KAN-93 test execution
 
-Run date is 9 December 2026 in Vietnam. The normal suite ran from an isolated
-Git snapshot of the merged application and migrations with the test-only
-environment guard applied. It collected all 769 node IDs from the KAN-92
-manifest and passed every test. The fixture code forces disposable configuration
-even when invoked from a clone containing `.env`. [SQLite log](automated/sqlite-regression.log) · [JUnit](automated/sqlite-regression.xml) · [IDs](automated/sqlite-test-ids.txt)
+The normal suite ran on 9 December 2026, Vietnam time, from an isolated Git
+snapshot with the test-only database guard active. All 769 KAN-92 node IDs were
+collected and passed. The application, migration and test files remain
+byte-equivalent to the regression source. Disposable PostgreSQL separately
+passed all 15 cases and the previous Build 4 upgrade. [SQLite log](automated/sqlite-regression.log) · [JUnit](automated/sqlite-regression.xml) · [IDs](automated/sqlite-test-ids.txt) · [Regression source and environment](automated/run-metadata.json) · [Local PostgreSQL report](automated/local-postgres/report.json)
 
-The local PostgreSQL harness runs against an empty loopback database and keeps
-run-specific synthetic data in that disposable cluster. The historical migration
-check uses separate empty databases. The remote harness first requests verified
-TLS and reads only catalog metadata and record-presence flags after connection.
-On this run the Supabase endpoint could not be reached and remote workflow
-checks did not execute. [Per-environment results](test-results.csv)
+The first Supabase probe could not reach the IPv6 Direct endpoint. The Session
+pooler restored connectivity with verified client TLS, but the creator's
+default SQL grants stopped the migration before any application writes. Those
+historical executions remain in the evidence. The authorized remediation
+removed exactly 16 grants. A fresh read-only check confirmed the same empty
+test database and zero effective default table privileges for both API roles.
+[Direct probe](automated/supabase/report.json) · [Original ACL blocker](automated/supabase-session/preflight-access-review/report.json) · [Remediation and readback](default-privilege-remediation.md)
 
-Application source and migration source are unchanged from the merged baseline.
-The execution record identifies the verification-tool commit, tree and runtime.
-[Execution metadata](automated/run-metadata.json)
-
-## Session pooler retest
-
-The new dotenv URL was checked in a fresh Flask process. IPv4 DNS and TCP
-passed. Certificate verification succeeded with the provider CA after the
-system trust store rejected the chain. The live read-only catalog and both
-HTTP health endpoints confirmed the PostgreSQL 17.12 test database. PG-01
-passed, PG-02 is blocked on default table grants, and PG-03–PG-15 were not run.
-Application and migration sources remain byte-equivalent to the source used
-for the 769-test regression. The harness-only changes were retested separately
-on disposable PostgreSQL. [Live health JUnit](automated/supabase-session/health-junit.xml) · [Live access check](automated/supabase-session/preflight-access-review/report.json) · [Disposable harness retest](automated/session-harness-local-retest/results/junit.xml)
+The live harness reached `19a01e000005`, verified an unchanged schema on the
+repeat upgrade, and passed PG-01 through PG-12. Browser capture timed out during
+PG-13, so this execution recorded PG-13 as failed and PG-14 and PG-15 as not
+run. A subsequent run used the same committed synthetic fixture. It ran the
+restart without the optional browser capture and passed PG-13, PG-14 and PG-15.
+The retest then captured all three authenticated screens in Chromium.
+See the live metadata for source and environment provenance and the CSV for
+the separate observations from each execution. [Initial live results](automated/supabase-live/results/report.json) · [Initial JUnit](automated/supabase-live/results/junit.xml) · [Targeted retest](automated/supabase-live/retest/report.json) · [Retest JUnit](automated/supabase-live/retest/junit.xml) · [Live metadata](automated/supabase-live/run-metadata.json) · [All test observations](test-results.csv)

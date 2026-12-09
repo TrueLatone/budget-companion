@@ -24,8 +24,13 @@ From the repository root:
 python tools/kan93/verify.py --output instance/kan93-probe --ca-file '<local-ca-path>'
 ```
 
-Match the printed target fingerprint to the authorized project and verify API
-exposure in the Dashboard. For an empty authorized test database:
+Match the printed target fingerprint to the authorized project. Record both
+Dashboard exposure settings and review effective PostgreSQL table privileges
+for the migration creator. If the ACL check flags residual grants, inspect the
+creator, schema, grantor and grantees before requesting any change. The linked
+audit records the exact remediation approved for this test project. For an
+empty authorized test database, run the harness after the preflight passes.
+[Default privilege audit](default-privilege-remediation.md)
 
 ```powershell
 python tools/kan93/verify.py --run --confirm-test-fingerprint '<verified-fingerprint>' --ca-file '<local-ca-path>' --output instance/kan93-run

@@ -14,13 +14,14 @@ Supabase's published CA. The backend view `pg_stat_ssl` reported that the
 pooler-to-database leg was unencrypted. The Dashboard's SSL enforcement setting
 still needs confirmation by the test owner. [Live probe](automated/supabase-session/preflight-access-review/report.json) · [Supabase on pooler TLS](https://supabase.com/kb/troubleshooting/pg_stat_ssl-shows-ssl-false-when-connecting-via-the-connection-pooler-59edc3)
 
-The read-only catalog showed default `SELECT`, `INSERT`, `UPDATE` and `DELETE`
-grants on new public tables for both `anon` and `authenticated`. The test
-database remains empty. Turn off **Automatically expose new tables** under
-**Integrations → Data API → Settings** on the authorized test project, then
-rerun the preflight. The catalog also showed SQL-only privileges. The harness
-reports those separately from privileges used by the Data API. The overall
-Data API toggle still requires Dashboard confirmation. [Default privilege guidance](https://supabase.com/docs/guides/api/securing-your-api#default-privileges)
+The initial catalog showed default `SELECT`, `INSERT`, `UPDATE` and `DELETE`
+grants on future public tables for both `anon` and `authenticated`. It also
+showed SQL-only privileges. The owner confirmed both Dashboard toggles were
+already off. The later audit identified the creator and grantor as `postgres`
+and scoped remediation to the future `public` tables created by that role.
+The readback confirmed zero effective privileges for `anon` and `authenticated`
+on every migrated app table and `alembic_version`.
+[Default privilege guidance](https://supabase.com/docs/guides/api/securing-your-api#default-privileges) · [Audit, remediation and readback](default-privilege-remediation.md)
 
 For a submission screenshot, show only the following settings. Crop the project
 identity, connection strings, API keys, certificates and personal data.

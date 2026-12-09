@@ -1,0 +1,5 @@
+Verified same authorized test database, Alembic head and synthetic run fixture.
+PG-13 PASS: A separate Flask process verified the saved address, opt-in and spending, and returned healthy HTTP responses.
+PG-14 PASS: Unique, foreign-key and check violations rolled back; the ledger cascaded on a scoped task deletion and the savepoint restored both rows.
+PG-15 PASS: Injected schedule failure rolled back confirmation and task creation; two PostgreSQL backends committed one check-in for one retry key.
+Browser evidence: {'status': 'PASS', 'count': 3}

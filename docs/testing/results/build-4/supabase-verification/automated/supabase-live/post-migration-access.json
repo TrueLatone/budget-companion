@@ -1,0 +1,2193 @@
+{
+  "identity": {
+    "current_role": "postgres",
+    "session_role": "postgres",
+    "schema": "public",
+    "postgresql_version": "17.12",
+    "backend_tls": false,
+    "expected_database": true
+  },
+  "revision": "19a01e000005",
+  "owners": {
+    "alembic_version": "postgres",
+    "assigned_expense_tasks": "postgres",
+    "budget_adjustment_details": "postgres",
+    "budget_adjustments": "postgres",
+    "budget_allocations": "postgres",
+    "budget_expenses": "postgres",
+    "budget_months": "postgres",
+    "budget_plans": "postgres",
+    "expense_categories": "postgres",
+    "expense_records": "postgres",
+    "monthly_reviews": "postgres",
+    "payment_reminder_deliveries": "postgres",
+    "recommendations": "postgres",
+    "user_preferences": "postgres",
+    "users": "postgres"
+  },
+  "effective_access": [
+    {
+      "table": "alembic_version",
+      "role": "anon",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "alembic_version",
+      "role": "anon",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "alembic_version",
+      "role": "anon",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "alembic_version",
+      "role": "anon",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "alembic_version",
+      "role": "anon",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "alembic_version",
+      "role": "anon",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "alembic_version",
+      "role": "anon",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "alembic_version",
+      "role": "anon",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "alembic_version",
+      "role": "authenticated",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "alembic_version",
+      "role": "authenticated",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "alembic_version",
+      "role": "authenticated",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "alembic_version",
+      "role": "authenticated",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "alembic_version",
+      "role": "authenticated",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "alembic_version",
+      "role": "authenticated",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "alembic_version",
+      "role": "authenticated",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "alembic_version",
+      "role": "authenticated",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "alembic_version",
+      "role": "service_role",
+      "privilege": "DELETE",
+      "allowed": true
+    },
+    {
+      "table": "alembic_version",
+      "role": "service_role",
+      "privilege": "INSERT",
+      "allowed": true
+    },
+    {
+      "table": "alembic_version",
+      "role": "service_role",
+      "privilege": "MAINTAIN",
+      "allowed": true
+    },
+    {
+      "table": "alembic_version",
+      "role": "service_role",
+      "privilege": "REFERENCES",
+      "allowed": true
+    },
+    {
+      "table": "alembic_version",
+      "role": "service_role",
+      "privilege": "SELECT",
+      "allowed": true
+    },
+    {
+      "table": "alembic_version",
+      "role": "service_role",
+      "privilege": "TRIGGER",
+      "allowed": true
+    },
+    {
+      "table": "alembic_version",
+      "role": "service_role",
+      "privilege": "TRUNCATE",
+      "allowed": true
+    },
+    {
+      "table": "alembic_version",
+      "role": "service_role",
+      "privilege": "UPDATE",
+      "allowed": true
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "anon",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "anon",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "anon",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "anon",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "anon",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "anon",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "anon",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "anon",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "authenticated",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "authenticated",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "authenticated",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "authenticated",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "authenticated",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "authenticated",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "authenticated",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "authenticated",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "service_role",
+      "privilege": "DELETE",
+      "allowed": true
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "service_role",
+      "privilege": "INSERT",
+      "allowed": true
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "service_role",
+      "privilege": "MAINTAIN",
+      "allowed": true
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "service_role",
+      "privilege": "REFERENCES",
+      "allowed": true
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "service_role",
+      "privilege": "SELECT",
+      "allowed": true
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "service_role",
+      "privilege": "TRIGGER",
+      "allowed": true
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "service_role",
+      "privilege": "TRUNCATE",
+      "allowed": true
+    },
+    {
+      "table": "assigned_expense_tasks",
+      "role": "service_role",
+      "privilege": "UPDATE",
+      "allowed": true
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "anon",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "anon",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "anon",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "anon",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "anon",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "anon",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "anon",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "anon",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "authenticated",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "authenticated",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "authenticated",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "authenticated",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "authenticated",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "authenticated",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "authenticated",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "authenticated",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "service_role",
+      "privilege": "DELETE",
+      "allowed": true
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "service_role",
+      "privilege": "INSERT",
+      "allowed": true
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "service_role",
+      "privilege": "MAINTAIN",
+      "allowed": true
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "service_role",
+      "privilege": "REFERENCES",
+      "allowed": true
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "service_role",
+      "privilege": "SELECT",
+      "allowed": true
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "service_role",
+      "privilege": "TRIGGER",
+      "allowed": true
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "service_role",
+      "privilege": "TRUNCATE",
+      "allowed": true
+    },
+    {
+      "table": "budget_adjustment_details",
+      "role": "service_role",
+      "privilege": "UPDATE",
+      "allowed": true
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "anon",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "anon",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "anon",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "anon",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "anon",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "anon",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "anon",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "anon",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "authenticated",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "authenticated",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "authenticated",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "authenticated",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "authenticated",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "authenticated",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "authenticated",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "authenticated",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "service_role",
+      "privilege": "DELETE",
+      "allowed": true
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "service_role",
+      "privilege": "INSERT",
+      "allowed": true
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "service_role",
+      "privilege": "MAINTAIN",
+      "allowed": true
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "service_role",
+      "privilege": "REFERENCES",
+      "allowed": true
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "service_role",
+      "privilege": "SELECT",
+      "allowed": true
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "service_role",
+      "privilege": "TRIGGER",
+      "allowed": true
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "service_role",
+      "privilege": "TRUNCATE",
+      "allowed": true
+    },
+    {
+      "table": "budget_adjustments",
+      "role": "service_role",
+      "privilege": "UPDATE",
+      "allowed": true
+    },
+    {
+      "table": "budget_allocations",
+      "role": "anon",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "budget_allocations",
+      "role": "anon",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "budget_allocations",
+      "role": "anon",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "budget_allocations",
+      "role": "anon",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "budget_allocations",
+      "role": "anon",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "budget_allocations",
+      "role": "anon",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "budget_allocations",
+      "role": "anon",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_allocations",
+      "role": "anon",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_allocations",
+      "role": "authenticated",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "budget_allocations",
+      "role": "authenticated",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "budget_allocations",
+      "role": "authenticated",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "budget_allocations",
+      "role": "authenticated",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "budget_allocations",
+      "role": "authenticated",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "budget_allocations",
+      "role": "authenticated",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "budget_allocations",
+      "role": "authenticated",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_allocations",
+      "role": "authenticated",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_allocations",
+      "role": "service_role",
+      "privilege": "DELETE",
+      "allowed": true
+    },
+    {
+      "table": "budget_allocations",
+      "role": "service_role",
+      "privilege": "INSERT",
+      "allowed": true
+    },
+    {
+      "table": "budget_allocations",
+      "role": "service_role",
+      "privilege": "MAINTAIN",
+      "allowed": true
+    },
+    {
+      "table": "budget_allocations",
+      "role": "service_role",
+      "privilege": "REFERENCES",
+      "allowed": true
+    },
+    {
+      "table": "budget_allocations",
+      "role": "service_role",
+      "privilege": "SELECT",
+      "allowed": true
+    },
+    {
+      "table": "budget_allocations",
+      "role": "service_role",
+      "privilege": "TRIGGER",
+      "allowed": true
+    },
+    {
+      "table": "budget_allocations",
+      "role": "service_role",
+      "privilege": "TRUNCATE",
+      "allowed": true
+    },
+    {
+      "table": "budget_allocations",
+      "role": "service_role",
+      "privilege": "UPDATE",
+      "allowed": true
+    },
+    {
+      "table": "budget_expenses",
+      "role": "anon",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "budget_expenses",
+      "role": "anon",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "budget_expenses",
+      "role": "anon",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "budget_expenses",
+      "role": "anon",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "budget_expenses",
+      "role": "anon",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "budget_expenses",
+      "role": "anon",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "budget_expenses",
+      "role": "anon",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_expenses",
+      "role": "anon",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_expenses",
+      "role": "authenticated",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "budget_expenses",
+      "role": "authenticated",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "budget_expenses",
+      "role": "authenticated",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "budget_expenses",
+      "role": "authenticated",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "budget_expenses",
+      "role": "authenticated",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "budget_expenses",
+      "role": "authenticated",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "budget_expenses",
+      "role": "authenticated",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_expenses",
+      "role": "authenticated",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_expenses",
+      "role": "service_role",
+      "privilege": "DELETE",
+      "allowed": true
+    },
+    {
+      "table": "budget_expenses",
+      "role": "service_role",
+      "privilege": "INSERT",
+      "allowed": true
+    },
+    {
+      "table": "budget_expenses",
+      "role": "service_role",
+      "privilege": "MAINTAIN",
+      "allowed": true
+    },
+    {
+      "table": "budget_expenses",
+      "role": "service_role",
+      "privilege": "REFERENCES",
+      "allowed": true
+    },
+    {
+      "table": "budget_expenses",
+      "role": "service_role",
+      "privilege": "SELECT",
+      "allowed": true
+    },
+    {
+      "table": "budget_expenses",
+      "role": "service_role",
+      "privilege": "TRIGGER",
+      "allowed": true
+    },
+    {
+      "table": "budget_expenses",
+      "role": "service_role",
+      "privilege": "TRUNCATE",
+      "allowed": true
+    },
+    {
+      "table": "budget_expenses",
+      "role": "service_role",
+      "privilege": "UPDATE",
+      "allowed": true
+    },
+    {
+      "table": "budget_months",
+      "role": "anon",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "budget_months",
+      "role": "anon",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "budget_months",
+      "role": "anon",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "budget_months",
+      "role": "anon",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "budget_months",
+      "role": "anon",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "budget_months",
+      "role": "anon",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "budget_months",
+      "role": "anon",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_months",
+      "role": "anon",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_months",
+      "role": "authenticated",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "budget_months",
+      "role": "authenticated",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "budget_months",
+      "role": "authenticated",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "budget_months",
+      "role": "authenticated",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "budget_months",
+      "role": "authenticated",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "budget_months",
+      "role": "authenticated",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "budget_months",
+      "role": "authenticated",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_months",
+      "role": "authenticated",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_months",
+      "role": "service_role",
+      "privilege": "DELETE",
+      "allowed": true
+    },
+    {
+      "table": "budget_months",
+      "role": "service_role",
+      "privilege": "INSERT",
+      "allowed": true
+    },
+    {
+      "table": "budget_months",
+      "role": "service_role",
+      "privilege": "MAINTAIN",
+      "allowed": true
+    },
+    {
+      "table": "budget_months",
+      "role": "service_role",
+      "privilege": "REFERENCES",
+      "allowed": true
+    },
+    {
+      "table": "budget_months",
+      "role": "service_role",
+      "privilege": "SELECT",
+      "allowed": true
+    },
+    {
+      "table": "budget_months",
+      "role": "service_role",
+      "privilege": "TRIGGER",
+      "allowed": true
+    },
+    {
+      "table": "budget_months",
+      "role": "service_role",
+      "privilege": "TRUNCATE",
+      "allowed": true
+    },
+    {
+      "table": "budget_months",
+      "role": "service_role",
+      "privilege": "UPDATE",
+      "allowed": true
+    },
+    {
+      "table": "budget_plans",
+      "role": "anon",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "budget_plans",
+      "role": "anon",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "budget_plans",
+      "role": "anon",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "budget_plans",
+      "role": "anon",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "budget_plans",
+      "role": "anon",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "budget_plans",
+      "role": "anon",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "budget_plans",
+      "role": "anon",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_plans",
+      "role": "anon",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_plans",
+      "role": "authenticated",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "budget_plans",
+      "role": "authenticated",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "budget_plans",
+      "role": "authenticated",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "budget_plans",
+      "role": "authenticated",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "budget_plans",
+      "role": "authenticated",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "budget_plans",
+      "role": "authenticated",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "budget_plans",
+      "role": "authenticated",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_plans",
+      "role": "authenticated",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "budget_plans",
+      "role": "service_role",
+      "privilege": "DELETE",
+      "allowed": true
+    },
+    {
+      "table": "budget_plans",
+      "role": "service_role",
+      "privilege": "INSERT",
+      "allowed": true
+    },
+    {
+      "table": "budget_plans",
+      "role": "service_role",
+      "privilege": "MAINTAIN",
+      "allowed": true
+    },
+    {
+      "table": "budget_plans",
+      "role": "service_role",
+      "privilege": "REFERENCES",
+      "allowed": true
+    },
+    {
+      "table": "budget_plans",
+      "role": "service_role",
+      "privilege": "SELECT",
+      "allowed": true
+    },
+    {
+      "table": "budget_plans",
+      "role": "service_role",
+      "privilege": "TRIGGER",
+      "allowed": true
+    },
+    {
+      "table": "budget_plans",
+      "role": "service_role",
+      "privilege": "TRUNCATE",
+      "allowed": true
+    },
+    {
+      "table": "budget_plans",
+      "role": "service_role",
+      "privilege": "UPDATE",
+      "allowed": true
+    },
+    {
+      "table": "expense_categories",
+      "role": "anon",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "expense_categories",
+      "role": "anon",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "expense_categories",
+      "role": "anon",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "expense_categories",
+      "role": "anon",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "expense_categories",
+      "role": "anon",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "expense_categories",
+      "role": "anon",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "expense_categories",
+      "role": "anon",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "expense_categories",
+      "role": "anon",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "expense_categories",
+      "role": "authenticated",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "expense_categories",
+      "role": "authenticated",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "expense_categories",
+      "role": "authenticated",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "expense_categories",
+      "role": "authenticated",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "expense_categories",
+      "role": "authenticated",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "expense_categories",
+      "role": "authenticated",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "expense_categories",
+      "role": "authenticated",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "expense_categories",
+      "role": "authenticated",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "expense_categories",
+      "role": "service_role",
+      "privilege": "DELETE",
+      "allowed": true
+    },
+    {
+      "table": "expense_categories",
+      "role": "service_role",
+      "privilege": "INSERT",
+      "allowed": true
+    },
+    {
+      "table": "expense_categories",
+      "role": "service_role",
+      "privilege": "MAINTAIN",
+      "allowed": true
+    },
+    {
+      "table": "expense_categories",
+      "role": "service_role",
+      "privilege": "REFERENCES",
+      "allowed": true
+    },
+    {
+      "table": "expense_categories",
+      "role": "service_role",
+      "privilege": "SELECT",
+      "allowed": true
+    },
+    {
+      "table": "expense_categories",
+      "role": "service_role",
+      "privilege": "TRIGGER",
+      "allowed": true
+    },
+    {
+      "table": "expense_categories",
+      "role": "service_role",
+      "privilege": "TRUNCATE",
+      "allowed": true
+    },
+    {
+      "table": "expense_categories",
+      "role": "service_role",
+      "privilege": "UPDATE",
+      "allowed": true
+    },
+    {
+      "table": "expense_records",
+      "role": "anon",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "expense_records",
+      "role": "anon",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "expense_records",
+      "role": "anon",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "expense_records",
+      "role": "anon",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "expense_records",
+      "role": "anon",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "expense_records",
+      "role": "anon",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "expense_records",
+      "role": "anon",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "expense_records",
+      "role": "anon",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "expense_records",
+      "role": "authenticated",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "expense_records",
+      "role": "authenticated",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "expense_records",
+      "role": "authenticated",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "expense_records",
+      "role": "authenticated",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "expense_records",
+      "role": "authenticated",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "expense_records",
+      "role": "authenticated",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "expense_records",
+      "role": "authenticated",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "expense_records",
+      "role": "authenticated",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "expense_records",
+      "role": "service_role",
+      "privilege": "DELETE",
+      "allowed": true
+    },
+    {
+      "table": "expense_records",
+      "role": "service_role",
+      "privilege": "INSERT",
+      "allowed": true
+    },
+    {
+      "table": "expense_records",
+      "role": "service_role",
+      "privilege": "MAINTAIN",
+      "allowed": true
+    },
+    {
+      "table": "expense_records",
+      "role": "service_role",
+      "privilege": "REFERENCES",
+      "allowed": true
+    },
+    {
+      "table": "expense_records",
+      "role": "service_role",
+      "privilege": "SELECT",
+      "allowed": true
+    },
+    {
+      "table": "expense_records",
+      "role": "service_role",
+      "privilege": "TRIGGER",
+      "allowed": true
+    },
+    {
+      "table": "expense_records",
+      "role": "service_role",
+      "privilege": "TRUNCATE",
+      "allowed": true
+    },
+    {
+      "table": "expense_records",
+      "role": "service_role",
+      "privilege": "UPDATE",
+      "allowed": true
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "anon",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "anon",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "anon",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "anon",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "anon",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "anon",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "anon",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "anon",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "authenticated",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "authenticated",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "authenticated",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "authenticated",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "authenticated",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "authenticated",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "authenticated",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "authenticated",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "service_role",
+      "privilege": "DELETE",
+      "allowed": true
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "service_role",
+      "privilege": "INSERT",
+      "allowed": true
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "service_role",
+      "privilege": "MAINTAIN",
+      "allowed": true
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "service_role",
+      "privilege": "REFERENCES",
+      "allowed": true
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "service_role",
+      "privilege": "SELECT",
+      "allowed": true
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "service_role",
+      "privilege": "TRIGGER",
+      "allowed": true
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "service_role",
+      "privilege": "TRUNCATE",
+      "allowed": true
+    },
+    {
+      "table": "monthly_reviews",
+      "role": "service_role",
+      "privilege": "UPDATE",
+      "allowed": true
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "anon",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "anon",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "anon",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "anon",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "anon",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "anon",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "anon",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "anon",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "authenticated",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "authenticated",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "authenticated",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "authenticated",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "authenticated",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "authenticated",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "authenticated",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "authenticated",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "service_role",
+      "privilege": "DELETE",
+      "allowed": true
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "service_role",
+      "privilege": "INSERT",
+      "allowed": true
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "service_role",
+      "privilege": "MAINTAIN",
+      "allowed": true
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "service_role",
+      "privilege": "REFERENCES",
+      "allowed": true
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "service_role",
+      "privilege": "SELECT",
+      "allowed": true
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "service_role",
+      "privilege": "TRIGGER",
+      "allowed": true
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "service_role",
+      "privilege": "TRUNCATE",
+      "allowed": true
+    },
+    {
+      "table": "payment_reminder_deliveries",
+      "role": "service_role",
+      "privilege": "UPDATE",
+      "allowed": true
+    },
+    {
+      "table": "recommendations",
+      "role": "anon",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "recommendations",
+      "role": "anon",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "recommendations",
+      "role": "anon",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "recommendations",
+      "role": "anon",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "recommendations",
+      "role": "anon",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "recommendations",
+      "role": "anon",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "recommendations",
+      "role": "anon",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "recommendations",
+      "role": "anon",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "recommendations",
+      "role": "authenticated",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "recommendations",
+      "role": "authenticated",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "recommendations",
+      "role": "authenticated",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "recommendations",
+      "role": "authenticated",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "recommendations",
+      "role": "authenticated",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "recommendations",
+      "role": "authenticated",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "recommendations",
+      "role": "authenticated",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "recommendations",
+      "role": "authenticated",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "recommendations",
+      "role": "service_role",
+      "privilege": "DELETE",
+      "allowed": true
+    },
+    {
+      "table": "recommendations",
+      "role": "service_role",
+      "privilege": "INSERT",
+      "allowed": true
+    },
+    {
+      "table": "recommendations",
+      "role": "service_role",
+      "privilege": "MAINTAIN",
+      "allowed": true
+    },
+    {
+      "table": "recommendations",
+      "role": "service_role",
+      "privilege": "REFERENCES",
+      "allowed": true
+    },
+    {
+      "table": "recommendations",
+      "role": "service_role",
+      "privilege": "SELECT",
+      "allowed": true
+    },
+    {
+      "table": "recommendations",
+      "role": "service_role",
+      "privilege": "TRIGGER",
+      "allowed": true
+    },
+    {
+      "table": "recommendations",
+      "role": "service_role",
+      "privilege": "TRUNCATE",
+      "allowed": true
+    },
+    {
+      "table": "recommendations",
+      "role": "service_role",
+      "privilege": "UPDATE",
+      "allowed": true
+    },
+    {
+      "table": "user_preferences",
+      "role": "anon",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "user_preferences",
+      "role": "anon",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "user_preferences",
+      "role": "anon",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "user_preferences",
+      "role": "anon",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "user_preferences",
+      "role": "anon",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "user_preferences",
+      "role": "anon",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "user_preferences",
+      "role": "anon",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "user_preferences",
+      "role": "anon",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "user_preferences",
+      "role": "authenticated",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "user_preferences",
+      "role": "authenticated",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "user_preferences",
+      "role": "authenticated",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "user_preferences",
+      "role": "authenticated",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "user_preferences",
+      "role": "authenticated",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "user_preferences",
+      "role": "authenticated",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "user_preferences",
+      "role": "authenticated",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "user_preferences",
+      "role": "authenticated",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "user_preferences",
+      "role": "service_role",
+      "privilege": "DELETE",
+      "allowed": true
+    },
+    {
+      "table": "user_preferences",
+      "role": "service_role",
+      "privilege": "INSERT",
+      "allowed": true
+    },
+    {
+      "table": "user_preferences",
+      "role": "service_role",
+      "privilege": "MAINTAIN",
+      "allowed": true
+    },
+    {
+      "table": "user_preferences",
+      "role": "service_role",
+      "privilege": "REFERENCES",
+      "allowed": true
+    },
+    {
+      "table": "user_preferences",
+      "role": "service_role",
+      "privilege": "SELECT",
+      "allowed": true
+    },
+    {
+      "table": "user_preferences",
+      "role": "service_role",
+      "privilege": "TRIGGER",
+      "allowed": true
+    },
+    {
+      "table": "user_preferences",
+      "role": "service_role",
+      "privilege": "TRUNCATE",
+      "allowed": true
+    },
+    {
+      "table": "user_preferences",
+      "role": "service_role",
+      "privilege": "UPDATE",
+      "allowed": true
+    },
+    {
+      "table": "users",
+      "role": "anon",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "users",
+      "role": "anon",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "users",
+      "role": "anon",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "users",
+      "role": "anon",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "users",
+      "role": "anon",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "users",
+      "role": "anon",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "users",
+      "role": "anon",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "users",
+      "role": "anon",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "users",
+      "role": "authenticated",
+      "privilege": "DELETE",
+      "allowed": false
+    },
+    {
+      "table": "users",
+      "role": "authenticated",
+      "privilege": "INSERT",
+      "allowed": false
+    },
+    {
+      "table": "users",
+      "role": "authenticated",
+      "privilege": "MAINTAIN",
+      "allowed": false
+    },
+    {
+      "table": "users",
+      "role": "authenticated",
+      "privilege": "REFERENCES",
+      "allowed": false
+    },
+    {
+      "table": "users",
+      "role": "authenticated",
+      "privilege": "SELECT",
+      "allowed": false
+    },
+    {
+      "table": "users",
+      "role": "authenticated",
+      "privilege": "TRIGGER",
+      "allowed": false
+    },
+    {
+      "table": "users",
+      "role": "authenticated",
+      "privilege": "TRUNCATE",
+      "allowed": false
+    },
+    {
+      "table": "users",
+      "role": "authenticated",
+      "privilege": "UPDATE",
+      "allowed": false
+    },
+    {
+      "table": "users",
+      "role": "service_role",
+      "privilege": "DELETE",
+      "allowed": true
+    },
+    {
+      "table": "users",
+      "role": "service_role",
+      "privilege": "INSERT",
+      "allowed": true
+    },
+    {
+      "table": "users",
+      "role": "service_role",
+      "privilege": "MAINTAIN",
+      "allowed": true
+    },
+    {
+      "table": "users",
+      "role": "service_role",
+      "privilege": "REFERENCES",
+      "allowed": true
+    },
+    {
+      "table": "users",
+      "role": "service_role",
+      "privilege": "SELECT",
+      "allowed": true
+    },
+    {
+      "table": "users",
+      "role": "service_role",
+      "privilege": "TRIGGER",
+      "allowed": true
+    },
+    {
+      "table": "users",
+      "role": "service_role",
+      "privilege": "TRUNCATE",
+      "allowed": true
+    },
+    {
+      "table": "users",
+      "role": "service_role",
+      "privilege": "UPDATE",
+      "allowed": true
+    }
+  ],
+  "default_acl_matches_remediated_snapshot": true,
+  "application_tables": 14,
+  "anon_and_authenticated_denials": 240
+}

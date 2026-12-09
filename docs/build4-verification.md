@@ -15,10 +15,11 @@ KAN-94 tracks release deployment, scheduled delivery and external inbox checks.
 ## KAN-93 database verification
 
 The scoped [KAN-93 report](testing/results/build-4/supabase-verification/README.md)
-records separate SQLite, disposable PostgreSQL and Supabase outcomes. The
-Supabase Session pooler passed client TLS verification, authenticated to
-PostgreSQL 17.12 and passed Flask health checks. Default grants to API roles
-block live migration and workflow verification on the empty test database.
+records 769 passing SQLite regression tests and PG-01 through PG-15 passing on
+both disposable PostgreSQL and the authorized Supabase test project. After
+removing creator-specific default grants for two API roles, the Session pooler
+run reached `19a01e000005` on PostgreSQL 17.12 and verified 14 application
+tables. Deployment and external email delivery remain KAN-94 work.
 
 ## Budget Planning verification
 

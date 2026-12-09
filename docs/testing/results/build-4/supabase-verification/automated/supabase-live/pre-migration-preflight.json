@@ -1,0 +1,22 @@
+{
+  "environment": "Supabase",
+  "mode": "session pooler",
+  "target_fingerprint": "fa35499278534995",
+  "configured_sslmode": "unset",
+  "tls": "client hostname and certificate verified with verify-full",
+  "postgresql_version": "17.12",
+  "database_name_verified": true,
+  "schema": "public",
+  "role_kind": "postgres admin",
+  "backend_tls": false,
+  "initial_revisions": [],
+  "application_tables": [],
+  "other_public_table_count": 0,
+  "extension_public_table_count": 0,
+  "isolation": "application tables empty apart from built-in categories; no Auth users found",
+  "data_api_roles": [
+    "anon",
+    "authenticated"
+  ],
+  "default_table_privileges": []
+}

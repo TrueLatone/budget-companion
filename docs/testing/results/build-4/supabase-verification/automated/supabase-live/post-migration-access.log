@@ -1,0 +1,3 @@
+14 application tables and alembic_version are all owned by postgres.
+240 effective table privilege checks for anon and authenticated denied (15 tables x 2 roles x 8 privileges).
+Default ACLs, managed schemas and schema usage still match the post-remediation snapshot.

@@ -1,10 +1,10 @@
 # Budget Companion — Group 10
 
 **Project:** Responsive web application for student renters to plan and monitor living expenses.  
-**Status (9 December 2026)** Build 4 integration and KAN-92 are ready for review.
+**Status (9 December 2026)** KAN-92 is merged into the Build 4 baseline.
 The full local regression passed **769 tests**, preserving all 738 baseline test
-IDs. KAN-93 covers Supabase configuration and validation on a separate test
-database. KAN-94 covers release deployment, scheduled delivery and external
+IDs. KAN-93 verified the migration and all 15 acceptance cases on a separate
+Supabase test database. KAN-94 covers release deployment, scheduled delivery and external
 mail verification. See [Build 4 verification](docs/build4-verification.md).
 
 | Build | Verified source/history | Status |
@@ -25,7 +25,7 @@ the canonical database. See the [changelog](CHANGELOG.md) and
 - Frontend: Jinja2 + Bootstrap 5 + vanilla JavaScript.
 - ORM: Flask-SQLAlchemy; migrations: Flask-Migrate.
 - Database: PostgreSQL managed by Supabase (`DATABASE_URL`).
-- Local verification: SQLite and disposable PostgreSQL for KAN-92. Supabase test integration and deployment verification are tracked in KAN-93 and KAN-94.
+- Verification: SQLite regression and disposable PostgreSQL. KAN-93 also verified the separate Supabase test database. KAN-94 tracks deployment verification.
 - Testing: pytest. No GitHub Actions workflow is configured in this repository yet.
 
 ## Getting started

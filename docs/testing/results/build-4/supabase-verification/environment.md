@@ -33,3 +33,12 @@ Both Flask health endpoints returned HTTP 200, and SQLAlchemy pre-ping
 replaced a closed pooled connection. `pg_stat_ssl` reported `false` on the
 separate pooler-to-database connection. The access check found zero application
 tables, zero Alembic revisions and no Supabase Auth users. [Health and pool recovery](automated/supabase-session/health-report.json) · [Read-only catalog check](automated/supabase-session/preflight-access-review/report.json) · [Supabase on pooler TLS](https://supabase.com/kb/troubleshooting/pg_stat_ssl-shows-ssl-false-when-connecting-via-the-connection-pooler-59edc3)
+
+## Live migration and acceptance run
+
+The same authorized test project passed preflight after remediation. Its
+Session pooler, PostgreSQL 17.12 version and certificate verification matched
+the read-only retest. The migration engine used `postgres` in `public`, and
+the post-migration catalog confirmed that owner on all application tables.
+The separate pooler-to-database TLS observation remained `false`.
+[ACL audit and scope](default-privilege-remediation.md) · [Live execution metadata](automated/supabase-live/run-metadata.json)

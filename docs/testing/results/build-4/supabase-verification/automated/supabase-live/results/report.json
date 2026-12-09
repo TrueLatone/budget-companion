@@ -1,0 +1,122 @@
+{
+  "run_id": "6f114561cdc4",
+  "utc": "2026-12-09T10:33:32.444286+00:00",
+  "cases": [
+    {
+      "id": "PG-01",
+      "status": "PASS",
+      "detail": "Loopback Flask process served application and database health; pre-ping recovered a closed pooled connection."
+    },
+    {
+      "id": "PG-02",
+      "status": "PASS",
+      "detail": "Canonical migration completed and repeated upgrade was a no-op. Alembic metadata and catalog checks passed."
+    },
+    {
+      "id": "PG-03",
+      "status": "PASS",
+      "detail": "Registered two synthetic accounts and verified saved plan, notification defaults and locale on PostgreSQL."
+    },
+    {
+      "id": "PG-04",
+      "status": "PASS",
+      "detail": "One owned period persisted with exact funding; duplicate and foreign access were rejected."
+    },
+    {
+      "id": "PG-05",
+      "status": "PASS",
+      "detail": "Three drafts conserved integer VND and preserved mandatory bills; selected the balanced plan."
+    },
+    {
+      "id": "PG-06",
+      "status": "PASS",
+      "detail": "Confirmation created exactly 34 tasks. Retrying retained all IDs and allocation totals."
+    },
+    {
+      "id": "PG-07",
+      "status": "PASS",
+      "detail": "Planned and unexpected purchases persisted with exact VND; No Expense wrote a task status without a purchase."
+    },
+    {
+      "id": "PG-08",
+      "status": "PASS",
+      "detail": "An edit and deletion recalculated the committed Dashboard spending total to 20,001 VND."
+    },
+    {
+      "id": "PG-09",
+      "status": "PASS",
+      "detail": "Dashboard showed actual spending and an unknown remaining balance; insufficient-data recommendations left financial tables unchanged."
+    },
+    {
+      "id": "PG-10",
+      "status": "PASS",
+      "detail": "D+0 and D+3 were included, D+4 excluded; paid status and the in-app preference suppressed reminders."
+    },
+    {
+      "id": "PG-11",
+      "status": "PASS",
+      "detail": "Persisted opt-in, used updated address with mocked SMTP, and suppressed same-day delivery without a financial change."
+    },
+    {
+      "id": "PG-12",
+      "status": "PASS",
+      "detail": "The second account could neither access owned pages nor change the first account's schedule, expenses, settings or reminders."
+    },
+    {
+      "id": "PG-13",
+      "status": "FAIL",
+      "detail": "TimeoutError at zones.py:58"
+    },
+    {
+      "id": "PG-14",
+      "status": "NOT RUN",
+      "detail": "Prerequisite PG-13 did not pass."
+    },
+    {
+      "id": "PG-15",
+      "status": "NOT RUN",
+      "detail": "Prerequisite PG-13 did not pass."
+    }
+  ],
+  "environment": "Supabase",
+  "mode": "session pooler",
+  "target_fingerprint": "fa35499278534995",
+  "configured_sslmode": "unset",
+  "tls": "client hostname and certificate verified with verify-full",
+  "postgresql_version": "17.12",
+  "database_name_verified": true,
+  "schema": "public",
+  "role_kind": "postgres admin",
+  "backend_tls": false,
+  "initial_revisions": [],
+  "application_tables": [
+    "assigned_expense_tasks",
+    "budget_adjustment_details",
+    "budget_adjustments",
+    "budget_allocations",
+    "budget_expenses",
+    "budget_months",
+    "budget_plans",
+    "expense_categories",
+    "expense_records",
+    "monthly_reviews",
+    "payment_reminder_deliveries",
+    "recommendations",
+    "user_preferences",
+    "users"
+  ],
+  "other_public_table_count": 0,
+  "extension_public_table_count": 0,
+  "isolation": "application tables empty apart from built-in categories; no Auth users found",
+  "data_api_roles": [
+    "anon",
+    "authenticated"
+  ],
+  "default_table_privileges": [],
+  "repeat_upgrade_schema_unchanged": true,
+  "revision": "19a01e000005",
+  "schema_diff_count": 0,
+  "data_api_grants": [],
+  "migration_path": "fresh",
+  "status": "FAIL"
+}

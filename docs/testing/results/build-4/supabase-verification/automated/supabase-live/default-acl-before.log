@@ -1,0 +1,10 @@
+Authorized project found, PostgreSQL 17.12 | session role postgres | current role postgres | schema public
+Application tables 0 | revisions []
+postgres / public / postgres / anon : DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+postgres / public / postgres / authenticated : DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+postgres / public / postgres / postgres : DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+postgres / public / postgres / service_role : DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+supabase_admin / public / supabase_admin / anon : DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+supabase_admin / public / supabase_admin / authenticated : DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+supabase_admin / public / supabase_admin / postgres : DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+supabase_admin / public / supabase_admin / service_role : DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE

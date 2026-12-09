@@ -1,0 +1,2596 @@
+{
+  "identity": {
+    "current_role": "postgres",
+    "session_role": "postgres",
+    "schema": "public",
+    "postgresql_version": "17.12",
+    "backend_tls": false,
+    "expected_database": true
+  },
+  "migration_heads": [
+    "19a01e000005"
+  ],
+  "applied_revisions": [],
+  "application_tables": [],
+  "other_public_table_count": 0,
+  "managed_schemas": [
+    "auth",
+    "extensions",
+    "graphql",
+    "graphql_public",
+    "realtime",
+    "storage",
+    "vault"
+  ],
+  "api_has_public_usage": {
+    "anon": true,
+    "authenticated": true,
+    "service_role": true
+  },
+  "default_acl": [
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "anon",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "authenticated",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "f",
+      "grantor": "postgres",
+      "grantee": "anon",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "f",
+      "grantor": "postgres",
+      "grantee": "authenticated",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "f",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "f",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "anon",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "authenticated",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "S",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "f",
+      "grantor": "postgres",
+      "grantee": "anon",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "f",
+      "grantor": "postgres",
+      "grantee": "authenticated",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "f",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "f",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "creator": "postgres",
+      "schema": "storage",
+      "object_type": "r",
+      "grantor": "postgres",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "extensions",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": true
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "extensions",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": true
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "extensions",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "USAGE",
+      "grantable": true
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "extensions",
+      "object_type": "f",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "EXECUTE",
+      "grantable": true
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "extensions",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": true
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "extensions",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": true
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "extensions",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": true
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "extensions",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": true
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "extensions",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": true
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "extensions",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": true
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "extensions",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": true
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "extensions",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": true
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "f",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "f",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "f",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "f",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "f",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "f",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "f",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "f",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "graphql_public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "f",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "f",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "f",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "f",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "anon",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "authenticated",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "public",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "service_role",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "dashboard_user",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "dashboard_user",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "dashboard_user",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "S",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "f",
+      "grantor": "supabase_admin",
+      "grantee": "dashboard_user",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "f",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "dashboard_user",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "dashboard_user",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "dashboard_user",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "dashboard_user",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "dashboard_user",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "dashboard_user",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "dashboard_user",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "dashboard_user",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": true
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": true
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_admin",
+      "schema": "realtime",
+      "object_type": "r",
+      "grantor": "supabase_admin",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "S",
+      "grantor": "supabase_auth_admin",
+      "grantee": "dashboard_user",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "S",
+      "grantor": "supabase_auth_admin",
+      "grantee": "dashboard_user",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "S",
+      "grantor": "supabase_auth_admin",
+      "grantee": "dashboard_user",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "S",
+      "grantor": "supabase_auth_admin",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "S",
+      "grantor": "supabase_auth_admin",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "S",
+      "grantor": "supabase_auth_admin",
+      "grantee": "postgres",
+      "privilege": "USAGE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "f",
+      "grantor": "supabase_auth_admin",
+      "grantee": "dashboard_user",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "f",
+      "grantor": "supabase_auth_admin",
+      "grantee": "postgres",
+      "privilege": "EXECUTE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "r",
+      "grantor": "supabase_auth_admin",
+      "grantee": "dashboard_user",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "r",
+      "grantor": "supabase_auth_admin",
+      "grantee": "dashboard_user",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "r",
+      "grantor": "supabase_auth_admin",
+      "grantee": "dashboard_user",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "r",
+      "grantor": "supabase_auth_admin",
+      "grantee": "dashboard_user",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "r",
+      "grantor": "supabase_auth_admin",
+      "grantee": "dashboard_user",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "r",
+      "grantor": "supabase_auth_admin",
+      "grantee": "dashboard_user",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "r",
+      "grantor": "supabase_auth_admin",
+      "grantee": "dashboard_user",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "r",
+      "grantor": "supabase_auth_admin",
+      "grantee": "dashboard_user",
+      "privilege": "UPDATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "r",
+      "grantor": "supabase_auth_admin",
+      "grantee": "postgres",
+      "privilege": "DELETE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "r",
+      "grantor": "supabase_auth_admin",
+      "grantee": "postgres",
+      "privilege": "INSERT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "r",
+      "grantor": "supabase_auth_admin",
+      "grantee": "postgres",
+      "privilege": "MAINTAIN",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "r",
+      "grantor": "supabase_auth_admin",
+      "grantee": "postgres",
+      "privilege": "REFERENCES",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "r",
+      "grantor": "supabase_auth_admin",
+      "grantee": "postgres",
+      "privilege": "SELECT",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "r",
+      "grantor": "supabase_auth_admin",
+      "grantee": "postgres",
+      "privilege": "TRIGGER",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "r",
+      "grantor": "supabase_auth_admin",
+      "grantee": "postgres",
+      "privilege": "TRUNCATE",
+      "grantable": false
+    },
+    {
+      "creator": "supabase_auth_admin",
+      "schema": "auth",
+      "object_type": "r",
+      "grantor": "supabase_auth_admin",
+      "grantee": "postgres",
+      "privilege": "UPDATE",
+      "grantable": false
+    }
+  ],
+  "target_fingerprint": "fa35499278534995",
+  "remediation_sql": "ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public\nREVOKE SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER, MAINTAIN\nON TABLES FROM anon, authenticated",
+  "scope_verified_in_transaction": {
+    "removed_default_grants": 16,
+    "other_default_grants_identical": true,
+    "managed_schema_inventory_identical": true,
+    "public_schema_usage_identical": true
+  }
+}

@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="Supabase targeted retest" tests="3"><testcase name="PG-13" classname="kan93.postgresql" /><testcase name="PG-14" classname="kan93.postgresql" /><testcase name="PG-15" classname="kan93.postgresql" /></testsuite>

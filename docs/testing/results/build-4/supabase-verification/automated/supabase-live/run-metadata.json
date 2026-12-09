@@ -1,0 +1,105 @@
+{
+  "date_vietnam": "2026-12-09",
+  "application_and_migration_baseline": {
+    "commit": "810ba4e262319a7917be1737d47e9729da60a3f2",
+    "tree": "c547ba6ead0bb4ae1f320f64e8fc5653d15e3d2b"
+  },
+  "initial_live_harness": {
+    "commit": "13196a3427050b00e6a2369fb21a40bad37399ef",
+    "tree": "9fb3ec7c0c54940d8d723d02d97d8f24a9cb0f04"
+  },
+  "targeted_retest": {
+    "browser_harness_source": {
+      "commit": "65e706a0bb99ee0503e0f74acf40285d876e2be5",
+      "tree": "0aca9e8411b045563b63fdeab3db0c8c1888de91"
+    },
+    "execution": "Scoped local driver reused the committed restart, constraints, concurrency and screenshot methods for the same run fixture.",
+    "utc": "2026-12-09T10:41:54.261956+00:00"
+  },
+  "application_and_migrations_byte_equivalent_to_baseline": true,
+  "regression": {
+    "commit": "1a411a008e337be9b22b4718af29de4f5dbe388c",
+    "tree": "13d2733b855efffe6cbb88b4fc7aeb850a01cc51",
+    "environment": "disposable SQLite",
+    "passed": 769,
+    "baseline_ids_retained": 769
+  },
+  "runtime": {
+    "python": "3.12.12",
+    "psycopg": "3.3.9",
+    "libpq_version_number": 180004,
+    "playwright": "1.65.3",
+    "chrome": "158.0.8127.108"
+  },
+  "database": {
+    "environment": "authorized Supabase test project",
+    "postgresql": "17.12",
+    "mode": "IPv4 Session pooler, port 5432",
+    "target_fingerprint": "fa35499278534995",
+    "client_tls": "client hostname and certificate verified with verify-full",
+    "backend_tls_from_pg_stat_ssl": false,
+    "current_role": "postgres",
+    "schema": "public",
+    "migration_heads": [
+      "19a01e000005"
+    ],
+    "application_tables": 14,
+    "schema_diff_count": 0,
+    "repeat_upgrade_schema_unchanged": true,
+    "removed_direct_default_grants": 16,
+    "effective_api_role_table_privilege_denials": 240
+  },
+  "run_id": "6f114561cdc4",
+  "initial_execution_utc": "2026-12-09T10:33:32.444286+00:00",
+  "initial_cases": {
+    "PG-01": "PASS",
+    "PG-02": "PASS",
+    "PG-03": "PASS",
+    "PG-04": "PASS",
+    "PG-05": "PASS",
+    "PG-06": "PASS",
+    "PG-07": "PASS",
+    "PG-08": "PASS",
+    "PG-09": "PASS",
+    "PG-10": "PASS",
+    "PG-11": "PASS",
+    "PG-12": "PASS",
+    "PG-13": "FAIL",
+    "PG-14": "NOT RUN",
+    "PG-15": "NOT RUN"
+  },
+  "final_cases": {
+    "PG-01": "PASS",
+    "PG-02": "PASS",
+    "PG-03": "PASS",
+    "PG-04": "PASS",
+    "PG-05": "PASS",
+    "PG-06": "PASS",
+    "PG-07": "PASS",
+    "PG-08": "PASS",
+    "PG-09": "PASS",
+    "PG-10": "PASS",
+    "PG-11": "PASS",
+    "PG-12": "PASS",
+    "PG-13": "PASS",
+    "PG-14": "PASS",
+    "PG-15": "PASS"
+  },
+  "screenshots": {
+    "phase": "after targeted execution",
+    "pixel_dimensions": {
+      "account-preferences.png": [
+        1040,
+        359
+      ],
+      "expense-schedule.png": [
+        1440,
+        5712
+      ],
+      "dashboard.png": [
+        1440,
+        2062
+      ]
+    }
+  }
+}

@@ -1,39 +1,44 @@
 # KAN-93 review drafts
 
-## Suggested commits
-
-- `test(KAN-93): isolate regression tests and add PostgreSQL acceptance harness`
-- `docs(KAN-93): record database verification and team handoffs`
-- `test(KAN-93): check Supabase API grants and migration replay`
-- `docs(KAN-93): record live Session pooler retest and migration blocker`
-
 ## Pull request draft
 
-**KAN-93: Validate PostgreSQL migrations and prepare Supabase verification**
+**KAN-93: Configure Supabase PostgreSQL and Validate Database Migrations**
 
 Base `main` · Head `feature/KAN-93-supabase-verification`
 
-Adds an explicit PostgreSQL harness with read-only remote preflight, local and
-live result separation, TLS checks and narrowly scoped synthetic workflows.
-Ordinary pytest uses disposable databases. The branch records migration and
-workflow evidence without changing the canonical migration head.
+This PR isolates ordinary pytest from local dotenv configuration and adds a
+PostgreSQL acceptance harness, migration and schema checks, and team handoffs.
+The application code and canonical migrations match the merged KAN-92 baseline.
 
-The SQLite regression passed 769 tests. Disposable PostgreSQL 17.12 passed
-PG-01–PG-15 and the fresh and previous Build 4 migration checks at `19a01e000005`.
+On the authorized Supabase test project, the Session pooler restored IPv4
+connectivity. The client verified the server certificate and hostname with
+Supabase's CA. The original preflight found real SQL grants for future tables
+created by `postgres` in `public`. The project owner confirmed both API
+exposure settings were already off. The scoped remediation removed 16 grants
+to `anon` and `authenticated` and preserved the remaining ACLs, including
+`supabase_admin` defaults. The post-migration audit verified 240 denials.
+[Privilege audit and readback](default-privilege-remediation.md)
 
-The Session pooler restored IPv4 connectivity. Live PG-01 passed on Supabase
-PostgreSQL 17.12 with verified TLS to the pooler. The database contains none
-of the application's tables and has no Alembic revision. Default API table
-grants block live migration and downstream workflow tests. See the
-[KAN-93 evidence](README.md) and [deployment handoff](kan-94-handoff.md).
-[Jira](https://clc-team-sv4ti5es.atlassian.net/browse/KAN-93)
+- PostgreSQL 17.12 reached the single Alembic head `19a01e000005`. All 14
+  application tables matched the models and the repeat upgrade kept the same schema.
+- PG-01 through PG-15 passed on Supabase across the initial execution and
+  scoped retest. The records preserve the original preflight blocker and the
+  browser timeout separately. Disposable PostgreSQL also passed all 15 cases.
+- The isolated SQLite regression passed all 769 retained test IDs. Reminder
+  claim verification used mocked SMTP. KAN-94 owns deployment, production
+  TLS review, scheduler activation and the external inbox check.
 
-## Jira progress comment draft
+[Jira KAN-93](https://clc-team-sv4ti5es.atlassian.net/browse/KAN-93) · [Verification evidence](README.md) · [Deployment handoff](kan-94-handoff.md)
 
-KAN-93 verification tooling and the team handoffs are prepared. The full
-disposable regression passed 769 tests, retaining every baseline ID. The
-disposable PostgreSQL 17.12 run passed all 15 PG cases at `19a01e000005`.
-The Session pooler now passes live PG-01 against PostgreSQL 17.12 with the
-provider CA. The authorized database is empty. Default CRUD grants to both API
-roles block PG-02 and the dependent workflow cases. KAN-93 remains open and
-the live retest has made zero writes.
+## Jira completion comment draft
+
+KAN-93 verification is complete on the authorized Supabase test project.
+PostgreSQL 17.12 passed PG-01 through PG-15 over the Session pooler. Verified
+client TLS, the single Alembic head `19a01e000005`, 14 matching application
+tables, repeat upgrade, persistence after restart, constraint rollback and
+the one-purchase result for a shared retry key. Removed 16 creator-specific
+default grants and confirmed both API roles have zero effective privileges on
+the migrated tables. The isolated regression passed all 769 retained tests.
+The evidence includes the original blockers and retests. KAN-95 and KAN-97
+have scoped synthetic-fixture instructions. KAN-94 retains the deployment,
+pooler backend TLS review, scheduler and external email checks.

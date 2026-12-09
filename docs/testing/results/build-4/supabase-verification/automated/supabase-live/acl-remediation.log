@@ -1,0 +1,5 @@
+Committed only the authorized PostgreSQL public-table default privilege change.
+Removed 16 direct defaults: eight table privileges each for anon and authenticated.
+All other default ACL rows, including supabase_admin and service_role, and schema usage matched the pre-write snapshot.
+Fresh verified-TLS connection: effective API-role defaults for postgres-created tables are empty.
+Preflight PASS: authorized empty database, no Alembic revision, PostgreSQL 17.12
