@@ -30,6 +30,7 @@ from app.extensions import db
 
 HEAD = "19a01e000005"
 PREVIOUS = "19a01e000004"
+DATA_API_TABLE_OPERATIONS = {"SELECT", "INSERT", "UPDATE", "DELETE"}
 
 
 class Blocked(Exception):
@@ -118,6 +119,9 @@ def inspect_target(app, report):
         report.update(postgresql_version=version, database_name_verified=True, schema="public",
                       role_kind="postgres admin" if login == "postgres" else "non-postgres login",
                       backend_tls=ssl)
+        if report["environment"] == "Supabase":
+            assert db.engine.url.query["sslmode"] == "verify-full"
+            report["tls"] = "client hostname and certificate verified with verify-full"
         inspector = sa.inspect(conn)
         public = set(inspector.get_table_names(schema="public"))
         extension_tables = set(conn.scalars(sa.text("""
@@ -145,36 +149,66 @@ def inspect_target(app, report):
         report["isolation"] = "application tables empty apart from built-in categories; no Auth users found"
         roles = list(conn.scalars(sa.text("SELECT rolname FROM pg_roles WHERE rolname IN ('anon','authenticated') ORDER BY rolname")))
         report["data_api_roles"] = roles
-        if roles and conn.scalar(sa.text("""
-            SELECT EXISTS (
-                SELECT 1 FROM pg_default_acl d CROSS JOIN LATERAL aclexplode(d.defaclacl) acl
-                WHERE d.defaclrole = current_user::regrole AND d.defaclobjtype = 'r'
-                  AND d.defaclnamespace IN (0, 'public'::regnamespace)
-                  AND (acl.grantee = 0 OR EXISTS (
-                      SELECT 1 FROM pg_roles r WHERE r.rolname IN ('anon','authenticated')
-                        AND CASE WHEN acl.grantee = 0 THEN false ELSE pg_has_role(r.oid, acl.grantee, 'USAGE') END
-                  ))
-            )
-        """)):
+        default_grants = conn.execute(sa.text("""
+            SELECT DISTINCT r.rolname, acl.privilege_type
+            FROM pg_default_acl d CROSS JOIN LATERAL aclexplode(d.defaclacl) acl
+            JOIN pg_roles r ON r.rolname IN ('anon','authenticated')
+            WHERE d.defaclrole = current_user::regrole AND d.defaclobjtype = 'r'
+              AND d.defaclnamespace IN (0, 'public'::regnamespace)
+              AND CASE WHEN acl.grantee = 0 THEN true ELSE pg_has_role(r.oid, acl.grantee, 'USAGE') END
+            ORDER BY r.rolname, acl.privilege_type
+        """)).all() if roles else []
+        report["default_table_privileges"] = [{"role": role, "privilege": privilege}
+                                              for role, privilege in default_grants]
+        # Supabase's exposure toggle can retain SQL-only privileges such as
+        # REFERENCES and TRIGGER. Report them without treating them as REST access.
+        if any(privilege in DATA_API_TABLE_OPERATIONS for _, privilege in default_grants):
             raise Blocked("Default table grants can expose new tables to API roles. Review test-project grants before running migrations.")
     return revision
+
+
+def schema_signature(app):
+    with app.app_context(), db.engine.connect() as conn:
+        inspector = sa.inspect(conn)
+        tables = set(inspector.get_table_names(schema="public")) & set(db.metadata.tables)
+        inventory = {
+            name: [inspector.get_columns(name), inspector.get_pk_constraint(name),
+                   inspector.get_foreign_keys(name), inspector.get_unique_constraints(name),
+                   inspector.get_check_constraints(name), inspector.get_indexes(name)]
+            for name in sorted(tables)
+        }
+        return sha256(json.dumps(inventory, sort_keys=True, default=str).encode()).hexdigest()
 
 
 def migrate_and_validate(app, initial, report, directory):
     runner = app.test_cli_runner()
     os.chdir(ROOT)
-    for args, expected in ((["heads"], HEAD), (["current"], initial[0] if initial else None),
-                           (["upgrade"], None), (["current"], HEAD), (["upgrade"], None), (["current"], HEAD)):
-        outcome = runner.invoke(args=["db", *args])
-        if outcome.exit_code:
-            raise Blocked(f"Flask-Migrate {' '.join(args)} failed: {safe_reason(outcome.exception)}")
-        if args == ["heads"]:
-            assert ScriptDirectory(str(ROOT / "migrations")).get_heads() == [expected]
-        if args == ["current"]:
-            with app.app_context(), db.engine.connect() as conn:
-                assert MigrationContext.configure(conn).get_current_heads() == ((expected,) if expected else ())
-        print(f"ALEMBIC db {' '.join(args)}: PASS" + (f" ({expected})" if expected else ""), flush=True)
+    commands = ((["heads"], HEAD), (["current"], initial[0] if initial else None),
+                (["upgrade"], None), (["current"], HEAD), (["upgrade"], None), (["current"], HEAD))
+    for args, expected in commands[:4]:
+        run_migration_command(runner, app, args, expected)
+    first_signature = schema_signature(app)
+    for args, expected in commands[4:]:
+        run_migration_command(runner, app, args, expected)
+    assert schema_signature(app) == first_signature
+    report["repeat_upgrade_schema_unchanged"] = True
 
+    validate_schema(app, initial, report, directory)
+
+
+def run_migration_command(runner, app, args, expected):
+    outcome = runner.invoke(args=["db", *args])
+    if outcome.exit_code:
+        raise Blocked(f"Flask-Migrate {' '.join(args)} failed: {safe_reason(outcome.exception)}")
+    if args == ["heads"]:
+        assert ScriptDirectory(str(ROOT / "migrations")).get_heads() == [expected]
+    if args == ["current"]:
+        with app.app_context(), db.engine.connect() as conn:
+            assert MigrationContext.configure(conn).get_current_heads() == ((expected,) if expected else ())
+    print(f"ALEMBIC db {' '.join(args)}: PASS" + (f" ({expected})" if expected else ""), flush=True)
+
+
+def validate_schema(app, initial, report, directory):
     with app.app_context(), db.engine.connect() as conn:
         metadata = db.metadata
         actual = sa.inspect(conn)
@@ -288,8 +322,6 @@ def main():
         secret = uuid4().hex
         app = application(url, secret)
         initial = inspect_target(app, report)
-        if args.local_port is None:
-            report["tls"] = "client hostname and certificate verified with verify-full"
         if args.run:
             migrate_and_validate(app, initial, report, out)
             from cases import run_cases
