@@ -12,21 +12,15 @@ from app.modules.recommendations import services as recommendations
 
 BALANCE_MONTHS = 6
 TREND_MONTHS = 3
-PAYMENT_REMINDER_DAYS = 3
 
 
 def list_payment_reminders(user_id, month, today):
     """Read scheduled, unpaid bills for the selected month and Vietnam date."""
     month_start = month.month_start
     month_end = month_start.replace(day=monthrange(month_start.year, month_start.month)[1])
-    start = max(today, month_start)
-    end = min(today + timedelta(days=PAYMENT_REMINDER_DAYS), month_end)
-    if start > end:
-        return []
-    return [
-        task for task in expenses.list_due_tasks(user_id, start, end, month_id=month.id)
-        if task.payment_status != "PAID"
-    ]
+    return expenses.list_upcoming_unpaid_bills(
+        user_id, today, month_id=month.id, start=month_start, end=month_end,
+    )
 
 
 def _month_number(value):

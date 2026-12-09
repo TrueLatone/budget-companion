@@ -68,13 +68,17 @@ def save_profile(user, email, preferred_plan_type, current_password):
         raise
 
 
-def save_notification_preferences(user, *, budget_alerts_enabled, payment_reminders_enabled):
+def save_notification_preferences(
+    user, *, budget_alerts_enabled, payment_reminders_enabled, email_reminders_enabled, email_reminder_locale,
+):
     try:
         preference = user.preference
         if preference is None:
             preference = user.preference = UserPreference()
         preference.budget_alerts_enabled = budget_alerts_enabled
         preference.payment_reminders_enabled = payment_reminders_enabled
+        preference.email_reminders_enabled = email_reminders_enabled
+        preference.email_reminder_locale = email_reminder_locale
         db.session.commit()
     except SQLAlchemyError:
         db.session.rollback()
