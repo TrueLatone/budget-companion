@@ -1,0 +1,2 @@
+{"environment": "Supabase", "mode": "session pooler", "target_fingerprint": "fa35499278534995", "configured_sslmode": "unset", "tls": "verify-full requested; connection unverified"}
+BLOCKED: Default table grants can expose new tables to API roles. Review test-project grants before running migrations.

@@ -1,0 +1,29 @@
+{
+  "environment": "Supabase",
+  "run_id": "6f114561cdc4",
+  "target_fingerprint": "fa35499278534995",
+  "revision": "19a01e000005",
+  "utc": "2026-12-09T10:41:54.261956+00:00",
+  "cases": [
+    {
+      "id": "PG-13",
+      "status": "PASS",
+      "detail": "A separate Flask process verified the saved address, opt-in and spending, and returned healthy HTTP responses."
+    },
+    {
+      "id": "PG-14",
+      "status": "PASS",
+      "detail": "Unique, foreign-key and check violations rolled back; the ledger cascaded on a scoped task deletion and the savepoint restored both rows."
+    },
+    {
+      "id": "PG-15",
+      "status": "PASS",
+      "detail": "Injected schedule failure rolled back confirmation and task creation; two PostgreSQL backends committed one check-in for one retry key."
+    }
+  ],
+  "screenshots": {
+    "status": "PASS",
+    "count": 3
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,2 @@
+{"environment": "Supabase", "mode": "direct", "target_fingerprint": "fa35499278534995", "configured_sslmode": "unset", "tls": "verify-full requested; connection unverified"}
+BLOCKED: System DNS resolution failed (socket code 11004).

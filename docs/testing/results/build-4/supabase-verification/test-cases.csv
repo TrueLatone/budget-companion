@@ -1,0 +1,16 @@
+Case ID,Scenario,Expected Result
+PG-01,Connection and application startup,An isolated Flask process returns HTTP 200 for both health endpoints and pool pre-ping replaces an invalid idle connection
+PG-02,Migration verification,Flask-Migrate applies the canonical chain to 19a01e000005 and repeated upgrade preserves the schema
+PG-03,Account persistence,Synthetic registration and login persist independent profile and notification values on PostgreSQL
+PG-04,Budget Period persistence,An owned month retains exact integer funding and rejects duplicate and foreign access
+PG-05,Budget Planning,Drafts conserve available integer VND and preserve mandatory P0 amounts before confirmation
+PG-06,Schedule handoff,Confirmation creates the initial schedule atomically and retry retains task IDs and limits
+PG-07,Expense transactions,Planned and unexpected purchases persist and No Expense sets state without a new purchase
+PG-08,Expense modification,Editing and deleting synthetic transactions updates the Dashboard total
+PG-09,Dashboard and Recommendations,Observed spending stays accurate and incomplete evidence leaves the balance unknown and finances unchanged
+PG-10,Payment Reminders,D+0 and D+3 are included and D+4 is excluded while marking paid or disabling the setting suppresses the relevant reminders
+PG-11,Email delivery claims,Email defaults off and mocked SMTP uses the current address with persisted opt-in and same-day deduplication without financial changes
+PG-12,Ownership isolation,A second synthetic account cannot read or change the first account's protected records or preferences
+PG-13,Persistence after restart,A separate Flask process reads the saved address and preference and the committed spending total
+PG-14,Database constraints,Unique and FK and check violations roll back and ledger rows cascade on a scoped task deletion before savepoint rollback
+PG-15,Transaction rollback and concurrency,Injected schedule failure leaves no partial confirmation and two concurrent PostgreSQL sessions produce one purchase for a shared retry key

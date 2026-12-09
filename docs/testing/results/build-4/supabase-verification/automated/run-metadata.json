@@ -1,0 +1,36 @@
+{
+  "date_vietnam": "2026-12-09",
+  "baseline_commit": "810ba4e262319a7917be1737d47e9729da60a3f2",
+  "baseline_tree": "c547ba6ead0bb4ae1f320f64e8fc5653d15e3d2b",
+  "verified_tools_commit": "1a411a008e337be9b22b4718af29de4f5dbe388c",
+  "verified_tools_tree": "13d2733b855efffe6cbb88b4fc7aeb850a01cc51",
+  "python": "3.12.12",
+  "pytest": "9.2.0",
+  "psycopg": "3.3.9",
+  "libpq": "18.4",
+  "sqlite": {
+    "version": "3.50.4",
+    "passed": 769,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "baseline_ids_retained": 769,
+    "workers": 6
+  },
+  "local_postgresql": {
+    "version": "17.12",
+    "mode": "loopback direct",
+    "revision": "19a01e000005",
+    "passed": 15,
+    "schema_model_differences": 0,
+    "run_id": "2266b9b0564f"
+  },
+  "supabase": {
+    "status": "BLOCKED",
+    "mode": "direct",
+    "detail": "System DNS resolution failed (socket code 11004).",
+    "server_version": null,
+    "current_revision": null,
+    "writes": 0
+  }
+}

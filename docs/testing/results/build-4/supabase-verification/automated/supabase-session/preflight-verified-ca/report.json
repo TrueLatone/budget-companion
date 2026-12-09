@@ -1,0 +1,26 @@
+{
+  "run_id": "477c067c332b",
+  "utc": "2026-12-09T05:53:10.656007+00:00",
+  "cases": [],
+  "environment": "Supabase",
+  "mode": "session pooler",
+  "target_fingerprint": "fa35499278534995",
+  "configured_sslmode": "unset",
+  "tls": "verify-full requested; connection unverified",
+  "postgresql_version": "17.12",
+  "database_name_verified": true,
+  "schema": "public",
+  "role_kind": "postgres admin",
+  "backend_tls": false,
+  "initial_revisions": [],
+  "application_tables": [],
+  "other_public_table_count": 0,
+  "extension_public_table_count": 0,
+  "isolation": "application tables empty apart from built-in categories; no Auth users found",
+  "data_api_roles": [
+    "anon",
+    "authenticated"
+  ],
+  "status": "BLOCKED",
+  "detail": "Default table grants can expose new tables to API roles. Review test-project grants before running migrations."
+}

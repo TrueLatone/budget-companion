@@ -1,0 +1,12 @@
+{"environment": "local PostgreSQL", "mode": "loopback direct", "tls": "local only"}
+19a01e000005 (head)
+ALEMBIC db heads: PASS (19a01e000005)
+ALEMBIC db current: PASS
+ALEMBIC db upgrade: PASS
+19a01e000005 (head)
+ALEMBIC db current: PASS (19a01e000005)
+ALEMBIC db upgrade: PASS
+19a01e000005 (head)
+ALEMBIC db current: PASS (19a01e000005)
+Schema differences: add_index, remove_index
+BLOCKED: Alembic comparison found schema differences. Review the categorized differences.

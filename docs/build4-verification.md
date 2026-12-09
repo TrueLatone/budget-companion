@@ -12,6 +12,15 @@ preserved all 738 baseline test IDs. Earlier Budget Planning and Account
 evidence records their original runs. KAN-93 tracks Supabase test integration.
 KAN-94 tracks release deployment, scheduled delivery and external inbox checks.
 
+## KAN-93 database verification
+
+The scoped [KAN-93 report](testing/results/build-4/supabase-verification/README.md)
+records 769 passing SQLite regression tests and PG-01 through PG-15 passing on
+both disposable PostgreSQL and the authorized Supabase test project. After
+removing creator-specific default grants for two API roles, the Session pooler
+run reached `19a01e000005` on PostgreSQL 17.12 and verified 14 application
+tables. Deployment and external email delivery remain KAN-94 work.
+
 ## Budget Planning verification
 
 The KAN-83 package uses `main` at `499e66083820f3859abdf46c386fd6442ad84a83` as its base, with selected PR #19 changes from `dd6779c` and local fixes for the original schedule. KAN-88 verified the packaged source on 1 December 2026 with synthetic accounts and data.

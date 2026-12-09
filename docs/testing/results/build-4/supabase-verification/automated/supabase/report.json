@@ -1,0 +1,12 @@
+{
+  "run_id": "2e4b475c7981",
+  "utc": "2026-12-09T05:23:47.023985+00:00",
+  "cases": [],
+  "environment": "Supabase",
+  "mode": "direct",
+  "target_fingerprint": "fa35499278534995",
+  "configured_sslmode": "unset",
+  "tls": "verify-full requested; connection unverified",
+  "status": "BLOCKED",
+  "detail": "System DNS resolution failed (socket code 11004)."
+}

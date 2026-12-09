@@ -1,0 +1,1 @@
+Fresh Flask process loaded the current dotenv Session pooler URI with the psycopg 3 dialect. No connection opened in this configuration check.

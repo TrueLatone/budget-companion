@@ -1,0 +1,1587 @@
+{
+  "assigned_expense_tasks": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "allocation_id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "assigned_date",
+        "type": "DATE",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "period_end",
+        "type": "DATE",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "original_limit",
+        "type": "BIGINT",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "current_limit",
+        "type": "BIGINT",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "task_status",
+        "type": "VARCHAR(20)",
+        "nullable": false,
+        "default": "'PENDING'::character varying"
+      },
+      {
+        "name": "payment_due_date",
+        "type": "DATE",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "payment_status",
+        "type": "VARCHAR(20)",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "primary_key": [
+      "id"
+    ],
+    "checks": [
+      {
+        "name": "ck_assigned_expense_tasks_current_limit_nonnegative",
+        "sqltext": "current_limit >= 0",
+        "comment": null
+      },
+      {
+        "name": "ck_assigned_expense_tasks_original_limit_nonnegative",
+        "sqltext": "original_limit >= 0",
+        "comment": null
+      },
+      {
+        "name": "ck_assigned_expense_tasks_payment_status_valid",
+        "sqltext": "payment_status IS NULL OR (payment_status::text = ANY (ARRAY['PAID'::character varying, 'UNPAID'::character varying]::text[]))",
+        "comment": null
+      },
+      {
+        "name": "ck_assigned_expense_tasks_period_order_valid",
+        "sqltext": "period_end >= assigned_date",
+        "comment": null
+      },
+      {
+        "name": "ck_assigned_expense_tasks_task_status_valid",
+        "sqltext": "task_status::text = ANY (ARRAY['PENDING'::character varying, 'RECORDED'::character varying, 'NO_EXPENSE'::character varying]::text[])",
+        "comment": null
+      }
+    ],
+    "foreign_keys": [
+      {
+        "name": "fk_assigned_expense_tasks_allocation_id_budget_allocations",
+        "constrained_columns": [
+          "allocation_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "budget_allocations",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "RESTRICT"
+        },
+        "comment": null
+      }
+    ],
+    "unique_constraints": [
+      {
+        "column_names": [
+          "allocation_id",
+          "assigned_date"
+        ],
+        "name": "uq_assigned_expense_tasks_allocation_id",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_assigned_expense_tasks_allocation_id",
+        "unique": false,
+        "column_names": [
+          "allocation_id"
+        ],
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      {
+        "name": "ix_assigned_expense_tasks_payment_due_date",
+        "unique": false,
+        "column_names": [
+          "payment_due_date"
+        ],
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      {
+        "name": "uq_assigned_expense_tasks_allocation_id",
+        "unique": true,
+        "column_names": [
+          "allocation_id",
+          "assigned_date"
+        ],
+        "duplicates_constraint": "uq_assigned_expense_tasks_allocation_id",
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      }
+    ]
+  },
+  "budget_adjustment_details": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "adjustment_id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "task_id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "previous_limit",
+        "type": "BIGINT",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "new_limit",
+        "type": "BIGINT",
+        "nullable": false,
+        "default": null
+      }
+    ],
+    "primary_key": [
+      "id"
+    ],
+    "checks": [
+      {
+        "name": "ck_budget_adjustment_details_new_limit_nonnegative",
+        "sqltext": "new_limit >= 0",
+        "comment": null
+      },
+      {
+        "name": "ck_budget_adjustment_details_previous_limit_nonnegative",
+        "sqltext": "previous_limit >= 0",
+        "comment": null
+      }
+    ],
+    "foreign_keys": [
+      {
+        "name": "fk_budget_adjustment_details_adjustment_id_budget_adjustments",
+        "constrained_columns": [
+          "adjustment_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "budget_adjustments",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "RESTRICT"
+        },
+        "comment": null
+      },
+      {
+        "name": "fk_budget_adjustment_details_task_id_assigned_expense_tasks",
+        "constrained_columns": [
+          "task_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "assigned_expense_tasks",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "RESTRICT"
+        },
+        "comment": null
+      }
+    ],
+    "unique_constraints": [
+      {
+        "column_names": [
+          "adjustment_id",
+          "task_id"
+        ],
+        "name": "uq_budget_adjustment_details_adjustment_id",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_budget_adjustment_details_adjustment_id",
+        "unique": false,
+        "column_names": [
+          "adjustment_id"
+        ],
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      {
+        "name": "ix_budget_adjustment_details_task_id",
+        "unique": false,
+        "column_names": [
+          "task_id"
+        ],
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      {
+        "name": "uq_budget_adjustment_details_adjustment_id",
+        "unique": true,
+        "column_names": [
+          "adjustment_id",
+          "task_id"
+        ],
+        "duplicates_constraint": "uq_budget_adjustment_details_adjustment_id",
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      }
+    ]
+  },
+  "budget_adjustments": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "recommendation_id",
+        "type": "UUID",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "effective_date",
+        "type": "DATE",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "reason",
+        "type": "TEXT",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "adjustment_type",
+        "type": "VARCHAR(24)",
+        "nullable": false,
+        "default": null
+      }
+    ],
+    "primary_key": [
+      "id"
+    ],
+    "checks": [
+      {
+        "name": "ck_budget_adjustments_adjustment_type_nonempty",
+        "sqltext": "length(TRIM(BOTH FROM adjustment_type)) > 0",
+        "comment": null
+      }
+    ],
+    "foreign_keys": [
+      {
+        "name": "fk_budget_adjustments_recommendation_id_recommendations",
+        "constrained_columns": [
+          "recommendation_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "recommendations",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "RESTRICT"
+        },
+        "comment": null
+      }
+    ],
+    "unique_constraints": [
+      {
+        "column_names": [
+          "recommendation_id"
+        ],
+        "name": "uq_budget_adjustments_recommendation_id",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "indexes": [
+      {
+        "name": "uq_budget_adjustments_recommendation_id",
+        "unique": true,
+        "column_names": [
+          "recommendation_id"
+        ],
+        "duplicates_constraint": "uq_budget_adjustments_recommendation_id",
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      }
+    ]
+  },
+  "budget_allocations": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "plan_id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "budget_expense_id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "allocated_amount",
+        "type": "BIGINT",
+        "nullable": false,
+        "default": null
+      }
+    ],
+    "primary_key": [
+      "id"
+    ],
+    "checks": [
+      {
+        "name": "ck_budget_allocations_allocated_amount_positive",
+        "sqltext": "allocated_amount > 0",
+        "comment": null
+      }
+    ],
+    "foreign_keys": [
+      {
+        "name": "fk_budget_allocations_budget_expense_id_budget_expenses",
+        "constrained_columns": [
+          "budget_expense_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "budget_expenses",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "RESTRICT"
+        },
+        "comment": null
+      },
+      {
+        "name": "fk_budget_allocations_plan_id_budget_plans",
+        "constrained_columns": [
+          "plan_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "budget_plans",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "RESTRICT"
+        },
+        "comment": null
+      }
+    ],
+    "unique_constraints": [
+      {
+        "column_names": [
+          "plan_id",
+          "budget_expense_id"
+        ],
+        "name": "uq_budget_allocations_plan_id",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_budget_allocations_budget_expense_id",
+        "unique": false,
+        "column_names": [
+          "budget_expense_id"
+        ],
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      {
+        "name": "ix_budget_allocations_plan_id",
+        "unique": false,
+        "column_names": [
+          "plan_id"
+        ],
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      {
+        "name": "uq_budget_allocations_plan_id",
+        "unique": true,
+        "column_names": [
+          "plan_id",
+          "budget_expense_id"
+        ],
+        "duplicates_constraint": "uq_budget_allocations_plan_id",
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      }
+    ]
+  },
+  "budget_expenses": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "budget_month_id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "category_id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "expense_name",
+        "type": "VARCHAR(120)",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "priority",
+        "type": "VARCHAR(2)",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "estimated_amount",
+        "type": "BIGINT",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "minimum_amount",
+        "type": "BIGINT",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "allocation_frequency",
+        "type": "VARCHAR(10)",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "is_recurring",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "default": "false"
+      },
+      {
+        "name": "due_day",
+        "type": "SMALLINT",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "suggestion_key",
+        "type": "VARCHAR(32)",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "primary_key": [
+      "id"
+    ],
+    "checks": [
+      {
+        "name": "ck_budget_expenses_allocation_frequency_valid",
+        "sqltext": "allocation_frequency::text = ANY (ARRAY['DAILY'::character varying, 'WEEKLY'::character varying, 'MONTHLY'::character varying]::text[])",
+        "comment": null
+      },
+      {
+        "name": "ck_budget_expenses_due_day_valid",
+        "sqltext": "due_day IS NULL OR due_day >= 1 AND due_day <= 31",
+        "comment": null
+      },
+      {
+        "name": "ck_budget_expenses_estimated_amount_nonnegative",
+        "sqltext": "estimated_amount IS NULL OR estimated_amount >= 0",
+        "comment": null
+      },
+      {
+        "name": "ck_budget_expenses_minimum_amount_positive",
+        "sqltext": "minimum_amount IS NULL OR minimum_amount > 0",
+        "comment": null
+      },
+      {
+        "name": "ck_budget_expenses_priority_valid",
+        "sqltext": "priority::text = ANY (ARRAY['P0'::character varying, 'P1'::character varying, 'P2'::character varying]::text[])",
+        "comment": null
+      }
+    ],
+    "foreign_keys": [
+      {
+        "name": "fk_budget_expenses_budget_month_id_budget_months",
+        "constrained_columns": [
+          "budget_month_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "budget_months",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "RESTRICT"
+        },
+        "comment": null
+      },
+      {
+        "name": "fk_budget_expenses_category_id_expense_categories",
+        "constrained_columns": [
+          "category_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "expense_categories",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "RESTRICT"
+        },
+        "comment": null
+      }
+    ],
+    "unique_constraints": [],
+    "indexes": [
+      {
+        "name": "ix_budget_expenses_budget_month_id",
+        "unique": false,
+        "column_names": [
+          "budget_month_id"
+        ],
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      {
+        "name": "ix_budget_expenses_category_id",
+        "unique": false,
+        "column_names": [
+          "category_id"
+        ],
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      }
+    ]
+  },
+  "budget_months": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "user_id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "month_start",
+        "type": "DATE",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "available_vnd",
+        "type": "BIGINT",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "TIMESTAMP",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "tracking_start_date",
+        "type": "DATE",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "planning_unit",
+        "type": "INTEGER",
+        "nullable": false,
+        "default": "1000"
+      },
+      {
+        "name": "savings_target",
+        "type": "BIGINT",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "setup_reuse_mode",
+        "type": "VARCHAR(12)",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "primary_key": [
+      "id"
+    ],
+    "checks": [
+      {
+        "name": "ck_budget_months_available_vnd_nonnegative",
+        "sqltext": "available_vnd >= 0",
+        "comment": null
+      },
+      {
+        "name": "ck_budget_months_month_starts_first_day",
+        "sqltext": "EXTRACT(day FROM month_start) = 1::numeric",
+        "comment": null
+      },
+      {
+        "name": "ck_budget_months_tracking_within_month",
+        "sqltext": "EXTRACT(year FROM tracking_start_date) = EXTRACT(year FROM month_start) AND EXTRACT(month FROM tracking_start_date) = EXTRACT(month FROM month_start)",
+        "comment": null
+      }
+    ],
+    "foreign_keys": [
+      {
+        "name": "fk_budget_months_user_id_users",
+        "constrained_columns": [
+          "user_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "users",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "CASCADE"
+        },
+        "comment": null
+      }
+    ],
+    "unique_constraints": [
+      {
+        "column_names": [
+          "user_id",
+          "month_start"
+        ],
+        "name": "uq_budget_months_user_id_month_start",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "indexes": [
+      {
+        "name": "uq_budget_months_user_id_month_start",
+        "unique": true,
+        "column_names": [
+          "user_id",
+          "month_start"
+        ],
+        "duplicates_constraint": "uq_budget_months_user_id_month_start",
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      }
+    ]
+  },
+  "budget_plans": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "budget_month_id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "plan_type",
+        "type": "VARCHAR(20)",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(20)",
+        "nullable": false,
+        "default": "'GENERATED'::character varying"
+      },
+      {
+        "name": "planned_savings",
+        "type": "BIGINT",
+        "nullable": false,
+        "default": "0"
+      }
+    ],
+    "primary_key": [
+      "id"
+    ],
+    "checks": [
+      {
+        "name": "ck_budget_plans_plan_type_valid",
+        "sqltext": "plan_type::text = ANY (ARRAY['SAVING'::character varying, 'BALANCED'::character varying, 'LIFESTYLE'::character varying, 'MANUAL'::character varying]::text[])",
+        "comment": null
+      },
+      {
+        "name": "ck_budget_plans_planned_savings_nonnegative",
+        "sqltext": "planned_savings >= 0",
+        "comment": null
+      },
+      {
+        "name": "ck_budget_plans_status_valid",
+        "sqltext": "status::text = ANY (ARRAY['GENERATED'::character varying, 'CONFIRMED'::character varying]::text[])",
+        "comment": null
+      }
+    ],
+    "foreign_keys": [
+      {
+        "name": "fk_budget_plans_budget_month_id_budget_months",
+        "constrained_columns": [
+          "budget_month_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "budget_months",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "RESTRICT"
+        },
+        "comment": null
+      }
+    ],
+    "unique_constraints": [],
+    "indexes": [
+      {
+        "name": "ix_budget_plans_budget_month_id",
+        "unique": false,
+        "column_names": [
+          "budget_month_id"
+        ],
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      {
+        "name": "uq_budget_plans_confirmed_month",
+        "unique": true,
+        "column_names": [
+          "budget_month_id"
+        ],
+        "dialect_options": {
+          "postgresql_where": "((status)::text = 'CONFIRMED'::text)",
+          "postgresql_include": []
+        }
+      }
+    ]
+  },
+  "expense_categories": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "user_id",
+        "type": "UUID",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "category_name",
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "default": null
+      }
+    ],
+    "primary_key": [
+      "id"
+    ],
+    "checks": [
+      {
+        "name": "ck_expense_categories_category_name_nonempty",
+        "sqltext": "length(TRIM(BOTH FROM category_name)) > 0",
+        "comment": null
+      }
+    ],
+    "foreign_keys": [
+      {
+        "name": "fk_expense_categories_user_id_users",
+        "constrained_columns": [
+          "user_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "users",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "CASCADE"
+        },
+        "comment": null
+      }
+    ],
+    "unique_constraints": [],
+    "indexes": [
+      {
+        "name": "ix_expense_categories_user_id",
+        "unique": false,
+        "column_names": [
+          "user_id"
+        ],
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      {
+        "name": "uq_expense_categories_builtin_name",
+        "unique": true,
+        "column_names": [
+          null
+        ],
+        "expressions": [
+          "lower(TRIM(BOTH FROM category_name))"
+        ],
+        "dialect_options": {
+          "postgresql_where": "(user_id IS NULL)",
+          "postgresql_include": []
+        }
+      },
+      {
+        "name": "uq_expense_categories_owned_name",
+        "unique": true,
+        "column_names": [
+          "user_id",
+          null
+        ],
+        "expressions": [
+          "user_id",
+          "lower(TRIM(BOTH FROM category_name))"
+        ],
+        "dialect_options": {
+          "postgresql_where": "(user_id IS NOT NULL)",
+          "postgresql_include": []
+        }
+      }
+    ]
+  },
+  "expense_records": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "budget_month_id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "task_id",
+        "type": "UUID",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "category_id",
+        "type": "UUID",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "amount",
+        "type": "BIGINT",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "expense_date",
+        "type": "DATE",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "record_type",
+        "type": "VARCHAR(20)",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "priority",
+        "type": "VARCHAR(2)",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "title",
+        "type": "VARCHAR(120)",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "note",
+        "type": "TEXT",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "budget_impact_scope",
+        "type": "VARCHAR(10)",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "idempotency_key",
+        "type": "VARCHAR(64)",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "primary_key": [
+      "id"
+    ],
+    "checks": [
+      {
+        "name": "ck_expense_records_amount_positive",
+        "sqltext": "amount > 0",
+        "comment": null
+      },
+      {
+        "name": "ck_expense_records_budget_impact_scope_valid",
+        "sqltext": "budget_impact_scope IS NULL OR record_type::text = 'UNEXPECTED'::text AND (budget_impact_scope::text = ANY (ARRAY['DAILY'::character varying, 'WEEKLY'::character varying, 'MONTHLY'::character varying]::text[]))",
+        "comment": null
+      },
+      {
+        "name": "ck_expense_records_category_matches_record_type",
+        "sqltext": "(record_type::text = ANY (ARRAY['PLANNED'::character varying, 'UNEXPECTED'::character varying]::text[])) AND category_id IS NOT NULL OR record_type::text = 'FUNDS_ADDED'::text AND category_id IS NULL",
+        "comment": null
+      },
+      {
+        "name": "ck_expense_records_priority_matches_record_type",
+        "sqltext": "record_type::text = 'UNEXPECTED'::text AND priority IS NOT NULL OR record_type::text = 'FUNDS_ADDED'::text AND priority IS NULL OR record_type::text = 'PLANNED'::text",
+        "comment": null
+      },
+      {
+        "name": "ck_expense_records_priority_valid",
+        "sqltext": "priority IS NULL OR (priority::text = ANY (ARRAY['P0'::character varying, 'P1'::character varying, 'P2'::character varying]::text[]))",
+        "comment": null
+      },
+      {
+        "name": "ck_expense_records_record_type_valid",
+        "sqltext": "record_type::text = ANY (ARRAY['PLANNED'::character varying, 'UNEXPECTED'::character varying, 'FUNDS_ADDED'::character varying]::text[])",
+        "comment": null
+      },
+      {
+        "name": "ck_expense_records_task_matches_record_type",
+        "sqltext": "record_type::text = 'PLANNED'::text AND task_id IS NOT NULL OR (record_type::text = ANY (ARRAY['UNEXPECTED'::character varying, 'FUNDS_ADDED'::character varying]::text[])) AND task_id IS NULL",
+        "comment": null
+      }
+    ],
+    "foreign_keys": [
+      {
+        "name": "fk_expense_records_budget_month_id_budget_months",
+        "constrained_columns": [
+          "budget_month_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "budget_months",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "RESTRICT"
+        },
+        "comment": null
+      },
+      {
+        "name": "fk_expense_records_category_id_expense_categories",
+        "constrained_columns": [
+          "category_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "expense_categories",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "RESTRICT"
+        },
+        "comment": null
+      },
+      {
+        "name": "fk_expense_records_task_id_assigned_expense_tasks",
+        "constrained_columns": [
+          "task_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "assigned_expense_tasks",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "RESTRICT"
+        },
+        "comment": null
+      }
+    ],
+    "unique_constraints": [
+      {
+        "column_names": [
+          "budget_month_id",
+          "idempotency_key"
+        ],
+        "name": "uq_expense_records_budget_month_id",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_expense_records_budget_month_id",
+        "unique": false,
+        "column_names": [
+          "budget_month_id"
+        ],
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      {
+        "name": "ix_expense_records_category_id",
+        "unique": false,
+        "column_names": [
+          "category_id"
+        ],
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      {
+        "name": "ix_expense_records_month_date",
+        "unique": false,
+        "column_names": [
+          "budget_month_id",
+          "expense_date"
+        ],
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      {
+        "name": "ix_expense_records_task_id",
+        "unique": false,
+        "column_names": [
+          "task_id"
+        ],
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      {
+        "name": "uq_expense_records_budget_month_id",
+        "unique": true,
+        "column_names": [
+          "budget_month_id",
+          "idempotency_key"
+        ],
+        "duplicates_constraint": "uq_expense_records_budget_month_id",
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      }
+    ]
+  },
+  "monthly_reviews": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "budget_month_id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "rating",
+        "type": "SMALLINT",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "comment",
+        "type": "TEXT",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "primary_key": [
+      "id"
+    ],
+    "checks": [
+      {
+        "name": "ck_monthly_reviews_rating_valid",
+        "sqltext": "rating IS NULL OR rating >= 1 AND rating <= 5",
+        "comment": null
+      }
+    ],
+    "foreign_keys": [
+      {
+        "name": "fk_monthly_reviews_budget_month_id_budget_months",
+        "constrained_columns": [
+          "budget_month_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "budget_months",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "RESTRICT"
+        },
+        "comment": null
+      }
+    ],
+    "unique_constraints": [
+      {
+        "column_names": [
+          "budget_month_id"
+        ],
+        "name": "uq_monthly_reviews_budget_month_id",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "indexes": [
+      {
+        "name": "uq_monthly_reviews_budget_month_id",
+        "unique": true,
+        "column_names": [
+          "budget_month_id"
+        ],
+        "duplicates_constraint": "uq_monthly_reviews_budget_month_id",
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      }
+    ]
+  },
+  "payment_reminder_deliveries": {
+    "columns": [
+      {
+        "name": "task_id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "reminder_date",
+        "type": "DATE",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(10)",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "claimed_at",
+        "type": "TIMESTAMP",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "primary_key": [
+      "task_id",
+      "reminder_date"
+    ],
+    "checks": [
+      {
+        "name": "ck_payment_reminder_deliveries_payment_reminder_deliver_fc5a",
+        "sqltext": "status::text = ANY (ARRAY['CLAIMED'::character varying, 'SENT'::character varying, 'REJECTED'::character varying, 'UNCERTAIN'::character varying]::text[])",
+        "comment": null
+      }
+    ],
+    "foreign_keys": [
+      {
+        "name": "fk_payment_reminder_deliveries_task_id_assigned_expense_tasks",
+        "constrained_columns": [
+          "task_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "assigned_expense_tasks",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "CASCADE"
+        },
+        "comment": null
+      }
+    ],
+    "unique_constraints": [],
+    "indexes": []
+  },
+  "recommendations": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "budget_month_id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "reason",
+        "type": "TEXT",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "expected_impact",
+        "type": "TEXT",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "proposed_changes",
+        "type": "JSONB",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(20)",
+        "nullable": false,
+        "default": "'PENDING'::character varying"
+      }
+    ],
+    "primary_key": [
+      "id"
+    ],
+    "checks": [
+      {
+        "name": "ck_recommendations_status_valid",
+        "sqltext": "status::text = ANY (ARRAY['PENDING'::character varying, 'ACCEPTED'::character varying, 'REJECTED'::character varying]::text[])",
+        "comment": null
+      }
+    ],
+    "foreign_keys": [
+      {
+        "name": "fk_recommendations_budget_month_id_budget_months",
+        "constrained_columns": [
+          "budget_month_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "budget_months",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "RESTRICT"
+        },
+        "comment": null
+      }
+    ],
+    "unique_constraints": [],
+    "indexes": [
+      {
+        "name": "ix_recommendations_budget_month_id",
+        "unique": false,
+        "column_names": [
+          "budget_month_id"
+        ],
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      }
+    ]
+  },
+  "user_preferences": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "user_id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "preferred_plan_type",
+        "type": "VARCHAR(20)",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "budget_alerts_enabled",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "default": "true"
+      },
+      {
+        "name": "payment_reminders_enabled",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "default": "true"
+      },
+      {
+        "name": "email_reminders_enabled",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "default": "false"
+      },
+      {
+        "name": "email_reminder_locale",
+        "type": "VARCHAR(2)",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "primary_key": [
+      "id"
+    ],
+    "checks": [
+      {
+        "name": "ck_user_preferences_preferred_plan_type_valid",
+        "sqltext": "preferred_plan_type IS NULL OR (preferred_plan_type::text = ANY (ARRAY['SAVING'::character varying, 'BALANCED'::character varying, 'LIFESTYLE'::character varying, 'MANUAL'::character varying]::text[]))",
+        "comment": null
+      }
+    ],
+    "foreign_keys": [
+      {
+        "name": "fk_user_preferences_user_id_users",
+        "constrained_columns": [
+          "user_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "users",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "CASCADE"
+        },
+        "comment": null
+      }
+    ],
+    "unique_constraints": [
+      {
+        "column_names": [
+          "user_id"
+        ],
+        "name": "uq_user_preferences_user_id",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "indexes": [
+      {
+        "name": "uq_user_preferences_user_id",
+        "unique": true,
+        "column_names": [
+          "user_id"
+        ],
+        "duplicates_constraint": "uq_user_preferences_user_id",
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      }
+    ]
+  },
+  "users": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "email",
+        "type": "VARCHAR(320)",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "password_hash",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "is_active",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "default": "true"
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "TIMESTAMP",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "primary_key": [
+      "id"
+    ],
+    "checks": [
+      {
+        "name": "ck_users_email_normalized",
+        "sqltext": "email::text = lower(TRIM(BOTH FROM email))",
+        "comment": null
+      }
+    ],
+    "foreign_keys": [],
+    "unique_constraints": [
+      {
+        "column_names": [
+          "email"
+        ],
+        "name": "uq_users_email",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": [],
+          "postgresql_nulls_not_distinct": false
+        }
+      }
+    ],
+    "indexes": [
+      {
+        "name": "uq_users_email",
+        "unique": true,
+        "column_names": [
+          "email"
+        ],
+        "duplicates_constraint": "uq_users_email",
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      }
+    ]
+  }
+}

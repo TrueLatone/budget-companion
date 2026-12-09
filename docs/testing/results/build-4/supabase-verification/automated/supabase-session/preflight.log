@@ -1,0 +1,2 @@
+{"environment": "Supabase", "mode": "session pooler", "target_fingerprint": "fa35499278534995", "configured_sslmode": "unset", "tls": "verify-full requested; connection unverified"}
+BLOCKED: TLS certificate or hostname verification failed
