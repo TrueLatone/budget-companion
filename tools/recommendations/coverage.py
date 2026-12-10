@@ -18,9 +18,11 @@ from uuid import uuid4
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-# Do not let this runner shadow the installed coverage.py package.
-sys.path[:] = [str(ROOT)] + [p for p in sys.path if p and Path(p).resolve() != HERE and Path(p).resolve() != ROOT]
-import coverage
+# When launched as a script, keep the repository importable without shadowing coverage.py.
+if __name__ == "__main__":
+    sys.path[:] = [str(ROOT)] + [
+        path for path in sys.path if path and Path(path).resolve() not in (HERE, ROOT)
+    ]
 
 SOURCE = ROOT / "app/modules/recommendations"
 DEFAULT_OUTPUT = ROOT / ".tmp/recommendation-coverage"
@@ -37,6 +39,8 @@ UNIT_NAMES = [
 
 
 def measured(directory):
+    import coverage
+
     directory.mkdir(parents=True, exist_ok=True)
     return coverage.Coverage(branch=True, source=[str(SOURCE)], config_file=False,
         omit=["*/__init__.py"], data_file=str(directory / "data.coverage"))
@@ -171,6 +175,8 @@ def system_agent(output):
 
 
 def execution_provenance():
+    import coverage
+
     paths = ["app/modules/recommendations", "app/templates/recommendations",
         "tests/test_recommendations.py", "tools/recommendations"]
     patch = subprocess.check_output(["git", "diff", "--binary", "HEAD", "--"] + paths, cwd=ROOT)
