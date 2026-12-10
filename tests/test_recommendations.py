@@ -1626,3 +1626,141 @@ def test_kan86_invalid_json_feedback_cutoff_preserves_saved_response(app, client
         saved = db.session.scalars(db.select(MonthlyReview)).one()
         assert saved.rating == 3 and saved.comment == "Previous"
         assert financial_snapshot() == before
+
+
+# KAN-101 / KAN-102: isolated tests; no app, client or database fixtures.
+@pytest.mark.parametrize("priority", ["P1", "P2"])
+def test_kan102_unit_overspend_without_savings_explains_the_funding_constraint(priority):
+    proposal = rules.propose_category_adjustment(
+        110_000, 100_000, priority, 500_000, minimum_amount=100_000, available_savings=0,
+    )
+    assert proposal["direction"] == "REVIEW_OVER_BUDGET"
+    assert proposal["change_amount"] == 0
+    assert proposal["constraint_applied"] == "NO_AVAILABLE_SAVINGS"
+    assert proposal["suggested_monthly_amount"] == 500_000
+    assert "tiết kiệm" in services._adjustment_impact(proposal, "Food")
+
+
+@pytest.mark.parametrize("actual,expected", [
+    (79_999, "REVIEW_UNDER_BUDGET"), (80_000, "REVIEW_UNDER_BUDGET"),
+    (80_001, None), (100_000, None), (109_999, None),
+    (110_000, "REVIEW_OVER_BUDGET"), (110_001, "REVIEW_OVER_BUDGET"),
+])
+def test_kan102_unit_exact_signal_boundaries(actual, expected):
+    assert rules.choose_category_adjustment(actual, 100_000, "P1") == expected
+    assert rules.choose_category_adjustment(actual, 100_000, "P0") is None
+    assert rules.choose_category_adjustment(actual, 0, "P1") is None
+
+
+@pytest.mark.parametrize("actual,priority,allocation,minimum,savings,change,constraint", [
+    (120_000, "P1", 500_000, 100_000, 5_000, 5_000, None),
+    (70_000, "P1", 110_000, 100_000, 50_000, -10_000, None),
+    (70_000, "P1", 100_000, 100_000, 50_000, 0, "P1_MINIMUM"),
+    (70_000, "P2", 500_000, 0, 50_000, -30_000, None),
+])
+def test_kan102_unit_proposals_preserve_funding_and_minimums(
+    actual, priority, allocation, minimum, savings, change, constraint,
+):
+    proposal = rules.propose_category_adjustment(actual, 100_000, priority, allocation, minimum, savings)
+    assert proposal["change_amount"] == change
+    assert proposal["suggested_monthly_amount"] == allocation + change
+    assert proposal["constraint_applied"] == constraint
+    assert proposal["suggested_monthly_amount"] >= minimum
+
+
+@pytest.mark.parametrize("invalid_count,rate,status", [(0, 1.0, "SUFFICIENT"),
+    (1, .9231, "SUFFICIENT"), (3, .8, "SUFFICIENT"), (4, .75, "INSUFFICIENT")])
+def test_kan102_unit_invalid_records_do_not_independently_block_readiness(invalid_count, rate, status):
+    categories = [uuid4() for _ in range(3)]
+    purchases = [record(category_id=categories[i % 3],
+        expense_date=date(2026, 10, 30 if i == 11 else 1)) for i in range(12)]
+    invalid = [record(amount=None, category_id=categories[0]) for _ in range(invalid_count)]
+    result = rules.build_completeness_result(purchases + invalid, [], date(2026, 10, 31))
+    assert result["complete_transaction_count"] == 12
+    assert result["incomplete_transaction_count"] == invalid_count
+    assert result["completeness_rate"] == rate
+    assert result["status"] == status
+    assert result["checks"]["no_incomplete_transactions"] is (invalid_count == 0)
+
+
+@pytest.mark.parametrize("changes,expected", [
+    ({"tracking_started": False, "tracking_start_date": date(2026, 12, 1)}, "WAIT_FOR_TRACKING_START"),
+    ({"has_confirmed_plan": False}, "CREATE_CONFIRMED_PLAN"),
+    ({"has_confirmed_plan": False, "has_draft_plan": True}, "CONFIRM_DRAFT_PLAN"),
+    ({"schedule_code": "INCOMPLETE"}, "COMPLETE_EXPENSE_SCHEDULE"),
+    ({"unrecorded_task_count": 1}, "RESOLVE_UNRECORDED_TASKS"),
+    ({"inconsistent_task_count": 1}, "RESOLVE_INCONSISTENT_CHECKINS"),
+    ({"incomplete_transaction_count": 1}, "COMPLETE_TRANSACTION_DETAILS"),
+    ({"complete_transaction_count": 9}, "BUILD_CONFIRMED_SPENDING_HISTORY"),
+    ({"category_count": 2}, "BUILD_CONFIRMED_SPENDING_HISTORY"),
+    ({"coverage_days": 29}, "BUILD_CONFIRMED_SPENDING_HISTORY"),
+    ({"completeness_rate": .79}, "BUILD_CONFIRMED_SPENDING_HISTORY"),
+    ({}, "CONTINUE_TRACKING"),
+])
+def test_kan102_unit_baseline_guidance_explains_missing_evidence(changes, expected):
+    arguments = dict(has_confirmed_plan=True, schedule_code="READY", schedule_message="Ready",
+        available_vnd=0, complete_transaction_count=10, category_count=3, coverage_days=30,
+        completeness_rate=1.0, unrecorded_task_count=0, inconsistent_task_count=0,
+        incomplete_transaction_count=0)
+    arguments.update(changes)
+    items = rules.build_baseline_guidance(**arguments)
+    assert expected in {item["code"] for item in items}
+    assert all(item["personalized"] is False and item["message"] and item["basis"] for item in items)
+    assert len(items) <= 4
+
+
+@pytest.mark.parametrize("cutoff,allow_empty,valid", [
+    ("2026-11-01", True, True), ("2026-11-15", True, True),
+    ("2026-11-16", True, False), ("2026-10-31", True, False),
+    ("bad-date", True, False), ("", True, True), (None, True, True),
+    ("", False, False), (None, False, False),
+])
+def test_kan102_unit_feedback_cutoff_uses_a_mocked_clock(monkeypatch, cutoff, allow_empty, valid):
+    from app.modules.recommendations.routes import _feedback_cutoff
+    monkeypatch.setattr(services, "today_vn", lambda: date(2026, 11, 15))
+    if valid:
+        assert _feedback_cutoff("2026-11", cutoff, allow_empty=allow_empty) == (cutoff or None)
+    else:
+        with pytest.raises(services.RecommendationServiceError):
+            _feedback_cutoff("2026-11", cutoff, allow_empty=allow_empty)
+
+
+def test_kan102_unit_report_rebuild_preserves_execution_provenance(tmp_path, monkeypatch):
+    import hashlib
+    import json
+    from tools.recommendations import coverage as runner
+    directory = tmp_path / "unit"
+    directory.mkdir()
+    (directory / "data.coverage").write_bytes(b"existing-measurement")
+    originals = {
+        "environment.json": json.dumps({"base_commit": "executed-source", "executed_at": "original-time",
+            "source_stable": True, "source_file_sha256": {
+                "app/modules/recommendations/rules.py": hashlib.sha256(
+                    (runner.ROOT / "app/modules/recommendations/rules.py").read_bytes()).hexdigest(),
+            }}).encode(),
+        "source-changes.patch": b"original-executed-patch",
+    }
+    for name, content in originals.items():
+        (directory / name).write_bytes(content)
+    monkeypatch.setattr(runner, "measured", lambda path: SimpleNamespace(load=lambda: None))
+    monkeypatch.setattr(runner, "reports", lambda *args, **kwargs: {})
+    runner.rebuild_reports(tmp_path)
+    assert all((directory / name).read_bytes() == content for name, content in originals.items())
+
+
+@pytest.mark.parametrize("metadata", [
+    {"source_stable": True, "source_file_sha256": {"app/modules/recommendations/rules.py": "changed"}},
+    {"source_stable": False, "source_file_sha256": {"app/modules/recommendations/rules.py": "changed"}},
+    {"source_stable": True},
+])
+def test_kan102_unit_report_refuses_unverified_or_changed_source(tmp_path, monkeypatch, metadata):
+    import json
+    from tools.recommendations import coverage as runner
+    directory = tmp_path / "unit"
+    directory.mkdir()
+    (directory / "data.coverage").write_bytes(b"historical-measurement")
+    (directory / "environment.json").write_text(json.dumps(metadata), encoding="utf-8")
+    monkeypatch.setattr(runner, "measured", lambda path: SimpleNamespace(load=lambda: None))
+    monkeypatch.setattr(runner, "reports", lambda *args, **kwargs: {})
+    with pytest.raises(RuntimeError, match="source"):
+        runner.rebuild_reports(tmp_path)

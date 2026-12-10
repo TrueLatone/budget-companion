@@ -1,0 +1,11 @@
+{
+  "name": "recommendation-system-tests",
+  "private": true,
+  "scripts": {
+    "test": "cypress run --browser electron",
+    "verify": "cypress verify"
+  },
+  "devDependencies": {
+    "cypress": "16.5.0"
+  }
+}

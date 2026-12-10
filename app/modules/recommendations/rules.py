@@ -140,7 +140,11 @@ def propose_category_adjustment(
             "suggested_monthly_amount": current_allocation,
             "change_amount": 0,
             "funding_source": source,
-            "constraint_applied": "P1_MINIMUM" if priority == "P1" else "NO_AVAILABLE_SAVINGS",
+            "constraint_applied": (
+                "P1_MINIMUM"
+                if direction == "REVIEW_UNDER_BUDGET" and priority == "P1"
+                else "NO_AVAILABLE_SAVINGS"
+            ),
         }
     return {
         "direction": direction,
