@@ -1,0 +1,2 @@
+Source e2f06fb4a58db838ed577eb2de6861fbcc265a0c
+PASS: REC-S34 fixture, CSRF login, real analysis API and rendered Vietnamese rationale with unchanged financial state.

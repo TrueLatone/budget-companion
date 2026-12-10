@@ -1,0 +1,27 @@
+Source e2f06fb4a58db838ed577eb2de6861fbcc265a0c
+Disposable PostgreSQL 17.12, run b4feb5f6fd0a
+{"environment": "local PostgreSQL", "mode": "loopback direct", "tls": "local only"}
+19a01e000005 (head)
+ALEMBIC db heads: PASS (19a01e000005)
+ALEMBIC db current: PASS
+ALEMBIC db upgrade: PASS
+19a01e000005 (head)
+ALEMBIC db current: PASS (19a01e000005)
+ALEMBIC db upgrade: PASS
+19a01e000005 (head)
+ALEMBIC db current: PASS (19a01e000005)
+PG-01 PASS: Loopback Flask process served application and database health; pre-ping recovered a closed pooled connection.
+PG-02 PASS: Canonical migration completed and repeated upgrade was a no-op. Alembic metadata and catalog checks passed.
+PG-03 PASS: Registered two synthetic accounts and verified saved plan, notification defaults and locale on PostgreSQL.
+PG-04 PASS: One owned period persisted with exact funding; duplicate and foreign access were rejected.
+PG-05 PASS: Three drafts conserved integer VND and preserved mandatory bills; selected the balanced plan.
+PG-06 PASS: Confirmation created exactly 34 tasks. Retrying retained all IDs and allocation totals.
+PG-07 PASS: Planned and unexpected purchases persisted with exact VND; No Expense wrote a task status without a purchase.
+PG-08 PASS: An edit and deletion recalculated the committed Dashboard spending total to 20,001 VND.
+PG-09 PASS: Dashboard showed actual spending and an unknown remaining balance; insufficient-data recommendations left financial tables unchanged.
+PG-10 PASS: D+0 and D+3 were included, D+4 excluded; paid status and the in-app preference suppressed reminders.
+PG-11 PASS: Persisted opt-in, used updated address with mocked SMTP, and suppressed same-day delivery without a financial change.
+PG-12 PASS: The second account could neither access owned pages nor change the first account's schedule, expenses, settings or reminders.
+PG-13 PASS: A separate Flask process verified the saved address, opt-in and spending, and returned healthy HTTP responses.
+PG-14 PASS: Unique, foreign-key and check violations rolled back; the ledger cascaded on a scoped task deletion and the savepoint restored both rows.
+PG-15 PASS: Injected schedule failure rolled back confirmation and task creation; two PostgreSQL backends committed one check-in for one retry key.

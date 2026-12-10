@@ -1,0 +1,23 @@
+First focused collection stopped before execution after extracting 69 of 72 node IDs.
+Second focused command selected a parameterized node with slash characters through a filesystem path and pytest exited during collection.
+
+ERROR: not found: E:\repo\budget-companion\instance\build4-team-acceptance-1210-integrated\instance\postgres-2f2d1252bc\focused\test_pa4_integration.py::test_visible_custom_expense_without_category_controls
+(no match in any of [<Module test_pa4_integration.py>])
+
+
+no tests ran in 1.18s
+PG-01 PASS: Loopback Flask process served application and database health; pre-ping recovered a closed pooled connection.
+PG-02 PASS: Canonical migration completed and repeated upgrade was a no-op. Alembic metadata and catalog checks passed.
+PG-03 PASS: Registered two synthetic accounts and verified saved plan, notification defaults and locale on PostgreSQL.
+PG-04 PASS: One owned period persisted with exact funding; duplicate and foreign access were rejected.
+PG-05 PASS: Three drafts conserved integer VND and preserved mandatory bills; selected the balanced plan.
+PG-06 PASS: Confirmation created exactly 34 tasks. Retrying retained all IDs and allocation totals.
+PG-07 PASS: Planned and unexpected purchases persisted with exact VND; No Expense wrote a task status without a purchase.
+PG-08 PASS: An edit and deletion recalculated the committed Dashboard spending total to 20,001 VND.
+PG-09 PASS: Dashboard showed actual spending and an unknown remaining balance; insufficient-data recommendations left financial tables unchanged.
+PG-10 PASS: D+0 and D+3 were included, D+4 excluded; paid status and the in-app preference suppressed reminders.
+PG-11 PASS: Persisted opt-in, used updated address with mocked SMTP, and suppressed same-day delivery without a financial change.
+PG-12 PASS: The second account could neither access owned pages nor change the first account's schedule, expenses, settings or reminders.
+PG-13 FAIL: AssertionError at cases.py:70
+PG-14 NOT RUN: Prerequisite PG-13 did not pass.
+PG-15 NOT RUN: Prerequisite PG-13 did not pass.

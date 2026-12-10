@@ -1,0 +1,20 @@
+Shared draft sandbox startup: uv_os_get_passwd ENOMEM before Cypress start.
+Shared draft Chrome with video: {'name': 'Mocha Tests', 'time': '157.979', 'tests': '3', 'failures': '0'}
+Run stopped after it stalled between the first and second specs.
+Shared draft Electron 138:
+  Running:  01-login.cy.js                                                                  (1 of 5)
+
+Timed out waiting for the browser to connect. Retrying...
+
+Timed out waiting for the browser to connect. Retrying again...
+We detected that the electron tab running Cypress tests closed unexpectedly.
+
+We have failed the current spec and aborted the run.
+Recommendation Electron 150:
+  Running:  recommendations.cy.js                                                           (1 of 1)
+
+Timed out waiting for the browser to connect. Retrying...
+We detected that the electron tab running Cypress tests closed unexpectedly.
+
+We have failed the current spec and aborted the run.
+Recommendation Chrome 158: Cypress discovered the spec and made zero scenario requests. The stalled browser launcher was stopped. No case assertion was recorded. Edge 158 reran all 36 from the same locked version.

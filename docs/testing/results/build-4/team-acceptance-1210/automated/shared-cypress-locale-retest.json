@@ -1,0 +1,31 @@
+{
+  "totalTests": 3,
+  "totalPassed": 3,
+  "totalFailed": 0,
+  "totalSkipped": 0,
+  "totalPending": 0,
+  "browserName": "chrome",
+  "browserVersion": "158.0.8127.108",
+  "cypressVersion": "15.21.2",
+  "source": "e2f06fb4a58db838ed577eb2de6861fbcc265a0c",
+  "video": false,
+  "run": "run-OhgMlI",
+  "scope": "Disposable shared-suite copy with three localized expected labels",
+  "cases": [
+    {
+      "id": "E2E-10",
+      "status": "PASS",
+      "detail": "UC16 Record a planned expense E2E-10 records 75,000 VND as RECORDED and WITHIN_BUDGET"
+    },
+    {
+      "id": "E2E-11",
+      "status": "PASS",
+      "detail": "UC16 Record a planned expense E2E-11 records 120,000 VND as RECORDED and OVER_BUDGET"
+    },
+    {
+      "id": "E2E-12",
+      "status": "PASS",
+      "detail": "UC16 Record a planned expense E2E-12 rejects a negative amount without creating an expense record"
+    }
+  ]
+}

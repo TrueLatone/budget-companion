@@ -1,0 +1,18 @@
+Initial source 995790c275407fd0892715c2e0c9b4919e08d926
+E   ModuleNotFoundError: No module named 'coverage'
+tools\recommendations\coverage.py:23: ModuleNotFoundError
+E   ModuleNotFoundError: No module named 'coverage'
+tools\recommendations\coverage.py:23: ModuleNotFoundError
+E   ModuleNotFoundError: No module named 'coverage'
+tools\recommendations\coverage.py:23: ModuleNotFoundError
+E   ModuleNotFoundError: No module named 'coverage'
+tools\recommendations\coverage.py:23: ModuleNotFoundError
+FAILED tests/test_recommendations.py::test_kan102_unit_report_rebuild_preserves_execution_provenance
+FAILED tests/test_recommendations.py::test_kan102_unit_report_refuses_unverified_or_changed_source[metadata0]
+FAILED tests/test_recommendations.py::test_kan102_unit_report_refuses_unverified_or_changed_source[metadata1]
+FAILED tests/test_recommendations.py::test_kan102_unit_report_refuses_unverified_or_changed_source[metadata2]
+4 failed, 181 deselected in 2.09s
+
+Retest source e2f06fb4a58db838ed577eb2de6861fbcc265a0c
+....                                                                     [100%]
+4 passed, 181 deselected in 0.34s
