@@ -1,0 +1,29 @@
+{
+  "totalTests": 36,
+  "totalPassed": 36,
+  "totalFailed": 0,
+  "totalPending": 0,
+  "totalSkipped": 0,
+  "browser": "158.0.4370.61",
+  "browserName": "edge",
+  "cypressVersion": "16.5.0",
+  "startedTestsAt": "2026-12-11T15:04:30.423Z",
+  "endedTestsAt": "2026-12-11T15:06:14.296Z",
+  "tested_commit": "78a197638e6023774fb071ffa18fee7887961737",
+  "coverage": {
+    "covered_lines": 398,
+    "num_statements": 591,
+    "percent_covered": 70.55900621118012,
+    "percent_covered_display": "71",
+    "missing_lines": 193,
+    "excluded_lines": 0,
+    "percent_statements_covered": 67.3434856175973,
+    "percent_statements_covered_display": "67",
+    "num_branches": 214,
+    "num_partial_branches": 34,
+    "covered_branches": 170,
+    "missing_branches": 44,
+    "percent_branches_covered": 79.4392523364486,
+    "percent_branches_covered_display": "79"
+  }
+}
