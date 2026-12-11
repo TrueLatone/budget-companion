@@ -34,6 +34,10 @@ def production_environment(monkeypatch, tmp_path):
     ("DATABASE_SSL_ROOT_CERT", "missing-cert-file"),
     ("APP_TRUSTED_HOSTS", None),
     ("APP_TRUSTED_HOSTS", ".example.com"),
+], ids=[
+    "missing-secret", "short-secret", "missing-database", "sqlite-target", "incomplete-postgres",
+    "tls-query-override", "transaction-pooler", "missing-ca-setting", "missing-ca-file",
+    "missing-hosts", "wildcard-host",
 ])
 def test_production_startup_rejects_missing_or_invalid_settings(production_environment, monkeypatch, variable, value):
     if value is None:
