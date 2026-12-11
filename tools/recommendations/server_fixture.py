@@ -3,6 +3,7 @@ from datetime import date, datetime
 import calendar
 import hashlib
 import json
+import os
 from pathlib import Path
 import threading
 from types import SimpleNamespace
@@ -10,10 +11,13 @@ from uuid import uuid4
 
 
 def create_server(directory: Path, cov, token):
+    os.environ["PYTHON_DOTENV_DISABLED"] = "1"
+
     from flask import abort, jsonify, request
     from werkzeug.security import generate_password_hash
     from werkzeug.serving import make_server
     from app import create_app
+    from tools.database_safety import guard_sqlite_test_engine
     from app.extensions import db, csrf
     from app.models import (
         User, BudgetMonth, BudgetExpense, BudgetPlan, BudgetAllocation,
@@ -48,6 +52,7 @@ def create_server(directory: Path, cov, token):
 
     services._load = load_with_boundary_records
     with app.app_context():
+        guard_sqlite_test_engine(db.engine, database)
         db.create_all()
 
     def protect():

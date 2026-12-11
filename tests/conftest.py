@@ -1,90 +1,86 @@
 import os
+from contextlib import contextmanager, nullcontext
+
+# Set these before any app or config import during pytest collection.
+os.environ["DATABASE_URL"] = "sqlite://"
+os.environ["PYTHON_DOTENV_DISABLED"] = "1"
 
 import pytest
-from sqlalchemy import text
-from sqlalchemy.engine import make_url
+from flask_migrate import upgrade
+from sqlalchemy import URL
 
 from app import create_app
-from app.config import normalize_database_url
 from app.extensions import db
+from tools.database_safety import (
+    UnsafeTestDatabase,
+    disposable_postgres_schema,
+    guard_postgres_test_engine,
+    guard_sqlite_test_engine,
+    postgres_test_options,
+    postgres_test_url,
+)
 
 
-def _database_uri():
-    return normalize_database_url(os.getenv("TEST_DATABASE_URL", "sqlite://"))
-
-
-def _is_postgres(uri):
-    return uri.startswith("postgresql")
-
-
-def _guard_destructive_reset(uri):
-    """Refuse to wipe a PostgreSQL database that is not clearly a test target."""
-    if not _is_postgres(uri) or os.getenv("ALLOW_NON_TEST_DATABASE") == "1":
-        return
-    database = (make_url(uri).database or "").lower()
-    if "test" not in database:
-        pytest.exit(
-            f"Refusing to reset PostgreSQL database {database!r}: TEST_DATABASE_URL "
-            "must name a test database, or set ALLOW_NON_TEST_DATABASE=1.",
-            returncode=1,
+def pytest_configure(config):
+    runtime = os.environ.get("TEST_DATABASE_URL")
+    migrations = os.environ.get("TEST_MIGRATION_DATABASE_URL")
+    mode = os.environ.get("TEST_SCHEMA_MODE", "create")
+    try:
+        config.postgres_test_url = postgres_test_url(runtime, "TEST_DATABASE_URL") if runtime else None
+        config.postgres_migration_url = (
+            postgres_test_url(migrations, "TEST_MIGRATION_DATABASE_URL") if migrations else None
         )
+        if migrations and (
+            not runtime or config.postgres_test_url.database == config.postgres_migration_url.database
+        ):
+            raise UnsafeTestDatabase(
+                "TEST_MIGRATION_DATABASE_URL requires TEST_DATABASE_URL and a separately named test database."
+            )
+        if mode not in {"create", "migrated"} or (mode == "migrated" and not runtime):
+            raise UnsafeTestDatabase("Use TEST_SCHEMA_MODE=create or set TEST_DATABASE_URL for migrated mode.")
+    except UnsafeTestDatabase as error:
+        raise pytest.UsageError(str(error)) from None
 
 
-def _schema_mode(uri):
-    if _is_postgres(uri) and os.getenv("TEST_SCHEMA_MODE", "create").strip().lower() == "migrated":
-        return "migrated"
-    return "create"
-
-
-def _truncate_application_tables():
-    """Clear application rows while preserving the Alembic-managed schema."""
-    tables = ", ".join(f'"{table.name}"' for table in db.metadata.sorted_tables)
-    if tables:
-        db.session.execute(text(f"TRUNCATE TABLE {tables} RESTART IDENTITY CASCADE"))
-        db.session.commit()
-
-
-_MIGRATED_SCHEMAS = set()
-
-
-def _ensure_migrated_schema():
-    """Bring the configured test schema to head once per pytest session."""
-    from flask_migrate import upgrade
-
-    key = os.getenv("TEST_DATABASE_URL", "")
-    if key in _MIGRATED_SCHEMAS:
-        return
-    upgrade()
-    _MIGRATED_SCHEMAS.add(key)
+@contextmanager
+def isolated_app(url=None, *, sqlite_path=None):
+    schema_context = disposable_postgres_schema(url) if url else nullcontext((None, None))
+    with schema_context as (schema, schema_oid):
+        connect_args = postgres_test_options(url, schema) if url else {}
+        application = create_app({
+            "TESTING": True,
+            "SECRET_KEY": "unit-test-only",
+            "SQLALCHEMY_DATABASE_URI": url or URL.create("sqlite", database=str(sqlite_path) if sqlite_path else None),
+            "SQLALCHEMY_ENGINE_OPTIONS": {"connect_args": connect_args, "pool_pre_ping": True},
+            "WTF_CSRF_ENABLED": False,
+        })
+        with application.app_context():
+            engine = db.engine
+            if url:
+                guard_postgres_test_engine(engine, url, schema, schema_oid)
+            else:
+                guard_sqlite_test_engine(engine, sqlite_path)
+        try:
+            yield application
+        finally:
+            engine.dispose()
 
 
 @pytest.fixture()
-def app():
-    db_uri = _database_uri()
-    _guard_destructive_reset(db_uri)
-    mode = _schema_mode(db_uri)
-    app = create_app({
-        "TESTING": True,
-        "SECRET_KEY": "unit-test-only",
-        "SQLALCHEMY_DATABASE_URI": db_uri,
-        "WTF_CSRF_ENABLED": False,
-    })
-    with app.app_context():
-        if mode == "migrated":
-            _ensure_migrated_schema()
-            _truncate_application_tables()
-        else:
-            if _is_postgres(db_uri):
-                db.drop_all()
-            db.create_all()
-    yield app
-    with app.app_context():
-        db.session.remove()
-        if mode == "migrated":
-            _truncate_application_tables()
-        else:
-            db.drop_all()
-        db.engine.dispose()
+def test_app_factory():
+    return isolated_app
+
+
+@pytest.fixture()
+def app(pytestconfig):
+    url = pytestconfig.postgres_test_url
+    with isolated_app(url) as application:
+        with application.app_context():
+            if url and os.environ.get("TEST_SCHEMA_MODE") == "migrated":
+                upgrade()
+            else:
+                db.create_all()
+        yield application
 
 
 @pytest.fixture()

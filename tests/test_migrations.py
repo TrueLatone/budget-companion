@@ -3,7 +3,6 @@
 from contextlib import redirect_stdout
 from datetime import date, datetime, timezone
 from io import StringIO
-import os
 import uuid
 import warnings
 
@@ -15,29 +14,17 @@ import pytest
 import sqlalchemy as sa
 
 from app import create_app
-from app.config import normalize_database_url
 from app.extensions import db
 from app.models import BudgetMonth
 
 
 @pytest.fixture
-def migration_app(tmp_path):
-    # TEST_MIGRATION_DATABASE_URL must point at an empty schema/database: these
-    # tests move revisions up and down and expect to start from base.
-    db_uri = normalize_database_url(os.getenv("TEST_MIGRATION_DATABASE_URL", "")) or (
-        "sqlite:///" + (tmp_path / "migration.sqlite").as_posix()
-    )
-    application = create_app({
-        "TESTING": True,
-        "SECRET_KEY": "migration-test-only",
-        "SQLALCHEMY_DATABASE_URI": db_uri,
-    })
-    with application.app_context():
-        try:
+def migration_app(tmp_path, pytestconfig, test_app_factory):
+    with test_app_factory(
+        pytestconfig.postgres_migration_url, sqlite_path=tmp_path / "migration.sqlite"
+    ) as application:
+        with application.app_context():
             yield application
-        finally:
-            db.session.remove()
-            db.engine.dispose()
 
 
 def table_rows(table):

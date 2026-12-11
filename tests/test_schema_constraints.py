@@ -1,16 +1,12 @@
 """Exercise the same financial invariants on ORM-created and migrated databases."""
 
 from datetime import date
-import os
 import uuid
 
 import pytest
 from flask_migrate import upgrade
-from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 
-from app import create_app
-from app.config import normalize_database_url
 from app.extensions import db
 from app.models import (
     AssignedExpenseTask, BudgetAdjustment, BudgetAdjustmentDetail,
@@ -20,33 +16,16 @@ from app.models import (
 
 
 @pytest.fixture(params=["metadata", "migrations"])
-def schema_app(request, tmp_path):
-    # Honor TEST_DATABASE_URL so the same invariants can be proven on PostgreSQL;
-    # each parameter is expected to run against its own empty schema.
-    db_uri = normalize_database_url(os.getenv("TEST_DATABASE_URL", "")) or (
-        "sqlite:///" + (tmp_path / "schema.sqlite").as_posix()
-    )
-    application = create_app({
-        "TESTING": True,
-        "SECRET_KEY": "schema-test-only",
-        "SQLALCHEMY_DATABASE_URI": db_uri,
-        "WTF_CSRF_ENABLED": False,
-    })
-    with application.app_context():
-        if request.param == "metadata":
-            db.drop_all()
-            db.create_all()
-        else:
-            upgrade()
-            if db_uri.startswith("postgresql"):
-                tables = ", ".join(f'"{table.name}"' for table in db.metadata.sorted_tables)
-                db.session.execute(text(f"TRUNCATE TABLE {tables} RESTART IDENTITY CASCADE"))
-                db.session.commit()
-        try:
+def schema_app(request, tmp_path, pytestconfig, test_app_factory):
+    migrated = request.param == "migrations"
+    url = pytestconfig.postgres_migration_url if migrated else pytestconfig.postgres_test_url
+    with test_app_factory(url, sqlite_path=tmp_path / "schema.sqlite") as application:
+        with application.app_context():
+            if migrated:
+                upgrade()
+            else:
+                db.create_all()
             yield application
-        finally:
-            db.session.remove()
-            db.engine.dispose()
 
 
 @pytest.fixture
