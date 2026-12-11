@@ -1,0 +1,218 @@
+{
+  "totalTests": 36,
+  "totalPassed": 36,
+  "totalFailed": 0,
+  "totalPending": 0,
+  "totalSkipped": 0,
+  "browser": "158.0.4370.61",
+  "browserName": "edge",
+  "cypressVersion": "16.5.0",
+  "startedTestsAt": "2026-12-10T03:25:56.376Z",
+  "endedTestsAt": "2026-12-10T03:36:50.925Z",
+  "source": "e2f06fb4a58db838ed577eb2de6861fbcc265a0c",
+  "stable_source": true,
+  "coverage_version": "7.18.0",
+  "coverage": {
+    "covered_lines": 398,
+    "num_statements": 591,
+    "percent_covered": 70.55900621118012,
+    "percent_covered_display": "71",
+    "missing_lines": 193,
+    "excluded_lines": 0,
+    "percent_statements_covered": 67.3434856175973,
+    "percent_statements_covered_display": "67",
+    "num_branches": 214,
+    "num_partial_branches": 34,
+    "covered_branches": 170,
+    "missing_branches": 44,
+    "percent_branches_covered": 79.4392523364486,
+    "percent_branches_covered_display": "79"
+  },
+  "functions": {
+    "total": 49,
+    "executed": 47,
+    "definition": "First executable body line hit; AST-derived, not native coverage.py function coverage."
+  },
+  "cases": [
+    {
+      "id": "REC-S01",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S01 / UC23,24,25: complete history and explained personalized guidance"
+    },
+    {
+      "id": "REC-S02",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S02 / UC23: boundary 79999/100000"
+    },
+    {
+      "id": "REC-S03",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S03 / UC23: boundary 80000/100000"
+    },
+    {
+      "id": "REC-S04",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S04 / UC23: boundary 80001/100000"
+    },
+    {
+      "id": "REC-S05",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S05 / UC23: boundary 100000/100000"
+    },
+    {
+      "id": "REC-S06",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S06 / UC23: boundary 109999/100000"
+    },
+    {
+      "id": "REC-S07",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S07 / UC23: boundary 110000/100000"
+    },
+    {
+      "id": "REC-S08",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S08 / UC23: boundary 110001/100000"
+    },
+    {
+      "id": "REC-S09",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S09 / UC25: readiness {\"count\":9}"
+    },
+    {
+      "id": "REC-S10",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S10 / UC25: readiness {\"categories\":2}"
+    },
+    {
+      "id": "REC-S11",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S11 / UC25: readiness {\"coverage\":29}"
+    },
+    {
+      "id": "REC-S12",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S12 / UC25: readiness {\"invalid\":1}"
+    },
+    {
+      "id": "REC-S13",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S13 / UC25: readiness {\"count\":12,\"invalid\":3}"
+    },
+    {
+      "id": "REC-S14",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S14 / UC25: readiness {\"count\":12,\"invalid\":4}"
+    },
+    {
+      "id": "REC-S15",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S15 / UC23,25,26: missing check-in is unknown"
+    },
+    {
+      "id": "REC-S16",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S16 / UC25,26: explicit no-expense review without purchase readiness"
+    },
+    {
+      "id": "REC-S17",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S17 / UC23: open-period low spending waits for closure"
+    },
+    {
+      "id": "REC-S18",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S18 / UC23: open-period 110% stays provisional"
+    },
+    {
+      "id": "REC-S19",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S19 / UC23,24: analyze, replay and browser dismissal"
+    },
+    {
+      "id": "REC-S20",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S20 / UC24: ACCEPT is status-only and repeat is refused"
+    },
+    {
+      "id": "REC-S21",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S21 / UC24: changed source refuses stale ACCEPT"
+    },
+    {
+      "id": "REC-S22",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S22 / UC26: real feedback form, rating 1"
+    },
+    {
+      "id": "REC-S23",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S23 / UC26: real feedback form, rating 5"
+    },
+    {
+      "id": "REC-S24",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S24 / UC26: invalid feedback preserves previous response 1"
+    },
+    {
+      "id": "REC-S25",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S25 / UC26: invalid feedback preserves previous response 2"
+    },
+    {
+      "id": "REC-S26",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S26 / UC26: invalid feedback preserves previous response 3"
+    },
+    {
+      "id": "REC-S27",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S27 / UC26: invalid feedback preserves previous response 4"
+    },
+    {
+      "id": "REC-S28",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S28 / UC26: invalid feedback preserves previous response 5"
+    },
+    {
+      "id": "REC-S29",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S29 / UC26: future-month feedback returns provisional page"
+    },
+    {
+      "id": "REC-S30",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S30 / UC26: last calendar day is not a closed month"
+    },
+    {
+      "id": "REC-S31",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S31 / UC23,25: absent confirmed plan explains prerequisites"
+    },
+    {
+      "id": "REC-S32",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S32 / UC24,26: CSRF protects browser-session writes"
+    },
+    {
+      "id": "REC-S33",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S33 / UC23,24: protected P0 overspending produces no adjustment proposal"
+    },
+    {
+      "id": "REC-S34",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S34 / UC24: P1 overspend with zero savings explains the correct constraint"
+    },
+    {
+      "id": "REC-S35",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S35 / UC26: oversized form rating returns HTML 400 and preserves feedback"
+    },
+    {
+      "id": "REC-S36",
+      "status": "PASS",
+      "detail": "KAN-101 Recommendation rules and integrated browser boundaries REC-S36 / UC25,26: February keeps 30-day readiness while closed review can complete"
+    }
+  ]
+}

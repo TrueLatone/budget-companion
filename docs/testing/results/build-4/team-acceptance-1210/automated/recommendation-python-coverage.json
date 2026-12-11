@@ -1,0 +1,66 @@
+{
+  "unit": {
+    "source": "e2f06fb4a58db838ed577eb2de6861fbcc265a0c",
+    "stable_source": true,
+    "coverage_version": "7.18.0",
+    "junit_counts": {
+      "tests": "56",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    "coverage": {
+      "covered_lines": 236,
+      "num_statements": 591,
+      "percent_covered": 37.391304347826086,
+      "percent_covered_display": "37",
+      "missing_lines": 355,
+      "excluded_lines": 0,
+      "percent_statements_covered": 39.93231810490694,
+      "percent_statements_covered_display": "40",
+      "num_branches": 214,
+      "num_partial_branches": 5,
+      "covered_branches": 65,
+      "missing_branches": 149,
+      "percent_branches_covered": 30.373831775700936,
+      "percent_branches_covered_display": "30"
+    },
+    "functions": {
+      "total": 49,
+      "executed": 14,
+      "definition": "First executable body line hit; AST-derived, not native coverage.py function coverage."
+    }
+  },
+  "regression": {
+    "source": "e2f06fb4a58db838ed577eb2de6861fbcc265a0c",
+    "stable_source": true,
+    "coverage_version": "7.18.0",
+    "junit_counts": {
+      "tests": "185",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    "coverage": {
+      "covered_lines": 563,
+      "num_statements": 591,
+      "percent_covered": 94.6583850931677,
+      "percent_covered_display": "95",
+      "missing_lines": 28,
+      "excluded_lines": 0,
+      "percent_statements_covered": 95.26226734348562,
+      "percent_statements_covered_display": "95",
+      "num_branches": 214,
+      "num_partial_branches": 13,
+      "covered_branches": 199,
+      "missing_branches": 15,
+      "percent_branches_covered": 92.99065420560747,
+      "percent_branches_covered_display": "93"
+    },
+    "functions": {
+      "total": 49,
+      "executed": 49,
+      "definition": "First executable body line hit; AST-derived, not native coverage.py function coverage."
+    }
+  }
+}

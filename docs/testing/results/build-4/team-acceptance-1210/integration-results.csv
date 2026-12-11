@@ -1,0 +1,20 @@
+task,check,source,environment,result,observed,evidence
+KAN-93,Baseline collection,0eb2c2c10ba3fe9e53360d712829f75f82d2c949,pytest SQLite,PASS,769 unique IDs match the tracked KAN-93 list,../supabase-verification/automated/sqlite-test-ids.txt
+KAN-93,Full baseline regression,0eb2c2c10ba3fe9e53360d712829f75f82d2c949,pytest SQLite,PASS,769 passed and 382 warnings,automated/baseline-pytest.txt
+Build 4,Integrated test ID comparison,e2f06fb4a58db838ed577eb2de6861fbcc265a0c,pytest SQLite,PASS,811 unique IDs with 769 retained and 42 added,automated/added-test-ids.txt
+Build 4,Integrated full regression,e2f06fb4a58db838ed577eb2de6861fbcc265a0c,pytest SQLite,PASS,811 passed and 382 warnings with zero failures errors or skips,automated/integrated-pytest.txt
+KAN-95,Nhan focused verification,810ba4e262319a7917be1737d47e9729da60a3f2,PostgreSQL 16.2,PASS,72 pytest passes and 60 registered cases passed,https://clc-team-sv4ti5es.atlassian.net/browse/KAN-95
+KAN-95,Nhan browser verification,810ba4e262319a7917be1737d47e9729da60a3f2,Chromium 149 and PostgreSQL 16.2,PASS,9 browser checks passed plus a separate handoff probe,https://clc-team-sv4ti5es.atlassian.net/browse/KAN-95
+KAN-95,Focused planning integration retest,e2f06fb4a58db838ed577eb2de6861fbcc265a0c,PostgreSQL 17.12,PASS,72 passed at Alembic 19a01e000005,automated/postgresql-17.12-focused.txt
+Build 4,KAN-93 PostgreSQL cross-module retest,e2f06fb4a58db838ed577eb2de6861fbcc265a0c,PostgreSQL 17.12,PASS,15 workflows passed including atomic schedule rollback and independent sessions,automated/postgresql-17.12-workflows.log
+KAN-97,New member deliverable availability,,GitHub and Jira,MISSING EVIDENCE,No new member branch PR or attachments,deliverable-inventory.md
+KAN-99,New member deliverable availability,,GitHub and Jira,MISSING EVIDENCE,No new member branch PR or attachments,deliverable-inventory.md
+KAN-101,Recommendation unit,e2f06fb4a58db838ed577eb2de6861fbcc265a0c,pytest and coverage.py,PASS,56 passed included within Recommendation regression,test-execution.md
+KAN-101,Recommendation regression,e2f06fb4a58db838ed577eb2de6861fbcc265a0c,pytest SQLite and coverage.py,PASS,185 passed,test-execution.md
+KAN-101,REC-S34 real Flask integration smoke,e2f06fb4a58db838ed577eb2de6861fbcc265a0c,Flask HTTP test client and SQLite,PASS,CSRF login and corrected API and rendered UI rationale with an identical financial snapshot,automated/recommendation-p1-smoke.txt
+KAN-101,Khiêm browser submission,094fdd2d8c1b022044cf73f68eaea950d2541107,Cypress 16.5.0 Electron 150 and SQLite,MEMBER RESULT,36 reported passed on the older base plus submitted patch,https://clc-team-sv4ti5es.atlassian.net/browse/KAN-101
+KAN-101,Integrated Recommendation browser retest,e2f06fb4a58db838ed577eb2de6861fbcc265a0c,Cypress 16.5.0 Edge 158 SQLite,PASS,36 passed with zero failures or skips,automated/recommendation-cypress-edge-results.json
+KAN-102,Recommendation system coverage,e2f06fb4a58db838ed577eb2de6861fbcc265a0c,coverage.py system context,PASS,398 of 591 Python lines and 170 of 214 branches covered with 47 of 49 function entries,automated/recommendation-cypress-edge-results.json
+KAN-102,Standard pytest optional dependency retest,e2f06fb4a58db838ed577eb2de6861fbcc265a0c,Standard pytest dependencies,PASS,4 reporting tests initially failed on the PR merge and passed after the lazy import fix,automated/coverage-import-retest.txt
+KAN-100,Preserved shared Cypress draft,e2f06fb4a58db838ed577eb2de6861fbcc265a0c,Cypress 15.21.2 Chrome 158 SQLite,FAIL,12 passed and 3 failed on stale Vietnamese labels under English login,automated/shared-cypress-results.json
+KAN-100,Isolated Expense locale retest,e2f06fb4a58db838ed577eb2de6861fbcc265a0c,Cypress 15.21.2 Chrome 158 SQLite,PASS,3 passed with only the three expected labels updated in a disposable copy,automated/shared-cypress-locale-retest.json

@@ -1,0 +1,90 @@
+{
+  "totalTests": 15,
+  "totalPassed": 12,
+  "totalFailed": 3,
+  "totalSkipped": 0,
+  "totalPending": 0,
+  "browserName": "chrome",
+  "browserVersion": "158.0.8127.108",
+  "cypressVersion": "15.21.2",
+  "source": "e2f06fb4a58db838ed577eb2de6861fbcc265a0c",
+  "video": false,
+  "run": "run-C8mPlg",
+  "cases": [
+    {
+      "id": "E2E-01",
+      "status": "PASS",
+      "detail": "UC02 Login E2E-01 authenticates a valid account and grants protected access"
+    },
+    {
+      "id": "E2E-02",
+      "status": "PASS",
+      "detail": "UC02 Login E2E-02 rejects an incorrect password and preserves guest access"
+    },
+    {
+      "id": "E2E-03",
+      "status": "PASS",
+      "detail": "UC02 Login E2E-03 rejects empty required credentials and preserves guest access"
+    },
+    {
+      "id": "E2E-04",
+      "status": "PASS",
+      "detail": "UC05 Create a monthly budget period E2E-04 creates and persists November with 7,000,000 VND"
+    },
+    {
+      "id": "E2E-05",
+      "status": "PASS",
+      "detail": "UC05 Create a monthly budget period E2E-05 rejects a duplicate month and preserves its original funds"
+    },
+    {
+      "id": "E2E-06",
+      "status": "PASS",
+      "detail": "UC05 Create a monthly budget period E2E-06 creates and persists a month with explicitly zero funds"
+    },
+    {
+      "id": "E2E-07",
+      "status": "PASS",
+      "detail": "UC09 Generate budget plans E2E-07 generates and persists three D1 alternatives"
+    },
+    {
+      "id": "E2E-08",
+      "status": "PASS",
+      "detail": "UC09 Generate budget plans E2E-08 conserves D1 funds and protects the priorities in every plan"
+    },
+    {
+      "id": "E2E-09",
+      "status": "PASS",
+      "detail": "UC09 Generate budget plans E2E-09 rejects generation with 2,000,000 VND and saves no proposals"
+    },
+    {
+      "id": "E2E-10",
+      "status": "FAIL",
+      "detail": "Timed out retrying after 4000ms: expected '<small>' to have text 'Trong kế hoạch · 75.000 ₫', but the text was 'Within budget · 75.000 ₫'"
+    },
+    {
+      "id": "E2E-11",
+      "status": "FAIL",
+      "detail": "Timed out retrying after 4000ms: expected '<small>' to have text 'Vượt kế hoạch · 120.000 ₫', but the text was 'Over budget · 120.000 ₫'"
+    },
+    {
+      "id": "E2E-12",
+      "status": "FAIL",
+      "detail": "Timed out retrying after 4000ms: expected '<small>' to have text 'Chưa xác nhận', but the text was 'Pending'"
+    },
+    {
+      "id": "E2E-13",
+      "status": "PASS",
+      "detail": "UC22 View the financial dashboard E2E-13 shows unknown confirmed values when only drafts exist"
+    },
+    {
+      "id": "E2E-14",
+      "status": "PASS",
+      "detail": "UC22 View the financial dashboard E2E-14 shows a new persisted expense in spending, category totals and recent transactions"
+    },
+    {
+      "id": "E2E-15",
+      "status": "PASS",
+      "detail": "UC22 View the financial dashboard E2E-15 switches owned months without leaking their totals, categories or transactions"
+    }
+  ]
+}

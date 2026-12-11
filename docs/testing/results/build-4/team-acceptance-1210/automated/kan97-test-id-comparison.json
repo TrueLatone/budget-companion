@@ -1,0 +1,10 @@
+{
+  "kan93": 769,
+  "reviewed_baseline": 811,
+  "candidate": 841,
+  "baseline_retained": 811,
+  "removed": [],
+  "added": 30,
+  "new_postgresql_only": 7,
+  "new_database_safety": 23
+}

@@ -1,0 +1,4 @@
+Source e2f06fb4a58db838ed577eb2de6861fbcc265a0c
+$ python -m pytest -p no:cacheprovider -q --junitxml=instance/integrated-pytest.xml tests
+811 passed, 382 warnings in 1908.79s (0:31:48)
+JUnit totals: {"tests": "811", "failures": "0", "errors": "0", "skipped": "0", "time": "1907.691"}

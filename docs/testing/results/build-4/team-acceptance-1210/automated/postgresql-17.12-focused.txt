@@ -1,0 +1,12 @@
+Source e2f06fb4a58db838ed577eb2de6861fbcc265a0c
+Disposable PostgreSQL 17.12 with one fresh database cloned from the migrated template per node.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> de12e989405f, create users and budget months
+INFO  [alembic.runtime.migration] Running upgrade de12e989405f -> 19a01e000001, KAN-19: expand budget months with an optional tracking start date.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000001 -> 19a01e000002, KAN-19: finalize tracking and create the 13-entity shared core.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000002 -> 19a01e000003, Keep previous distributions exact without changing existing financial data.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000003 -> 19a01e000004, Optional monthly planning choices. Existing months retain their original setup.
+INFO  [alembic.runtime.migration] Running upgrade 19a01e000004 -> 19a01e000005, Add opt-in email reminders and durable per-bill delivery claims.
+{"tests": "72", "failures": "0", "errors": "0", "skipped": "0", "time": "222.962"}
+72 passed, 100 warnings in 222.85s (0:03:42)

@@ -1,0 +1,67 @@
+{
+  "tested_commit": "78a197638e6023774fb071ffa18fee7887961737",
+  "sqlite": {
+    "passed": 834,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 7
+  },
+  "postgresql": [
+    {
+      "version": "17.12",
+      "migrated_runtime_mode": {
+        "passed": 496,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expense_and_dashboard_selected": 169,
+      "concurrency_migrated": 7,
+      "concurrency_metadata": {
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "schema_constraints": {
+        "metadata": 48,
+        "migrated": 48
+      },
+      "migration_module": 5,
+      "recommendation_module": 185,
+      "reminder_modules": 41,
+      "cross_module_workflows": 15,
+      "alembic_head": "19a01e000005",
+      "flask_db_check": "passed",
+      "parallel_schema_and_public_canary": "passed"
+    },
+    {
+      "version": "18.6",
+      "migrated_runtime_mode": {
+        "passed": 496,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "expense_and_dashboard_selected": 169,
+      "concurrency_migrated": 7,
+      "concurrency_metadata": {
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "schema_constraints": {
+        "metadata": 48,
+        "migrated": 48
+      },
+      "migration_module": 5,
+      "recommendation_module": 185,
+      "reminder_modules": 41,
+      "cross_module_workflows": 15,
+      "alembic_head": "19a01e000005",
+      "flask_db_check": "passed",
+      "parallel_schema_and_public_canary": "passed"
+    }
+  ]
+}

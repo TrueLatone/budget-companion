@@ -1,0 +1,3 @@
+Source 0eb2c2c10ba3fe9e53360d712829f75f82d2c949
+$ python -m pytest -q tests
+769 passed, 382 warnings in 1168.13s (0:19:28)
