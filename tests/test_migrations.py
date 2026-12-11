@@ -1,8 +1,9 @@
-"""Migration checks always target temporary SQLite or offline PostgreSQL SQL."""
+"""Migration checks target temporary SQLite, an isolated PostgreSQL schema, or offline SQL."""
 
 from contextlib import redirect_stdout
 from datetime import date, datetime, timezone
 from io import StringIO
+import os
 import uuid
 import warnings
 
@@ -14,16 +15,22 @@ import pytest
 import sqlalchemy as sa
 
 from app import create_app
+from app.config import normalize_database_url
 from app.extensions import db
 from app.models import BudgetMonth
 
 
 @pytest.fixture
 def migration_app(tmp_path):
+    # TEST_MIGRATION_DATABASE_URL must point at an empty schema/database: these
+    # tests move revisions up and down and expect to start from base.
+    db_uri = normalize_database_url(os.getenv("TEST_MIGRATION_DATABASE_URL", "")) or (
+        "sqlite:///" + (tmp_path / "migration.sqlite").as_posix()
+    )
     application = create_app({
         "TESTING": True,
         "SECRET_KEY": "migration-test-only",
-        "SQLALCHEMY_DATABASE_URI": "sqlite:///" + (tmp_path / "migration.sqlite").as_posix(),
+        "SQLALCHEMY_DATABASE_URI": db_uri,
     })
     with application.app_context():
         try:
@@ -79,9 +86,15 @@ def test_upgrade_preserves_existing_data_and_explicit_tracking_dates(migration_a
     # Autogenerate does not compare SQLite expression indexes; behavioral tests
     # exercise their uniqueness and these assertions verify both were migrated.
     with db.engine.connect() as connection:
-        indexes = set(connection.execute(sa.text(
-            "SELECT name FROM sqlite_master WHERE type = 'index'"
-        )).scalars())
+        if connection.dialect.name == "sqlite":
+            indexes = set(connection.execute(sa.text(
+                "SELECT name FROM sqlite_master WHERE type = 'index'"
+            )).scalars())
+        else:
+            indexes = {
+                index["name"]
+                for index in sa.inspect(connection).get_indexes("expense_categories")
+            }
         assert {"uq_expense_categories_owned_name", "uq_expense_categories_builtin_name"} <= indexes
         with warnings.catch_warnings():
             warnings.filterwarnings("ignore", message=".*expression-based index.*")

@@ -1,8 +1,36 @@
 import uuid
 
-from sqlalchemy import Uuid
+from sqlalchemy import String, Uuid
+from sqlalchemy.ext.compiler import compiles
+from sqlalchemy.sql.functions import FunctionElement
 
 from app.extensions import db
+
+
+class _LowerTrimmedName(FunctionElement):
+    """``lower(trim(category_name))`` in each dialect's canonical spelling.
+
+    PostgreSQL normalizes ``trim(x)`` to ``TRIM(BOTH FROM x)`` in the stored
+    index expression, while SQLite rejects the ``BOTH FROM`` syntax. Compiling
+    per dialect keeps ``alembic check`` in parity on both engines.
+    """
+
+    type = String()
+    inherit_cache = True
+
+
+def _column_argument(element):
+    return list(element.clauses)[0]
+
+
+@compiles(_LowerTrimmedName, "postgresql")
+def _compile_lower_trimmed_name_postgresql(element, compiler, **kw):
+    return "lower(TRIM(BOTH FROM %s))" % compiler.process(_column_argument(element), **kw)
+
+
+@compiles(_LowerTrimmedName)
+def _compile_lower_trimmed_name_default(element, compiler, **kw):
+    return "lower(trim(%s))" % compiler.process(_column_argument(element), **kw)
 
 
 class ExpenseCategory(db.Model):
@@ -31,13 +59,13 @@ class ExpenseCategory(db.Model):
         ),
         db.Index(
             "uq_expense_categories_owned_name", user_id,
-            db.func.lower(db.func.trim(category_name)), unique=True,
+            _LowerTrimmedName(category_name), unique=True,
             postgresql_where=user_id.is_not(None),
             sqlite_where=user_id.is_not(None),
         ),
         db.Index(
             "uq_expense_categories_builtin_name",
-            db.func.lower(db.func.trim(category_name)), unique=True,
+            _LowerTrimmedName(category_name), unique=True,
             postgresql_where=user_id.is_(None),
             sqlite_where=user_id.is_(None),
         ),
