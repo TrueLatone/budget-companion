@@ -1,0 +1,9 @@
+-c requirements-verified.txt
+Flask
+Flask-SQLAlchemy
+Flask-Migrate
+Flask-WTF
+email-validator
+psycopg[binary]
+python-dotenv
+gunicorn==27.0.1
