@@ -1,0 +1,11 @@
+{
+  "application_baseline": "c707b580cfbea95e8d36c592d519edbc9a91890c",
+  "environment": "local disposable SQLite",
+  "collected": 863,
+  "retained": 855,
+  "added": 8,
+  "passed": 856,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 7
+}

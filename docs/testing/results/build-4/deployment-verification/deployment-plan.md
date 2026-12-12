@@ -1,5 +1,7 @@
 # Build 4 staging runbook
 
+For the approved Render Free procedure, follow the [Render staging handoff](render-staging-handoff.md).
+
 ## Release input
 
 Use the reviewed KAN-94 branch at the exact commit approved for staging. Verify the branch and tree with Git and follow the [database preflight](database-deployment-verification.md) before sending writes. Use a separate staging Supabase project and a reviewed runtime role. The KAN-93 project remains the shared test environment. Keep a pre-rollout backup or snapshot as supported by the staging plan.

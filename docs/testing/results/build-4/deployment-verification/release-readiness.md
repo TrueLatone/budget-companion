@@ -13,3 +13,7 @@
 | Release and deployment evidence | 5 | 5 | Evidence index, logs, screenshots and review, PR and release drafts prepared. [Drafts](review-drafts.md) | Review the draft and authorize branch publication separately. |
 
 Continue with the exact manual sequence in the [staging runbook](deployment-plan.md) and [database preflight](database-deployment-verification.md). The suggested prerelease is Budget Companion – Build 4 Beta, tag v0.4.0-beta. Tagging depends on the release-scope decision.
+
+## Staging approval ? 12 December 2026
+
+Render Free and a separate Supabase staging project are approved. The operator configuration and first-migration gate have been rehearsed on disposable PostgreSQL. Cloud hosting, actual staging TLS and ACL readback, deployed smoke, external delivery and final release decisions remain unverified. The earlier planning score allocates no credit to those pending stages. [Approved staging handoff](render-staging-handoff.md)

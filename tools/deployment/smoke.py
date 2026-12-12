@@ -12,13 +12,16 @@ import secrets
 import ssl
 import subprocess
 import sys
-from urllib.error import HTTPError
+from time import monotonic, sleep
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import HTTPCookieProcessor, HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 
 
 VIETNAM = timezone(timedelta(hours=7))
 ID = r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
+LIVENESS = {"status": "ok", "service": "budget-companion"}
+WARMUP_STATUSES = {502, 503, 504}
 LOOPBACK = {"127.0.0.1", "localhost", "::1"}
 CASES = [
     ("DEP-01", "Application liveness", "HTTP 200 with the service liveness payload", "HTTP GET"),
@@ -35,7 +38,7 @@ CASES = [
     ("DEP-12", "Recommendations", "Recommendations evaluate history without changing the visible financial state", "HTTP API and before/after financial readback"),
     ("DEP-13", "Payment reminders", "Preference enables eligibility and paid status removes the reminder", "HTTP forms and rendered Dashboard"),
     ("DEP-14", "Ownership", "Second synthetic account cannot read or delete owner data", "HTTP with an independent cookie jar"),
-    ("DEP-15", "Restart persistence", "Authorized restart retains the signed session and stored spending", "Provided restart command and HTTP reread"),
+    ("DEP-15", "Restart persistence", "Authorized restart retains the signed session and stored spending", "Authorized operator or command restart and HTTP reread"),
     ("DEP-16", "HTTPS and session security", "TLS verifies, cookie flags are safe, foreign referrer is rejected and errors stay controlled", "Verified HTTPS and HTTP headers"),
     ("DEP-17", "Desktop and mobile rendering", "Core pages are visible in both real browser viewports", "Playwright"),
     ("DEP-18", "Controlled errors", "Missing CSRF and negative amount return 400 with the ledger preserved", "HTTP invalid forms and Dashboard readback"),
@@ -45,6 +48,12 @@ FIELDS = ("case_id", "title", "expected", "actual", "status", "method", "revisio
 
 class SmokeFailure(Exception):
     pass
+
+
+class UnexpectedStatus(SmokeFailure):
+    def __init__(self, status, expected):
+        super().__init__(f"Expected HTTP {expected}, received {status}")
+        self.status = status
 
 
 def require(condition, detail):
@@ -62,7 +71,7 @@ class Client:
         self.base = base
         self.opener = build_opener(HTTPCookieProcessor(CookieJar()), HTTPSHandler(context=ssl_context), NoRedirect())
 
-    def request(self, path, expected=200, *, data=None, json_data=None, headers=None):
+    def request(self, path, expected=200, *, data=None, json_data=None, headers=None, timeout=20):
         # Every request stays within the explicit origin, including asset requests.
         require(path.startswith("/") and not path.startswith("//"), "Unexpected nonlocal request path")
         target = urljoin(self.base, path)
@@ -75,12 +84,13 @@ class Client:
             request_headers["Content-Type"] = "application/json"
         request = Request(target, data=body, headers=request_headers | (headers or {}))
         try:
-            result = self.opener.open(request, timeout=20)
+            result = self.opener.open(request, timeout=timeout)
         except HTTPError as error:
             result = error
         with result:
             available = expected if isinstance(expected, tuple) else (expected,)
-            require(result.status in available, f"Expected HTTP {expected}; received {result.status}")
+            if result.status not in available:
+                raise UnexpectedStatus(result.status, expected)
             return result.read().decode("utf-8", "replace"), result.headers
 
     def get(self, path):
@@ -88,6 +98,39 @@ class Client:
 
     def form(self, path, values, expected=302, *, csrf_from=None):
         return self.request(path, expected, data=values | {"csrf_token": csrf(self.get(csrf_from or path))})
+
+
+def wait_for_liveness(client, seconds):
+    """Wait for ingress to wake the service using only the read-only liveness route."""
+    deadline = monotonic() + seconds
+    while True:
+        try:
+            timeout = min(20, max(0.1, deadline - monotonic())) if seconds else 20
+            body, headers = client.request("/api/health", timeout=timeout)
+        except UnexpectedStatus as error:
+            if not seconds or error.status not in WARMUP_STATUSES:
+                raise
+            last = f"HTTP {error.status}"
+        except (URLError, TimeoutError, ConnectionError) as error:
+            reason = error.reason if isinstance(error, URLError) else error
+            if not seconds or not isinstance(reason, (TimeoutError, ConnectionError)):
+                raise
+            last = "connection timeout or interruption"
+        else:
+            try:
+                response = json.loads(body)
+            except ValueError:
+                if not seconds or headers.get_content_type() != "text/html":
+                    raise SmokeFailure("Unexpected liveness payload") from None
+                last = "HTML response before application startup"
+            else:
+                require(response == LIVENESS, "Unexpected liveness payload")
+                return
+
+        remaining = deadline - monotonic()
+        if remaining <= 0:
+            raise SmokeFailure(f"Liveness did not become healthy within {seconds}s ({last})")
+        sleep(min(3, remaining))
 
 
 def csrf(page):
@@ -119,8 +162,7 @@ class Workflow:
         self.month = self.today.strftime("%Y-%m")
 
     def liveness(self):
-        require(json.loads(self.owner.get("/api/health")) == {"status": "ok", "service": "budget-companion"},
-                "Unexpected liveness payload")
+        wait_for_liveness(self.owner, self.args.cold_start_timeout)
         return "HTTP 200 and expected public payload"
 
     def readiness(self):
@@ -284,9 +326,18 @@ class Workflow:
         return "Foreign budget read, Dashboard read and transaction deletion all returned 404"
 
     def restart(self):
-        result = subprocess.run(self.args.restart_command, check=False, timeout=90,
-                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        require(result.returncode == 0, "The authorized restart command did not complete successfully")
+        if self.args.manual_restart:
+            confirmation = input(
+                "Restart the approved staging service from its dashboard. Wait for the same commit to show Live, "
+                "then type restarted to verify persistence: "
+            )
+            require(confirmation.strip() == "restarted", "Operator did not confirm the staging restart")
+        else:
+            result = subprocess.run(self.args.restart_command, check=False, timeout=90,
+                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            require(result.returncode == 0, "The authorized restart command did not complete successfully")
+        wait_for_liveness(self.owner, self.args.cold_start_timeout)
+        self.readiness()
         require(self.email in self.owner.get("/account") and metric(self.owner.get(self.dashboard)) == 20001,
                 "Session or spending did not survive restart")
         return "Existing signed session and the 20,001 VND ledger survived an authorized restart"
@@ -356,8 +407,19 @@ def main():
     parser.add_argument("--browser", action="store_true")
     parser.add_argument("--browser-executable")
     parser.add_argument("--screenshots", type=Path)
-    parser.add_argument("--restart-command", nargs=argparse.REMAINDER, help="Explicitly authorized command, supplied last")
+    parser.add_argument("--cold-start-timeout", type=int,
+                        help="Retry only liveness for this many seconds (staging default: 180, local default: 0)")
+    restart = parser.add_mutually_exclusive_group()
+    restart.add_argument("--manual-restart", action="store_true", help="Pause for an authorized Dashboard restart")
+    restart.add_argument("--restart-command", nargs=argparse.REMAINDER, help="Explicitly authorized command, supplied last")
     args = parser.parse_args()
+
+    if args.cold_start_timeout is None:
+        args.cold_start_timeout = 180 if args.environment == "staging" else 0
+    if not 0 <= args.cold_start_timeout <= 600:
+        parser.error("--cold-start-timeout must be between 0 and 600 seconds.")
+    if args.manual_restart and args.environment != "staging":
+        parser.error("--manual-restart is for an authorized staging service.")
 
     args.base_url = args.base_url.rstrip("/")
     parsed = urlsplit(args.base_url)
@@ -372,13 +434,13 @@ def main():
     ssl_context = ssl.create_default_context(cafile=str(args.ca_file) if args.ca_file else None)
     workflow = Workflow(args, ssl_context)
     sequence = [
-        (workflow.liveness, (), True), (workflow.readiness, (), True), (workflow.public, (), True),
+        (workflow.liveness, (), True), (workflow.readiness, ("DEP-01",), True), (workflow.public, ("DEP-01",), True),
         (workflow.register, ("DEP-02",), True), (workflow.session, ("DEP-04",), True),
         (workflow.period, ("DEP-05",), True), (workflow.planning, ("DEP-06",), True),
         (workflow.schedule_handoff, ("DEP-07",), True), (workflow.transactions, ("DEP-08",), True),
         (workflow.edits, ("DEP-09",), True), (workflow.dashboard_totals, ("DEP-10",), True),
         (workflow.recommendations, ("DEP-11",), True), (workflow.reminders, ("DEP-11",), True),
-        (workflow.ownership, ("DEP-11",), True), (workflow.restart, ("DEP-11",), bool(args.restart_command)),
+        (workflow.ownership, ("DEP-11",), True), (workflow.restart, ("DEP-11",), bool(args.manual_restart or args.restart_command)),
         (workflow.transport, ("DEP-05",), parsed.scheme == "https"),
         (workflow.browser, ("DEP-11",), args.browser), (workflow.validation, ("DEP-11",), True),
     ]

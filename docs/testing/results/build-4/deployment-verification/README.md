@@ -17,3 +17,7 @@ Local production-mode HTTPS smoke passed all 18 cases, with a clean WSGI restart
 | [Scheduler verification](scheduler-verification.md) | One-shot reminder design and mocked result |
 | [Release readiness](release-readiness.md) · [Review drafts](review-drafts.md) | Planning score, pending access, PR and release notes drafts |
 | [Automated](automated/) · [Browser evidence](evidence/) | Compact sanitized execution evidence and genuine synthetic captures |
+
+## Render staging handoff
+
+Render Free and a separate Supabase staging project are approved. The [staging handoff](render-staging-handoff.md) gives the local role and migration gate, exact Render Dashboard settings, and the future cloud smoke command. [Review PR #35](https://github.com/TrueLatone/budget-companion/pull/35)

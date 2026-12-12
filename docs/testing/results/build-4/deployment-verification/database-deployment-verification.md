@@ -57,3 +57,24 @@ SELECT has_schema_privilege(:'runtime_role', 'public', 'USAGE') AS schema_usage,
 ~~~
 
 The expected result is true, false, false. Verify the current hosted catalog again after each migration. Use the migration role for flask db current and db check.
+
+### Sequence grant readback
+
+The candidate uses UUIDs and produced no owned sequences. If the staging inspection finds sequences, identify their owners and privileges before granting any. This query reports effective privileges for PUBLIC, each listed API role that exists, and the verified runtime role. Review listed sequences against the actual application catalog.
+
+~~~sql
+WITH principals(principal) AS (
+    SELECT 'public'::name
+    UNION ALL
+    SELECT rolname FROM pg_roles
+    WHERE rolname IN ('anon', 'authenticated', 'service_role', 'authenticator', 'bc_runtime')
+)
+SELECT c.relname AS sequence_name, pg_get_userbyid(c.relowner) AS sequence_owner, principal, privilege
+FROM pg_class c
+JOIN pg_namespace n ON n.oid = c.relnamespace
+CROSS JOIN principals
+CROSS JOIN (VALUES ('USAGE'), ('SELECT'), ('UPDATE')) permissions(privilege)
+WHERE c.relkind = 'S' AND n.nspname = 'public'
+  AND has_sequence_privilege(principal, c.oid, privilege)
+ORDER BY 1, 3, 4;
+~~~
