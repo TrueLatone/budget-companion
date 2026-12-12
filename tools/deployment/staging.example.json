@@ -1,0 +1,6 @@
+{
+  "project_name": "budget-companion-staging",
+  "project_ref": "",
+  "pooler_hostname": "",
+  "ca_file": "postgres-ca.crt"
+}

@@ -60,3 +60,7 @@ Browser (Bootstrap + Jinja2 + vanilla JS)
 
 - No real account system or feature endpoints yet.
 - Local SQLite is for testing. We will use Supabase for database integration..
+
+## Build 4 deployment topology
+
+The hosting ingress provides HTTPS and forwards to the Gunicorn WSGI service. The existing Flask factory registers modules, templates and static assets. Production pins PostgreSQL TLS verification, host validation, secure session cookies and a bounded SQLAlchemy pool. The release operator runs Alembic separately with the migration role. A separately authorized one-shot job uses the runtime database role for email reminders. [Deployment runbook](../testing/results/build-4/deployment-verification/deployment-plan.md)

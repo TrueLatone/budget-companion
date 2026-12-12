@@ -1,0 +1,34 @@
+{
+  "sqlite": {
+    "passed": 848,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 7
+  },
+  "postgresql_17_12": {
+    "passed": 578,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "id_comparison": {
+    "baseline_commit": "2dee94125b0e64d9c69076777ef65d00b095af70",
+    "baseline_ids": 841,
+    "collected_ids": 855,
+    "retained": 841,
+    "added": 14,
+    "missing": [],
+    "renamed": []
+  },
+  "sqlite_revision": "b277e0e89f07f93c35b28b70c804c0dc61f10bac",
+  "postgresql_application_revision": "4b93b07c6322cec4d574b0d2454575c4c8e55aba",
+  "sqlite_ordinary_replay": {
+    "command": "python -m pytest -q tests",
+    "duration_seconds": 327.63,
+    "passed": 848,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 7,
+    "exit_code": 0
+  }
+}

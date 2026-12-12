@@ -1,5 +1,9 @@
 # Build 4 verification
 
+## KAN-94 deployment candidate
+
+The [KAN-94 verification package](testing/results/build-4/deployment-verification/README.md) records the merged baseline, all 18 local production-mode smoke cases, PostgreSQL 17.12 migration and TLS, the 848-pass full SQLite regression, and the staged deployment instructions. Actual cloud deployment and external delivery have separate pending evidence.
+
 ## KAN-92 integration acceptance
 
 KAN-92 uses the integrated Build 4 baseline at `6b283d2`. The team confirmed

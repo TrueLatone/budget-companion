@@ -1,0 +1,6 @@
+Production wsgi:app loaded by Waitress; debug = False
+Waitress exited
+Production wsgi:app loaded by Waitress; debug = False
+Hostname mismatch rejected before login.
+The real HTTPS readiness endpoint recovered after the disposable PostgreSQL backends were terminated.
+Ordinary HTTP development emitted an HttpOnly non-Secure session cookie on disposable SQLite.

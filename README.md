@@ -222,3 +222,14 @@ See `CONTRIBUTING.md`. Integrate via Jira tickets and code-reviewed Pull Request
 - 26/11/2026: Build 3 candidate verified; review/Release pending.
 - 29/11/2026: PA4 due; Beta planned.
 - 13/12/2026: Final product (planned).
+
+## Production and staging
+
+Use the existing `run-local.cmd` path for Windows development with SQLite. The production entry point `wsgi:app` uses PostgreSQL with verified TLS and expects an HTTPS ingress. Install and start it on Linux with:
+
+~~~sh
+python -m pip install -r requirements-production.txt
+gunicorn -c gunicorn.conf.py wsgi:app
+~~~
+
+Set the production environment variables and run the one-off migration before starting the web service. Check `/api/health` and `/api/health/database`. Run DEP-01 to DEP-18 against an approved staging origin using `tools/deployment/smoke.py`. The [Build 4 staging runbook](docs/testing/results/build-4/deployment-verification/deployment-plan.md) covers Render, Railway, migration, smoke, scheduler and recovery procedures.

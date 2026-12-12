@@ -1,0 +1,14 @@
+{
+  "totalTests": 36,
+  "totalPassed": 36,
+  "totalFailed": 0,
+  "totalPending": 0,
+  "totalSkipped": 0,
+  "browser": "158.0.4370.61",
+  "browserName": "edge",
+  "cypressVersion": "16.5.0",
+  "startedTestsAt": "2026-12-11T15:56:43.107Z",
+  "endedTestsAt": "2026-12-11T15:58:40.291Z",
+  "tested_revision": "b277e0e89f07f93c35b28b70c804c0dc61f10bac",
+  "environment": "Disposable SQLite browser fixture on the KAN-94 candidate"
+}
