@@ -1,0 +1,9 @@
+Disposable loopback PostgreSQL 17.12 with verified TLS
+Unsafe creator default ACL blocked before migration.
+flask db heads passed.
+flask db upgrade passed.
+flask db check passed.
+Incomplete runtime grants blocked.
+Unexpected managed-role grant blocked.
+Runtime grants match the application table allowlist with no grant option or Alembic access.
+Second first-migration attempt blocked; verified catalog remains at the approved head.

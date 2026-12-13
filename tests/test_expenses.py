@@ -987,6 +987,48 @@ def test_history_page_offers_edit_and_delete_for_every_transaction(app, setup, s
     assert b'data-confirm="Delete this transaction?' in body
 
 
+def test_history_separates_range_actual_from_all_task_actual(app, setup, signed_client):
+    with app.app_context():
+        tasks = schedule(setup)
+        rent = next(task for task in tasks if task.allocation.budget_expense.expense_name == "Rent")
+        actual(setup, rent.id, "200", expense_date_raw="2026-10-16")
+        actual(setup, rent.id, "300", expense_date_raw="2026-10-20")
+        period = services.Period(
+            view="custom", anchor=date(2026, 10, 18),
+            start=date(2026, 10, 15), end=date(2026, 10, 18),
+            label="15/10/2026 - 18/10/2026",
+        )
+        summary = services.build_summary(setup["user"], period)
+        rent_id = str(rent.id)
+        assert summary["actual_total"] == 200
+        assert summary["range_actual_by_task"] == {rent_id: 200}
+        assert summary["planned_by_task"][rent_id].amount == 500
+    body = signed_client.get(
+        "/expenses/history?start=2026-10-15&end=2026-10-18&lang=en"
+    ).data
+    assert b"Tasks assigned in range &amp; check-in status" in body
+    assert b"Actual in range" in body
+    assert b"Actual (task total)" in body
+    assert b"Task rows include tasks assigned in the selected range." in body
+
+
+def test_history_records_are_newest_first(app, setup):
+    with app.app_context():
+        tasks = schedule(setup)
+        rent = next(task for task in tasks if task.allocation.budget_expense.expense_name == "Rent")
+        actual(setup, rent.id, "200", expense_date_raw="2026-10-16")
+        actual(setup, rent.id, "300", expense_date_raw="2026-10-20")
+        period = services.Period(
+            view="custom", anchor=date(2026, 10, 31),
+            start=date(2026, 10, 15), end=date(2026, 10, 31),
+            label="15/10/2026 - 31/10/2026",
+        )
+        summary = services.build_summary(setup["user"], period)
+        assert [record.expense_date for record in summary["records"]] == [
+            date(2026, 10, 20), date(2026, 10, 16),
+        ]
+
+
 def test_edit_from_history_returns_to_history_range(app, setup, signed_client):
     with app.app_context():
         task = _recorded_task(setup)
@@ -1416,3 +1458,28 @@ def test_expense_checkin_actions_use_current_workspace_language(app, setup, sign
         assert response.status_code == 200
         html = response.get_data(as_text=True)
         assert all(label in html for label in labels)
+
+
+
+def test_planned_summary_batches_owned_tasks_without_changing_totals(app, setup):
+    with app.app_context():
+        tasks = schedule(setup)
+        food = food_task(tasks)
+        first = actual(setup, food.id, "200")
+        actual(setup, food.id, "300")
+        task_ids = [task.id for task in tasks]
+        calls = []
+
+        def count_statement(_conn, _cursor, statement, _params, _context, _many):
+            calls.append(statement)
+
+        event.listen(db.engine, "before_cursor_execute", count_statement)
+        try:
+            result = services.planned_records_for_tasks(setup["user"], task_ids)
+        finally:
+            event.remove(db.engine, "before_cursor_execute", count_statement)
+        assert len(calls) <= 4
+        assert result[str(first.id)].amount == 500
+        assert [record.amount for record in result[str(first.id)].records] in ([200, 300], [300, 200])
+        with pytest.raises(services.NotFoundError):
+            services.planned_records_for_tasks(setup["other"], task_ids)

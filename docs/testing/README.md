@@ -26,3 +26,7 @@ The [Build 4 Budget Planning workspace](results/build-4/budget-planning/) record
 - Use the [defect template](templates/defect-report-template.md) to capture affected case IDs, build and commit, reproduction steps, expected and actual results, and evidence. Use an approved public issue reference in the defect entry. Keep internal issue links and identifiers in restricted project storage. Record the reference in the failing result and append a linked retest after the fix.
 - Review filenames, text, screenshots and embedded metadata before committing any evidence. Use synthetic data and inspect log/XML payloads and screen captures for credentials, account data, student IDs and other personal information. Check PDF, image and document metadata, including any embedded original or hidden text.
 - Keep private Jira screenshots, credentials, unreviewed or confidential evidence, and local databases and browser profiles in restricted storage. Cite relative paths only for approved public evidence. The official PA4 report and its supporting records are maintained separately in restricted project storage.
+
+## Build 4 deployment acceptance
+
+Use the [KAN-94 deployment verification](results/build-4/deployment-verification/README.md) for DEP-01 to DEP-18, local production-mode outcomes and staging run instructions. The [PR #34 retest](results/build-4/team-acceptance-1210/kan97-review.md) retains the 36/36 Recommendation Cypress outcome and the separate 12/15 shared draft and locale-adjusted retest.

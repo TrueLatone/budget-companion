@@ -1,0 +1,6 @@
+{
+  "checked_at": "2026-12-13T09:03:49+07:00",
+  "status": "PASS",
+  "result": "Verified staging runtime URI, login, and both TLS legs from the operator workstation.",
+  "synthetic_hosted_account_found": true
+}

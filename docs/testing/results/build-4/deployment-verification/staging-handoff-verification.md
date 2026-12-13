@@ -1,0 +1,9 @@
+# Staging handoff verification ? 12 December 2026
+
+This follow-up changes the operator tools, documentation and tests. The production application, migrations, dependencies, Gunicorn settings and Render manifest match the reviewed application at c707b580cfbea95e8d36c592d519edbc9a91890c.
+
+- The SQLite regression passed 856 tests, with zero failures or errors and seven PostgreSQL-only skips. All 855 collected IDs from the immediately previous KAN-94 candidate were retained, including all 841 preceding baseline IDs. Eight handoff checks were added. [Regression result](automated/staging-handoff-regression.json)
+- A real loopback HTTP server simulated a gateway 503 and an HTML loading page, then returned the application liveness payload. The runner retried those responses and failed a subsequent database readiness 503 after one request. Targeted tests also verify that unexpected HTTP errors, bad certificates and wrong application payloads are surfaced immediately.
+- The operator verification was rehearsed against disposable PostgreSQL 17.12 over verified TLS. The actual test migration owner and default ACL were inspected. An intentionally unsafe default grant blocked migration. After the local grant was corrected, the exact first-migration command upgraded and verified the head and all 14 tables. The runtime audit rejected missing DML and an unexpected API role grant. It then accepted the audited grant set and blocked a repeat first migration. [Operator rehearsal](automated/staging-operator-rehearsal.txt)
+
+No staged deployment or cloud smoke execution is represented here. Supabase tenant authentication, real creator defaults, Data API exposure, backend pooler TLS, Render Gunicorn boot and public smoke remain staging checks. The [prior 18-case local production run](smoke-test-results.csv) remains historical evidence.

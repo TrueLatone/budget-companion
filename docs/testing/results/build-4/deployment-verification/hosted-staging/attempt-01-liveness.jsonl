@@ -1,0 +1,4 @@
+{"timestamp": "2026-12-13T08:43:28.402+07:00", "elapsed_seconds": 0.047, "event": "liveness_start", "phase": 1, "timeout_seconds": 180}
+{"timestamp": "2026-12-13T08:43:28.649+07:00", "elapsed_seconds": 0.297, "event": "probe", "phase": 1, "route": "/api/health", "status": 200, "content_type": "application/json", "duration_seconds": 0.25}
+{"timestamp": "2026-12-13T08:43:28.649+07:00", "elapsed_seconds": 0.297, "event": "liveness_pass", "phase": 1}
+{"timestamp": "2026-12-13T08:43:31.378+07:00", "elapsed_seconds": 3.016, "event": "probe", "phase": 1, "route": "/api/health/database", "status": 503, "error": "UnexpectedStatus", "duration_seconds": 2.719}

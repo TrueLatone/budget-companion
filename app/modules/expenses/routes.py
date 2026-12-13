@@ -392,12 +392,10 @@ def index():
     visible_items = day_items or month_items
     planned_by_task = summary["planned_by_task"]
     if visible_items and isinstance(planned_by_task, dict):
-        planned_by_task.update(
-            services.planned_records_for_tasks(
-                user_id,
-                [entry.task.task_id for entry in visible_items]
-            )
-        )
+        summarized_tasks = {task.task_id for task in summary["tasks"]}
+        planned_by_task.update(services.planned_records_for_tasks(
+            user_id, [entry.task.task_id for entry in visible_items if entry.task.task_id not in summarized_tasks],
+        ))
 
     navigation = services.build_navigation(period)
     plan_items = []

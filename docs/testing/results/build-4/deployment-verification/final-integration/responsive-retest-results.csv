@@ -1,0 +1,65 @@
+stage,page,language,width,viewport_height,viewport,document,amount,ledger_client,ledger_scroll,table_client,table_scroll,status
+baseline,Budget confirmed,en,320,568,320,354,"5,000,000,000,000,000 ₫",254,254,254,470,FAIL
+baseline,Budget confirmed,en,360,568,360,360,"5,000,000,000,000,000 ₫",294,294,294,470,PASS
+baseline,Budget confirmed,en,390,568,390,390,"5,000,000,000,000,000 ₫",324,324,324,470,PASS
+baseline,Budget confirmed,en,430,568,430,430,"5,000,000,000,000,000 ₫",364,364,364,470,PASS
+baseline,Budget confirmed,en,768,900,768,768,"5,000,000,000,000,000 ₫",678,678,678,678,PASS
+baseline,Budget confirmed,en,1024,900,1024,1024,"5,000,000,000,000,000 ₫",713,713,713,713,PASS
+baseline,Budget confirmed,en,1280,900,1280,1280,"5,000,000,000,000,000 ₫",922,922,922,922,PASS
+baseline,Budget confirmed,en,1440,900,1440,1440,"5,000,000,000,000,000 ₫",1082,1082,1082,1082,PASS
+baseline,Dashboard,en,320,568,320,320,,,,,,PASS
+baseline,Dashboard,en,360,568,360,360,,,,,,PASS
+baseline,Dashboard,en,390,568,390,390,,,,,,PASS
+baseline,Dashboard,en,430,568,430,430,,,,,,PASS
+baseline,Dashboard,en,768,900,768,768,,,,,,PASS
+baseline,Dashboard,en,1024,900,1024,1024,,,,,,PASS
+baseline,Dashboard,en,1280,900,1280,1280,,,,,,PASS
+baseline,Dashboard,en,1440,900,1440,1440,,,,,,PASS
+baseline,Budget confirmed,vi,320,568,320,354,5.000.000.000.000.000 ₫,254,254,254,501,FAIL
+baseline,Budget confirmed,vi,360,568,360,360,5.000.000.000.000.000 ₫,294,294,294,501,PASS
+baseline,Budget confirmed,vi,390,568,390,390,5.000.000.000.000.000 ₫,324,324,324,501,PASS
+baseline,Budget confirmed,vi,430,568,430,430,5.000.000.000.000.000 ₫,364,364,364,501,PASS
+baseline,Budget confirmed,vi,768,900,768,768,5.000.000.000.000.000 ₫,678,678,678,678,PASS
+baseline,Budget confirmed,vi,1024,900,1024,1024,5.000.000.000.000.000 ₫,713,713,713,713,PASS
+baseline,Budget confirmed,vi,1280,900,1280,1280,5.000.000.000.000.000 ₫,922,922,922,922,PASS
+baseline,Budget confirmed,vi,1440,900,1440,1440,5.000.000.000.000.000 ₫,1082,1082,1082,1082,PASS
+baseline,Dashboard,vi,320,568,320,320,,,,,,PASS
+baseline,Dashboard,vi,360,568,360,360,,,,,,PASS
+baseline,Dashboard,vi,390,568,390,390,,,,,,PASS
+baseline,Dashboard,vi,430,568,430,430,,,,,,PASS
+baseline,Dashboard,vi,768,900,768,768,,,,,,PASS
+baseline,Dashboard,vi,1024,900,1024,1024,,,,,,PASS
+baseline,Dashboard,vi,1280,900,1280,1280,,,,,,PASS
+baseline,Dashboard,vi,1440,900,1440,1440,,,,,,PASS
+candidate,Budget confirmed,en,320,568,320,320,"5,000,000,000,000,000 ₫",254,254,254,470,PASS
+candidate,Budget confirmed,en,360,800,360,360,"5,000,000,000,000,000 ₫",294,294,294,470,PASS
+candidate,Budget confirmed,en,390,844,390,390,"5,000,000,000,000,000 ₫",324,324,324,470,PASS
+candidate,Budget confirmed,en,430,932,430,430,"5,000,000,000,000,000 ₫",364,364,364,470,PASS
+candidate,Budget confirmed,en,768,1024,768,768,"5,000,000,000,000,000 ₫",678,678,678,678,PASS
+candidate,Budget confirmed,en,1024,768,1024,1024,"5,000,000,000,000,000 ₫",713,713,713,713,PASS
+candidate,Budget confirmed,en,1280,720,1280,1280,"5,000,000,000,000,000 ₫",922,922,922,922,PASS
+candidate,Budget confirmed,en,1440,900,1440,1440,"5,000,000,000,000,000 ₫",1082,1082,1082,1082,PASS
+candidate,Dashboard,en,320,568,320,320,,,,,,PASS
+candidate,Dashboard,en,360,800,360,360,,,,,,PASS
+candidate,Dashboard,en,390,844,390,390,,,,,,PASS
+candidate,Dashboard,en,430,932,430,430,,,,,,PASS
+candidate,Dashboard,en,768,1024,768,768,,,,,,PASS
+candidate,Dashboard,en,1024,768,1024,1024,,,,,,PASS
+candidate,Dashboard,en,1280,720,1280,1280,,,,,,PASS
+candidate,Dashboard,en,1440,900,1440,1440,,,,,,PASS
+candidate,Budget confirmed,vi,320,568,320,320,5.000.000.000.000.000 ₫,254,254,254,501,PASS
+candidate,Budget confirmed,vi,360,800,360,360,5.000.000.000.000.000 ₫,294,294,294,501,PASS
+candidate,Budget confirmed,vi,390,844,390,390,5.000.000.000.000.000 ₫,324,324,324,501,PASS
+candidate,Budget confirmed,vi,430,932,430,430,5.000.000.000.000.000 ₫,364,364,364,501,PASS
+candidate,Budget confirmed,vi,768,1024,768,768,5.000.000.000.000.000 ₫,678,678,678,678,PASS
+candidate,Budget confirmed,vi,1024,768,1024,1024,5.000.000.000.000.000 ₫,713,713,713,713,PASS
+candidate,Budget confirmed,vi,1280,720,1280,1280,5.000.000.000.000.000 ₫,922,922,922,922,PASS
+candidate,Budget confirmed,vi,1440,900,1440,1440,5.000.000.000.000.000 ₫,1082,1082,1082,1082,PASS
+candidate,Dashboard,vi,320,568,320,320,,,,,,PASS
+candidate,Dashboard,vi,360,800,360,360,,,,,,PASS
+candidate,Dashboard,vi,390,844,390,390,,,,,,PASS
+candidate,Dashboard,vi,430,932,430,430,,,,,,PASS
+candidate,Dashboard,vi,768,1024,768,768,,,,,,PASS
+candidate,Dashboard,vi,1024,768,1024,1024,,,,,,PASS
+candidate,Dashboard,vi,1280,720,1280,1280,,,,,,PASS
+candidate,Dashboard,vi,1440,900,1440,1440,,,,,,PASS

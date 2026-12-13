@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-12-13T08:52:40+07:00",
+  "route": "/register",
+  "http_status": 200,
+  "authenticated": false,
+  "anonymous_session_cookie": true,
+  "secure": true,
+  "http_only": true,
+  "same_site_lax": true
+}

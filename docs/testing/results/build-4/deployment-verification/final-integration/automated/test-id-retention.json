@@ -1,0 +1,15 @@
+{
+  "baseline": 863,
+  "candidate": 870,
+  "retained": 863,
+  "removed": [],
+  "added": [
+    "tests/test_budgets.py::test_plan_status_label_uses_selected_language[en-Draft-Confirmed]",
+    "tests/test_budgets.py::test_plan_status_label_uses_selected_language[vi-B\\u1ea3n nh\\xe1p-\\u0110\\xe3 x\\xe1c nh\\u1eadn]",
+    "tests/test_expenses.py::test_history_records_are_newest_first",
+    "tests/test_expenses.py::test_history_separates_range_actual_from_all_task_actual",
+    "tests/test_expenses.py::test_planned_summary_batches_owned_tasks_without_changing_totals",
+    "tests/test_recommendations.py::test_recommendation_interface_uses_selected_language[en-Spending tips-Data completeness-Monthly review-Saved recommendations-Dismiss recommendation-Unable to analyze spending]",
+    "tests/test_recommendations.py::test_recommendation_interface_uses_selected_language[vi-G\\u1ee3i \\xfd chi ti\\xeau-Ki\\u1ec3m tra \\u0111\\u1ed9 \\u0111\\u1ea7y \\u0111\\u1ee7 d\\u1eef li\\u1ec7u-T\\u1ed5ng k\\u1ebft th\\xe1ng-G\\u1ee3i \\xfd \\u0111\\xe3 l\\u01b0u-\\u1ea8n g\\u1ee3i \\xfd-Kh\\xf4ng th\\u1ec3 ph\\xe2n t\\xedch chi ti\\xeau]"
+  ]
+}

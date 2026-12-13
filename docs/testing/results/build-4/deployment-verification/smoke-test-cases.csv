@@ -1,0 +1,19 @@
+case_id,title,expected,method
+DEP-01,Application liveness,HTTP 200 with the service liveness payload,HTTP GET
+DEP-02,Database readiness,HTTP 200 with a connected status and no configuration details,HTTP GET
+DEP-03,Landing page and assets,Visible page content and usable local CSS and JS,HTTP GET
+DEP-04,Registration,Synthetic account registers and receives the login redirect,HTTP form and CSRF
+DEP-05,Login and logout,Authenticated requests persist until logout; protected page then redirects,HTTP cookies and forms
+DEP-06,Budget period,Owner creates and selects the funded period,HTTP forms and rendered page
+DEP-07,Budget planning,All three scenarios conserve integer VND,HTTP forms and rendered plan details
+DEP-08,Schedule handoff,Confirmation renders a ready schedule with an owned check-in,HTTP forms and rendered schedule
+DEP-09,Expense recording,Planned and unexpected entries appear at their exact amounts,HTTP forms and rendered history
+DEP-10,Expense history,Edit updates the purchase and deletion removes the other owned purchase,HTTP forms and rendered history
+DEP-11,Dashboard totals,"Selected and explicit period show the updated 20,001 VND",HTTP rendered Dashboard
+DEP-12,Recommendations,Recommendations evaluate history without changing the visible financial state,HTTP API and before/after financial readback
+DEP-13,Payment reminders,Preference enables eligibility and paid status removes the reminder,HTTP forms and rendered Dashboard
+DEP-14,Ownership,Second synthetic account cannot read or delete owner data,HTTP with an independent cookie jar
+DEP-15,Restart persistence,Authorized restart retains the signed session and stored spending,Provided restart command and HTTP reread
+DEP-16,HTTPS and session security,"TLS verifies, cookie flags are safe, foreign referrer is rejected and errors stay controlled",Verified HTTPS and HTTP headers
+DEP-17,Desktop and mobile rendering,Core pages are visible in both real browser viewports,Playwright
+DEP-18,Controlled errors,Missing CSRF and negative amount return 400 with the ledger preserved,HTTP invalid forms and Dashboard readback

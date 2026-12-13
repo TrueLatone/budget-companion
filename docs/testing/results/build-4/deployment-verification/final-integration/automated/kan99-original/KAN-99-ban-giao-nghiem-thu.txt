@@ -1,0 +1,63 @@
+KAN-99 — Bàn giao nghiệm thu Dashboard và Workspace
+12/12/2026
+
+Bản đã kiểm thử
+main 2dee94125b0e64d9c69076777ef65d00b095af70
+GitHub https://github.com/TrueLatone/budget-companion/commit/2dee94125b0e64d9c69076777ef65d00b095af70
+PR triển khai KAN-85 https://github.com/TrueLatone/budget-companion/pull/27
+Jira https://clc-team-sv4ti5es.atlassian.net/browse/KAN-99
+
+Kết quả nghiệm thu kỹ thuật
+Dashboard pytest 51/51. Hồi quy SQLite cuối 834 đạt, 0 lỗi, 7 bỏ qua.
+Bảy ca bỏ qua là kiểm thử đồng thời riêng cho PostgreSQL.
+Chrome 143.0.7499.193 trên macOS 13.7.8, dữ liệu và tài khoản giả lập.
+
+Viewport       EN     VI
+1440 × 900     PASS   PASS
+1280 × 720     PASS   PASS
+1024 × 768     PASS   PASS
+768 × 1024     PASS   PASS
+430 × 932      PASS   PASS
+390 × 844      PASS   PASS
+360 × 800      PASS   PASS
+320 × 568      PASS   PASS
+
+Kiểm thử tổng tháng, mốc so sánh cùng kỳ, cảnh báo tạm tính, tiền chưa
+phân bổ, trạng thái trống, giữ tháng/ngày và vị trí biểu đồ khi đổi EN/VI,
+tooltip, menu mobile và điều hướng bàn phím. Các kích thước là mô phỏng.
+Hai kỳ đầy đủ có tổng cùng kỳ 250.000 ₫ so với 300.000 ₫, chênh lệch
+giảm 50.000 ₫ và tổng tháng được chọn là 400.000 ₫. Khi cả hai kỳ
+thiếu check-in nhưng có số liệu, chênh lệch thử nghiệm là -140.000 ₫,
+tổng chi tháng là 3.210.000 ₫ và tiền chưa phân bổ là 1.000.000 ₫.
+
+BP-39 có một lần GET Expenses trả 302 bất thường trong lượt hồi quy đầu.
+Chạy riêng, chạy chung Budget/Dashboard (91/91) và chạy lại toàn bộ đều
+đạt. Chrome có CSRF xác minh POST xác nhận trả 302 đến lịch đúng tháng,
+GET trả 200 và tải lại vẫn 200. Hiện lỗi đầu chưa tái hiện, nguyên nhân
+vẫn chưa xác định. Xem ảnh bp39-expenses-after-confirm.png.
+
+Đối chiếu các phần việc
+- Nhóm đã xác nhận ba quy tắc Dashboard trong biên bản KAN-92 ngày 09/12.
+  https://github.com/TrueLatone/budget-companion/blob/main/docs/testing/results/build-4/integration-acceptance/business-decisions.md
+- KAN-90 ở trạng thái Done. Jira hiện thiếu tệp, bình luận và liên kết
+  dẫn tới bảng kết quả từng ca. Phần đối chiếu theo từng mã lỗi còn chờ
+  hồ sơ KAN-90 hoặc xác nhận của nhóm về lỗi Dashboard/Workspace còn mở.
+  https://clc-team-sv4ti5es.atlassian.net/browse/KAN-90
+- B005 đã đóng theo hồ sơ PR #28. Kiểm thử lại nút Ngày/Tháng/Năm ở
+  EN/VI đạt. Ca Expenses với tên khoản chi dài giữ chiều rộng trang
+  ở 320 px trong phép thử này. https://github.com/TrueLatone/budget-companion/pull/28
+
+Các lỗi đã tái hiện cần chuyển người phụ trách module
+- Budget, EN/VI. Mở kế hoạch đã xác nhận có nguồn ban đầu
+  5.000.000.000.000.000 ₫ ở 320 px. Trang rộng 426 px với EN và 424 px
+  với VI. Ảnh finding-budget-320-en.png và finding-budget-320-vi.png.
+- Budget, VI. Mở chi tiết kế hoạch nháp. Trang vẫn hiển thị GENERATED.
+  Ảnh finding-budget-draft-vi.png.
+- Recommendations, EN. Chọn English rồi mở Spending tips từ Workspace.
+  Tiêu đề trong trang vẫn hiện Gợi ý chi tiêu.
+  Ảnh finding-recommendations-en.png.
+
+Kết luận bàn giao
+Các ca Dashboard/Workspace đã chạy đạt trên bản nêu trên. Hồ sơ sẵn sàng
+để nhóm đối chiếu các lỗi KAN-90 và quyết định phần việc chuyển chủ module.
+Trạng thái Jira khi lập hồ sơ là In Progress.

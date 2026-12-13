@@ -3,6 +3,12 @@
 Dates use Asia/Bangkok (UTC+07). Build names describe milestones; they do not
 imply that a GitHub Release or tag was published.
 
+## KAN-94 deployment candidate ? 11 December 2026
+
+- Prepared production WSGI, verified PostgreSQL TLS configuration, Render Free staging and a Railway fallback.
+- Added an HTTP and browser smoke runner. All 18 cases passed in the local production-mode rehearsal, including restart persistence. The 848-pass SQLite regression retained all 841 previous IDs and selected PostgreSQL 17.12 verification passed 578 cases.
+- Prepared a one-shot scheduler runbook and verified mocked delivery and same-day suppression. Hosted staging and external delivery require their own verification. [KAN-94 evidence](docs/testing/results/build-4/deployment-verification/README.md)
+
 ## KAN-93 PostgreSQL verification — 9 December 2026
 
 - Added a scoped PostgreSQL acceptance harness and a disposable fallback for the ordinary pytest suite. The harness checks test target identity, protocol, migration state and exposure risks before synthetic fixture writes.

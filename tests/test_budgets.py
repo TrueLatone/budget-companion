@@ -231,7 +231,7 @@ def test_http_budget_flow(signed_client, app, budget):
     confirm_action = f'action="{url}/confirm"'
     assert detail.status_code == 200
     assert confirm_action in detail.text
-    assert "GENERATED" in detail.text
+    assert "<small>Draft</small>" in detail.text
     # Submitted identity/allocation fields are never used by confirmation.
     assert signed_client.post(url + "/confirm", data={"user_id": str(budget["other"]), "allocated_amount": "1"}).status_code == 302
     with app.app_context():
@@ -461,3 +461,19 @@ def test_every_budget_mutation_requires_csrf(signed_client, app, budget, action)
         assert db.session.get(BudgetPlan, plan_id).status == "GENERATED"
         assert db.session.scalar(db.select(db.func.count(BudgetExpense.id))) == 5
         assert len(services.list_plans(budget["user"], budget["month"])) == 3
+
+
+@pytest.mark.parametrize("locale,draft,confirmed", [
+    ("en", "Draft", "Confirmed"), ("vi", "Bản nháp", "Đã xác nhận"),
+])
+def test_plan_status_label_uses_selected_language(app, signed_client, budget, locale, draft, confirmed):
+    with app.app_context():
+        plan_id = services.generate_budget_plans(budget["user"], budget["month"])[0].id
+    path = f"/budget/{budget['month']}/plans/{plan_id}"
+    response = signed_client.get(f"{path}?lang={locale}")
+    assert response.status_code == 200 and f"<small>{draft}</small>" in response.text
+    assert signed_client.post(path + "/confirm").status_code == 302
+    response = signed_client.get(f"{path}?lang={locale}")
+    assert response.status_code == 200 and f"<small>{confirmed}</small>" in response.text
+    with app.app_context():
+        assert db.session.get(BudgetPlan, plan_id).status == "CONFIRMED"

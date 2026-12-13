@@ -1,0 +1,3 @@
+Mocked production CLI exit=0; accepted=1
+Mocked production CLI exit=0; accepted=0
+Verified the durable SENT state and same-day suppression. SMTP transport was mocked.

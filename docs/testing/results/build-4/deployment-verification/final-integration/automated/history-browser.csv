@@ -1,0 +1,5 @@
+language,viewport,http,range_value,task_value,document_width,table_client,table_scroll,status
+en,320,200,200 ₫,500 ₫,320,288,446,PASS
+en,1440,200,200 ₫,500 ₫,1440,1148,1148,PASS
+vi,320,200,200 ₫,500 ₫,320,288,398,PASS
+vi,1440,200,200 ₫,500 ₫,1440,1148,1148,PASS

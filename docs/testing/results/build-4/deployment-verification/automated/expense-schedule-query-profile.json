@@ -1,0 +1,10 @@
+{
+  "environment": "disposable in-memory SQLite",
+  "application_revision": "c707b580cfbea95e8d36c592d519edbc9a91890c",
+  "route": "GET /expenses (day view)",
+  "measurements": [
+    {"tracking_start_day": 1, "task_count": 34, "status": 200, "statement_count": 193, "selects_from_assigned_expense_tasks": 45},
+    {"tracking_start_day": 13, "task_count": 22, "status": 200, "statement_count": 145, "selects_from_assigned_expense_tasks": 33},
+    {"tracking_start_day": 26, "task_count": 9, "status": 200, "statement_count": 93, "selects_from_assigned_expense_tasks": 20}
+  ]
+}

@@ -1,0 +1,13 @@
+Disposable PostgreSQL 17.12, production WSGI configuration
+Preflight verified expected database, migration identity, TLS and empty application catalog.
+flask db heads
+19a01e000005 (head)
+flask db current
+flask db upgrade
+flask db current
+19a01e000005 (head)
+flask db check
+No new upgrade operations detected.
+Catalog verified 14 app tables, 27 indexes and 33 CHECK constraints.
+Verified zero creator-specific default ACL entries and zero effective application grants to PUBLIC, anon and authenticated.
+Verified least-privilege runtime role, TLS and automatic pool recovery after backend disconnect.

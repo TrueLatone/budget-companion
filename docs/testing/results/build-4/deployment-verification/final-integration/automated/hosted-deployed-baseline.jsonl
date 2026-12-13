@@ -1,0 +1,6 @@
+{"time": "2026-12-13T18:27:55.329479+07:00", "phase": "liveness", "event": "operator-deployed baseline", "revision": "9fa488a0df27a4a29197ba7397dc45033dcfafff"}
+{"time": "2026-12-13T18:27:55.708925+07:00", "phase": "liveness", "event": "GET", "route": "/api/health", "elapsed": 0.375, "status": 200, "content_type": "application/json"}
+{"time": "2026-12-13T18:27:57.681916+07:00", "phase": "readiness", "event": "GET", "route": "/api/health/database", "elapsed": 1.984, "status": 200, "content_type": "application/json"}
+{"time": "2026-12-13T18:29:01.380999+07:00", "phase": "controlled schedule measurement", "event": "GET", "route": "/expenses", "elapsed": 17.594, "status": 200, "content_type": "text/html"}
+{"time": "2026-12-13T18:29:17.611591+07:00", "phase": "controlled schedule measurement", "event": "GET", "route": "/expenses", "elapsed": 16.219, "status": 200, "content_type": "text/html"}
+{"time": "2026-12-13T18:29:17.612560+07:00", "phase": "controlled schedule measurement", "event": "complete", "status": "PASS", "measurement_deadline_seconds": 40, "original_acceptance_deadline_seconds": 20}

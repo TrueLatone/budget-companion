@@ -1,0 +1,6 @@
+Chrome 143.0.7499.193
+{"scope":"Dashboard states","lang":"en","empty":"PASS","samePeriod":"PASS","full":400000,"partialPeriodTotal":250000,"delta":-50000}
+{"scope":"cross-module","lang":"en","budget":{"width":320,"scrollWidth":426,"viewport":320},"original":"5,000,000,000,000,000 ₫","expense":{"width":320,"scrollWidth":320,"viewport":320},"rowWidth":256,"b005":["Day","Month","Year"]}
+{"scope":"Dashboard states","lang":"vi","empty":"PASS","samePeriod":"PASS","full":400000,"partialPeriodTotal":250000,"delta":-50000}
+{"scope":"cross-module","lang":"vi","budget":{"width":320,"scrollWidth":424,"viewport":320},"original":"5.000.000.000.000.000 ₫","expense":{"width":320,"scrollWidth":320,"viewport":320},"rowWidth":256,"b005":["Ngày","Tháng","Năm"]}
+{"scope":"module labels","budgetDraftVietnameseShowsGenerated":true,"recommendationsHeadingInEnglishMode":"Gợi ý chi tiêu"}

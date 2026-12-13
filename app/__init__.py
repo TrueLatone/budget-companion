@@ -4,16 +4,24 @@ from flask import Flask
 from app.extensions import csrf, db, migrate
 
 
-def create_app(test_config=None):
+def create_app(test_config=None, *, production=False):
     """Application factory: register extensions and independent feature blueprints."""
-    load_dotenv()
+    if production:
+        from app.production import ProductionFlask, configure_production
+
+        app = ProductionFlask(__name__)
+    else:
+        load_dotenv()
+        app = Flask(__name__)
+
     from app.config import Config
 
-    app = Flask(__name__)
     app.config.from_object(Config)
     app.config.from_prefixed_env(prefix="PAYMENT_REMINDERS", loads=str)
     if test_config:
         app.config.update(test_config)
+    if production:
+        configure_production(app)
 
     from app.i18n import register_ui_languages
     register_ui_languages(app)
