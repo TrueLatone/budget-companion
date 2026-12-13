@@ -562,6 +562,11 @@ def build_summary(user_id, period, *, schedule_tag=None):
     )}
     plan_total = sum(task.current_limit for task in tasks) if tasks else None
     actual_total = sum(record.amount for record in records)  # Observed spending only.
+    range_actual_by_task = {}
+    for record in records:
+        if record.task_id:
+            task_id = str(record.task_id)
+            range_actual_by_task[task_id] = range_actual_by_task.get(task_id, 0) + record.amount
     complete = _complete_period(user_id, period, tasks, records, schedule_tag)
     month_complete = {}
     if period.view == "year":
@@ -578,4 +583,5 @@ def build_summary(user_id, period, *, schedule_tag=None):
         month_complete=month_complete,
         unexpected_records=[record for record in records if record.record_type == "UNEXPECTED"],
         planned_by_task=planned_records_for_tasks(user_id, [task.id for task in tasks]),
+        range_actual_by_task=range_actual_by_task,
     )
