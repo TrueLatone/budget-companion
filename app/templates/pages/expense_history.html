@@ -90,23 +90,26 @@
 
 <section class="card border-0 shadow-sm mb-3">
   <div class="card-header bg-white">
-    <h2 class="h5 mb-0">{{ 'Task & trạng thái check-in' if vi else 'Tasks & check-in status' }}</h2>
+    <h2 class="h5 mb-0">{{ 'Task được phân bổ trong khoảng & trạng thái check-in' if vi else 'Tasks assigned in range & check-in status' }}</h2>
   </div>
   <div class="card-body">
+    <p class="small text-secondary mb-2">{{ 'Bảng task chỉ gồm task được phân bổ trong khoảng đã chọn. “Thực tế trong khoảng” chỉ tính giao dịch có ngày phát sinh trong khoảng; “Thực tế toàn task” cộng toàn bộ giao dịch của task. Thẻ tổng và bảng giao dịch bên dưới cũng dùng khoảng ngày đã chọn.' if vi else 'Task rows include tasks assigned in the selected range. “Actual in range” uses only expense dates inside the range; “Actual (task total)” sums every transaction linked to the task. Summary cards and the transaction table below also use the selected range.' }}</p>
     {% if summary.tasks %}
     <div class="table-responsive">
       <table class="table table-sm align-middle">
         <thead>
-          <tr><th>{{ 'Ngày phân bổ' if vi else 'Assigned date' }}</th><th>{{ 'Khoản chi' if vi else 'Expense' }}</th><th>{{ 'Trạng thái' if vi else 'Status' }}</th><th>{{ 'Kế hoạch' if vi else 'Planned' }}</th><th>{{ 'Thực tế' if vi else 'Actual' }}</th><th>{{ 'Chênh lệch KH−TT' if vi else 'Diff (Plan−Actual)' }}</th></tr>
+          <tr><th>{{ 'Ngày phân bổ' if vi else 'Assigned date' }}</th><th>{{ 'Khoản chi' if vi else 'Expense' }}</th><th>{{ 'Trạng thái' if vi else 'Status' }}</th><th>{{ 'Kế hoạch' if vi else 'Planned' }}</th><th>{{ 'Thực tế trong khoảng' if vi else 'Actual in range' }}</th><th>{{ 'Thực tế toàn task' if vi else 'Actual (task total)' }}</th><th>{{ 'Chênh lệch KH−TT toàn task' if vi else 'Diff (Plan − task actual)' }}</th></tr>
         </thead>
         <tbody>
           {% for task in summary.tasks %}
           {% set record = summary.planned_by_task.get(task.task_id) %}
+          {% set range_amount = summary.range_actual_by_task.get(task.task_id) %}
           <tr>
             <td class="text-nowrap">{{ task.assigned_date|date_vn }}</td>
             <td>{{ task.title or (task.plan_item.title if task.plan_item else '—') }}</td>
             <td><span class="badge text-bg-{{ task.display_status|status_class }}">{{ task.display_status|status_label }}</span></td>
             <td class="text-nowrap">{{ task.planned_amount|vnd }}</td>
+            <td class="text-nowrap">{% if range_amount is not none %}{{ range_amount|vnd }}{% elif task.task_status == 'NO_EXPENSE' or record %}0 ₫{% else %}—{% endif %}</td>
             <td class="text-nowrap">{{ record.amount|vnd if record else ('0 ₫' if task.task_status == 'NO_EXPENSE' else '—') }}</td>
             <td class="text-nowrap">
               {% if record %}

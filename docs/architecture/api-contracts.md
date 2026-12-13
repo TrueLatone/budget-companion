@@ -126,7 +126,7 @@ must consume it before scheduling. This is a Python service, not a new HTTP API.
 |---|---|---|
 | GET | `/expenses?budget_month_id=<uuid>` | Open an owned month; otherwise use the active session month or date navigation |
 | GET | `/expenses?view=day\|month\|year&date=YYYY-MM-DD` | Calendar, assigned periods, due bills and recorded spending |
-| GET | `/expenses/history?start=YYYY-MM-DD&end=YYYY-MM-DD` | Date-range spending history across owned months, sorted by ascending expense date and ID. FUNDS_ADDED is excluded. |
+| GET | `/expenses/history?start=YYYY-MM-DD&end=YYYY-MM-DD` | Date-range spending history across owned months, sorted by descending expense date and ID (newest first). FUNDS_ADDED is excluded. |
 | POST | `/expenses/months/<uuid:month_id>/schedule` | Idempotently schedule only confirmed allocations, conserving each monthly total |
 | POST | `/expenses/tasks/<uuid:task_id>/checkin` | Add a positive actual transaction or explicitly confirm NO_EXPENSE |
 | POST | `/expenses/tasks/<uuid:task_id>/payment-status` | Set self-reported PAID/UNPAID on a bill task; no money is moved |
