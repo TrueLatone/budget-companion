@@ -1,0 +1,18 @@
+Chrome 143.0.7499.193
+{"scope":"Dashboard and Workspace","width":320,"height":568,"lang":"en","result":"PASS"}
+{"scope":"Dashboard and Workspace","width":320,"height":568,"lang":"vi","result":"PASS"}
+{"scope":"Dashboard and Workspace","width":360,"height":800,"lang":"en","result":"PASS"}
+{"scope":"Dashboard and Workspace","width":360,"height":800,"lang":"vi","result":"PASS"}
+{"scope":"Dashboard and Workspace","width":390,"height":844,"lang":"en","result":"PASS"}
+{"scope":"Dashboard and Workspace","width":390,"height":844,"lang":"vi","result":"PASS"}
+{"scope":"Dashboard and Workspace","width":430,"height":932,"lang":"en","result":"PASS"}
+{"scope":"Dashboard and Workspace","width":430,"height":932,"lang":"vi","result":"PASS"}
+{"scope":"Dashboard and Workspace","width":768,"height":1024,"lang":"en","result":"PASS"}
+{"scope":"Dashboard and Workspace","width":768,"height":1024,"lang":"vi","result":"PASS"}
+{"scope":"Dashboard and Workspace","width":1024,"height":768,"lang":"en","result":"PASS"}
+{"scope":"Dashboard and Workspace","width":1024,"height":768,"lang":"vi","result":"PASS"}
+{"scope":"Dashboard and Workspace","width":1280,"height":720,"lang":"en","result":"PASS"}
+{"scope":"Dashboard and Workspace","width":1280,"height":720,"lang":"vi","result":"PASS"}
+{"scope":"Dashboard and Workspace","width":1440,"height":900,"lang":"en","result":"PASS"}
+{"scope":"Dashboard and Workspace","width":1440,"height":900,"lang":"vi","result":"PASS"}
+{"scope":"Dashboard states","lang":"en","empty":"PASS","samePeriod":"PASS","full":400000,"partialPeriodTotal":250000,"delta":-50000}

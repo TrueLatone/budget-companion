@@ -1,0 +1,20 @@
+{
+  "environment": "disposable loopback PostgreSQL 17.12",
+  "phase": "initial affected-suite run before final test updates",
+  "passed": 462,
+  "failed": 1,
+  "errors": 1,
+  "skipped": 0,
+  "details": [
+    {
+      "test": "test_new_account_has_functional_page_without_creating_financial_data",
+      "result": "FAIL",
+      "reason": "The previous assertion expected Vietnamese in the English-default new-account page. The revised assertion passed the exact focused run."
+    },
+    {
+      "test": "test_kan86_no_adjustment_signal_does_not_claim_spending_is_within_budget[kan65_month1-135000]",
+      "result": "ERROR",
+      "reason": "psycopg connection timeout at loopback fixture setup."
+    }
+  ]
+}

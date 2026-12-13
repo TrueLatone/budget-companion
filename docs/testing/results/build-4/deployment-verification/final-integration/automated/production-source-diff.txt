@@ -1,0 +1,13 @@
+Deployed revision 9fa488a0df27a4a29197ba7397dc45033dcfafff
+Verified local source revision 41b025104f15269db11de98b5cab0259e83cbc76
+Source commit Git tree 456c15ee3058e67dc3a29bd3880a1d79e8d2a224
+
+M	app/modules/expenses/routes.py
+M	app/modules/expenses/services.py
+M	app/modules/recommendations/routes.py
+M	app/static/css/budget-planning.css
+M	app/templates/budgets/plan.html
+M	app/templates/pages/expense_history.html
+M	app/templates/recommendations/error.html
+M	app/templates/recommendations/index.html
+M	app/translations.py

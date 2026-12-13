@@ -1,0 +1,40 @@
+scope,environment,test,cases,status,checked
+KAN94-F04,disposable SQLite,test_BP_39_confirm_generates_schedule,1,PASS,302 to owned /expenses period/month; GET and reload 200; 34 unchanged task IDs; signed-in user and selected period unchanged
+KAN-92,disposable SQLite,test_dashboard_compares_equal_calendar_dates,1,PASS,Equivalent calendar periods and separate full-month totals
+KAN-92,disposable SQLite,test_dashboard_shorter_previous_month,3,PASS,Shorter prior-month cutoff
+KAN-92,disposable SQLite,test_dashboard_provisional_difference,3,PASS,Usable incomplete comparisons and localized warnings
+KAN-92,disposable SQLite,test_dashboard_unallocated_setup_link,2,PASS,Unallocated funds link matches selected month and language
+KAN-92,disposable SQLite,test_savings_and_unallocated_funds,1,PASS,"Positive unallocated funds exclude savings, and funding shortfalls display separately"
+KAN-92,disposable SQLite,test_zero_data_account_and_empty_owned_month,1,PASS,Empty account and empty owned month
+KAN-92,disposable SQLite,test_dashboard_language_switch_keeps,1,PASS,"Language switch preserves month, date and chart state"
+KAN-92,disposable SQLite,test_dashboard_month_switch_preserves,1,PASS,Month selection preserves chart and uses the new month date
+KAN-92,disposable SQLite,test_dashboard_rejects_invalid_or_unowned_months,4,PASS,Other owners' months and invalid month identities rejected
+KAN-92,disposable SQLite,test_dashboard_localizes_system_copy,2,PASS,Translated labels retain user content
+KAN-98,disposable SQLite,test_history_separates_range_actual,1,PASS,Selected 200 VND vs 500 VND total for one task
+KAN-98,disposable SQLite,test_history_records_are_newest_first,1,PASS,History sorted newest first
+KAN94-F05,disposable SQLite,test_planned_summary_batches_owned_tasks,1,PASS,Batched reads preserve 500 VND aggregate and ownership denial
+KAN94-F02,disposable SQLite,test_plan_status_label_uses_selected_language,2,PASS,Generated/confirmed labels in both locales; database enum unchanged
+KAN94-F03,disposable SQLite,test_recommendation_interface_uses_selected_language,2,PASS,"Title, status, review, saved history and error frame in EN/VI; unchanged financial snapshot"
+KAN94-F04,loopback PostgreSQL targeted,test_BP_39_confirm_generates_schedule,1,PASS,302 to owned /expenses period/month; GET and reload 200; 34 unchanged task IDs; signed-in user and selected period unchanged
+KAN-92,loopback PostgreSQL targeted,test_dashboard_compares_equal_calendar_dates,1,PASS,Equivalent calendar periods and separate full-month totals
+KAN-92,loopback PostgreSQL targeted,test_dashboard_shorter_previous_month,3,PASS,Shorter prior-month cutoff
+KAN-92,loopback PostgreSQL targeted,test_dashboard_provisional_difference,3,PASS,Usable incomplete comparisons and localized warnings
+KAN-92,loopback PostgreSQL targeted,test_dashboard_unallocated_setup_link,2,PASS,Unallocated funds link matches selected month and language
+KAN-92,loopback PostgreSQL targeted,test_savings_and_unallocated_funds,1,PASS,"Positive unallocated funds exclude savings, and funding shortfalls display separately"
+KAN-92,loopback PostgreSQL targeted,test_zero_data_account_and_empty_owned_month,1,PASS,Empty account and empty owned month
+KAN-92,loopback PostgreSQL targeted,test_dashboard_language_switch_keeps,1,PASS,"Language switch preserves month, date and chart state"
+KAN-92,loopback PostgreSQL targeted,test_dashboard_month_switch_preserves,1,PASS,Month selection preserves chart and uses the new month date
+KAN-92,loopback PostgreSQL targeted,test_dashboard_rejects_invalid_or_unowned_months,4,PASS,Other owners' months and invalid month identities rejected
+KAN-92,loopback PostgreSQL targeted,test_dashboard_localizes_system_copy,2,PASS,Translated labels retain user content
+KAN-98,loopback PostgreSQL targeted,test_history_separates_range_actual,1,PASS,Selected 200 VND vs 500 VND total for one task
+KAN-98,loopback PostgreSQL targeted,test_history_records_are_newest_first,1,PASS,History sorted newest first
+KAN94-F05,loopback PostgreSQL targeted,test_planned_summary_batches_owned_tasks,1,PASS,Batched reads preserve 500 VND aggregate and ownership denial
+KAN94-F02,loopback PostgreSQL targeted,test_plan_status_label_uses_selected_language,2,PASS,Generated/confirmed labels in both locales; database enum unchanged
+KAN94-F03,loopback PostgreSQL targeted,test_recommendation_interface_uses_selected_language,2,PASS,"Title, status, review, saved history and error frame in EN/VI; unchanged financial snapshot"
+KAN94-F04,loopback PostgreSQL independent focused,test_BP_39_confirm_generates_schedule,1,PASS,302 to owned /expenses period/month; GET and reload 200; 34 unchanged task IDs; signed-in user and selected period unchanged
+KAN-98,loopback PostgreSQL independent focused,test_history_separates_range_actual,1,PASS,Selected 200 VND vs 500 VND total for one task
+KAN-98,loopback PostgreSQL independent focused,test_history_records_are_newest_first,1,PASS,History sorted newest first
+KAN94-F05,loopback PostgreSQL independent focused,test_planned_summary_batches_owned_tasks,1,PASS,Batched reads preserve 500 VND aggregate and ownership denial
+KAN-92,disposable SQLite,test_shortfall_saves_no_unrealistic_plan,1,PASS,Funding shortfall is separate from positive unallocated funds
+KAN-99,"Edge 159, local synthetic",Dashboard and Workspace EN/VI viewport matrix,16,PASS,"Owned period, breakdown, viewport and mobile keyboard menu verified"
+KAN-98,"Edge 159, local synthetic","History date-range and task totals, EN/VI at 320 and 1440",4,PASS,"200 VND in range and 500 VND task total, independent table scrolling"

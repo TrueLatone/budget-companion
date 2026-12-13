@@ -1,0 +1,9 @@
+stage,case,language,actual,expected,status
+baseline,Budget draft,en,GENERATED,Draft,FAIL
+baseline,Recommendation heading,en,Gợi ý chi tiêu,Spending tips,FAIL
+baseline,Budget draft,vi,GENERATED,Bản nháp,FAIL
+baseline,Recommendation heading,vi,Gợi ý chi tiêu,Gợi ý chi tiêu,PASS
+candidate,Budget draft,en,Draft,Draft,PASS
+candidate,Recommendation heading,en,Spending tips,Spending tips,PASS
+candidate,Budget draft,vi,Bản nháp,Bản nháp,PASS
+candidate,Recommendation heading,vi,Gợi ý chi tiêu,Gợi ý chi tiêu,PASS

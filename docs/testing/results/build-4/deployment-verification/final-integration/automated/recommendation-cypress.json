@@ -1,0 +1,12 @@
+{
+  "totalTests": 36,
+  "totalPassed": 36,
+  "totalFailed": 0,
+  "totalPending": 0,
+  "totalSkipped": 0,
+  "browser": "159.0.4402.55",
+  "browserName": "edge",
+  "cypressVersion": "16.5.0",
+  "startedTestsAt": "2026-12-13T11:42:14.912Z",
+  "endedTestsAt": "2026-12-13T11:48:09.958Z"
+}

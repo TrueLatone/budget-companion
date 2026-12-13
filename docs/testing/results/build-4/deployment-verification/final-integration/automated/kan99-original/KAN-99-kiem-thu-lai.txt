@@ -1,0 +1,48 @@
+KAN-99 — Dashboard and Workspace acceptance
+12/12/2026 · Asia/Ho_Chi_Minh
+
+Baseline main 2dee94125b0e64d9c69076777ef65d00b095af70.
+Kiểm thử trên checkout độc lập với SQLite và dữ liệu giả lập.
+Giao diện dùng Chrome 143.0.7499.193 trên macOS 13.7.8.
+
+Dashboard và Workspace
+- Dashboard pytest 51/51.
+- Chrome 16/16 tổ hợp tám kích thước và hai ngôn ngữ EN/VI.
+- Ca hai tháng đủ dữ liệu xác nhận cùng kỳ 250.000 ₫ so với 300.000 ₫,
+  chênh lệch giảm 50.000 ₫ và tổng tháng độc lập là 400.000 ₫.
+- Kiểm tra cảnh báo tạm tính, tiền chưa phân bổ, tháng chưa có dữ liệu,
+  bộ chọn tháng, giữ ngày và vị trí biểu đồ khi đổi EN/VI, tooltip và
+  menu mobile. Ảnh trước khi triển khai tiếp đã lưu cùng hồ sơ.
+- Ảnh Dashboard desktop và mobile có trong các tệp dashboard-*.png.
+
+Các điểm liên quan module khác
+- Tại 320 px, số tiền dài trong Budget đẩy chiều rộng trang tới
+  426 px (EN) và 424 px (VI). Xem ảnh finding-budget-320-*.png.
+- Bản nháp Budget ở VI còn nhãn GENERATED. Recommendations ở EN
+  còn tiêu đề tiếng Việt. Xem hai ảnh finding tương ứng.
+- Dòng Expenses với tên dài giữ trang ở 320 px trong cả hai ngôn ngữ.
+  Các nút Ngày/Tháng/Năm đổi được chế độ trong lần kiểm thử lại B005.
+
+BP-39 — Xác nhận kế hoạch và mở lịch chi tiêu
+- Lần hồi quy đầu có 833 đạt, 1 lỗi và 7 bỏ qua. Xác nhận tạo được
+  34 công việc. GET /expenses trả 302 thay vì 200. Lần đầu chưa lưu
+  tiêu đề Location của lần chuyển hướng bất thường.
+- Chạy riêng BP-39 đạt. Nhóm Budget/Dashboard đạt 91/91.
+  POST xác nhận trả 302 và chuyển sang /expenses ở đúng tháng.
+  GET /expenses trả 200. Xác nhận lặp lại giữ nguyên các công việc.
+- Thử lại qua Chrome với tài khoản giả lập và form có CSRF.
+  POST xác nhận trả 302. Expenses mở đúng tháng và trả 200 ở cả lần
+  mở đầu lẫn khi tải lại. Ảnh bp39-expenses-after-confirm.png.
+- Bằng chứng chi tiết ở bp39-rerun.log, budget-dashboard-rerun.log
+  và bp39-browser-retest.log.
+- Chạy lại toàn bộ bộ hồi quy trên cùng commit đạt 834 ca, 0 lỗi,
+  7 bỏ qua do cần PostgreSQL. BP-39 đạt trong lượt chạy toàn bộ.
+  Trace xác nhận POST trả 302 sang /expenses, sau đó GET trả 200.
+  Không tái hiện lần GET trả 302. Nguyên nhân của lần lỗi đầu vẫn
+  chưa xác định. Xem regression-rerun.log và regression-rerun.xml.
+
+Đối chiếu nghiệp vụ và KAN-90
+- KAN-92 ghi nhận nhóm đã xác nhận so sánh cùng kỳ, kết quả tạm
+  tính khi thiếu check-in và cách hiển thị tiền chưa phân bổ.
+- Jira ghi KAN-90 Done. Chưa có bảng kết quả từng ca KAN-90 trong
+  các nguồn truy cập được để đối chiếu theo mã lỗi.
