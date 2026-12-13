@@ -14,7 +14,7 @@ function prepare(options = {}) {
     cy.get("#email").type(body.email);
     cy.get("#password").type(body.password, { log: false });
     cy.get("form").find('[type="submit"]').click();
-    cy.visit("/recommendations?month=" + month);
+    cy.visit("/recommendations?month=" + month + "&lang=vi");
     cy.get("h1").should("contain", "Gợi ý");
   });
 }

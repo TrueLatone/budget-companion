@@ -208,7 +208,7 @@ def test_real_persisted_spending_readiness_and_analysis_do_not_write(app, client
     for path in ("/recommendations", "/recommendations/analysis?month=2026-10", "/recommendations/completeness?month=2026-10", "/recommendations/monthly-review?month=2026-10"):
         response = client.get(path)
         assert response.status_code == 200
-    assert "GỢI Ý CÁ NHÂN HÓA".encode() in client.get("/recommendations").data
+    assert "GỢI Ý CÁ NHÂN HÓA".encode() in client.get("/recommendations?lang=vi").data
     with app.app_context():
         assert row_count(Recommendation) == 0 and financial_snapshot() == before
 
@@ -274,7 +274,7 @@ def test_insufficient_data_returns_baseline_without_inventing_transactions(app, 
         assert result["completeness"]["insufficient_reasons"]
         assert result["review"]["planned_task_total"] is None and result["review"]["remaining_vs_plan"] is None
         assert row_count(Recommendation) == 0 and financial_snapshot() == before
-    page = client.get("/recommendations")
+    page = client.get("/recommendations?lang=vi")
     assert page.status_code == 200 and "GỢI Ý CHUNG".encode() in page.data
     assert "GỢI Ý CÁ NHÂN HÓA".encode() not in page.data
 
@@ -537,7 +537,7 @@ def test_login_analyze_save_display_dismiss_and_json_csrf_flow(app, client, seed
     response = client.post("/recommendations/generate", json={"month": "2026-10"}, headers={"X-CSRFToken": csrf})
     assert response.status_code == 201
     item_id = response.json["recommendations"][0]["id"]
-    page = client.get("/recommendations")
+    page = client.get("/recommendations?lang=vi")
     assert "Gợi ý đã lưu".encode() in page.data and "Ẩn gợi ý".encode() in page.data
     assert client.post("/recommendations/analyze", data={"month": "2026-10", "csrf_token": csrf}, follow_redirects=True).status_code == 200
     assert client.post(f"/recommendations/{item_id}/dismiss", data={"csrf_token": csrf}).status_code == 302
@@ -639,7 +639,7 @@ def test_saved_guidance_is_withheld_when_current_evidence_becomes_insufficient(a
         assert all(suggestion["kind"] in {"EARLY_SIGNAL", "BASELINE_GUIDANCE"}
                    for suggestion in current["suggestions"])
         assert current["completeness"]["status"] == "INSUFFICIENT"
-    page = client.get("/recommendations")
+    page = client.get("/recommendations?lang=vi")
     assert "GỢI Ý CHUNG".encode() in page.data and "Gợi ý đã lưu".encode() not in page.data
     detail = client.get(f"/recommendations/{item_id}")
     assert detail.status_code == 200 and "current data may differ" in detail.json["snapshot_notice"]
@@ -1112,7 +1112,7 @@ def test_kan74_incomplete_data_is_visible_without_blocking_sufficient_history(ap
         before = financial_snapshot()
         monkeypatch.setattr(services, "_load", lambda *args, **kwargs: data)
 
-        response = client.get("/recommendations?month=2026-10&as_of=2026-10-31")
+        response = client.get("/recommendations?month=2026-10&as_of=2026-10-31&lang=vi")
         assert response.status_code == 200
         page = response.get_data(as_text=True)
         assert "Đủ điều kiện phân tích cá nhân hóa" in page
@@ -1139,7 +1139,7 @@ def test_kan74_missing_expense_date_keeps_analysis_available(app, client, seeded
         data.records.append(invalid)
         before = financial_snapshot()
         monkeypatch.setattr(services, "_load", lambda *args, **kwargs: data)
-        response = client.get("/recommendations?month=2026-10&as_of=2026-10-31")
+        response = client.get("/recommendations?month=2026-10&as_of=2026-10-31&lang=vi")
         assert response.status_code == 200
         page = response.get_data(as_text=True)
         assert "Đủ điều kiện phân tích cá nhân hóa" in page
@@ -1154,7 +1154,7 @@ def test_kan74_html_offers_dismissal_without_accepting_budget_changes(app, clien
         generated = generate(seeded)
         item_id = generated["recommendations"][0]["id"]
         before = financial_snapshot()
-    page = client.get("/recommendations?month=2026-10").get_data(as_text=True)
+    page = client.get("/recommendations?month=2026-10&lang=vi").get_data(as_text=True)
     assert "Ẩn gợi ý" in page
     assert "Chấp nhận đề xuất" not in page
     assert 'value="ACCEPT"' not in page
@@ -1764,3 +1764,29 @@ def test_kan102_unit_report_refuses_unverified_or_changed_source(tmp_path, monke
     monkeypatch.setattr(runner, "reports", lambda *args, **kwargs: {})
     with pytest.raises(RuntimeError, match="source"):
         runner.rebuild_reports(tmp_path)
+
+
+@pytest.mark.parametrize("locale,heading,completeness,review,saved,dismiss,error", [
+    ("en", "Spending tips", "Data completeness", "Monthly review", "Saved recommendations",
+     "Dismiss recommendation", "Unable to analyze spending"),
+    ("vi", "Gợi ý chi tiêu", "Kiểm tra độ đầy đủ dữ liệu", "Tổng kết tháng", "Gợi ý đã lưu",
+     "Ẩn gợi ý", "Không thể phân tích chi tiêu"),
+])
+def test_recommendation_interface_uses_selected_language(
+    app, client, seeded, locale, heading, completeness, review, saved, dismiss, error
+):
+    with app.app_context():
+        generated = generate(seeded)
+        reason = generated["recommendations"][0]["reason"]
+        before = financial_snapshot()
+    page = client.get(f"/recommendations?month=2026-10&lang={locale}")
+    assert page.status_code == 200
+    assert f"<title>{heading} · Budget Companion</title>" in page.text
+    assert f"<h1>{heading}</h1>" in page.text
+    for label in (completeness, review, saved):
+        assert f'aria-label="{label}"' in page.text
+    assert dismiss in page.text and reason in page.text
+    invalid = client.get(f"/recommendations?month=invalid&lang={locale}")
+    assert invalid.status_code == 400 and f"<h1>{error}</h1>" in invalid.text
+    with app.app_context():
+        assert financial_snapshot() == before

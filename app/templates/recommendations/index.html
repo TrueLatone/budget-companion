@@ -1,42 +1,42 @@
 {% extends 'workspace_base.html' %}
-{% block title %}Gợi ý chi tiêu · Budget Companion{% endblock %}
+{% block title %}{{ t('spending_tips') }} · Budget Companion{% endblock %}
 {% block extra_styles %}{{ super() }}<link rel="stylesheet" href="{{ url_for('static', filename='css/recommendations.css') }}">{% endblock %}
 {% block workspace_content %}
 <div class="rec-page">
-<h1>Gợi ý chi tiêu</h1>
+<h1>{{ t('spending_tips') }}</h1>
 {% for message in get_flashed_messages() %}<p class="alert alert-info" role="status">{{ message }}</p>{% endfor %}
-<p>Gợi ý được tạo từ ngân sách và các khoản chi bạn đã ghi nhận. Khi dữ liệu còn ít, gợi ý chỉ mang tính tham khảo và có thể thay đổi khi bạn cập nhật thêm. Hệ thống không tự thay đổi ngân sách hay khoản chi.</p>
+<p>{{ t('rec_intro') }}</p>
 <form method="get" action="{{ url_for('recommendations.index') }}" class="mb-3">
-  <label for="analysis-month">Tháng ngân sách</label>
+  <label for="analysis-month">{{ t('rec_month') }}</label>
   <select id="analysis-month" name="month" required>{% for period in months %}<option value="{{ period.month_start.strftime('%Y-%m') }}" {% if month and month.id == period.id %}selected{% endif %}>{{ month_name(period.month_start) }}</option>{% endfor %}</select>
-  <button class="btn btn-secondary" type="submit">Xem tháng</button>
+  <button class="btn btn-secondary" type="submit">{{ t('rec_view_month') }}</button>
 </form>
 {% if result %}
-<p><a href="{{ url_for('budgets.month', month_id=month.id) }}">Thiết lập ngân sách</a> · <a href="{{ url_for('expenses.index', budget_month_id=month.id, view='month') }}">Lịch chi tiêu</a></p>
+<p><a href="{{ url_for('budgets.month', month_id=month.id) }}">{{ t('rec_budget_setup') }}</a> · <a href="{{ url_for('expenses.index', budget_month_id=month.id, view='month') }}">{{ t('rec_schedule') }}</a></p>
 <form method="post" action="{{ url_for('recommendations.analyze') }}" class="mb-4">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <input type="hidden" name="month" value="{{ result.month }}">
-  <label for="analysis-cutoff">Phân tích đến ngày</label>
+  <label for="analysis-cutoff">{{ t('rec_cutoff') }}</label>
   <input id="analysis-cutoff" type="date" name="as_of" min="{{ month.month_start }}" max="{{ today }}" value="{{ result.as_of }}" {% if not result.completeness.checks.tracking_started %}disabled{% endif %}>
-  <button class="btn btn-primary" type="submit" {% if not result.completeness.checks.tracking_started %}disabled{% endif %}>Cập nhật gợi ý</button>
+  <button class="btn btn-primary" type="submit" {% if not result.completeness.checks.tracking_started %}disabled{% endif %}>{{ t('rec_update') }}</button>
 </form>
 
-<section aria-label="Kiểm tra độ đầy đủ dữ liệu" class="mb-3">
-  <h2 class="h5">Kiểm tra độ đầy đủ dữ liệu</h2>
-  <p>Trạng thái: <strong>{{ 'Đủ điều kiện phân tích cá nhân hóa' if result.completeness.status == 'SUFFICIENT' else 'Chưa đủ để đưa ra kết luận cá nhân hóa' }}</strong>.</p>
-  <p>Giao dịch hợp lệ: {{ result.completeness.complete_transaction_count }} · Danh mục có chi: {{ result.completeness.category_count }} · Độ phủ: {{ result.completeness.coverage_days }} ngày · Tỷ lệ đầy đủ: {{ (result.completeness.completeness_rate * 100)|round|int }}%.</p>
+<section aria-label="{{ t('rec_completeness') }}" class="mb-3">
+  <h2 class="h5">{{ t('rec_completeness') }}</h2>
+  <p>{{ t('rec_status') }}: <strong>{{ t('rec_sufficient' if result.completeness.status == 'SUFFICIENT' else 'rec_insufficient') }}</strong>.</p>
+  <p>{{ t('rec_valid_transactions') }}: {{ result.completeness.complete_transaction_count }} · {{ t('rec_categories_with_spending') }}: {{ result.completeness.category_count }} · {{ t('rec_coverage') }}: {{ result.completeness.coverage_days }} {{ t('rec_days') }} · {{ t('rec_completeness_rate') }}: {{ (result.completeness.completeness_rate * 100)|round|int }}%.</p>
   {% if result.completeness.insufficient_reasons %}<ul>{% for reason in result.completeness.insufficient_reasons %}<li>{{ reason }}</li>{% endfor %}</ul>{% endif %}
-  {% if result.completeness.issues %}<details><summary>Thông tin cần kiểm tra ({{ result.completeness.issues|length }})</summary><ul>{% for issue in result.completeness.issues %}<li>{{ issue.message }}</li>{% endfor %}</ul></details>{% endif %}
+  {% if result.completeness.issues %}<details><summary>{{ t('rec_details_to_check') }} ({{ result.completeness.issues|length }})</summary><ul>{% for issue in result.completeness.issues %}<li>{{ issue.message }}</li>{% endfor %}</ul></details>{% endif %}
 </section>
-<section aria-label="Tổng kết tháng">
-  <h2>Tổng kết tháng</h2>
+<section aria-label="{{ t('rec_monthly_review') }}">
+  <h2>{{ t('rec_monthly_review') }}</h2>
   {% if result.review.data_complete %}
-  <p>Tổng chi đã ghi nhận đến {{ result.as_of }}: <strong>{{ money(result.review.recorded_expense_total) }} đồng</strong>.</p>
-  <p>Ngân sách đã xác nhận: {{ money(result.review.confirmed_allocation_total) }} đồng · Còn lại theo kế hoạch: {{ money(result.review.remaining_vs_plan) }} đồng.</p>
+  <p>{{ t('rec_recorded_through') }} {{ result.as_of }}: <strong>{{ money(result.review.recorded_expense_total) }} {{ t('rec_currency') }}</strong>.</p>
+  <p>{{ t('rec_confirmed_budget') }}: {{ money(result.review.confirmed_allocation_total) }} {{ t('rec_currency') }} · {{ t('rec_remaining_plan') }}: {{ money(result.review.remaining_vs_plan) }} {{ t('rec_currency') }}.</p>
   {% if result.review.category_review %}
-  <h3 class="h5 mt-3">Theo danh mục</h3>
+  <h3 class="h5 mt-3">{{ t('rec_by_category') }}</h3>
   <div class="table-responsive"><table class="table table-sm">
-    <thead><tr><th>Danh mục</th><th>Kế hoạch</th><th>Đã chi</th><th>Còn lại</th></tr></thead>
+    <thead><tr><th>{{ t('rec_category') }}</th><th>{{ t('rec_plan') }}</th><th>{{ t('rec_spent') }}</th><th>{{ t('rec_remaining') }}</th></tr></thead>
     <tbody>{% for row in result.review.category_review %}<tr>
       <th scope="row">{{ row.category_name }}</th><td>{{ money(row.planned_amount) }}</td>
       <td>{{ money(row.actual_amount) }}</td><td>{{ money(row.variance) }}</td>
@@ -45,143 +45,143 @@
   {% endif %}
   {% else %}
   <div class="alert alert-info" role="status">
-    <p class="mb-1">{{ result.review.summary_note }}</p>
-    <p class="mb-0">Các khoản dưới đây chỉ tính từ giao dịch hợp lệ đã ghi nhận đến {{ result.as_of }}.</p>
+    <p class="mb-1">{{ t('rec_review_incomplete') }}</p>
+    <p class="mb-0">{{ t('rec_recorded_only') }} {{ result.as_of }}.</p>
   </div>
   {% if result.review.recorded_expense_count %}
-  <p>Đã ghi nhận hợp lệ: <strong>{{ money(result.review.recorded_expense_total) }} đồng</strong> trong {{ result.review.recorded_expense_count }} khoản chi. Đây chưa phải tổng chi cuối tháng.</p>
+  <p>{{ t('rec_recorded_valid') }}: <strong>{{ money(result.review.recorded_expense_total) }} {{ t('rec_currency') }}</strong> {{ t('rec_in_count') }} {{ result.review.recorded_expense_count }} {{ t('rec_expense_count') }}. {{ t('rec_provisional') }}</p>
   {% if result.review.category_review %}
-  <h3 class="h5 mt-3">Khoản chi hợp lệ đã ghi nhận theo danh mục</h3>
+  <h3 class="h5 mt-3">{{ t('rec_valid_by_category') }}</h3>
   <div class="table-responsive"><table class="table table-sm">
-    <thead><tr><th>Danh mục</th><th>Số khoản</th><th>Đã ghi nhận</th></tr></thead>
+    <thead><tr><th>{{ t('rec_category') }}</th><th>{{ t('rec_transactions') }}</th><th>{{ t('rec_recorded') }}</th></tr></thead>
     <tbody>{% for row in result.review.category_review if row.transaction_count > 0 %}<tr>
       <th scope="row">{{ row.category_name }}</th><td>{{ row.transaction_count }}</td>
-      <td>{{ money(row.actual_amount) }} đồng</td>
+      <td>{{ money(row.actual_amount) }} {{ t('rec_currency') }}</td>
     </tr>{% endfor %}</tbody>
   </table></div>
   {% endif %}
   {% else %}
-  <p>Chưa có khoản chi hợp lệ nào được ghi nhận đến {{ result.as_of }}. Điều này không xác nhận rằng tháng không phát sinh chi tiêu.</p>
+  <p>{{ t('rec_no_valid_recorded').format(date=result.as_of) }}</p>
   {% endif %}
   {% endif %}
   <form method="post" action="{{ url_for('recommendations.monthly_feedback') }}" class="mt-3">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <input type="hidden" name="month" value="{{ result.month }}">
     <input type="hidden" name="as_of" value="{{ result.as_of if result.as_of[:7] == result.month else '' }}">
-    <p class="small text-muted">Đánh giá này được lưu cùng tháng để bạn xem lại mức độ phù hợp của kế hoạch. Đánh giá không làm thay đổi số liệu chi tiêu hoặc tự điều chỉnh ngân sách.</p>
-    <label for="monthly-rating">Mức độ hài lòng với kế hoạch tháng này (1–5)</label>
+    <p class="small text-muted">{{ t('rec_feedback_help') }}</p>
+    <label for="monthly-rating">{{ t('rec_rating') }}</label>
     <select id="monthly-rating" name="rating">
-      <option value="">Chưa đánh giá</option>
+      <option value="">{{ t('rec_unrated') }}</option>
       {% for score in range(1, 6) %}<option value="{{ score }}" {% if result.review.rating == score %}selected{% endif %}>{{ score }}</option>{% endfor %}
     </select>
-    <label for="monthly-comment" class="d-block mt-2">Nhận xét về kế hoạch</label>
+    <label for="monthly-comment" class="d-block mt-2">{{ t('rec_comment') }}</label>
     <textarea id="monthly-comment" name="comment" maxlength="2000" rows="3" class="form-control">{{ result.review.comment or '' }}</textarea>
-    <button class="btn btn-outline-primary mt-2" type="submit">Lưu đánh giá</button>
+    <button class="btn btn-outline-primary mt-2" type="submit">{{ t('rec_save_feedback') }}</button>
   </form>
 </section>
 
-<section aria-label="Gợi ý chi tiêu" class="mb-4">
-  <h2>Gợi ý dành cho bạn</h2>
+<section aria-label="{{ t('spending_tips') }}" class="mb-4">
+  <h2>{{ t('rec_for_you') }}</h2>
   {% set suggestions = result.suggestions|default([], true) %}
   {% if suggestions %}
     {% for suggestion in suggestions %}
       <article class="card mb-3">
         <div class="card-body">
           {% if suggestion.personalized %}
-            <span class="badge bg-success">GỢI Ý CÁ NHÂN HÓA</span>
+            <span class="badge bg-success">{{ t('rec_personalized') }}</span>
           {% elif suggestion.kind == 'EARLY_SIGNAL' %}
-            <span class="badge bg-warning text-dark">GỢI Ý SƠ BỘ</span>
+            <span class="badge bg-warning text-dark">{{ t('rec_early') }}</span>
           {% elif suggestion.kind == 'NO_ADJUSTMENT' %}
-            <span class="badge bg-secondary">CHƯA CẦN ĐIỀU CHỈNH</span>
+            <span class="badge bg-secondary">{{ t('rec_no_adjustment') }}</span>
           {% elif suggestion.code in ['CREATE_CONFIRMED_PLAN', 'CONFIRM_DRAFT_PLAN'] %}
-            <span class="badge bg-info text-dark">GỢI Ý THIẾT LẬP</span>
+            <span class="badge bg-info text-dark">{{ t('rec_setup') }}</span>
           {% else %}
-            <span class="badge bg-info text-dark">GỢI Ý CHUNG</span>
+            <span class="badge bg-info text-dark">{{ t('rec_general') }}</span>
           {% endif %}
           <h3 class="h5 mt-2">{{ suggestion.title }}</h3>
           <p>{{ suggestion.message }}</p>
           {% if suggestion.adjustment %}
-            <p><strong>Đề xuất điều chỉnh phân bổ tháng:</strong>
+            <p><strong>{{ t('rec_adjust_month') }}:</strong>
               {{ money(suggestion.adjustment.current_monthly_amount) }} →
-              {{ money(suggestion.adjustment.suggested_monthly_amount) }} đồng.
+              {{ money(suggestion.adjustment.suggested_monthly_amount) }} {{ t('rec_currency') }}.
               {% if suggestion.adjustment.change_amount > 0 %}
-                Tăng {{ money(suggestion.adjustment.change_amount) }} đồng.
+                {{ t('rec_increase') }} {{ money(suggestion.adjustment.change_amount) }} {{ t('rec_currency') }}.
               {% elif suggestion.adjustment.change_amount < 0 %}
-                Giảm {{ money(-suggestion.adjustment.change_amount) }} đồng.
+                {{ t('rec_decrease') }} {{ money(-suggestion.adjustment.change_amount) }} {{ t('rec_currency') }}.
               {% else %}
-                Không đổi do ràng buộc hiện tại.
+                {{ t('rec_unchanged') }}
               {% endif %}
             </p>
             {% if suggestion.adjustment.constraint_applied == 'P1_MINIMUM' %}
-              <p class="small">Mức đề xuất được giữ trên mức tối thiểu P1 đã đặt.</p>
+              <p class="small">{{ t('rec_minimum') }}</p>
             {% elif suggestion.adjustment.constraint_applied == 'NO_AVAILABLE_SAVINGS' %}
-              <p class="small">Không có khoản tiết kiệm trong kế hoạch để tăng phân bổ.</p>
+              <p class="small">{{ t('rec_no_savings') }}</p>
             {% endif %}
           {% endif %}
           {% if suggestion.evidence %}
             <details class="small mb-2">
-              <summary>Các khoản chi làm căn cứ ({{ suggestion.evidence|length }})</summary>
+              <summary>{{ t('rec_evidence') }} ({{ suggestion.evidence|length }})</summary>
               <ul>{% for record in suggestion.evidence %}
-                <li>{{ record.expense_date }} · {{ record.title }} · {{ money(record.amount) }} đồng</li>
+                <li>{{ record.expense_date }} · {{ record.title }} · {{ money(record.amount) }} {{ t('rec_currency') }}</li>
               {% endfor %}</ul>
             </details>
           {% endif %}
           {% if suggestion.code == 'REVIEW_DRAFT_PLAN' %}
-            <h4 class="h6 mt-3">Để nhận thêm gợi ý dựa trên chi tiêu</h4>
+            <h4 class="h6 mt-3">{{ t('rec_draft_guide') }}</h4>
             <ol>
-              <li>Mở một phương án ở phần Ngân sách của tôi, kiểm tra số tiền theo chi phí thực tế rồi xác nhận.</li>
-              <li>Mở Lịch chi tiêu và tạo lịch từ phương án đã xác nhận.</li>
-              <li>Ghi các khoản chi thực tế; khi một kỳ kết thúc, xác nhận các khoản đã chi hoặc xác nhận không phát sinh nếu đúng.</li>
+              <li>{{ t('rec_draft_choose') }}</li>
+              <li>{{ t('rec_draft_schedule') }}</li>
+              <li>{{ t('rec_draft_record') }}</li>
             </ol>
-            <p class="small">Không cần đợi hết tháng: sau một kỳ đã kết thúc và được xác nhận, gợi ý sớm có thể xuất hiện nếu chi tiêu từ 110% trở lên hoặc từ 80% trở xuống so với mức dự kiến của kỳ đó. Nếu chi tiêu nằm giữa hai mức này, hệ thống chưa có tín hiệu để đề xuất điều chỉnh.</p>
-            <p class="small">Để có phân tích cá nhân hóa đầy đủ hơn, cần ít nhất 10 khoản chi hợp lệ ở 3 danh mục, dữ liệu trải dài ít nhất 30 ngày, các kỳ đã qua được xác nhận và dữ liệu đạt độ đầy đủ cần thiết.</p>
-            <a class="btn btn-outline-primary btn-sm" href="{{ url_for('expenses.index', budget_month_id=month.id, view='month') }}">Mở lịch chi tiêu</a>
+            <p class="small">{{ t('rec_draft_thresholds') }}</p>
+            <p class="small">{{ t('rec_draft_history') }}</p>
+            <a class="btn btn-outline-primary btn-sm" href="{{ url_for('expenses.index', budget_month_id=month.id, view='month') }}">{{ t('rec_open_schedule') }}</a>
           {% endif %}
           {% if suggestion.code in ['CREATE_CONFIRMED_PLAN', 'CONFIRM_DRAFT_PLAN', 'REVIEW_DRAFT_PLAN'] %}
-            <a class="btn btn-primary btn-sm" href="{{ url_for('budgets.month', month_id=month.id) }}">Mở thiết lập ngân sách</a>
+            <a class="btn btn-primary btn-sm" href="{{ url_for('budgets.month', month_id=month.id) }}">{{ t('rec_open_budget') }}</a>
           {% endif %}
           {% if suggestion.code in ['COMPLETE_EXPENSE_SCHEDULE', 'RESOLVE_UNRECORDED_TASKS', 'RESOLVE_INCONSISTENT_CHECKINS', 'COMPLETE_TRANSACTION_DETAILS', 'BUILD_CONFIRMED_SPENDING_HISTORY', 'WAIT_FOR_PERIOD_CLOSE', 'NO_EARLY_SIGNAL', 'CURRENT_DAY_STATUS'] %}
-            <a class="btn btn-outline-primary btn-sm" href="{{ url_for('expenses.index', budget_month_id=month.id, view='month') }}">Mở lịch chi tiêu</a>
+            <a class="btn btn-outline-primary btn-sm" href="{{ url_for('expenses.index', budget_month_id=month.id, view='month') }}">{{ t('rec_open_schedule') }}</a>
           {% endif %}
-          {% if suggestion.basis %}<p class="small text-muted mb-1"><strong>Căn cứ:</strong> {{ suggestion.basis }}</p>{% endif %}
+          {% if suggestion.basis %}<p class="small text-muted mb-1"><strong>{{ t('rec_basis') }}:</strong> {{ suggestion.basis }}</p>{% endif %}
           {% if suggestion.expected_impact %}<p class="small mb-0">{{ suggestion.expected_impact }}</p>{% endif %}
         </div>
       </article>
     {% endfor %}
   {% elif result.completeness.status == 'INSUFFICIENT' and result.baseline_guidance %}
     <article class="card mb-3"><div class="card-body">
-      <span class="badge bg-info text-dark">GỢI Ý CHUNG</span>
-      <h3 class="h5 mt-2">Bạn có thể bắt đầu từ đây</h3>
+      <span class="badge bg-info text-dark">{{ t('rec_general') }}</span>
+      <h3 class="h5 mt-2">{{ t('rec_start_here') }}</h3>
       <ul>{% for guidance in result.baseline_guidance %}<li>{{ guidance }}</li>{% endfor %}</ul>
     </div></article>
   {% else %}
-    <p>Chưa có đủ dữ liệu để đưa ra gợi ý. Hãy ghi nhận các khoản chi thực tế rồi cập nhật lại.</p>
+    <p>{{ t('rec_no_guidance') }}</p>
   {% endif %}
 </section>
 {% if result.recommendations %}
-<section aria-label="Gợi ý đã lưu">
-  <h2>Gợi ý đã lưu</h2>
+<section aria-label="{{ t('rec_saved') }}">
+  <h2>{{ t('rec_saved') }}</h2>
   {% for item in result.recommendations %}
     <article class="card mb-3"><div class="card-body">
-      <span class="badge bg-secondary">{{ {'PENDING': 'Chờ quyết định', 'ACCEPTED': 'Đã chấp nhận', 'REJECTED': 'Đã từ chối'}.get(item.status, item.status) }}</span>
+      <span class="badge bg-secondary">{{ t({'PENDING': 'rec_pending', 'ACCEPTED': 'rec_accepted', 'REJECTED': 'rec_rejected'}.get(item.status, item.status)) }}</span>
       <p class="mt-2">{{ item.reason }}</p>
       {% if item.proposed_changes.adjustment %}
-        <p><strong>Đề xuất điều chỉnh phân bổ tháng:</strong>
+        <p><strong>{{ t('rec_adjust_month') }}:</strong>
           {{ money(item.proposed_changes.adjustment.current_monthly_amount) }} →
-          {{ money(item.proposed_changes.adjustment.suggested_monthly_amount) }} đồng.
+          {{ money(item.proposed_changes.adjustment.suggested_monthly_amount) }} {{ t('rec_currency') }}.
           {% if item.proposed_changes.adjustment.change_amount > 0 %}
-            Tăng {{ money(item.proposed_changes.adjustment.change_amount) }} đồng.
+            {{ t('rec_increase') }} {{ money(item.proposed_changes.adjustment.change_amount) }} {{ t('rec_currency') }}.
           {% elif item.proposed_changes.adjustment.change_amount < 0 %}
-            Giảm {{ money(-item.proposed_changes.adjustment.change_amount) }} đồng.
-          {% else %}Không đổi do ràng buộc hiện tại.{% endif %}
+            {{ t('rec_decrease') }} {{ money(-item.proposed_changes.adjustment.change_amount) }} {{ t('rec_currency') }}.
+          {% else %}{{ t('rec_unchanged') }}{% endif %}
         </p>
       {% endif %}
-      {% if item.proposed_changes.basis %}<p class="small text-muted"><strong>Căn cứ:</strong> {{ item.proposed_changes.basis }}</p>{% endif %}
+      {% if item.proposed_changes.basis %}<p class="small text-muted"><strong>{{ t('rec_basis') }}:</strong> {{ item.proposed_changes.basis }}</p>{% endif %}
       {% if item.proposed_changes.evidence %}
         <details class="small mb-2">
-          <summary>Các khoản chi làm căn cứ ({{ item.proposed_changes.evidence|length }})</summary>
+          <summary>{{ t('rec_evidence') }} ({{ item.proposed_changes.evidence|length }})</summary>
           <ul>{% for record in item.proposed_changes.evidence %}
-            <li>{{ record.expense_date }} · {{ record.title }} · {{ money(record.amount) }} đồng</li>
+            <li>{{ record.expense_date }} · {{ record.title }} · {{ money(record.amount) }} {{ t('rec_currency') }}</li>
           {% endfor %}</ul>
         </details>
       {% endif %}
@@ -189,7 +189,7 @@
       {% if item.status == 'PENDING' %}
         <form method="post" action="{{ url_for('recommendations.dismiss', recommendation_id=item.id) }}" class="mt-2">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <button class="btn btn-link btn-sm" type="submit">Ẩn gợi ý</button>
+          <button class="btn btn-link btn-sm" type="submit">{{ t('rec_dismiss') }}</button>
         </form>
       {% endif %}
     </div></article>
@@ -197,8 +197,8 @@
 </section>
 {% endif %}
 {% else %}
-<p>Tạo tháng ngân sách và ghi lại các khoản chi để bắt đầu nhận gợi ý.</p>
-<a href="{{ url_for('budget_periods.create') }}">Tạo tháng ngân sách</a>
+<p>{{ t('rec_create_help') }}</p>
+<a href="{{ url_for('budget_periods.create') }}">{{ t('rec_create_period') }}</a>
 {% endif %}
 </div>
 {% endblock %}

@@ -1416,3 +1416,28 @@ def test_expense_checkin_actions_use_current_workspace_language(app, setup, sign
         assert response.status_code == 200
         html = response.get_data(as_text=True)
         assert all(label in html for label in labels)
+
+
+
+def test_planned_summary_batches_owned_tasks_without_changing_totals(app, setup):
+    with app.app_context():
+        tasks = schedule(setup)
+        food = food_task(tasks)
+        first = actual(setup, food.id, "200")
+        actual(setup, food.id, "300")
+        task_ids = [task.id for task in tasks]
+        calls = []
+
+        def count_statement(_conn, _cursor, statement, _params, _context, _many):
+            calls.append(statement)
+
+        event.listen(db.engine, "before_cursor_execute", count_statement)
+        try:
+            result = services.planned_records_for_tasks(setup["user"], task_ids)
+        finally:
+            event.remove(db.engine, "before_cursor_execute", count_statement)
+        assert len(calls) <= 4
+        assert result[str(first.id)].amount == 500
+        assert [record.amount for record in result[str(first.id)].records] in ([200, 300], [300, 200])
+        with pytest.raises(services.NotFoundError):
+            services.planned_records_for_tasks(setup["other"], task_ids)
