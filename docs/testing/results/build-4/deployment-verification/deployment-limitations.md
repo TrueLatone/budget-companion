@@ -2,12 +2,10 @@
 
 | Area | Actual state | Remaining action |
 | --- | --- | --- |
-| Hosted web, HTTPS and real Supabase target | Local production-mode rehearsal only. No approved hosting project or deployment database access was available for the task. The GitHub repository listed zero deployment records and zero Environments. | Approve a staging provider, trust/topology and separate Supabase project. Run the target-specific preflight and staging deployment. |
-| Linux runtime | Production Linux dependencies resolved. The actual WSGI run used Waitress on Windows behind a disposable TLS ingress. No Linux distro or Docker daemon was available. | Verify Gunicorn boot and readiness from the host deploy details. |
-| Cloud smoke | No staging origin was provisioned. | Run DEP-01 to DEP-18 against the approved staging deployment. Provide an authorized restart mechanism if applicable. |
-| External message and scheduler | The CLI and deduplication were verified with mocked transport. | Approve the provider and synthetic inbox, verify one external delivery and then authorize recurring activation separately. |
-| KAN-98 | No new GitHub branch or matching-title PR, and no Jira attachment, comment or Web link surfaced. | Component owners decide whether a final Expense/cross-module change is required for release. |
-| KAN-99 | No new GitHub branch or matching-title PR, and no Jira attachment, comment or Web link surfaced. | Component owners decide final Dashboard, shared UI and localization scope before publication. |
-| KAN-100 and KAN-102 | KAN-100 has the preserved local Cypress draft and no new submitted artifact. KAN-102 component tooling is integrated. | Keep broader PA5 runner and coverage consolidation separate from staging preparation. |
-
-[KAN-98](https://clc-team-sv4ti5es.atlassian.net/browse/KAN-98) · [KAN-99](https://clc-team-sv4ti5es.atlassian.net/browse/KAN-99) · [KAN-100](https://clc-team-sv4ti5es.atlassian.net/browse/KAN-100)
+| Hosted web and database | Render public HTTPS, both hosted health endpoints and the connection to live Supabase passed after correcting the rejected runtime credential. | Keep the deployed revision and approved staging configuration pinned for review. [Hosted evidence](hosted-staging/README.md) |
+| Linux runtime | Actual Render Gunicorn startup is recorded. | Full provider build output remains outstanding. Post-fix health and the same-revision restart are verified. |
+| Hosted smoke | The full run passed 16/18. The original DEP-15 and DEP-18 failures are preserved alongside both passing retests. | Decide whether the measured Expense schedule latency requires a release change. |
+| Render Free | Idle spin-down and loading page can delay ingress. The service has an ephemeral filesystem, no shell or pre-deploy command, and SMTP ports 25, 465 and 587 blocked. | Use Supabase for persistence. Restart evidence is captured. The observed probes had a warm first response, so the idle-wake duration remains unmeasured. [Render Free](https://render.com/docs/free) · [Render deploys](https://render.com/docs/deploys#pre-deploy-command) |
+| External email and scheduler | Mocked delivery and deduplication passed. Render cron is separately billed. | Approve an external provider, synthetic inbox and separate one-shot runtime before real delivery. Authorize recurring activation separately. [Render cron](https://render.com/docs/cronjobs#compute-plans-and-billing) |
+| KAN-98 and KAN-99 | KAN-98 has no submitted deliverable. KAN-99 submitted acceptance records and three cross-module UI findings. | Decide whether any follow-ups are release blockers. [Component scope](hosted-staging/component-release-scope.md) |
+| KAN-100 and KAN-102 | KAN-100 has a preserved local Cypress draft. KAN-102 component tooling is integrated. | Keep wider PA5 runner and coverage consolidation outside this staging handoff. |

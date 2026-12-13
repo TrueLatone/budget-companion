@@ -149,7 +149,7 @@ $RunFolder = "instance/kan94-staging/runs/$(Get-Date -Format 'yyyyMMdd-HHmmss')"
 python tools/deployment/smoke.py --base-url $RenderUrl --revision $DeployedSha --environment staging --cold-start-timeout 180 --results "$RunFolder/smoke.csv" --browser --screenshots "$RunFolder/screenshots" --manual-restart
 ~~~
 
-For DEP-15, the runner pauses after synthetic data is written. Use **Manual Deploy → Restart service** in Render, wait for the same commit to show Live, preserve the restart event, then type restarted in the runner. It rechecks both health routes and verifies that the same signed session and persisted expense total survive. If restart permission or availability is pending, omit --manual-restart and record DEP-15 as NOT RUN. Report staging results, provider logs, screenshots and observed cold start separately from the prior local production matrix.
+For DEP-15, the runner pauses after synthetic data is written. Use **Manual Deploy → Restart service** in Render. Wait for the same commit to show Live and for the prior Gunicorn master to shut down in the Render logs. Preserve the restart event, then type `restarted` in the runner. It rechecks both health routes and verifies that the same signed session and persisted expense total survive. If restart permission or availability is pending, omit --manual-restart and record DEP-15 as NOT RUN. Report staging results, provider logs, screenshots and observed cold start separately from the prior local production matrix.
 
 ## 7. Deferred delivery
 

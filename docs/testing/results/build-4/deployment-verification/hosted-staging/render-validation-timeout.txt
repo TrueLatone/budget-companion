@@ -1,0 +1,8 @@
+Source: operator-supplied Render runtime log during the first DEP-18 attempt.
+Times are UTC. Synthetic record identifiers and request metadata are omitted.
+
+2026-12-13 02:11:52 POST /expenses/tasks/<synthetic>/checkin returned HTTP 400.
+2026-12-13 02:12:12 The external runner recorded its 20-second timeout during DEP-18.
+2026-12-13 02:12:19 GET /expenses returned HTTP 200 in the app access log.
+
+The first invalid submission was rejected by the application. The sequence indicates the subsequent schedule read used to obtain the next CSRF token exceeded the client deadline. The provider excerpt does not include request correlation IDs or handler timings that could attribute the delay between the application and gateway. The negative-amount submission and ledger check were not recorded on this attempt.

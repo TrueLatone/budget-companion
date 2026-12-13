@@ -1,0 +1,17 @@
+Source: operator-supplied Render Dashboard deploy event
+Public origin: https://budget-companion.onrender.com
+Deploy revision: 9fa488a0df27a4a29197ba7397dc45033dcfafff
+Full build output: not supplied with this excerpt
+
+==> Deploying...
+==> Setting WEB_CONCURRENCY=1 by default, based on available CPUs in the instance
+==> Running 'gunicorn -c gunicorn.conf.py wsgi:app'
+[2026-12-13 01:30:15 +0000] [62] [INFO] Starting gunicorn 27.0.1
+[2026-12-13 01:30:15 +0000] [62] [INFO] Listening at: http://0.0.0.0:10000 (62)
+[2026-12-13 01:30:15 +0000] [62] [INFO] Using worker: gthread
+[2026-12-13 01:30:15 +0000] [63] [INFO] Booting worker with pid: 63
+[2026-12-13 01:30:15 +0000] [62] [INFO] Control socket listening at /opt/render/.gunicorn/gunicorn.ctl
+127.0.0.1 - - [13/Dec/2026:01:30:15 +0000] "HEAD / HTTP/1.1" 200 0 "-" "Go-http-client/1.1"
+==> Your service is live
+127.0.0.1 - - [13/Dec/2026:01:30:19 +0000] "GET / HTTP/1.1" 200 16971 "-" "Go-http-client/2.0"
+==> Available at your primary URL https://budget-companion.onrender.com

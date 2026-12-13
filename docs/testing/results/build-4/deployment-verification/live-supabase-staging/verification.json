@@ -1,0 +1,91 @@
+{
+  "environment": "authorized live Supabase staging",
+  "client_transport": {
+    "environment": "live Supabase staging transport",
+    "checked_at": "2026-12-13T06:58:55+07:00",
+    "client_to_pooler": "verified against the staging CA and pooler hostname",
+    "tls": "TLSv1.3"
+  },
+  "unauthenticated_rest_probe": {
+    "environment": "live Supabase staging unauthenticated REST probe",
+    "checked_at": "2026-12-13T06:59:49+07:00",
+    "http_status": 401,
+    "response_class": "missing API key"
+  },
+  "first_attempt": {
+    "environment": "authorized live Supabase staging",
+    "application_revision": "c707b580cfbea95e8d36c592d519edbc9a91890c",
+    "operator_revision": "9fa488a0df27a4a29197ba7397dc45033dcfafff",
+    "started_at": "2026-12-13T06:56:24+07:00",
+    "separate_from_kan93": true,
+    "project_reference_confirmed": true,
+    "staging_writes_started": false,
+    "status": "BLOCKED",
+    "updated_at": "2026-12-13T07:28:39+07:00",
+    "client_to_pooler_tls": "verify-full; TLS in use",
+    "backend_tls": "TLSv1.3",
+    "application_catalog_count": 0,
+    "dashboard": {
+      "source": "operator verified in the authorized project Dashboard",
+      "ssl_enforcement": true,
+      "data_api_enabled": false,
+      "pool_size_per_role_database": 15,
+      "max_clients": 200
+    },
+    "blocker": "The migration and runtime roles require distinct passwords.",
+    "last_completed_state": "WAITING_FOR_STAGING_ROLE_PASSWORDS"
+  },
+  "resume": {
+    "environment": "authorized live Supabase staging",
+    "application_revision": "c707b580cfbea95e8d36c592d519edbc9a91890c",
+    "operator_revision": "9fa488a0df27a4a29197ba7397dc45033dcfafff",
+    "started_at": "2026-12-13T06:56:24+07:00",
+    "separate_from_kan93": true,
+    "project_reference_confirmed": true,
+    "staging_writes_started": true,
+    "status": "READY_FOR_RENDER",
+    "updated_at": "2026-12-13T07:39:33+07:00",
+    "client_to_pooler_tls": "verify-full; TLS in use",
+    "backend_tls": "TLSv1.3",
+    "application_catalog_count": 0,
+    "dashboard": {
+      "source": "operator verified in the authorized project Dashboard",
+      "ssl_enforcement": true,
+      "data_api_enabled": false,
+      "pool_size_per_role_database": 15,
+      "max_clients": 200
+    },
+    "prior_attempt": {
+      "blocker": "The migration and runtime roles require distinct passwords.",
+      "staging_writes_started": false
+    },
+    "owner_reauthenticated": true,
+    "roles_before_retry": [],
+    "creator_default_acl_entries_before_retry": 0,
+    "role_write_attempted": true,
+    "role_provisioning": "Created both dedicated staging roles with SCRAM password verifiers",
+    "unexpected_creator_default_grants": 0,
+    "migration_write_attempted": true,
+    "alembic_upgrade": "applied once",
+    "alembic_head": "19a01e000005",
+    "alembic_check": "passed",
+    "app_tables": 14,
+    "constraints": 74,
+    "indexes_including_backing": 41,
+    "runtime_grant_write_attempted": true,
+    "runtime_dml": "SELECT, INSERT, UPDATE, DELETE verified with rollback",
+    "runtime_alembic_read": "denied",
+    "runtime_schema_create": "denied",
+    "managed_api_table_grants": "none",
+    "capacity": {
+      "max_postgres_connections": 60,
+      "postgres_reserved_connections": 3,
+      "observed_postgres_client_backends": 12,
+      "available_before_probe": 45,
+      "distinct_runtime_sessions_probed": 4,
+      "pool_per_web_worker": 2
+    },
+    "reviewed_wsgi_database_health": "passed with staging runtime",
+    "render_configuration": "ignored credential-free local template"
+  }
+}

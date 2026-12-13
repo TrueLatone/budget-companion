@@ -1,0 +1,6 @@
+{"time": "2026-12-13T09:13:26.305+07:00", "phase": "prepare", "event": "request", "route": "/api/health", "method": "GET", "status": 200, "duration_seconds": 0.515}
+{"time": "2026-12-13T09:13:27.011+07:00", "phase": "prepare", "event": "request", "route": "/api/health/database", "method": "GET", "status": 200, "duration_seconds": 0.703}
+{"time": "2026-12-13T09:13:40.233+07:00", "phase": "prepare", "event": "request", "route": "/dashboard", "method": "GET", "status": 200, "duration_seconds": 5.265}
+{"time": "2026-12-13T09:14:39.420+07:00", "phase": "prepare", "event": "request", "route": "/expenses", "method": "GET", "status": 200, "duration_seconds": 16.328}
+{"time": "2026-12-13T09:14:59.662+07:00", "phase": "prepare", "event": "request", "route": "/expenses", "method": "GET", "error": "TimeoutError", "duration_seconds": 20.25}
+{"time": "2026-12-13T09:14:59.666+07:00", "phase": "prepare", "event": "Synthetic setup", "revision": "9fa488a0df27a4a29197ba7397dc45033dcfafff", "status": "FAIL", "result": "TimeoutError"}

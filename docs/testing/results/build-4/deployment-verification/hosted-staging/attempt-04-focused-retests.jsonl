@@ -1,0 +1,21 @@
+{"time": "2026-12-13T09:16:00.780+07:00", "phase": "prepare", "event": "request", "route": "/api/health", "method": "GET", "status": 200, "duration_seconds": 0.266}
+{"time": "2026-12-13T09:16:01.379+07:00", "phase": "prepare", "event": "request", "route": "/api/health/database", "method": "GET", "status": 200, "duration_seconds": 0.609}
+{"time": "2026-12-13T09:16:12.005+07:00", "phase": "prepare", "event": "request", "route": "/dashboard", "method": "GET", "status": 200, "duration_seconds": 3.843}
+{"time": "2026-12-13T09:16:12.007+07:00", "phase": "prepare", "event": "fixture_config", "schedule_read_timeout_seconds": 40, "session_csrf_source": "/account"}
+{"time": "2026-12-13T09:17:02.074+07:00", "phase": "prepare", "event": "request", "route": "/expenses", "method": "GET", "status": 200, "duration_seconds": 16.078}
+{"time": "2026-12-13T09:17:03.148+07:00", "phase": "prepare", "event": "request", "route": "/account", "method": "GET", "status": 200, "duration_seconds": 1.078}
+{"time": "2026-12-13T09:17:04.872+07:00", "phase": "prepare", "event": "request", "route": "/expenses/tasks/<synthetic>/checkin", "method": "POST", "status": 302, "duration_seconds": 1.719}
+{"time": "2026-12-13T09:17:05.663+07:00", "phase": "prepare", "event": "request", "route": "/account", "method": "GET", "status": 200, "duration_seconds": 0.797}
+{"time": "2026-12-13T09:17:55.498+07:00", "phase": "prepare", "event": "request", "route": "/dashboard", "method": "GET", "status": 200, "duration_seconds": 13.485}
+{"time": "2026-12-13T09:18:08.914+07:00", "phase": "prepare", "event": "request", "route": "/dashboard", "method": "GET", "status": 200, "duration_seconds": 13.422}
+{"time": "2026-12-13T09:18:09.099+07:00", "phase": "validation", "event": "request", "route": "/expenses/tasks/<synthetic>/checkin", "method": "POST", "status": 400, "duration_seconds": 0.187}
+{"time": "2026-12-13T09:18:09.873+07:00", "phase": "validation", "event": "request", "route": "/account", "method": "GET", "status": 200, "duration_seconds": 0.766}
+{"time": "2026-12-13T09:18:11.483+07:00", "phase": "validation", "event": "request", "route": "/expenses/tasks/<synthetic>/checkin", "method": "POST", "status": 400, "duration_seconds": 1.609}
+{"time": "2026-12-13T09:18:24.687+07:00", "phase": "validation", "event": "request", "route": "/dashboard", "method": "GET", "status": 200, "duration_seconds": 13.203}
+{"time": "2026-12-13T09:18:24.687+07:00", "phase": "validation", "event": "DEP-18", "revision": "9fa488a0df27a4a29197ba7397dc45033dcfafff", "status": "PASS", "result": "Missing CSRF and negative expense amount returned HTTP 400; spending stayed 20,001 VND"}
+{"time": "2026-12-13T09:18:24.687+07:00", "phase": "restart_readback", "event": "manual_restart_checkpoint", "revision": "9fa488a0df27a4a29197ba7397dc45033dcfafff"}
+{"time": "2026-12-13T09:19:45.002+07:00", "phase": "restart_readback", "event": "request", "route": "/api/health", "method": "GET", "status": 200, "duration_seconds": 0.766}
+{"time": "2026-12-13T09:19:45.660+07:00", "phase": "restart_readback", "event": "request", "route": "/api/health/database", "method": "GET", "status": 200, "duration_seconds": 0.672}
+{"time": "2026-12-13T09:19:46.423+07:00", "phase": "restart_readback", "event": "request", "route": "/account", "method": "GET", "status": 200, "duration_seconds": 0.75}
+{"time": "2026-12-13T09:19:59.633+07:00", "phase": "restart_readback", "event": "request", "route": "/dashboard", "method": "GET", "status": 200, "duration_seconds": 13.218}
+{"time": "2026-12-13T09:19:59.634+07:00", "phase": "restart_readback", "event": "DEP-15", "revision": "9fa488a0df27a4a29197ba7397dc45033dcfafff", "status": "PASS", "result": "Existing signed session and the 20,001 VND ledger survived an authorized restart"}

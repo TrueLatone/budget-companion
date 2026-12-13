@@ -1,0 +1,46 @@
+{
+  "roles": [
+    {
+      "rolname": "bc_migrator",
+      "rolcanlogin": true,
+      "rolinherit": false,
+      "rolsuper": false,
+      "rolcreatedb": false,
+      "rolcreaterole": false,
+      "rolreplication": false,
+      "rolbypassrls": false,
+      "rolconnlimit": -1,
+      "can_connect": true,
+      "schema_usage": true,
+      "schema_create": true
+    },
+    {
+      "rolname": "bc_runtime",
+      "rolcanlogin": true,
+      "rolinherit": false,
+      "rolsuper": false,
+      "rolcreatedb": false,
+      "rolcreaterole": false,
+      "rolreplication": false,
+      "rolbypassrls": false,
+      "rolconnlimit": -1,
+      "can_connect": true,
+      "schema_usage": true,
+      "schema_create": false
+    }
+  ],
+  "memberships": [
+    {
+      "member": "postgres",
+      "granted_role": "bc_migrator",
+      "admin_option": true
+    },
+    {
+      "member": "postgres",
+      "granted_role": "bc_runtime",
+      "admin_option": true
+    }
+  ],
+  "explicit_migrator_defaults": [],
+  "effective_application_table_grants": []
+}

@@ -1,0 +1,13 @@
+Source: operator-supplied Render Dashboard runtime log from the first manual restart.
+Times are UTC. The synthetic budget identifier, request metadata and unrelated asset requests are omitted.
+
+2026-12-13 02:09:39 Gunicorn master received TERM.
+2026-12-13 02:09:42 GET /dashboard returned HTTP 200 in the app access log.
+2026-12-13 02:09:42 Gunicorn worker exited.
+2026-12-13 02:09:42 GET /account returned HTTP 200.
+2026-12-13 02:09:43 POST /logout with a foreign referrer returned HTTP 400.
+2026-12-13 02:09:44 Gunicorn master shut down.
+2026-12-13 02:09:44 GET /account returned HTTP 200.
+2026-12-13 02:10:02 Browser GET /dashboard returned HTTP 200.
+
+The external runner reported HTTP 502 during DEP-15 at 02:09:39 UTC, coincident with TERM. The later authenticated requests continued to succeed. The application log contains no 502 for the failing request. Platform gateway request details were not supplied.
