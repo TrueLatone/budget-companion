@@ -729,7 +729,7 @@ def test_new_account_has_functional_page_without_creating_financial_data(app, cl
     with client.session_transaction() as session:
         session["user_id"] = str(owner_id)
     response = client.get("/recommendations")
-    assert response.status_code == 200 and "Tạo tháng ngân sách".encode() in response.data
+    assert response.status_code == 200 and b"Create a budget month" in response.data
     with app.app_context():
         assert financial_snapshot() == before
 
