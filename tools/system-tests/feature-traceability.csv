@@ -1,0 +1,39 @@
+feature,name,scope,cases,limits
+F01,Income setup,Build 4,PA5-05-01 PA5-05-02 PA5-06-05,
+F02,Expense prioritization,Build 4,PA5-08-01 PA5-08-03 PA5-27-04,
+F03,Custom expenses,Build 4,PA5-08-01 PA5-08-04 PA5-08-05,Core expense and category creation only
+F04,Minimum expense suggestions,Build 4,PA5-08-21,Food and transportation monthly reference ranges
+F05,Budget plan generation,Build 4,PA5-09-01 PA5-09-02 PA5-09-03 PA5-29-02,
+F06,Budget customization,Build 4,PA5-10-02 PA5-27-01 PA5-27-02 PA5-28-01,
+F07,Daily weekly and monthly plans,Build 4,PA5-11-01 PA5-12-01 PA5-12-02 PA5-12-03,
+F08,Expense scheduling,Build 4,PA5-11-01 PA5-11-02 PA5-14-01,Uses approved automatic scheduling with retry-safe verification
+F09,Smart expense check-in,Build 4,PA5-15-02 PA5-16-01 PA5-17-01,
+F10,Actual expense recording,Build 4,PA5-16-01 PA5-18-01 PA5-20-01 PA5-21-01,
+F11,Expense adjustment,Build 4,PA5-18-01 PA5-18-02,Unexpected expense impact scope metadata
+F12,Recurring expense tracking,Build 4,PA5-14-01 PA5-14-03 PA5-28-02,
+F13,Spending history,Build 4,PA5-19-01 PA5-19-02 PA5-19-04,
+F14,Spending pattern analysis,Build 4,,Independent repeated-pattern workflow has no dedicated evidence
+F15,Personalized expense forecasting,Build 4,,No verified forecasting workflow
+F16,Adaptive recommendations,Build 4,REC-S01 REC-S17 REC-S18 REC-S31,
+F17,Explainable recommendations,Build 4,REC-S19 REC-S20 REC-S21 REC-S34,
+F18,Data completeness,Build 4,REC-S01 REC-S15 REC-S16 REC-S36,
+F19,Monthly budget review,Build 4,REC-S16 REC-S22 REC-S30,
+F20,Feedback adaptation,Build 4,,Feedback persistence does not exercise later-period adaptation
+F21,Shared household setup,Later,,Vision LATER
+F22,Shared expense recording,Later,,Vision LATER
+F23,Expense splitting,Later,,Vision LATER
+F24,Member contribution tracking,Later,,Vision LATER
+F25,Settlement tracking,Later,,Vision LATER
+F26,Shared expense history,Later,,Vision LATER
+F27,Monthly group summary,Later,,Vision LATER
+F28,Budget overview,Build 4,PA5-22-01 PA5-22-02 PA5-22-03,
+F29,Plan versus actual comparison,Build 4,PA5-22-04 PA5-22-01,
+F30,Spending statistics,Build 4,PA5-22-05 PA5-30-05,
+F31,Month-over-month comparison,Build 4,PA5-30-01 PA5-30-02 PA5-30-03 PA5-30-04,
+F32,Budget alerts,Build 4,,Over-budget labels do not exercise proactive threshold alerts
+F33,Payment reminders,Build 4,PA5-31-01 PA5-31-02 PA5-31-03,In-app coverage only. Scheduled SMTP remains separate.
+F34,Monthly spending report,Build 4,REC-S16 REC-S22 PA5-22-01,
+F35,Registration and login,Build 4,PA5-01-01 PA5-02-01 PA5-03-02,
+F36,Profile management,Build 4,PA5-04-01 PA5-04-03 PA5-04-04,
+F37,Budget period management,Build 4,PA5-05-01 PA5-06-02 PA5-06-05,
+F38,Notification preferences,Build 4,PA5-07-01 PA5-07-02 PA5-07-04,
