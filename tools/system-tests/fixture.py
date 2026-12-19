@@ -1,6 +1,5 @@
 """Serve a migrated, disposable Budget Companion database for Cypress."""
 
-import argparse
 import json
 import os
 import secrets
@@ -26,6 +25,7 @@ from app.modules.budget_periods.services import create_budget_month
 from app.modules.budgets import services as budgets
 from app.modules.expenses import presentation, services as expenses
 from test_sprint4_budget_planning import D1_EXPENSES, _entry
+from scenarios import install_fixture
 from tools.database_safety import guard_sqlite_test_engine
 
 TODAY = date(2026, 7, 30)
@@ -113,11 +113,8 @@ def seed():
     return {"checkinDay": CHECKIN_DAY, "cases": cases}
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--ready", required=True, type=Path)
-    args = parser.parse_args()
-    database = args.ready.resolve().parent / "browser.sqlite"
+def create_server(ready, token, coverage, javascript):
+    database = ready.resolve().parent / "browser.sqlite"
     if database.exists():
         raise RuntimeError("The Cypress fixture requires a fresh database.")
 
@@ -130,18 +127,18 @@ def main():
         "SESSION_COOKIE_SECURE": False,
         "WTF_CSRF_ENABLED": True,
     })
+    if coverage:
+        coverage.switch_context("fixture")
     with app.app_context():
         guard_sqlite_test_engine(db.engine, database)
         upgrade(directory=str(ROOT / "migrations"))
         fixtures = seed()
-
-    server = make_server("127.0.0.1", 0, app, threaded=True)
+    fixtures["token"] = token
+    install_fixture(app, token, TODAY)
+    javascript(app)
+    server = make_server("127.0.0.1", 0, app, threaded=False)
     fixtures["url"] = f"http://127.0.0.1:{server.server_port}"
-    staging = args.ready.with_suffix(".tmp")
+    staging = ready.with_suffix(".tmp")
     staging.write_text(json.dumps(fixtures), encoding="utf-8")
-    staging.replace(args.ready)
-    server.serve_forever()
-
-
-if __name__ == "__main__":
-    main()
+    staging.replace(ready)
+    return server

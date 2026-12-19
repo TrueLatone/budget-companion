@@ -26,7 +26,7 @@ the canonical database. See the [changelog](CHANGELOG.md) and
 - ORM: Flask-SQLAlchemy; migrations: Flask-Migrate.
 - Database: PostgreSQL managed by Supabase (`DATABASE_URL`).
 - Verification: SQLite regression and disposable PostgreSQL. KAN-93 also verified the separate Supabase test database. KAN-94 tracks deployment verification.
-- Testing: pytest. No GitHub Actions workflow is configured in this repository yet.
+- Testing uses pytest and the [PA5 Cypress system suite](tools/system-tests/README.md). No GitHub Actions workflow is configured in this repository yet.
 
 ## Getting started
 

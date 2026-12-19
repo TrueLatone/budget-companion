@@ -58,7 +58,8 @@ function submitCheckin(account, amount) {
   cy.get(expense.task(account.rent)).click();
   cy.get(expense.checkin(account.rent)).should("be.visible").within(() => {
     cy.get('[name="action"][value="actual"]').check();
-    cy.get('[name="amount"]').type(String(amount));
+    const value = String(amount);
+    cy.get('[name="amount"]').should("be.enabled").invoke("val", value).trigger("input").should("have.value", value);
     if (amount < 0) {
       // Bypass browser number validation only in this case to verify Flask also rejects it.
       cy.root().invoke("attr", "novalidate", "novalidate");

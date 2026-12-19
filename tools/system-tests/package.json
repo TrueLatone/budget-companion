@@ -10,6 +10,8 @@
     "verify": "cypress verify"
   },
   "devDependencies": {
-    "cypress": "15.21.2"
+    "cypress": "15.21.2",
+    "istanbul-lib-coverage": "3.2.2",
+    "istanbul-lib-instrument": "6.0.3"
   }
 }

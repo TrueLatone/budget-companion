@@ -1,77 +1,83 @@
-# Shared Cypress system tests for PA5
+# PA5 system tests
 
-This suite covers the budget workflow in the browser, using the application's login,
-month, plan, and expense forms with CSRF enabled. Each invocation migrates a fresh
-SQLite database, binds Flask to a random loopback port, and creates synthetic
-accounts. Cases that change data use separate accounts. The launcher removes the
-database and fixture credentials after the run.
+The shared Cypress runner exercises Budget Companion on a disposable local Flask
+instance. The core suite migrates a fresh SQLite database and creates synthetic
+accounts. The Recommendation suite reuses the reviewed UC23–UC26 Cypress tests
+and their existing scenario fixture in a separate disposable SQLite database.
+Cypress runs browser interactions and HTTP checks against the real app with CSRF
+enabled. Test-only fixture routes bind to loopback, use a per-run token and are
+absent from the production factory. The runner removes both databases, the
+synthetic credentials and the instrumented assets when it exits.
 
-## Install
+## Install and run
 
-From the repository root, create a Python 3.12 environment and install dependencies.
+Use Python 3.12, Node.js 22 LTS and Chrome. From the repository root on macOS or
+Linux:
 
 ```sh
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements-verified.txt
+.venv/bin/python -m pip install -r requirements-verified.txt -r tools/recommendations/requirements.txt
 cd tools/system-tests
 npm ci
-```
-
-Use Node.js 22 LTS and an installed Chrome browser. The lockfile pins Cypress
-15.21.2. Run `npm run verify` to check the Cypress installation.
-
-## Run
-
-From `tools/system-tests` on macOS or Linux:
-
-```sh
 BUDGET_PYTHON=../../.venv/bin/python npm run test:e2e
 ```
 
-From the same directory in PowerShell, after creating the Python environment with
-`py -3.12 -m venv .venv` from the repository root:
+From the repository root in Windows PowerShell:
 
 ```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-verified.txt -r tools/recommendations/requirements.txt
+Set-Location tools/system-tests
+npm ci
 $env:BUDGET_PYTHON = '..\..\.venv\Scripts\python.exe'
 npm run test:e2e
 ```
 
-Use `BUDGET_BROWSER` to select another Cypress-supported browser or pass its
-executable path. Set `BUDGET_E2E_OUTPUT` to choose the parent directory for the
-reports. A failed assertion or startup error exits with a non-zero code.
+Use `npm run verify` to check the pinned Cypress installation. To choose another
+Cypress-supported browser, set `BUDGET_BROWSER` to its name or executable path.
+To change the parent directory for the evidence, set `BUDGET_E2E_OUTPUT`.
 
-## Export results
+For a focused check set `BUDGET_E2E_SUITE` to `core` or `recommendations`. Within
+one suite, `BUDGET_E2E_SPEC` can select a spec, such as
+`cypress/e2e/core-dashboard.cy.js`. Run both suites to regenerate the project
+coverage and traceability exports. A failed test or runner error exits with a
+nonzero code.
 
-Each run writes to a new `instance/cypress-runs/run-*` directory by default.
-The terminal prints the directory. Attach the files below to a review or import
-the XML into a JUnit report viewer.
+## Evidence
+
+Each invocation prints its unique `instance/cypress-runs/run-*` directory.
 
 | Output | What it contains |
 | --- | --- |
-| `cypress-results.json` | Browser and Cypress versions, totals and the result for each scenario ID |
-| `results-*.xml` | JUnit results with assertion failures |
-| `environment.json` | Git commit, whether the checkout was clean, runtime, timestamps and exit code |
-| `screenshots/` | Failure captures and EN desktop and VI mobile captures from the Dashboard scenarios |
-| `flask.log` | Startup and web request logs for local troubleshooting |
+| `environment.json` | Tested commit, checkout status, browser and runtime versions |
+| `core/` and `recommendations/` | Per-case Cypress JSON, JUnit XML, screenshots and local Flask logs |
+| `python-coverage.json`, `python-coverage.xml` | Coverage.py results for all Python under `app/`, limited to app startup and system requests |
+| `python-requests-only.json`, `python-summary.json` | Request-only cross-check, plus executable-statement, method-entry and branch totals |
+| `javascript-coverage.json`, `javascript-summary.json` | Istanbul statement, function and branch counts for all first-party scripts in `app/static/js/` |
+| `scenario-results.csv`, `use-case-coverage.csv` | Observed outcomes joined to UC01–UC31, including the count of unique passing cases for each use case |
+| `feature-results.csv`, `functional-coverage.json` | Feature-to-case mapping and coverage totals for Build 4 and the full Vision inventory |
 
-A startup failure may only produce `environment.json` and `flask.log`.
-Review the JSON and screenshots before sharing. Keep generated files in the
-run directory rather than committing them.
+### How to read the three measurements
 
-## Scenario coverage
+- **Python.** Coverage.py counts executable statement lines and branch arcs.
+  The method count uses the first executable line of each Python function or
+  method. The report separates the request-only context from the app-startup
+  plus request total. Fixture data creation, fixture endpoints and pytest
+  execution do not contribute to the system counts.
+- **Browser JavaScript.** Istanbul instruments the app's JavaScript in the
+  disposable server. Cypress records counters from loaded pages. Scripts with
+  no counter hits remain in the denominator. HTTP-only Cypress cases contribute
+  to Flask coverage. Browser interactions exercise the JavaScript.
+- **Functional.** A feature is covered when each listed evidence case passed.
+  The Build 4 denominator keeps documented SHOULD items and excludes the seven
+  Vision LATER features (F21–F27). The report also includes the full 38-feature
+  inventory. A mapped case verifies the documented behavior in its row. Review
+  the limits column for partial implementations or evidence.
 
-| IDs | Workflow |
-| --- | --- |
-| E2E-01–03 | Login with valid, incorrect and empty credentials |
-| E2E-04–06 | Create a funded month, reject a duplicate, and persist explicitly zero funds |
-| E2E-07–09 | Generate three D1 plans, verify fund and priority rules, and reject insufficient P0 funds |
-| E2E-10–12 | Check in under and over budget and reject a negative amount |
-| E2E-13–15 | Distinguish drafts from confirmed funds, reconcile a persisted expense, and switch owned months |
-| E2E-16–18 | Confirm a plan and open its schedule, verify provisional spending and unallocated funds, and check language and mobile navigation |
+Coverage runs and pytest runs produce distinct results. [Cypress HTTP requests](https://docs.cypress.io/api/commands/request) · [Coverage.py measurement contexts](https://coverage.readthedocs.io/en/latest/contexts.html)
 
-E2E-01–15 retain the IDs from the
-[Build 4 shared Cypress results](../../docs/testing/results/build-4/team-acceptance-1210/automated/shared-cypress-results.json).
-E2E-16–18 cover shared flows checked for KAN-99. Shared browser commands and
-selectors live in `cypress/support/`. The
-[Recommendation coverage runner](../recommendations/testing-agents.md) continues
-to collect that module's tests and code coverage separately.
+Scenario IDs E2E-01–18 preserve the original KAN-100 suite. The PA5 scenarios
+trace to the [use-case index](../../docs/requirements/use-case-index.md) and
+[Vision feature list](../../docs/requirements/functional-requirements.md).
+REC-S01–36 come from the existing Recommendation suite. Live PostgreSQL and
+scheduled SMTP verification use separate project procedures.
