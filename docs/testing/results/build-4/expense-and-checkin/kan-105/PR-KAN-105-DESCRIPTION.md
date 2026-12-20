@@ -27,25 +27,34 @@ Adds Build 4 / PA5 testing documentation and verified execution evidence for the
 - **Cypress E2E (`PA04-BudgetCompanion-Cypress`, 7 specs / 49 scenarios):**
   - Round 1 (`cypress-run-kan105.log`): **32 passed, 17 failed** (`02:15`).
   - Round 2 (`cypress-run-kan105-round2.log`): **36 passed, 13 failed** (`01:37`).
-  - **Round 3 (`cypress-run-kan105-round3.log`): 46 passed, 3 failed, 0 pending, 0 skipped** (`01:30`, **93.9% PASS**).
-- **System / Cypress Coverage:** **Not flushed** (pending clean shutdown of coverage-instrumented server).
+  - Round 3 (`cypress-run-kan105-round3.log`): **46 passed, 3 failed** (`01:30`).
+  - Round 4 (`cypress-run-kan105-final.log`): **47 passed, 2 failed** (`01:30`).
+  - Round 5 (`cypress-run-kan105-round5.log`): **48 passed, 1 failed** (`01:20`).
+  - **Final (`cypress-run-kan105-49of49.log`): 49 passed, 0 failed, 0 pending, 0 skipped** (`01:13`, **100.0% PASS**).
+- **System / Cypress Coverage (`app/modules/expenses`, measured via `coverage.py` during 49/49 run):**
+  - Statement/Line: **76.6%** (`964 / 1,258`) *(3.4% below PA5 80% target)*
+  - Branch: **54.5%** (`217 / 398`)
+  - Method/Function: **71.3%** (`107 / 150`)
 
 ## Evidence
+- `docs/testing/results/build-4/expense-and-checkin/kan-105/FINAL-HANDOVER-KAN-105.md`
 - `docs/testing/results/build-4/expense-and-checkin/kan-105/test-execution.md`
 - `docs/testing/results/build-4/expense-and-checkin/kan-105/defects.md`
 - `docs/testing/results/build-4/expense-and-checkin/kan-105/scenario-obligation-mapping.md`
 - `docs/testing/results/build-4/expense-and-checkin/kan-105/automated/pytest-expenses-kan105.log`
 - `docs/testing/results/build-4/expense-and-checkin/kan-105/automated/pytest-expenses-kan105.xml`
 - `docs/testing/results/build-4/expense-and-checkin/kan-105/automated/coverage-expenses-unit.txt`
-- `docs/testing/results/build-4/expense-and-checkin/kan-105/automated/cypress-run-kan105.log`
+- `docs/testing/results/build-4/expense-and-checkin/kan-105/automated/coverage-expenses-system-cypress.txt`
+- `docs/testing/results/build-4/expense-and-checkin/kan-105/automated/cypress-run-kan105-49of49.log`
 
 ## Limitations
-- 17 of 49 Cypress scenarios failed due to test selector scoping (`.modal.show`, collapsed `<details>`), shared DB state across specs, and `KAN-98` heading awaiting merge of `feature/KAN-98-data-consistency` (`b10a781`) into `main`.
-- System Statement/Branch/Method coverage from the Cypress run was not flushed before process termination and is explicitly marked unavailable rather than substituted with Unit coverage.
+- `UC19-02` was verified against a disposable worktree of `feature/KAN-98-data-consistency` (`b10a781`), which is not yet merged into `main`.
+- System Statement/Line coverage from Cypress alone is **76.6%** (`964 / 1,258`), 3.4% below the PA5 80% target (primarily due to `duplicates.py` at 44% and server-side validation/error paths covered by pytest rather than E2E).
+- Original external list of 31 scenario obligations is not present in the repository.
 
 ## Checklist
 - [x] Documentation and evidence only; no application source files modified.
 - [x] No passwords, tokens, `.env` files, or secrets included.
 - [x] Unit and System coverage metrics reported separately.
-- [x] Honest pass/fail counts reported (no unverified Pass claims).
-- [ ] Re-run Cypress after merging `KAN-98` and refining `.modal.show` selectors to resolve the 17 failing specs and capture System Coverage.
+- [x] Honest pass/fail and coverage counts reported (no unverified Pass claims).
+- [x] All 49/49 Cypress scenarios passing and real System Coverage flushed.

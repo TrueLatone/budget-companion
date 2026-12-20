@@ -6,8 +6,7 @@
 - **Remote Policy:** Local commits only — **no push, no merge, no PR created**.
 
 ## 2. Executive Summary
-- **Overall Status:** **Partially Completed** (47/49 Cypress PASS = **95.9%**, 111/111 Pytest PASS, Unit Coverage exceeds PA5 ≥80%).
-- **Remaining Gaps:** 2 Cypress tests (`UC19-02` awaiting KAN-98 merge, `UC20-05` Bootstrap modal fade close timing), System Coverage not yet flushed (CSRF blocked `POST /__cov_stop` wrapper endpoint), and original source list of the 31 scenario obligations not present in repo.
+- **Overall Status:** **Completed (E2E 49/49 PASS & System Coverage measured)** — with honest documented gaps: System Statement/Line Coverage is **76.6%** (`964 / 1,258`, **3.4%** below PA5 80% target), `UC19-02` was verified against a disposable worktree of `feature/KAN-98-data-consistency` (`b10a781`, not yet merged into `main`), and the original external list of 31 scenario obligations is not present in the repository.
 
 ## 3. Cypress Execution Progression (49 Scenarios, 7 Specs, Cypress 16)
 | Round | Log File | PASS | FAIL | Pass Rate | Duration |
@@ -15,27 +14,32 @@
 | Round 1 (baseline) | `automated/cypress-run-kan105.log` | 32 | 17 | 65.3% | `02:15` |
 | Round 2 | `automated/cypress-run-kan105-round2.log` | 36 | 13 | 73.5% | `01:37` |
 | Round 3 | `automated/cypress-run-kan105-round3.log` | 46 | 3 | 93.9% | `01:30` |
-| **Final (Round 4)** | **`automated/cypress-run-kan105-final.log`** | **47** | **2** | **95.9%** | **`01:30`** |
+| Round 4 | `automated/cypress-run-kan105-final.log` | 47 | 2 | 95.9% | `01:30` |
+| Round 5 | `automated/cypress-run-kan105-round5.log` | 48 | 1 | 98.0% | `01:20` |
+| **Final (49/49)** | **`automated/cypress-run-kan105-49of49.log`** | **49** | **0** | **100.0%** | **`01:13`** |
 
-**Final Per-Spec Breakdown:**
+**Final Per-Spec Breakdown (`wt-kan98` @ `b10a781`, fresh seeded DB):**
 - `expense-plan-views.cy.js`: **3/3 PASS**
 - `expense-workflows.cy.js`: **6/6 PASS** *(fixed `UC17` bilingual regex)*
 - `uc13-uc14-views-and-dues.cy.js`: **6/6 PASS**
 - `uc15-uc16-checkin-and-record.cy.js`: **10/10 PASS**
 - `uc17-uc18-no-expense-and-unexpected.cy.js`: **10/10 PASS**
-- `uc19-history-search-kan98.cy.js`: **3/4 PASS, 1 FAIL** (`UC19-02`: awaiting KAN-98 `b10a781`)
-- `uc20-uc21-edit-and-delete.cy.js`: **9/10 PASS, 1 FAIL** (`UC20-05`: Bootstrap modal close fade)
+- `uc19-history-search-kan98.cy.js`: **4/4 PASS** *(`UC19-02` verified on `b10a781` worktree)*
+- `uc20-uc21-edit-and-delete.cy.js`: **10/10 PASS** *(fixed `UC20-05` Bootstrap `shown.bs.modal` wait)*
 
 ## 4. Pytest Regression
 - `tests/test_expenses.py tests/test_expense_presentation.py`: **111 passed, 0 failed** (`42.46s`).
 - Logs: `automated/pytest-expenses-kan105.log`, `automated/pytest-expenses-kan105.xml`.
 
 ## 5. Separate Code Coverage (`app/modules/expenses`)
-| Metric | Unit / Pytest Coverage | System / Cypress Coverage |
+| Metric | Unit / Pytest Coverage | System / Cypress Coverage (49/49 run) |
 | --- | --- | --- |
-| **Statement / Line** | **89.6%** (`1,123 / 1,253`) — **meets PA5 ≥80%** | **Not flushed** (CSRF blocked wrapper `POST /__cov_stop`) |
-| **Branch** | **82.7%** (`326 / 394`, 68 partial) | **Not flushed** |
-| **Method / Function** | **85.3%** (`128 / 150`) | **Not flushed** |
+| **Statement / Line** | **89.6%** (`1,123 / 1,253`) — **meets PA5 ≥80%** | **76.6%** (`964 / 1,258`) — *3.4% below PA5 80%* |
+| **Branch** | **82.7%** (`326 / 394`, 68 partial) | **54.5%** (`217 / 398`) |
+| **Method / Function** | **85.3%** (`128 / 150`) | **71.3%** (`107 / 150`) |
+| **Combined (`coverage.py`)** | `86%` *(reference only)* | `71.3%` *(reference only)* |
+
+*Note: System Coverage was measured via `coverage.py` (`branch=True`) during the live 49/49 Cypress run and flushed cleanly via `GET /__cov_stop` (see `automated/coverage-expenses-system-cypress.txt`).*
 
 ## 6. Cross-Module Build 4 Consolidation
 | Module / Workspace | Total | PASS | FAIL | BLOCKED | NOT RUN |
@@ -45,11 +49,11 @@
 | `expense-and-checkin` | 73 | 73 | 0 | 0 | 0 |
 | `supabase-verification` | 63 | 31 | 1 | 2 | 29 |
 | `KAN-105 pytest` (Expense) | 111 | 111 | 0 | 0 | 0 |
-| `KAN-105 Cypress` (UC13–UC21) | 49 | 47 | 2 | 0 | 0 |
+| `KAN-105 Cypress` (UC13–UC21) | 49 | 49 | 0 | 0 | 0 |
 
 ## 7. Defects (`defects.md`)
 - `B001`–`B005`, `KAN98-D01`, `KAN98-D02`: **Closed**.
-- No new application defect confirmed from the 2 remaining Cypress failures (`UC19-02` = unmerged KAN-98 dependency; `UC20-05` = Bootstrap modal fade timing).
+- Zero open application defects confirmed from the 49/49 Cypress run.
 
 ## 8. 31 Scenario Obligations
 - No original enumerated list of 31 obligations exists in the repository.
@@ -67,10 +71,13 @@
 - `automated/pytest-expenses-kan105.log`
 - `automated/pytest-expenses-kan105.xml`
 - `automated/coverage-expenses-unit.txt`
+- `automated/coverage-expenses-system-cypress.txt` *(real System Coverage from 49/49 Cypress run)*
 - `automated/cypress-run-kan105.log` (Round 1: 32/49)
 - `automated/cypress-run-kan105-round2.log` (Round 2: 36/49)
 - `automated/cypress-run-kan105-round3.log` (Round 3: 46/49)
-- `automated/cypress-run-kan105-final.log` (Final Round 4: **47/49**)
+- `automated/cypress-run-kan105-final.log` (Round 4: 47/49)
+- `automated/cypress-run-kan105-round5.log` (Round 5: 48/49)
+- `automated/cypress-run-kan105-49of49.log` (Final: **49/49 PASS**)
 
 **Excel Workbooks (`Qoder WORKSPACE/TEST/KAN 105/`):**
 - `KAN-105-test-cases template-v1.3.xlsx`
