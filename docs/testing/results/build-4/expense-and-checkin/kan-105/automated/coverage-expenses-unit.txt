@@ -1,0 +1,11 @@
+﻿Name                                   Stmts   Miss Branch BrPart  Cover
+------------------------------------------------------------------------
+app\modules\expenses\__init__.py           0      0      0      0   100%
+app\modules\expenses\duplicates.py        27      1      0      0    96%
+app\modules\expenses\presentation.py     436     49    112     16    84%
+app\modules\expenses\routes.py           321     40     92     16    85%
+app\modules\expenses\scheduling.py        42      4     18      5    85%
+app\modules\expenses\services.py         369     28    146     25    89%
+app\modules\expenses\validators.py        58      8     26      6    83%
+------------------------------------------------------------------------
+TOTAL                                   1253    130    394     68    86%
