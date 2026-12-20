@@ -24,17 +24,18 @@ Adds Build 4 / PA5 testing documentation and verified execution evidence for the
   - Statement/Line: **89.6%** (`1,123 / 1,253`)
   - Branch: **82.7%** (`326 / 394`)
   - Method/Function: **85.3%** (`128 / 150`)
-- **Cypress E2E (`PA04-BudgetCompanion-Cypress`, 7 specs / 49 scenarios):**
+- **Cypress E2E (`PA04-BudgetCompanion-Cypress`, 8 specs / 57 scenarios):**
   - Round 1 (`cypress-run-kan105.log`): **32 passed, 17 failed** (`02:15`).
   - Round 2 (`cypress-run-kan105-round2.log`): **36 passed, 13 failed** (`01:37`).
   - Round 3 (`cypress-run-kan105-round3.log`): **46 passed, 3 failed** (`01:30`).
   - Round 4 (`cypress-run-kan105-final.log`): **47 passed, 2 failed** (`01:30`).
   - Round 5 (`cypress-run-kan105-round5.log`): **48 passed, 1 failed** (`01:20`).
-  - **Final (`cypress-run-kan105-49of49.log`): 49 passed, 0 failed, 0 pending, 0 skipped** (`01:13`, **100.0% PASS**).
-- **System / Cypress Coverage (`app/modules/expenses`, measured via `coverage.py` during 49/49 run):**
-  - Statement/Line: **76.6%** (`964 / 1,258`) *(3.4% below PA5 80% target)*
-  - Branch: **54.5%** (`217 / 398`)
-  - Method/Function: **71.3%** (`107 / 150`)
+  - Phase 1 Final (`cypress-run-kan105-49of49.log`): **49 passed, 0 failed** (`01:13`).
+  - **Phase 2 Final (`cypress-run-kan105-phase2-round3.log`): 57 passed, 0 failed, 0 pending, 0 skipped** (`01:28`, **100.0% PASS**).
+- **System / Cypress Coverage (`app/modules/expenses`, measured via `coverage.py` during 57/57 run):**
+  - Statement/Line: **76.9%** (`968 / 1,258`) *(3.1% / 39 statements below PA5 80% target)*
+  - Branch: **55.3%** (`220 / 398`)
+  - Method/Function: **72.0%** (`108 / 150`)
 
 ## Evidence
 - `docs/testing/results/build-4/expense-and-checkin/kan-105/FINAL-HANDOVER-KAN-105.md`

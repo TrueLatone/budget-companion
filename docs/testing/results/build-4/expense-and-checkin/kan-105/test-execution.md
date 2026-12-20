@@ -24,9 +24,11 @@
 - **Round 3 (`cypress-run-kan105-round3.log`):** 49 tests — **46 PASS, 3 FAIL** (`01:30`).
 - **Round 4 (`cypress-run-kan105-final.log`):** 49 tests — **47 PASS, 2 FAIL** (`01:30`).
 - **Round 5 (`cypress-run-kan105-round5.log`):** 49 tests — **48 PASS, 1 FAIL** (`01:20`).
-- **Final Run (`cypress-run-kan105-49of49.log`):** **49 tests total — 49 PASS, 0 FAIL, 0 Pending, 0 Skipped** (`01:13`, **100.0% PASS**).
+- **Final Phase 1 Run (`cypress-run-kan105-49of49.log`):** **49 tests total — 49 PASS, 0 FAIL, 0 Pending, 0 Skipped** (`01:13`, **100.0% PASS**).
+- **Final Phase 2 Run (`cypress-run-kan105-phase2-round3.log`):** **57 tests total — 57 PASS, 0 FAIL, 0 Pending, 0 Skipped** (`01:28`, **100.0% PASS** across 8 specs).
   - `expense-plan-views.cy.js`: **3/3 PASS**
   - `expense-workflows.cy.js`: **6/6 PASS**
+  - `system-coverage-kan105.cy.js`: **8/8 PASS** *(validation, invalid range, duplicate submit, `lang=vi`)*
   - `uc13-uc14-views-and-dues.cy.js`: **6/6 PASS**
   - `uc15-uc16-checkin-and-record.cy.js`: **10/10 PASS**
   - `uc17-uc18-no-expense-and-unexpected.cy.js`: **10/10 PASS**
@@ -35,12 +37,12 @@
 
 ## Separate Code Coverage (`app/modules/expenses`)
 
-| Metric | Unit / Pytest Coverage | System / Cypress Coverage (49/49 run) |
+| Metric | Unit / Pytest Coverage | System / Cypress Coverage (57/57 run) |
 | --- | --- | --- |
-| **Statement / Line Coverage** | **`1,123 / 1,253` = 89.6%** (meets ≥80%) | **`964 / 1,258` = 76.6%** *(below PA5 80% target by 3.4% / 43 statements)* |
-| **Branch Coverage** | **`326 / 394` = 82.7%** (68 partial) | **`217 / 398` = 54.5%** |
-| **Method / Function Coverage** | **`128 / 150` = 85.3%** | **`107 / 150` = 71.3%** |
-| **Combined (reference only)** | `86%` | `71.3%` |
+| **Statement / Line Coverage** | **`1,123 / 1,253` = 89.6%** (meets ≥80%) | **`968 / 1,258` = 76.9%** *(below PA5 80% target by 3.1% / 39 statements)* |
+| **Branch Coverage** | **`326 / 394` = 82.7%** (68 partial) | **`220 / 398` = 55.3%** |
+| **Method / Function Coverage** | **`128 / 150` = 85.3%** | **`108 / 150` = 72.0%** |
+| **Combined (reference only)** | `86%` | `71.7%` |
 
 ## Cross-Module Build 4 Consolidation
 
@@ -51,14 +53,15 @@
 | `expense-and-checkin` | 73 | 73 | 0 | 0 | 0 |
 | `supabase-verification` | 63 | 31 | 1 | 2 | 29 |
 | `KAN-105 pytest` (Expense) | 111 | 111 | 0 | 0 | 0 |
-| `KAN-105 Cypress` (UC13–UC21, 7 specs) | 49 | 49 | 0 | 0 | 0 |
+| `KAN-105 Cypress` (UC13–UC21 + SYS, 8 specs) | 57 | 57 | 0 | 0 | 0 |
 
 ## Evidence Links
 
 - [Pytest Log (111 passed)](automated/pytest-expenses-kan105.log)
 - [JUnit XML](automated/pytest-expenses-kan105.xml)
-- [Cypress Final Run Log (49/49 PASS)](automated/cypress-run-kan105-49of49.log)
+- [Cypress Phase 2 Final Run Log (57/57 PASS)](automated/cypress-run-kan105-phase2-round3.log)
+- [Cypress Phase 1 Final Run Log (49/49 PASS)](automated/cypress-run-kan105-49of49.log)
 - [Cypress Baseline Round 1 Log (32 pass / 17 fail)](automated/cypress-run-kan105.log)
 - [Unit Coverage Export (89.6% Stmt)](automated/coverage-expenses-unit.txt)
-- [System Coverage Export (76.6% Stmt)](automated/coverage-expenses-system-cypress.txt)
+- [System Coverage Export (76.9% Stmt)](automated/coverage-expenses-system-cypress.txt)
 - [Defect Log](defects.md)
