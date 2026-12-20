@@ -19,14 +19,15 @@
 
 ### 2. Cypress E2E Execution (`PA04-BudgetCompanion-Cypress/cypress/e2e/`)
 - **Command:** `npx cypress run --config baseUrl=http://127.0.0.1:5055` (migrated to Cypress 16 `expose` / `Cypress.expose()` and `supportFile: false`)
-- **Result:** **49 tests total — 32 PASS, 17 FAIL, 0 Pending, 0 Skipped** (`02:15`).
+- **Baseline Run (Round 1, `cypress-run-kan105.log`):** 49 tests — **32 PASS, 17 FAIL** (`02:15`).
+- **Latest Run (Round 3, `cypress-run-kan105-round3.log`):** **49 tests total — 46 PASS, 3 FAIL, 0 Pending, 0 Skipped** (`01:30`, **93.9% PASS**).
   - `expense-plan-views.cy.js`: **3/3 PASS**
-  - `expense-workflows.cy.js`: **1/6 PASS, 5 FAIL** (test selector issues: multiple modals/rows + non-visible collapsed `<details>` row)
-  - `uc13-uc14-views-and-dues.cy.js`: **5/6 PASS, 1 FAIL** (header link obscured during click)
-  - `uc15-uc16-checkin-and-record.cy.js`: **5/10 PASS, 5 FAIL** (multiple modals in DOM; selector scoping to `.modal.show` needed)
-  - `uc17-uc18-no-expense-and-unexpected.cy.js`: **7/10 PASS, 3 FAIL** (`Tasks assigned in range` requires KAN-98 branch `b10a781` merged into `main`)
-  - `uc19-history-search-kan98.cy.js`: **3/4 PASS, 1 FAIL** (`Tasks assigned in range & check-in status` requires KAN-98 branch `b10a781` merged into `main`)
-  - `uc20-uc21-edit-and-delete.cy.js`: **8/10 PASS, 2 FAIL** (missing PLANNED row after filter; Bootstrap modal close timing)
+  - `expense-workflows.cy.js`: **5/6 PASS, 1 FAIL** (`UC17` flash/status label check)
+  - `uc13-uc14-views-and-dues.cy.js`: **6/6 PASS**
+  - `uc15-uc16-checkin-and-record.cy.js`: **10/10 PASS**
+  - `uc17-uc18-no-expense-and-unexpected.cy.js`: **10/10 PASS**
+  - `uc19-history-search-kan98.cy.js`: **3/4 PASS, 1 FAIL** (`UC19-02` expects KAN-98 heading `Tasks assigned in range & check-in status`, pending merge of `feature/KAN-98-data-consistency` `b10a781`)
+  - `uc20-uc21-edit-and-delete.cy.js`: **9/10 PASS, 1 FAIL** (`UC20-05` Bootstrap modal fade close timing)
 
 ## Separate Code Coverage (`app/modules/expenses`)
 
