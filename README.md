@@ -106,6 +106,58 @@ loading. Supabase verification uses the separate KAN-93 harness. For a running
 app, `/api/health/database` returns `200` with a connected database or `503` when
 unavailable. [Verification report](docs/testing/results/build-4/supabase-verification/README.md)
 
+### PA5 automated testing (KAN-106)
+
+The unit agent runs from the repository root. It collects the suites below, rejects integration fixtures and SQLAlchemy connections, then exports coverage and checks the **80% application statement target**. It returns a nonzero exit code for a failed pytest run or a missed target. Every run needs a new output directory.
+
+| Suite | Unit responsibilities |
+| --- | --- |
+| `tests/unit/test_unit_accounts.py` | Registration, credentials, profile, notification preferences, period boundaries, session, workspace and health errors |
+| `tests/test_budget_rules.py`, `tests/unit/test_unit_planning.py` | Conservation of VND, minimums, ownership, duplicate writes, draft versions and confirmation |
+| `tests/unit/test_unit_expenses.py` | Scheduling, check-ins, duplicate handling, transaction limits, calendar and unknown balances |
+| `tests/unit/test_unit_dashboard.py` | Observed totals, incomplete history, comparison windows and category shares |
+| `tests/unit/test_unit_reminders.py` | Claim handling, opt-in recheck and mocked SMTP acceptance, rejection and uncertain delivery |
+| `tests/unit/test_unit_analysis.py`, selected tests in `tests/test_recommendations.py` | UC23–UC26, 80% and 110% thresholds, readiness, feedback, stale decisions and financial immutability |
+| `tests/unit/test_unit_views.py` | Individual view functions with Flask request contexts, mocked service calls and redirects |
+
+Pytest parametrization generates the boundary and exception variants. Shared fixtures in `tests/unit/conftest.py` provide transient model objects, a mocked session and an April ledger with ten purchases across five categories. No HTTP server, browser or external delivery is required for the unit run. The selection reuses `UNIT_NAMES` from KAN-102. Keep database and client tests outside `tests/unit/`.
+
+**Reproduce in PowerShell** with the project virtual environment, Git and Python 3.13. The browser step also needs Node.js, npm and the Cypress binary.
+
+```powershell
+$py = ".\.venv\Scripts\python.exe"
+& $py -m pip install -r requirements-verified.txt -r tools/recommendations/requirements.txt
+$run = ".tmp/pa5-$([guid]::NewGuid().ToString('N'))"
+& $py -m tools.unit --output "$run/unit"
+if ($LASTEXITCODE -ne 0) { throw "Unit suite or coverage gate failed" }
+Get-Content "$run/unit/summary.json"
+Import-Csv "$run/unit/components.csv" | Format-Table
+
+# Recommendation regression and Cypress use separate processes and data files.
+& $py tools/recommendations/coverage.py regression --output "$run/component"
+if ($LASTEXITCODE -ne 0) { throw "Recommendation regression failed" }
+npm.cmd --prefix tools/recommendations/cypress ci
+Push-Location tools/recommendations/cypress
+try { npx.cmd cypress install } finally { Pop-Location }
+& $py tools/recommendations/coverage.py system --output "$run/component"
+if ($LASTEXITCODE -ne 0) { throw "Cypress failed. Check system/cypress.log" }
+Get-Content "$run/component/system/cypress-results.json"
+```
+
+The unit agent writes JUnit `results.xml`, `coverage.json`, `coverage.xml`, `html/index.html`, raw `data.coverage`, per-component counts in `components.csv`, entry details in `entries.json`, source hashes in `sources.json` and run metadata in `summary.json`. Open the HTML index to inspect untested lines. The system agent starts its own loopback server with disposable SQLite data. Its coverage includes only Recommendation request handling. Keep the KAN-102 component-only unit/report commands in a separate directory from the application unit agent.
+
+**Execution on 20 December 2026** used `origin/main` at `2dee94125b0e64d9c69076777ef65d00b095af70` (detached HEAD) plus local KAN-106 tests and tooling. Windows 11, Python 3.13.7, pytest 9.2.0, coverage.py 7.18.0, Node.js 26.13.0, Cypress 16.5.0 and Electron Chromium 150.0.7871.250.
+
+| Independent measurement | Passed | Statement | Branch | Function entries including methods |
+| --- | ---: | ---: | ---: | ---: |
+| Application unit | 283 | 3,344/4,017 (83.25%) | 753/1,146 (65.71%) | 295/366 (80.60%) |
+| Recommendation regression | 185 | 563/591 (95.26%) | 199/214 (92.99%) | 49/49 (100%) |
+| Recommendation Cypress | 36 | 398/591 (67.34%) | 170/214 (79.44%) | 47/49 (95.92%) |
+
+Application unit **class method coverage is 63/71 (88.73%)**. An entry counts when the first executable body line after any docstring runs. The class method subset includes properties. The wider function count also includes module and nested functions. These are AST-derived entry measures. Statement and branch counts use coverage.py separately across all 57 Python files under `app/`, including import-time definitions. The combined percentage displayed by coverage.py includes branch outcomes and is unsuitable for the statement gate.
+
+The unit run includes 193 new cases, 34 budget rule cases and 56 existing Recommendation cases. Four of the 56 verify the reporting tool itself. Those 56 are also part of the 185 regression tests. The 129 deselected tests run in regression. Cypress executed 36 browser scenarios with zero failed, skipped or pending. Do not add these totals. The historical P1 funding explanation defect (REC-101-01) passed the zero-savings unit retest and REC-S34. No new defect was observed in these three runs. Remaining gaps include Expense views, budget error paths and shared localization. Mocked query and SMTP checks cannot establish database concurrency or real email delivery.
+
 ### Email payment reminders
 
 Account Settings has separate controls for Dashboard reminders and email. Email
