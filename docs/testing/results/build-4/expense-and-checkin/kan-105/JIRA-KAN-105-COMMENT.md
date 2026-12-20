@@ -5,13 +5,16 @@
 
 - **Branch / Base:** `test/KAN-105-expense-system-report` (branched from `origin/main` @ `0eb2c2c`)
 - **Scope:** UC13–UC21 (Expense Planning, Smart Check-in, Due Dates, Unexpected Expenses, History, Edit/Delete) + cross-module Build 4 consolidation.
-- **Status:** **Partially Completed** (pytest 111/111 PASS & Unit coverage verified; Cypress 49 scenarios executed live with 32 PASS / 17 FAIL due to test selectors and unmerged KAN-98 `b10a781`; System coverage not yet flushed).
+- **Status:** **Partially Completed** (pytest 111/111 PASS & Unit coverage verified; Cypress 49 scenarios executed live: Round 1 `32/49` → Round 2 `36/49` → **Round 3 `46/49 PASS, 3 FAIL`**; System coverage not yet flushed).
 
 #### 1. Test Execution Summary
 - **Pytest Regression Suite (`tests/test_expenses.py`, `tests/test_expense_presentation.py`):** **111 passed, 0 failed** (`42.46s`).
-- **Cypress E2E Suite (`PA04-BudgetCompanion-Cypress/cypress/e2e/` — 7 specs, 49 scenarios, migrated to Cypress 16):** **32 PASS, 17 FAIL, 0 Pending, 0 Skipped** (`02:15`, run against isolated Flask server on port `5055`).
-  - Passing specs/highlights: `expense-plan-views.cy.js` (3/3), `UC14` (5/5), `UC21` (5/5).
-  - Failing tests (17): test-script selector scoping (`.modal.show`, collapsed `<details>`), shared DB state between sequential specs, and `KAN-98` heading (`Tasks assigned in range`) awaiting merge of `feature/KAN-98-data-consistency` (`b10a781`) into `main`. No new application defect confirmed.
+- **Cypress E2E Suite (`PA04-BudgetCompanion-Cypress/cypress/e2e/` — 7 specs, 49 scenarios, Cypress 16):**
+  - Round 1 (`cypress-run-kan105.log`): **32 PASS, 17 FAIL** (`02:15`).
+  - Round 2 (`cypress-run-kan105-round2.log`): **36 PASS, 13 FAIL** (`01:37`).
+  - **Round 3 (`cypress-run-kan105-round3.log`): 46 PASS, 3 FAIL, 0 Pending, 0 Skipped** (`01:30`, **93.9% PASS**).
+  - 4/7 specs 100% green: `expense-plan-views.cy.js` (3/3), `uc13-uc14-views-and-dues.cy.js` (6/6), `uc15-uc16-checkin-and-record.cy.js` (10/10), `uc17-uc18-no-expense-and-unexpected.cy.js` (10/10).
+  - Remaining 3 failures: `expense-workflows.cy.js` (`UC17`), `uc19-history-search-kan98.cy.js` (`UC19-02`, pending merge of `KAN-98` `b10a781`), `uc20-uc21-edit-and-delete.cy.js` (`UC20-05`, Bootstrap modal close timing).
 - **Cross-Module Build 4 Consolidation (from `docs/testing/results/build-4/`):**
   - `account-and-period`: 75 (72 PASS, 2 FAIL, 1 BLOCKED)
   - `budget-planning`: 60 (60 PASS)

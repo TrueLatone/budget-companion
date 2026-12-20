@@ -24,7 +24,10 @@ Adds Build 4 / PA5 testing documentation and verified execution evidence for the
   - Statement/Line: **89.6%** (`1,123 / 1,253`)
   - Branch: **82.7%** (`326 / 394`)
   - Method/Function: **85.3%** (`128 / 150`)
-- **Cypress E2E (`PA04-BudgetCompanion-Cypress`, 7 specs / 49 scenarios):** **32 passed, 17 failed, 0 pending, 0 skipped** (`02:15`).
+- **Cypress E2E (`PA04-BudgetCompanion-Cypress`, 7 specs / 49 scenarios):**
+  - Round 1 (`cypress-run-kan105.log`): **32 passed, 17 failed** (`02:15`).
+  - Round 2 (`cypress-run-kan105-round2.log`): **36 passed, 13 failed** (`01:37`).
+  - **Round 3 (`cypress-run-kan105-round3.log`): 46 passed, 3 failed, 0 pending, 0 skipped** (`01:30`, **93.9% PASS**).
 - **System / Cypress Coverage:** **Not flushed** (pending clean shutdown of coverage-instrumented server).
 
 ## Evidence
