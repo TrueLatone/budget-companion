@@ -1,7 +1,7 @@
 # KAN-105 — Submission Index (`expense-and-checkin`, PA5)
 
 - **Branch:** `test/KAN-105-expense-system-report`
-- **Status:** **57/57 Cypress E2E PASS (100.0%)**, **111/111 Pytest PASS**, **Unit Coverage 89.6% Stmt (≥80%)**, **System Coverage 76.9% Stmt (3.1% below 80%)**.
+- **Status:** **Ready for Submission** — **59/59 Cypress E2E PASS (100.0%)**, **111/111 Pytest PASS**, **Unit Coverage 89.6% Stmt (≥80%)**, **System Coverage 79.97% Stmt (`1,006 / 1,258`, rounds to `80.0%`; strictly 1 statement short of exact `80.00%`)**.
 - **Remote Policy:** Local commits only — no push, no merge, no PR created, no Jira posted.
 
 ## Mandatory Submission Files

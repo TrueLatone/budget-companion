@@ -25,10 +25,11 @@
 - **Round 4 (`cypress-run-kan105-final.log`):** 49 tests — **47 PASS, 2 FAIL** (`01:30`).
 - **Round 5 (`cypress-run-kan105-round5.log`):** 49 tests — **48 PASS, 1 FAIL** (`01:20`).
 - **Final Phase 1 Run (`cypress-run-kan105-49of49.log`):** **49 tests total — 49 PASS, 0 FAIL, 0 Pending, 0 Skipped** (`01:13`, **100.0% PASS**).
-- **Final Phase 2 Run (`cypress-run-kan105-phase2-round3.log`):** **57 tests total — 57 PASS, 0 FAIL, 0 Pending, 0 Skipped** (`01:28`, **100.0% PASS** across 8 specs).
+- **Final Phase 2 Run (`cypress-run-kan105-phase2-round3.log`):** **57 tests total — 57 PASS, 0 FAIL** (`01:28`).
+- **Final Run (`cypress-run-kan105-59of59-final.log`):** **59 tests total — 59 PASS, 0 FAIL, 0 Pending, 0 Skipped** (`01:45`, **100.0% PASS** across 8 specs).
   - `expense-plan-views.cy.js`: **3/3 PASS**
   - `expense-workflows.cy.js`: **6/6 PASS**
-  - `system-coverage-kan105.cy.js`: **8/8 PASS** *(validation, invalid range, duplicate submit, `lang=vi`)*
+  - `system-coverage-kan105.cy.js`: **10/10 PASS** *(validation, invalid range, duplicate confirm/dismiss, `lang=vi`)*
   - `uc13-uc14-views-and-dues.cy.js`: **6/6 PASS**
   - `uc15-uc16-checkin-and-record.cy.js`: **10/10 PASS**
   - `uc17-uc18-no-expense-and-unexpected.cy.js`: **10/10 PASS**
@@ -37,12 +38,12 @@
 
 ## Separate Code Coverage (`app/modules/expenses`)
 
-| Metric | Unit / Pytest Coverage | System / Cypress Coverage (57/57 run) |
+| Metric | Unit / Pytest Coverage | System / Cypress Coverage (59/59 run) |
 | --- | --- | --- |
-| **Statement / Line Coverage** | **`1,123 / 1,253` = 89.6%** (meets ≥80%) | **`968 / 1,258` = 76.9%** *(below PA5 80% target by 3.1% / 39 statements)* |
-| **Branch Coverage** | **`326 / 394` = 82.7%** (68 partial) | **`220 / 398` = 55.3%** |
-| **Method / Function Coverage** | **`128 / 150` = 85.3%** | **`108 / 150` = 72.0%** |
-| **Combined (reference only)** | `86%` | `71.7%` |
+| **Statement / Line Coverage** | **`1,123 / 1,253` = 89.6%** (meets ≥80%) | **`1,006 / 1,258` = 79.97%** *(rounds to 80.0%; strictly 1 stmt short of exact 80.00%)* |
+| **Branch Coverage** | **`326 / 394` = 82.7%** (68 partial) | **`227 / 398` = 57.0%** |
+| **Method / Function Coverage** | **`128 / 150` = 85.3%** | **`118 / 150` = 78.7%** |
+| **Combined (reference only)** | `86%` | `74.5%` |
 
 ## Cross-Module Build 4 Consolidation
 

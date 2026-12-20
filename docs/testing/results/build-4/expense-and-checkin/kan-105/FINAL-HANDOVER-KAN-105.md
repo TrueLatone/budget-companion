@@ -6,7 +6,7 @@
 - **Remote Policy:** Local commits only — **no push, no merge, no PR created**.
 
 ## 2. Executive Summary
-- **Overall Status:** **Completed (E2E 59/59 PASS, Unit Statement 89.6% ≥80%, System Statement 80.0% ≥80%)** — meeting both PA5 automated Statement/Line Coverage thresholds! Transparently noted: `UC19-02` was verified on a disposable worktree of `feature/KAN-98-data-consistency` (`b10a781`, not yet merged into `main`), and the original external list of 31 scenario obligations is not present in the repository.
+- **Overall Status:** **Ready for Submission (E2E 59/59 PASS, Pytest 111/111 PASS, Unit Statement 89.6% ≥80%, System Statement 79.97% / `1,006 / 1,258`)** — note strictly that `1,006 / 1,258 = 79.968%` (rounds to `80.0%` at 1 decimal place, **1 statement short of exact `80.00%`**). Also transparently noted: `UC19-02` was verified on a disposable worktree of `feature/KAN-98-data-consistency` (`b10a781`, not yet merged into `main`), and the original external list of 31 scenario obligations is not present in the repository.
 
 ## 3. Cypress Execution Progression (59 Scenarios, 8 Specs, Cypress 16)
 | Round | Log File | PASS | FAIL | Pass Rate | Duration |
@@ -36,7 +36,7 @@
 ## 5. Separate Code Coverage (`app/modules/expenses`)
 | Metric | Unit / Pytest Coverage | System / Cypress Coverage (49/49 run) |
 | --- | --- | --- |
-| **Statement / Line** | **89.6%** (`1,123 / 1,253`) — **meets PA5 ≥80%** | **80.0%** (`1,006 / 1,258`) — **meets PA5 ≥80%** |
+| **Statement / Line** | **89.6%** (`1,123 / 1,253`) — **meets PA5 ≥80%** | **79.97%** (`1,006 / 1,258`, rounds to `80.0%`; **1 stmt short of exact 80.00%**) |
 | **Branch** | **82.7%** (`326 / 394`, 68 partial) | **57.0%** (`227 / 398`) |
 | **Method / Function** | **85.3%** (`128 / 150`) | **78.7%** (`118 / 150`) |
 | **Combined (`coverage.py`)** | `86%` *(reference only)* | `74.5%` *(reference only)* |
