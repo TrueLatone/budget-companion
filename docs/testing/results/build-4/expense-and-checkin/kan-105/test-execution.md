@@ -28,10 +28,15 @@
 - **Code Coverage (`app/modules/expenses`):**
   - **Combined Statement + Branch Coverage:** **86%** (`1253 Stmts`, `130 Miss`, `394 Branch`, `68 BrPart`) — exceeds PA5 ≥80% target.
   - Breakdown: `duplicates.py` 96%, `services.py` 89%, `routes.py` 85%, `scheduling.py` 85%, `presentation.py` 84%, `validators.py` 83%.
-- **Existing Cypress E2E Specs (`PA04-BudgetCompanion-Cypress/cypress/e2e/`):**
-  - `expense-plan-views.cy.js`: 3 scenarios (Day, Month, Year)
-  - `expense-workflows.cy.js`: 6 scenarios (UC14, UC15/16, UC17, UC18, UC19)
-  - **Execution Limitation:** Additional Cypress E2E scenarios for UC20/UC21 and full ≥5 scenarios/UC target require live server + synthetic fixture seeding during team Cypress consolidation.
+- **Cypress E2E Specs (`PA04-BudgetCompanion-Cypress/cypress/e2e/` — 45 scenarios total, 5 per UC for UC13–UC21):**
+  - `expense-plan-views.cy.js`: 3 scenarios (UC13)
+  - `expense-workflows.cy.js`: 6 scenarios (UC14: 1, UC15/16: 2, UC17: 1, UC18: 1, UC19: 1)
+  - `uc13-uc14-views-and-dues.cy.js`: 6 scenarios (UC13: 2, UC14: 4)
+  - `uc15-uc16-checkin-and-record.cy.js`: 8 scenarios (UC15: 5, UC16: 3)
+  - `uc17-uc18-no-expense-and-unexpected.cy.js`: 8 scenarios (UC17: 4, UC18: 4)
+  - `uc19-history-search-kan98.cy.js`: 4 scenarios (UC19: 4, incl. KAN-98 scope clarity)
+  - `uc20-uc21-edit-and-delete.cy.js`: 10 scenarios (UC20: 5, UC21: 5)
+  - **Execution note:** All 45 scenarios are authored and ready; run live against `http://127.0.0.1:5000` with seeded `BC_TEST_*` environment variables via `npm run cy:run`.
 
 ## Cross-Module Build 4 Consolidation
 
