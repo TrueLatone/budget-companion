@@ -6,9 +6,9 @@
 - **Remote Policy:** Local commits only — **no push, no merge, no PR created**.
 
 ## 2. Executive Summary
-- **Overall Status:** **Completed (E2E 49/49 PASS & System Coverage measured)** — with honest documented gaps: System Statement/Line Coverage is **76.6%** (`964 / 1,258`, **3.4%** below PA5 80% target), `UC19-02` was verified against a disposable worktree of `feature/KAN-98-data-consistency` (`b10a781`, not yet merged into `main`), and the original external list of 31 scenario obligations is not present in the repository.
+- **Overall Status:** **Completed (E2E 57/57 PASS & System Coverage measured)** — with honest documented gaps: System Statement/Line Coverage is **76.9%** (`968 / 1,258`, **3.1% / 39 statements** below PA5 80% target), `UC19-02` was verified against a disposable worktree of `feature/KAN-98-data-consistency` (`b10a781`, not yet merged into `main`), and the original external list of 31 scenario obligations is not present in the repository.
 
-## 3. Cypress Execution Progression (49 Scenarios, 7 Specs, Cypress 16)
+## 3. Cypress Execution Progression (57 Scenarios, 8 Specs, Cypress 16)
 | Round | Log File | PASS | FAIL | Pass Rate | Duration |
 | --- | :--- | :---: | :---: | :---: | :---: |
 | Round 1 (baseline) | `automated/cypress-run-kan105.log` | 32 | 17 | 65.3% | `02:15` |
@@ -16,7 +16,8 @@
 | Round 3 | `automated/cypress-run-kan105-round3.log` | 46 | 3 | 93.9% | `01:30` |
 | Round 4 | `automated/cypress-run-kan105-final.log` | 47 | 2 | 95.9% | `01:30` |
 | Round 5 | `automated/cypress-run-kan105-round5.log` | 48 | 1 | 98.0% | `01:20` |
-| **Final (49/49)** | **`automated/cypress-run-kan105-49of49.log`** | **49** | **0** | **100.0%** | **`01:13`** |
+| Phase 1 Final (49/49) | `automated/cypress-run-kan105-49of49.log` | 49 | 0 | 100.0% | `01:13` |
+| **Phase 2 Final (57/57)** | **`automated/cypress-run-kan105-phase2-round3.log`** | **57** | **0** | **100.0%** | **`01:28`** |
 
 **Final Per-Spec Breakdown (`wt-kan98` @ `b10a781`, fresh seeded DB):**
 - `expense-plan-views.cy.js`: **3/3 PASS**
@@ -34,10 +35,10 @@
 ## 5. Separate Code Coverage (`app/modules/expenses`)
 | Metric | Unit / Pytest Coverage | System / Cypress Coverage (49/49 run) |
 | --- | --- | --- |
-| **Statement / Line** | **89.6%** (`1,123 / 1,253`) — **meets PA5 ≥80%** | **76.6%** (`964 / 1,258`) — *3.4% below PA5 80%* |
-| **Branch** | **82.7%** (`326 / 394`, 68 partial) | **54.5%** (`217 / 398`) |
-| **Method / Function** | **85.3%** (`128 / 150`) | **71.3%** (`107 / 150`) |
-| **Combined (`coverage.py`)** | `86%` *(reference only)* | `71.3%` *(reference only)* |
+| **Statement / Line** | **89.6%** (`1,123 / 1,253`) — **meets PA5 ≥80%** | **76.9%** (`968 / 1,258`) — *3.1% below PA5 80%* |
+| **Branch** | **82.7%** (`326 / 394`, 68 partial) | **55.3%** (`220 / 398`) |
+| **Method / Function** | **85.3%** (`128 / 150`) | **72.0%** (`108 / 150`) |
+| **Combined (`coverage.py`)** | `86%` *(reference only)* | `71.7%` *(reference only)* |
 
 *Note: System Coverage was measured via `coverage.py` (`branch=True`) during the live 49/49 Cypress run and flushed cleanly via `GET /__cov_stop` (see `automated/coverage-expenses-system-cypress.txt`).*
 
