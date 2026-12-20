@@ -1,0 +1,13 @@
+# KAN-105 — Jira Attachment Checklist
+
+| # | File Name | Exact Repository / Local Path | Contents | Reason for Attachment | Category |
+| :-: | :--- | :--- | :--- | :--- | :--- |
+| 1 | `KAN-105-test-cases template-v1.3.xlsx` | `Qoder WORKSPACE/TEST/KAN 105/KAN-105-test-cases template-v1.3.xlsx` | Complete functional test cases (with `Actual Result`, `Status`, `Tester`, `Date Tested`, incl. `TC-UC19-UI07` for KAN-98) | Official PA5 test-case workbook required by instructor | **Mandatory** |
+| 2 | `KAN-105-test-report template-v1.3.xlsx` | `Qoder WORKSPACE/TEST/KAN 105/KAN-105-test-report template-v1.3.xlsx` | Summary totals, cross-module Build 4 consolidation table, and Bug report (`B001`–`B005`, `KAN98-D01`, `KAN98-D02`) | Official PA5 System Test Report workbook required by instructor | **Mandatory** |
+| 3 | `test-execution.md` | `docs/testing/results/build-4/expense-and-checkin/kan-105/test-execution.md` | Execution report, commands, cross-module table, separate Unit vs System coverage, Cypress summary | Primary narrative System Test Report in repo | **Mandatory** |
+| 4 | `defects.md` | `docs/testing/results/build-4/expense-and-checkin/kan-105/defects.md` | Full defect log (`B001`–`B005`, `KAN98-D01`, `KAN98-D02`) with resolution evidence | Required defect list and retest verification | **Mandatory** |
+| 5 | `scenario-obligation-mapping.md` | `docs/testing/results/build-4/expense-and-checkin/kan-105/scenario-obligation-mapping.md` | Mapping of all 49 authored Cypress scenarios across UC13–UC21 with live run status | Documents coverage against PA5 ≥5 scenarios/UC target | **Mandatory** |
+| 6 | `pytest-expenses-kan105.log` | `docs/testing/results/build-4/expense-and-checkin/kan-105/automated/pytest-expenses-kan105.log` | Raw console output of `pytest tests/test_expenses.py tests/test_expense_presentation.py` (111 passed, 0 failed) | Automated regression execution proof | Supporting |
+| 7 | `pytest-expenses-kan105.xml` | `docs/testing/results/build-4/expense-and-checkin/kan-105/automated/pytest-expenses-kan105.xml` | JUnit XML report of the 111 passing pytest tests | Machine-readable automated test evidence | Supporting |
+| 8 | `coverage-expenses-unit.txt` | `docs/testing/results/build-4/expense-and-checkin/kan-105/automated/coverage-expenses-unit.txt` | `coverage.py` branch report (`app/modules/expenses`: 89.6% Stmt, 82.7% Branch, 86% combined) | Unit code coverage proof (PA5 c.3 ≥80% Statement) | **Mandatory** |
+| 9 | `cypress-run-kan105.log` | `docs/testing/results/build-4/expense-and-checkin/kan-105/automated/cypress-run-kan105.log` | Full live Cypress 16 execution log (`49 tests: 32 PASS, 17 FAIL`) | Honest E2E execution proof | **Mandatory** |
