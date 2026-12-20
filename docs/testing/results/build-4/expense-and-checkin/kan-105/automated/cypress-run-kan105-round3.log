@@ -1,0 +1,332 @@
+﻿
+
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.4.0                                                                         │
+  │ Browser:        Electron 150 (headless) (deprecated)                                           │
+  │ Node Version:   v24.12.0 (D:\NODEJS\node.exe)                                                  │
+  │ Specs:          7 found (expense-plan-views.cy.js, expense-workflows.cy.js, uc13-uc14-views-an │
+  │                 d-dues.cy.js, uc15-uc16-checkin-and-record.cy.js, uc17-uc18-no-expense-and-une │
+  │                 xpected.cy.js, uc19-history-search-kan98.cy.js, uc20-uc21-edit-and-delete.cy.j │
+  │                 s)                                                                             │
+  │ Searched:       cypress/e2e/**/*.cy.js                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Warning: The Electron browser is deprecated as a test browser and will be removed in a future version of Cypress.
+
+Switch to Chrome or another installed browser to avoid a breaking change when you upgrade.
+
+Read more about supported browsers: https://on.cypress.io/launching-browsers
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  expense-plan-views.cy.js                                                        (1 of 7)
+
+
+  UC13 — Expense Plan views
+    √ opens the selected Day view and displays scheduled tasks (3134ms)
+    √ opens the selected Month view and displays scheduled tasks (1065ms)
+    √ opens the selected Year view and offers month cards (1128ms)
+
+
+  3 passing (5s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     5 seconds                                                                        │
+  │ Spec Ran:     expense-plan-views.cy.js                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  expense-workflows.cy.js                                                         (2 of 7)
+
+
+  Expense workflows — UC14 to UC19
+    √ UC14 marks a bill paid and then unpaid (2662ms)
+    √ UC15/16 records an actual amount below the plan (1969ms)
+    √ UC15/16 records an actual amount above the plan (2070ms)
+    1) UC17 records NO_EXPENSE for a task with no spending
+    √ UC18 creates an unexpected expense with a monthly budget impact scope (2412ms)
+    √ UC19 filters History to a date range and shows matching spending (1376ms)
+
+
+  5 passing (17s)
+  1 failing
+
+  1) Expense workflows — UC14 to UC19
+       UC17 records NO_EXPENSE for a task with no spending:
+
+      Timed out retrying after 4000ms
+      + expected - actual
+
+      -'Cypress Groceries28/11/2026\n      \n\n15.000 ₫No expense\n      Check-in\n      \n      \n\n'
+      +'Không phát sinh'
+      
+      at Context.eval (webpack://pa04-budget-companion-cypress/./cypress/e2e/expense-workflows.cy.js:65:54)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        6                                                                                │
+  │ Passing:      5                                                                                │
+  │ Failing:      1                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  1                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     16 seconds                                                                       │
+  │ Spec Ran:     expense-workflows.cy.js                                                          │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  D:\Y2-Se2\Y3-SE1\Nhập môn KTPM\Qoder WORKSPACE\PA04-BudgetCompanion-Cypress\cypr     (1280x720)
+     ess\screenshots\expense-workflows.cy.js\Expense workflows — UC14 to UC19 -- UC17               
+      records NO_EXPENSE for a task with no spending (failed).png                                   
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  uc13-uc14-views-and-dues.cy.js                                                  (3 of 7)
+
+
+  UC13 & UC14 — Plan views, localization & bill due dates
+    √ UC13-04 switches between Day, Month, and Year using header buttons (3265ms)
+    √ UC13-05 switches UI language between EN and VI on Month view (1766ms)
+    √ UC14-02 displays payment_due_date separately from assigned_date on Month view (1009ms)
+    √ UC14-03 hides payment-status control for non-bill tasks without due date (992ms)
+    √ UC14-04 preserves task status when toggling bill payment status (1545ms)
+    √ UC14-05 rejects invalid payment_status submission safely (1214ms)
+
+
+  6 passing (10s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        6                                                                                │
+  │ Passing:      6                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     9 seconds                                                                        │
+  │ Spec Ran:     uc13-uc14-views-and-dues.cy.js                                                   │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  uc15-uc16-checkin-and-record.cy.js                                              (4 of 7)
+
+
+  UC15 & UC16 — Smart Check-in & Record Planned Expense
+    √ UC15-01 opens check-in modal with Planned, Actual, and No Expense choices (2023ms)
+    √ UC15-02 disables amount input when Planned mode is selected (1294ms)
+    √ UC15-03 enables and requires amount input when Actual mode is selected (1058ms)
+    √ UC15-04 blocks check-in for future scheduled tasks (816ms)
+    √ UC15-05 defaults to Actual mode when task already has linked spending (1246ms)
+    √ UC16-03 rejects zero amount in Actual mode validation (1394ms)
+    √ UC16-04 supports adding a second actual purchase to the same task (1729ms)
+    √ UC16-05 includes a unique submission_token on every check-in form (1243ms)
+    √ UC16-06 records planned limit using Planned mode on an empty task (1491ms)
+    √ UC16-07 rejects Planned mode when task already has a linked record (1481ms)
+
+
+  10 passing (14s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        10                                                                               │
+  │ Passing:      10                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     14 seconds                                                                       │
+  │ Spec Ran:     uc15-uc16-checkin-and-record.cy.js                                               │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  uc17-uc18-no-expense-and-unexpected.cy.js                                       (5 of 7)
+
+
+  UC17 & UC18 — No Expense & Unexpected Expense
+    √ UC17-02 disables amount input when No Expense is selected (2735ms)
+    √ UC17-03 displays confirmed zero label without creating a transaction in History (1052ms)
+    √ UC17-04 keeps No Expense task badge visible on Month view (1224ms)
+    √ UC17-05 renders No Expense action inside check-in modal (1173ms)
+    √ UC18-02 validates required fields on unexpected expense form (1000ms)
+    √ UC18-03 allows selecting DAILY, WEEKLY, MONTHLY or empty budget impact scope (1073ms)
+    √ UC18-04 renders fresh submission_token in unexpected expense form (882ms)
+    √ UC18-05 creates an unexpected expense without optional budget impact scope (2372ms)
+    √ UC17-06 transitions a NO_EXPENSE task to RECORDED when an actual expense is added (2238ms)
+    √ UC18-06 rejects negative amount on unexpected expense form (1340ms)
+
+
+  10 passing (15s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        10                                                                               │
+  │ Passing:      10                                                                               │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     15 seconds                                                                       │
+  │ Spec Ran:     uc17-uc18-no-expense-and-unexpected.cy.js                                        │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  uc19-history-search-kan98.cy.js                                                 (6 of 7)
+
+
+  UC19 — Expense History search, filter & KAN-98 scope clarity
+    1) UC19-02 displays KAN-98 Actual in range vs Actual (task total) columns and caption
+    √ UC19-03 filters transactions by keyword query parameter q (1011ms)
+    √ UC19-04 filters transactions by record_type (PLANNED vs UNEXPECTED) (950ms)
+    √ UC19-05 displays empty state message when no transactions match range (924ms)
+
+
+  3 passing (9s)
+  1 failing
+
+  1) UC19 — Expense History search, filter & KAN-98 scope clarity
+       UC19-02 displays KAN-98 Actual in range vs Actual (task total) columns and caption:
+     AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Tasks assigned in range & check-in status' but never did.
+      at Context.eval (webpack://pa04-budget-companion-cypress/./cypress/e2e/uc19-history-search-kan98.cy.js:17:61)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      1                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  1                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     8 seconds                                                                        │
+  │ Spec Ran:     uc19-history-search-kan98.cy.js                                                  │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  D:\Y2-Se2\Y3-SE1\Nhập môn KTPM\Qoder WORKSPACE\PA04-BudgetCompanion-Cypress\cypr     (1280x720)
+     ess\screenshots\uc19-history-search-kan98.cy.js\UC19 — Expense History search, f               
+     ilter & KAN-98 scope clarity -- UC19-02 displays KAN-98 Actual in range vs Actua               
+     l (task total) columns and caption (failed).png                                                
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  uc20-uc21-edit-and-delete.cy.js                                                 (7 of 7)
+
+
+  UC20 & UC21 — Edit and Delete Expense Records
+    √ UC20-01 opens edit modal from History transaction row (2094ms)
+    √ UC20-02 updates amount and note inside edit modal (1955ms)
+    √ UC20-03 keeps immutable task metadata note inside edit modal for planned record (1301ms)
+    √ UC20-04 requires positive integer amount in edit modal (1182ms)
+    1) UC20-05 closes edit modal cleanly when Cancel is clicked
+    √ UC21-01 exposes Delete transaction button inside edit modal (1246ms)
+    √ UC21-02 protects delete action with CSRF token (1245ms)
+    √ UC21-03 shows confirmation message on delete form (1150ms)
+    √ UC21-04 returns 404 when attempting to delete a non-existent record ID (749ms)
+    √ UC21-05 preserves History date range context on delete form hidden inputs (1140ms)
+
+
+  9 passing (20s)
+  1 failing
+
+  1) UC20 & UC21 — Edit and Delete Expense Records
+       UC20-05 closes edit modal cleanly when Cancel is clicked:
+     AssertionError: Timed out retrying after 6000ms: Expected <div#editRecord770bc114-7dee-42eb-a60b-66cf3267d9e6.modal.fade.show> not to exist in the DOM, but it was continuously found.
+      at Context.eval (webpack://pa04-budget-companion-cypress/./cypress/e2e/uc20-uc21-edit-and-delete.cy.js:45:45)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        10                                                                               │
+  │ Passing:      9                                                                                │
+  │ Failing:      1                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  1                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     20 seconds                                                                       │
+  │ Spec Ran:     uc20-uc21-edit-and-delete.cy.js                                                  │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  D:\Y2-Se2\Y3-SE1\Nhập môn KTPM\Qoder WORKSPACE\PA04-BudgetCompanion-Cypress\cypr     (1280x720)
+     ess\screenshots\uc20-uc21-edit-and-delete.cy.js\UC20 & UC21 — Edit and Delete Ex               
+     pense Records -- UC20-05 closes edit modal cleanly when Cancel is clicked (faile               
+     d).png                                                                                         
+
+
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ √  expense-plan-views.cy.js                 00:05        3        3        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ×  expense-workflows.cy.js                  00:16        6        5        1        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ √  uc13-uc14-views-and-dues.cy.js           00:09        6        6        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ √  uc15-uc16-checkin-and-record.cy.js       00:14       10       10        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ √  uc17-uc18-no-expense-and-unexpected      00:15       10       10        -        -        - │
+  │    .cy.js                                                                                      │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ×  uc19-history-search-kan98.cy.js          00:08        4        3        1        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ×  uc20-uc21-edit-and-delete.cy.js          00:20       10        9        1        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ×  3 of 7 failed (43%)                      01:30       49       46        3        -        -  
+

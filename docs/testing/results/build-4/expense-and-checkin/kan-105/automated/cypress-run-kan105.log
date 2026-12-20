@@ -1,0 +1,650 @@
+﻿
+
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.4.0                                                                         │
+  │ Browser:        Electron 150 (headless) (deprecated)                                           │
+  │ Node Version:   v24.12.0 (D:\NODEJS\node.exe)                                                  │
+  │ Specs:          7 found (expense-plan-views.cy.js, expense-workflows.cy.js, uc13-uc14-views-an │
+  │                 d-dues.cy.js, uc15-uc16-checkin-and-record.cy.js, uc17-uc18-no-expense-and-une │
+  │                 xpected.cy.js, uc19-history-search-kan98.cy.js, uc20-uc21-edit-and-delete.cy.j │
+  │                 s)                                                                             │
+  │ Searched:       cypress/e2e/**/*.cy.js                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Warning: The Electron browser is deprecated as a test browser and will be removed in a future version of Cypress.
+
+Switch to Chrome or another installed browser to avoid a breaking change when you upgrade.
+
+Read more about supported browsers: https://on.cypress.io/launching-browsers
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  expense-plan-views.cy.js                                                        (1 of 7)
+
+
+  UC13 — Expense Plan views
+    √ opens the selected Day view and displays scheduled tasks (3438ms)
+    √ opens the selected Month view and displays scheduled tasks (1421ms)
+    √ opens the selected Year view and offers month cards (1328ms)
+
+
+  3 passing (6s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     6 seconds                                                                        │
+  │ Spec Ran:     expense-plan-views.cy.js                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  expense-workflows.cy.js                                                         (2 of 7)
+
+
+  Expense workflows — UC14 to UC19
+    √ UC14 marks a bill paid and then unpaid (2686ms)
+    1) UC15/16 records an actual amount below the plan
+    2) UC15/16 records an actual amount above the plan
+    3) UC17 records NO_EXPENSE for a task with no spending
+    4) UC18 creates an unexpected expense with a monthly budget impact scope
+    5) UC19 filters History to a date range and shows matching spending
+
+
+  1 passing (27s)
+  5 failing
+
+  1) Expense workflows — UC14 to UC19
+       UC15/16 records an actual amount below the plan:
+     CypressError: Timed out retrying after 4000ms: `cy.clear()` failed because this element is not visible:
+
+`<input type="number" id="unexpected-amount" name="amount" class="form-control" min="1" step="1" required="">`
+
+This element `<input#unexpected-amount.form-control>` is not visible per `Element.checkVisibility()`. Computed: `display: block`, `visibility: visible`, `opacity: 1`, `content-visibility: visible`.
+
+Fix this problem, or use `{force: true}` to disable error checking.
+
+https://on.cypress.io/element-cannot-be-interacted-with
+      at runVisibilityCheck (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:164749:58)
+      at Object.isVisible (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:164760:10)
+      at runAllChecks (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:113581:28)
+      at retryActionability (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:113659:16)
+      at tryCatcher (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1370:23)
+      at Promise.attempt.Promise.try (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:3878:29)
+      at whenStable (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:163451:70)
+      at <unknown> (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:163351:14)
+      at tryCatcher (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1370:23)
+      at Promise._settlePromiseFromHandler (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1082:31)
+      at Promise._settlePromise (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1139:18)
+      at Promise._settlePromise0 (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1184:10)
+      at Promise._settlePromises (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1264:18)
+      at Promise._fulfill (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1208:18)
+      at <unknown> (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:5013:46)
+
+  2) Expense workflows — UC14 to UC19
+       UC15/16 records an actual amount above the plan:
+     CypressError: Timed out retrying after 4000ms: `cy.clear()` failed because this element is not visible:
+
+`<input type="number" id="unexpected-amount" name="amount" class="form-control" min="1" step="1" required="">`
+
+This element `<input#unexpected-amount.form-control>` is not visible per `Element.checkVisibility()`. Computed: `display: block`, `visibility: visible`, `opacity: 1`, `content-visibility: visible`.
+
+Fix this problem, or use `{force: true}` to disable error checking.
+
+https://on.cypress.io/element-cannot-be-interacted-with
+      at runVisibilityCheck (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:164749:58)
+      at Object.isVisible (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:164760:10)
+      at runAllChecks (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:113581:28)
+      at retryActionability (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:113659:16)
+      at tryCatcher (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1370:23)
+      at Promise.attempt.Promise.try (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:3878:29)
+      at whenStable (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:163451:70)
+      at <unknown> (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:163351:14)
+      at tryCatcher (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1370:23)
+      at Promise._settlePromiseFromHandler (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1082:31)
+      at Promise._settlePromise (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1139:18)
+      at Promise._settlePromise0 (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1184:10)
+      at Promise._settlePromises (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1264:18)
+      at Promise._fulfill (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1208:18)
+      at <unknown> (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:5013:46)
+
+  3) Expense workflows — UC14 to UC19
+       UC17 records NO_EXPENSE for a task with no spending:
+     CypressError: `cy.click()` can only be called on a single element. Your subject contained 2 elements. Pass `{ multiple: true }` if you want to serially click each element.
+
+https://on.cypress.io/click
+      at mouseAction (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:112786:68)
+      at Context.click (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:112953:14)
+      at wrapped (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:157599:19)
+      at <unknown> (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:163760:15)
+      at tryCatcher (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1370:23)
+      at Promise._settlePromiseFromHandler (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1082:31)
+      at Promise._settlePromise (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1139:18)
+      at Promise._settlePromiseCtx (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1176:10)
+      at _drainQueueStep (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1974:12)
+      at _drainQueue (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1963:9)
+      at Async._drainQueues (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1979:5)
+      at Async.drainQueues (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1849:14)
+
+  4) Expense workflows — UC14 to UC19
+       UC18 creates an unexpected expense with a monthly budget impact scope:
+     AssertionError: Timed out retrying after 4000ms: expected '<td>' to be 'visible'
+
+This element `<td>` is not visible per `Element.checkVisibility()`. Computed: `display: table-cell`, `visibility: visible`, `opacity: 1`, `content-visibility: visible`.
+      at Context.eval (webpack://pa04-budget-companion-cypress/./cypress/e2e/expense-workflows.cy.js:80:44)
+
+  5) Expense workflows — UC14 to UC19
+       UC19 filters History to a date range and shows matching spending:
+
+      AssertionError: Timed out retrying after 4000ms: Too many elements found. Found '3', expected '1'.
+      + expected - actual
+
+      -3
+      +1
+      
+      at Context.eval (webpack://pa04-budget-companion-cypress/./cypress/e2e/expense-workflows.cy.js:88:29)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        6                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      5                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  5                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     27 seconds                                                                       │
+  │ Spec Ran:     expense-workflows.cy.js                                                          │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  D:\Y2-Se2\Y3-SE1\Nhập môn KTPM\Qoder WORKSPACE\PA04-BudgetCompanion-Cypress\cypr     (1280x720)
+     ess\screenshots\expense-workflows.cy.js\Expense workflows — UC14 to UC19 -- UC15               
+     16 records an actual amount below the plan (failed).png                                        
+  -  D:\Y2-Se2\Y3-SE1\Nhập môn KTPM\Qoder WORKSPACE\PA04-BudgetCompanion-Cypress\cypr     (1280x720)
+     ess\screenshots\expense-workflows.cy.js\Expense workflows — UC14 to UC19 -- UC15               
+     16 records an actual amount above the plan (failed).png                                        
+  -  D:\Y2-Se2\Y3-SE1\Nhập môn KTPM\Qoder WORKSPACE\PA04-BudgetCompanion-Cypress\cypr     (1280x720)
+     ess\screenshots\expense-workflows.cy.js\Expense workflows — UC14 to UC19 -- UC17               
+      records NO_EXPENSE for a task with no spending (failed).png                                   
+  -  D:\Y2-Se2\Y3-SE1\Nhập môn KTPM\Qoder WORKSPACE\PA04-BudgetCompanion-Cypress\cypr     (1280x720)
+     ess\screenshots\expense-workflows.cy.js\Expense workflows — UC14 to UC19 -- UC18               
+      creates an unexpected expense with a monthly budget impact scope (failed).png                 
+  -  D:\Y2-Se2\Y3-SE1\Nhập môn KTPM\Qoder WORKSPACE\PA04-BudgetCompanion-Cypress\cypr     (1280x720)
+     ess\screenshots\expense-workflows.cy.js\Expense workflows — UC14 to UC19 -- UC19               
+      filters History to a date range and shows matching spending (failed).png                      
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  uc13-uc14-views-and-dues.cy.js                                                  (3 of 7)
+
+
+  UC13 & UC14 — Plan views, localization & bill due dates
+    1) UC13-04 switches between Day, Month, and Year using header buttons
+    √ UC13-05 switches UI language between EN and VI on Month view (1619ms)
+    √ UC14-02 displays payment_due_date separately from assigned_date on Month view (1248ms)
+    √ UC14-03 hides payment-status control for non-bill tasks without due date (1107ms)
+    √ UC14-04 preserves task status when toggling bill payment status (1765ms)
+    √ UC14-05 rejects invalid payment_status submission safely (1229ms)
+
+
+  5 passing (14s)
+  1 failing
+
+  1) UC13 & UC14 — Plan views, localization & bill due dates
+       UC13-04 switches between Day, Month, and Year using header buttons:
+     CypressError: Timed out retrying after 4050ms: `cy.click()` failed because the center of this element is hidden from view:
+
+`<a class="ws-nav-item is-active" data-workspace-page="expenses" href="/expenses?view=day&amp;budget_month_id=db4287f3-642d-4f47-a183-b2e5e95096e2" aria-current="page">...</a>`
+
+Fix this problem, or use `{force: true}` to disable error checking.
+
+https://on.cypress.io/element-cannot-be-interacted-with
+      at ensureIsDescendent (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:113243:66)
+      at ensureDescendents (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:113278:5)
+      at ensureDescendentsAndScroll (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:113284:14)
+      at ensureElIsNotCovered (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:113415:5)
+      at runAllChecks (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:113615:52)
+      at retryActionability (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:113659:16)
+      at tryCatcher (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1370:23)
+      at Promise.attempt.Promise.try (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:3878:29)
+      at whenStable (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:163451:70)
+      at <unknown> (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:163351:14)
+      at tryCatcher (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1370:23)
+      at Promise._settlePromiseFromHandler (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1082:31)
+      at Promise._settlePromise (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1139:18)
+      at Promise._settlePromise0 (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1184:10)
+      at Promise._settlePromises (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1264:18)
+      at Promise._fulfill (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1208:18)
+      at <unknown> (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:5013:46)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        6                                                                                │
+  │ Passing:      5                                                                                │
+  │ Failing:      1                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  1                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     14 seconds                                                                       │
+  │ Spec Ran:     uc13-uc14-views-and-dues.cy.js                                                   │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  D:\Y2-Se2\Y3-SE1\Nhập môn KTPM\Qoder WORKSPACE\PA04-BudgetCompanion-Cypress\cypr     (1280x720)
+     ess\screenshots\uc13-uc14-views-and-dues.cy.js\UC13 & UC14 — Plan views, localiz               
+     ation & bill due dates -- UC13-04 switches between Day, Month, and Year using he               
+     ader buttons (failed).png                                                                      
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  uc15-uc16-checkin-and-record.cy.js                                              (4 of 7)
+
+
+  UC15 & UC16 — Smart Check-in & Record Planned Expense
+    √ UC15-01 opens check-in modal with Planned, Actual, and No Expense choices (1879ms)
+    √ UC15-02 disables amount input when Planned mode is selected (1185ms)
+    √ UC15-03 enables and requires amount input when Actual mode is selected (1290ms)
+    1) UC15-04 blocks check-in for future scheduled tasks
+    √ UC15-05 defaults to Actual mode when task already has linked spending (1280ms)
+    2) UC16-03 rejects zero amount in Actual mode validation
+    3) UC16-04 supports adding a second actual purchase to the same task
+    √ UC16-05 includes a unique submission_token on every check-in form (1181ms)
+    4) UC16-06 records planned limit using Planned mode on an empty task
+    5) UC16-07 rejects Planned mode when task already has a linked record
+
+
+  5 passing (26s)
+  5 failing
+
+  1) UC15 & UC16 — Smart Check-in & Record Planned Expense
+       UC15-04 blocks check-in for future scheduled tasks:
+     AssertionError: Timed out retrying after 4000ms: Too many elements found. Found '2', expected '0'.
+      at Context.eval (webpack://pa04-budget-companion-cypress/./cypress/e2e/uc15-uc16-checkin-and-record.cy.js:47:38)
+
+  2) UC15 & UC16 — Smart Check-in & Record Planned Expense
+       UC16-03 rejects zero amount in Actual mode validation:
+     CypressError: Timed out retrying after 4000ms: `cy.clear()` failed because this element is not visible:
+
+`<input type="number" id="amount-f0860f48-7d9c-4daa-8a17-c31105e07423" name="amount" class="form-control" min="1" step="1" placeholder="New purchase amount (VND)" required="">`
+
+This element `<input#amount-f0860f48-7d9c-4daa-8a17-c31105e07423.form-control>` is not visible per `Element.checkVisibility()`. Computed: `display: block`, `visibility: visible`, `opacity: 1`, `content-visibility: visible`.
+
+Fix this problem, or use `{force: true}` to disable error checking.
+
+https://on.cypress.io/element-cannot-be-interacted-with
+      at runVisibilityCheck (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:164749:58)
+      at Object.isVisible (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:164760:10)
+      at runAllChecks (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:113581:28)
+      at retryActionability (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:113659:16)
+      at tryCatcher (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1370:23)
+      at Promise.attempt.Promise.try (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:3878:29)
+      at whenStable (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:163451:70)
+      at <unknown> (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:163351:14)
+      at tryCatcher (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1370:23)
+      at Promise._settlePromiseFromHandler (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1082:31)
+      at Promise._settlePromise (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1139:18)
+      at Promise._settlePromise0 (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1184:10)
+      at Promise._settlePromises (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1264:18)
+      at Promise._fulfill (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1208:18)
+      at <unknown> (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:5013:46)
+
+  3) UC15 & UC16 — Smart Check-in & Record Planned Expense
+       UC16-04 supports adding a second actual purchase to the same task:
+     CypressError: Timed out retrying after 4000ms: `cy.clear()` failed because this element is not visible:
+
+`<input type="number" id="amount-f0860f48-7d9c-4daa-8a17-c31105e07423" name="amount" class="form-control" min="1" step="1" placeholder="New purchase amount (VND)" required="">`
+
+This element `<input#amount-f0860f48-7d9c-4daa-8a17-c31105e07423.form-control>` is not visible per `Element.checkVisibility()`. Computed: `display: block`, `visibility: visible`, `opacity: 1`, `content-visibility: visible`.
+
+Fix this problem, or use `{force: true}` to disable error checking.
+
+https://on.cypress.io/element-cannot-be-interacted-with
+      at runVisibilityCheck (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:164749:58)
+      at Object.isVisible (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:164760:10)
+      at runAllChecks (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:113581:28)
+      at retryActionability (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:113659:16)
+      at tryCatcher (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1370:23)
+      at Promise.attempt.Promise.try (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:3878:29)
+      at whenStable (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:163451:70)
+      at <unknown> (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:163351:14)
+      at tryCatcher (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1370:23)
+      at Promise._settlePromiseFromHandler (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1082:31)
+      at Promise._settlePromise (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1139:18)
+      at Promise._settlePromise0 (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1184:10)
+      at Promise._settlePromises (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1264:18)
+      at Promise._fulfill (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1208:18)
+      at <unknown> (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:5013:46)
+
+  4) UC15 & UC16 — Smart Check-in & Record Planned Expense
+       UC16-06 records planned limit using Planned mode on an empty task:
+     CypressError: `cy.click()` can only be called on a single element. Your subject contained 2 elements. Pass `{ multiple: true }` if you want to serially click each element.
+
+https://on.cypress.io/click
+      at mouseAction (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:112786:68)
+      at Context.click (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:112953:14)
+      at wrapped (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:157599:19)
+      at <unknown> (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:163760:15)
+      at tryCatcher (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1370:23)
+      at Promise._settlePromiseFromHandler (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1082:31)
+      at Promise._settlePromise (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1139:18)
+      at Promise._settlePromiseCtx (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1176:10)
+      at _drainQueueStep (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1974:12)
+      at _drainQueue (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1963:9)
+      at Async._drainQueues (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1979:5)
+      at Async.drainQueues (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1849:14)
+
+  5) UC15 & UC16 — Smart Check-in & Record Planned Expense
+       UC16-07 rejects Planned mode when task already has a linked record:
+     CypressError: `cy.click()` can only be called on a single element. Your subject contained 2 elements. Pass `{ multiple: true }` if you want to serially click each element.
+
+https://on.cypress.io/click
+      at mouseAction (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:112786:68)
+      at Context.click (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:112953:14)
+      at wrapped (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:157599:19)
+      at <unknown> (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:163760:15)
+      at tryCatcher (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1370:23)
+      at Promise._settlePromiseFromHandler (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1082:31)
+      at Promise._settlePromise (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1139:18)
+      at Promise._settlePromiseCtx (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1176:10)
+      at _drainQueueStep (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1974:12)
+      at _drainQueue (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1963:9)
+      at Async._drainQueues (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1979:5)
+      at Async.drainQueues (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1849:14)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        10                                                                               │
+  │ Passing:      5                                                                                │
+  │ Failing:      5                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  5                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     26 seconds                                                                       │
+  │ Spec Ran:     uc15-uc16-checkin-and-record.cy.js                                               │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  D:\Y2-Se2\Y3-SE1\Nhập môn KTPM\Qoder WORKSPACE\PA04-BudgetCompanion-Cypress\cypr     (1280x720)
+     ess\screenshots\uc15-uc16-checkin-and-record.cy.js\UC15 & UC16 — Smart Check-in                
+     & Record Planned Expense -- UC15-04 blocks check-in for future scheduled tasks (               
+     failed).png                                                                                    
+  -  D:\Y2-Se2\Y3-SE1\Nhập môn KTPM\Qoder WORKSPACE\PA04-BudgetCompanion-Cypress\cypr     (1280x720)
+     ess\screenshots\uc15-uc16-checkin-and-record.cy.js\UC15 & UC16 — Smart Check-in                
+     & Record Planned Expense -- UC16-03 rejects zero amount in Actual mode validatio               
+     n (failed).png                                                                                 
+  -  D:\Y2-Se2\Y3-SE1\Nhập môn KTPM\Qoder WORKSPACE\PA04-BudgetCompanion-Cypress\cypr     (1280x720)
+     ess\screenshots\uc15-uc16-checkin-and-record.cy.js\UC15 & UC16 — Smart Check-in                
+     & Record Planned Expense -- UC16-04 supports adding a second actual purchase to                
+     the same task (failed).png                                                                     
+  -  D:\Y2-Se2\Y3-SE1\Nhập môn KTPM\Qoder WORKSPACE\PA04-BudgetCompanion-Cypress\cypr     (1280x720)
+     ess\screenshots\uc15-uc16-checkin-and-record.cy.js\UC15 & UC16 — Smart Check-in                
+     & Record Planned Expense -- UC16-06 records planned limit using Planned mode on                
+     an empty task (failed).png                                                                     
+  -  D:\Y2-Se2\Y3-SE1\Nhập môn KTPM\Qoder WORKSPACE\PA04-BudgetCompanion-Cypress\cypr     (1280x720)
+     ess\screenshots\uc15-uc16-checkin-and-record.cy.js\UC15 & UC16 — Smart Check-in                
+     & Record Planned Expense -- UC16-07 rejects Planned mode when task already has a               
+      linked record (failed).png                                                                    
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  uc17-uc18-no-expense-and-unexpected.cy.js                                       (5 of 7)
+
+
+  UC17 & UC18 — No Expense & Unexpected Expense
+    √ UC17-02 disables amount input when No Expense is selected (2075ms)
+    1) UC17-03 displays confirmed zero label without creating a transaction in History
+    √ UC17-04 keeps No Expense task badge visible on Month view (1585ms)
+    √ UC17-05 renders No Expense action inside check-in modal (1576ms)
+    √ UC18-02 validates required fields on unexpected expense form (2133ms)
+    √ UC18-03 allows selecting DAILY, WEEKLY, MONTHLY or empty budget impact scope (1640ms)
+    √ UC18-04 renders fresh submission_token in unexpected expense form (1514ms)
+    2) UC18-05 creates an unexpected expense without optional budget impact scope
+    3) UC17-06 transitions a NO_EXPENSE task to RECORDED when an actual expense is added
+    √ UC18-06 rejects negative amount on unexpected expense form (1278ms)
+
+
+  7 passing (30s)
+  3 failing
+
+  1) UC17 & UC18 — No Expense & Unexpected Expense
+       UC17-03 displays confirmed zero label without creating a transaction in History:
+     AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Tasks assigned in range' but never did.
+      at Context.eval (webpack://pa04-budget-companion-cypress/./cypress/e2e/uc17-uc18-no-expense-and-unexpected.cy.js:29:43)
+
+  2) UC17 & UC18 — No Expense & Unexpected Expense
+       UC18-05 creates an unexpected expense without optional budget impact scope:
+     AssertionError: Timed out retrying after 4000ms: expected '<td>' to be 'visible'
+
+This element `<td>` is not visible per `Element.checkVisibility()`. Computed: `display: table-cell`, `visibility: visible`, `opacity: 1`, `content-visibility: visible`.
+      at Context.eval (webpack://pa04-budget-companion-cypress/./cypress/e2e/uc17-uc18-no-expense-and-unexpected.cy.js:73:42)
+
+  3) UC17 & UC18 — No Expense & Unexpected Expense
+       UC17-06 transitions a NO_EXPENSE task to RECORDED when an actual expense is added:
+     CypressError: Timed out retrying after 4000ms: `cy.clear()` failed because this element is not visible:
+
+`<input type="number" id="amount-f0860f48-7d9c-4daa-8a17-c31105e07423" name="amount" class="form-control" min="1" step="1" placeholder="New purchase amount (VND)" required="">`
+
+This element `<input#amount-f0860f48-7d9c-4daa-8a17-c31105e07423.form-control>` is not visible per `Element.checkVisibility()`. Computed: `display: block`, `visibility: visible`, `opacity: 1`, `content-visibility: visible`.
+
+Fix this problem, or use `{force: true}` to disable error checking.
+
+https://on.cypress.io/element-cannot-be-interacted-with
+      at runVisibilityCheck (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:164749:58)
+      at Object.isVisible (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:164760:10)
+      at runAllChecks (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:113581:28)
+      at retryActionability (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:113659:16)
+      at tryCatcher (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1370:23)
+      at Promise.attempt.Promise.try (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:3878:29)
+      at whenStable (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:163451:70)
+      at <unknown> (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:163351:14)
+      at tryCatcher (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1370:23)
+      at Promise._settlePromiseFromHandler (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1082:31)
+      at Promise._settlePromise (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1139:18)
+      at Promise._settlePromise0 (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1184:10)
+      at Promise._settlePromises (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1264:18)
+      at Promise._fulfill (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:1208:18)
+      at <unknown> (http://127.0.0.1:5055/__cypress/runner/cypress_runner.js:5013:46)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        10                                                                               │
+  │ Passing:      7                                                                                │
+  │ Failing:      3                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  3                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     29 seconds                                                                       │
+  │ Spec Ran:     uc17-uc18-no-expense-and-unexpected.cy.js                                        │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  D:\Y2-Se2\Y3-SE1\Nhập môn KTPM\Qoder WORKSPACE\PA04-BudgetCompanion-Cypress\cypr     (1280x720)
+     ess\screenshots\uc17-uc18-no-expense-and-unexpected.cy.js\UC17 & UC18 — No Expen               
+     se & Unexpected Expense -- UC17-03 displays confirmed zero label without creatin               
+     g a transaction in History (failed).png                                                        
+  -  D:\Y2-Se2\Y3-SE1\Nhập môn KTPM\Qoder WORKSPACE\PA04-BudgetCompanion-Cypress\cypr     (1280x720)
+     ess\screenshots\uc17-uc18-no-expense-and-unexpected.cy.js\UC17 & UC18 — No Expen               
+     se & Unexpected Expense -- UC18-05 creates an unexpected expense without optiona               
+     l budget impact scope (failed).png                                                             
+  -  D:\Y2-Se2\Y3-SE1\Nhập môn KTPM\Qoder WORKSPACE\PA04-BudgetCompanion-Cypress\cypr     (1280x720)
+     ess\screenshots\uc17-uc18-no-expense-and-unexpected.cy.js\UC17 & UC18 — No Expen               
+     se & Unexpected Expense -- UC17-06 transitions a NO_EXPENSE task to RECORDED whe               
+     n an actual expense is added (failed).png                                                      
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  uc19-history-search-kan98.cy.js                                                 (6 of 7)
+
+
+  UC19 — Expense History search, filter & KAN-98 scope clarity
+    1) UC19-02 displays KAN-98 Actual in range vs Actual (task total) columns and caption
+    √ UC19-03 filters transactions by keyword query parameter q (1388ms)
+    √ UC19-04 filters transactions by record_type (PLANNED vs UNEXPECTED) (1391ms)
+    √ UC19-05 displays empty state message when no transactions match range (900ms)
+
+
+  3 passing (10s)
+  1 failing
+
+  1) UC19 — Expense History search, filter & KAN-98 scope clarity
+       UC19-02 displays KAN-98 Actual in range vs Actual (task total) columns and caption:
+     AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Tasks assigned in range & check-in status' but never did.
+      at Context.eval (webpack://pa04-budget-companion-cypress/./cypress/e2e/uc19-history-search-kan98.cy.js:17:61)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      1                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  1                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     9 seconds                                                                        │
+  │ Spec Ran:     uc19-history-search-kan98.cy.js                                                  │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  D:\Y2-Se2\Y3-SE1\Nhập môn KTPM\Qoder WORKSPACE\PA04-BudgetCompanion-Cypress\cypr     (1280x720)
+     ess\screenshots\uc19-history-search-kan98.cy.js\UC19 — Expense History search, f               
+     ilter & KAN-98 scope clarity -- UC19-02 displays KAN-98 Actual in range vs Actua               
+     l (task total) columns and caption (failed).png                                                
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  uc20-uc21-edit-and-delete.cy.js                                                 (7 of 7)
+
+
+  UC20 & UC21 — Edit and Delete Expense Records
+    √ UC20-01 opens edit modal from History transaction row (2197ms)
+    √ UC20-02 updates amount and note inside edit modal (1765ms)
+    1) UC20-03 keeps immutable task metadata note inside edit modal for planned record
+    √ UC20-04 requires positive integer amount in edit modal (1165ms)
+    2) UC20-05 closes edit modal cleanly when Cancel is clicked
+    √ UC21-01 exposes Delete transaction button inside edit modal (1178ms)
+    √ UC21-02 protects delete action with CSRF token (1423ms)
+    √ UC21-03 shows confirmation message on delete form (1304ms)
+    √ UC21-04 returns 404 when attempting to delete a non-existent record ID (762ms)
+    √ UC21-05 preserves History date range context on delete form hidden inputs (1298ms)
+
+
+  8 passing (22s)
+  2 failing
+
+  1) UC20 & UC21 — Edit and Delete Expense Records
+       UC20-03 keeps immutable task metadata note inside edit modal for planned record:
+     AssertionError: Timed out retrying after 4000ms: Expected to find element: `button[data-bs-target^="#editRecord"]`, but never found it.
+      at Context.eval (webpack://pa04-budget-companion-cypress/./cypress/e2e/uc20-uc21-edit-and-delete.cy.js:31:7)
+
+  2) UC20 & UC21 — Edit and Delete Expense Records
+       UC20-05 closes edit modal cleanly when Cancel is clicked:
+     AssertionError: Timed out retrying after 4000ms: Expected <div#editRecordc1fcf46d-febb-4f84-b7d1-57b5204100fc.modal.fade.show> not to exist in the DOM, but it was continuously found.
+      at Context.eval (webpack://pa04-budget-companion-cypress/./cypress/e2e/uc20-uc21-edit-and-delete.cy.js:45:26)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        10                                                                               │
+  │ Passing:      8                                                                                │
+  │ Failing:      2                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  2                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     22 seconds                                                                       │
+  │ Spec Ran:     uc20-uc21-edit-and-delete.cy.js                                                  │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  D:\Y2-Se2\Y3-SE1\Nhập môn KTPM\Qoder WORKSPACE\PA04-BudgetCompanion-Cypress\cypr     (1280x720)
+     ess\screenshots\uc20-uc21-edit-and-delete.cy.js\UC20 & UC21 — Edit and Delete Ex               
+     pense Records -- UC20-03 keeps immutable task metadata note inside edit modal fo               
+     r planned record (failed).png                                                                  
+  -  D:\Y2-Se2\Y3-SE1\Nhập môn KTPM\Qoder WORKSPACE\PA04-BudgetCompanion-Cypress\cypr     (1280x720)
+     ess\screenshots\uc20-uc21-edit-and-delete.cy.js\UC20 & UC21 — Edit and Delete Ex               
+     pense Records -- UC20-05 closes edit modal cleanly when Cancel is clicked (faile               
+     d).png                                                                                         
+
+
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ √  expense-plan-views.cy.js                 00:06        3        3        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ×  expense-workflows.cy.js                  00:27        6        1        5        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ×  uc13-uc14-views-and-dues.cy.js           00:14        6        5        1        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ×  uc15-uc16-checkin-and-record.cy.js       00:26       10        5        5        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ×  uc17-uc18-no-expense-and-unexpected      00:29       10        7        3        -        - │
+  │    .cy.js                                                                                      │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ×  uc19-history-search-kan98.cy.js          00:09        4        3        1        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ×  uc20-uc21-edit-and-delete.cy.js          00:22       10        8        2        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ×  6 of 7 failed (86%)                      02:15       49       32       17        -        -  
+
