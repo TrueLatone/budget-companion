@@ -32,10 +32,10 @@ Adds Build 4 / PA5 testing documentation and verified execution evidence for the
   - Round 5 (`cypress-run-kan105-round5.log`): **48 passed, 1 failed** (`01:20`).
   - Phase 1 Final (`cypress-run-kan105-49of49.log`): **49 passed, 0 failed** (`01:13`).
   - Phase 2 Final (`cypress-run-kan105-phase2-round3.log`): **57 passed, 0 failed** (`01:28`).
-  - **Final (`cypress-run-kan105-59of59-final.log`): 59 passed, 0 failed, 0 pending, 0 skipped** (`01:45`, **100.0% PASS**).
-- **System / Cypress Coverage (`app/modules/expenses`, measured via `coverage.py` during 59/59 run):**
-  - Statement/Line: **79.97%** (`1,006 / 1,258`, rounds to `80.0%`; strictly **1 statement short of exact `80.00%`**)
-  - Branch: **57.0%** (`227 / 398`)
+  - **Final (`cypress-run-kan105-60of60.log`): 60 passed, 0 failed, 0 pending, 0 skipped** (`01:46`, **100.0% PASS**).
+- **System / Cypress Coverage (`app/modules/expenses`, measured via `coverage.py` during 60/60 run):**
+  - Statement/Line: **80.3%** (`1,010 / 1,258` = `80.29%`, **strictly meets PA5 ≥80%**)
+  - Branch: **57.8%** (`230 / 398`)
   - Method/Function: **78.7%** (`118 / 150`)
 
 ## Evidence

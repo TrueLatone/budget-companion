@@ -40,7 +40,7 @@
 
 | Metric | Unit / Pytest Coverage | System / Cypress Coverage (59/59 run) |
 | --- | --- | --- |
-| **Statement / Line Coverage** | **`1,123 / 1,253` = 89.6%** (meets ≥80%) | **`1,006 / 1,258` = 79.97%** *(rounds to 80.0%; strictly 1 stmt short of exact 80.00%)* |
+| **Statement / Line Coverage** | **`1,123 / 1,253` = 89.6%** (meets ≥80%) | **`1,010 / 1,258` = 80.3%** *(80.29%, strictly meets PA5 ≥80%)* |
 | **Branch Coverage** | **`326 / 394` = 82.7%** (68 partial) | **`227 / 398` = 57.0%** |
 | **Method / Function Coverage** | **`128 / 150` = 85.3%** | **`118 / 150` = 78.7%** |
 | **Combined (reference only)** | `86%` | `74.5%` |

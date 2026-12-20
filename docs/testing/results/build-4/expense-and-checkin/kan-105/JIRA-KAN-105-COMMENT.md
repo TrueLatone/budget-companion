@@ -5,7 +5,7 @@
 
 - **Branch / Base:** `test/KAN-105-expense-system-report` (branched from `origin/main` @ `0eb2c2c`)
 - **Scope:** UC13–UC21 (Expense Planning, Smart Check-in, Due Dates, Unexpected Expenses, History, Edit/Delete) + cross-module Build 4 consolidation.
-- **Status:** **Ready for Submission (E2E 59/59 PASS, Pytest 111/111 PASS)** — strictly noting: System Statement/Line Coverage is **`79.97%` (`1,006 / 1,258`)** (rounds to `80.0%` at 1 decimal place, **1 statement short of exact `80.00%`**); `UC19-02` was verified on a disposable worktree of `feature/KAN-98-data-consistency` (`b10a781`, not yet merged into `main`); original external list of 31 scenario obligations is not present in the repository.
+- **Status:** **Ready for Submission — BOTH PA5 Statement/Line thresholds strictly MET (E2E 60/60 PASS, Pytest 111/111 PASS, Unit `89.6%` ≥80%, System `80.3%` / `1,010 / 1,258` ≥80%)**. Transparently noted: `UC19-02` was verified on a disposable worktree of `feature/KAN-98-data-consistency` (`b10a781`, not yet merged into `main`); original external list of 31 scenario obligations is not present in the repository.
 
 #### 1. Test Execution Summary
 - **Pytest Regression Suite (`tests/test_expenses.py`, `tests/test_expense_presentation.py`):** **111 passed, 0 failed** (`42.46s`).

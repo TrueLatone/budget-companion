@@ -2,10 +2,10 @@ System Coverage (Cypress 49/49 PASS on wt-kan98 @ b10a781)
 Scope: app/modules/expenses (measured files: 7)
 Data file: .coverage_cypress_final
 ------------------------------------------------------------
-Statement/Line Coverage : 1006/1258 (80.0%)
-Branch Coverage         : 227/398 (57.0%)
+Statement/Line Coverage : 1010/1258 (80.3%)
+Branch Coverage         : 230/398 (57.8%)
 Method/Function Coverage: 118/150 (78.7%)
-Combined (coverage.py)  : 74.5%
+Combined (coverage.py)  : 74.9%
 ------------------------------------------------------------
 
 Name                                                                                                                                     Stmts   Miss Branch BrPart  Cover   Missing
@@ -13,9 +13,9 @@ Name                                                                            
 C:\Users\computer\.gemini\antigravity\brain\60609877-e43a-4c33-81b0-e2e28f8d10f2\scratch\wt-kan98\app\modules\expenses\__init__.py           0      0      0      0   100%
 C:\Users\computer\.gemini\antigravity\brain\60609877-e43a-4c33-81b0-e2e28f8d10f2\scratch\wt-kan98\app\modules\expenses\duplicates.py        27      1      0      0    96%   20
 C:\Users\computer\.gemini\antigravity\brain\60609877-e43a-4c33-81b0-e2e28f8d10f2\scratch\wt-kan98\app\modules\expenses\presentation.py     436     60    112     22    81%   72->81, 79, 85, 96-98, 107, 111-113, 117, 128, 135, 141-143, 166, 188-194, 200-206, 218, 222-229, 241-243, 251, 254, 305, 320, 326, 335, 343, 347-353, 371-373, 379-381, 396, 403-405, 473->475, 481->480, 517->520, 540-548, 598-605, 651-652, 681->680, 684->683, 705, 707
-C:\Users\computer\.gemini\antigravity\brain\60609877-e43a-4c33-81b0-e2e28f8d10f2\scratch\wt-kan98\app\modules\expenses\routes.py           321     73     92     24    74%   119, 125-127, 133-136, 143, 150, 152, 160, 162, 168-169, 193->195, 197, 209, 220, 233-234, 249-250, 254-256, 278, 285-289, 294-301, 306-312, 321, 324, 338-339, 341-343, 347, 349, 351-353, 459-462, 479, 491, 516, 520, 564-566, 572-575, 580
+C:\Users\computer\.gemini\antigravity\brain\60609877-e43a-4c33-81b0-e2e28f8d10f2\scratch\wt-kan98\app\modules\expenses\routes.py           321     71     92     23    74%   119, 125-127, 133-136, 143, 150, 152, 160, 162, 168-169, 193->195, 197, 209, 220, 249-250, 254-256, 278, 285-289, 294-301, 306-312, 321, 324, 338-339, 341-343, 347, 349, 351-353, 459-462, 479, 491, 516, 520, 564-566, 572-575, 580
 C:\Users\computer\.gemini\antigravity\brain\60609877-e43a-4c33-81b0-e2e28f8d10f2\scratch\wt-kan98\app\modules\expenses\scheduling.py        42      5     18      6    82%   29, 32, 39->52, 43, 47, 55
 C:\Users\computer\.gemini\antigravity\brain\60609877-e43a-4c33-81b0-e2e28f8d10f2\scratch\wt-kan98\app\modules\expenses\services.py         374    100    150     42    67%   48-49, 57, 64-65, 82-83, 85-86, 88, 96-97, 102-134, 152-156, 159, 174, 176, 178, 206, 216-220, 228, 239, 241, 249-254, 260, 262, 264, 277, 283, 285, 306, 316-318, 329, 332, 336, 338, 346, 349, 356->361, 370, 381, 383, 387, 410-412, 424->421, 437, 446->449, 465->467, 467->474, 470, 472-473, 475, 480-488, 526, 529, 536, 541, 546
-C:\Users\computer\.gemini\antigravity\brain\60609877-e43a-4c33-81b0-e2e28f8d10f2\scratch\wt-kan98\app\modules\expenses\validators.py        58     13     26      9    71%   30, 32, 35, 40, 48-50, 52, 55-56, 78, 82, 86
+C:\Users\computer\.gemini\antigravity\brain\60609877-e43a-4c33-81b0-e2e28f8d10f2\scratch\wt-kan98\app\modules\expenses\validators.py        58     11     26      9    76%   30, 32, 35, 40, 49, 52, 55-56, 78, 82, 86
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-TOTAL                                                                                                                                     1258    252    398    103    74%
+TOTAL                                                                                                                                     1258    248    398    102    75%

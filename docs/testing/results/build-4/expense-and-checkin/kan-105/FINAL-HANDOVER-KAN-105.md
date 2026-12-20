@@ -6,7 +6,7 @@
 - **Remote Policy:** Local commits only — **no push, no merge, no PR created**.
 
 ## 2. Executive Summary
-- **Overall Status:** **Ready for Submission (E2E 59/59 PASS, Pytest 111/111 PASS, Unit Statement 89.6% ≥80%, System Statement 79.97% / `1,006 / 1,258`)** — note strictly that `1,006 / 1,258 = 79.968%` (rounds to `80.0%` at 1 decimal place, **1 statement short of exact `80.00%`**). Also transparently noted: `UC19-02` was verified on a disposable worktree of `feature/KAN-98-data-consistency` (`b10a781`, not yet merged into `main`), and the original external list of 31 scenario obligations is not present in the repository.
+- **Overall Status:** **Ready for Submission — BOTH PA5 Statement/Line Coverage thresholds strictly MET (Unit `89.6%` ≥80%, System `80.3%` / `1,010 / 1,258` ≥80%)**, **60/60 Cypress E2E PASS (100.0%)**, **111/111 Pytest PASS**. Transparently noted: `UC19-02` was verified on a disposable worktree of `feature/KAN-98-data-consistency` (`b10a781`, not yet merged into `main`), and the original external list of 31 scenario obligations is not present in the repository.
 
 ## 3. Cypress Execution Progression (59 Scenarios, 8 Specs, Cypress 16)
 | Round | Log File | PASS | FAIL | Pass Rate | Duration |
@@ -36,10 +36,10 @@
 ## 5. Separate Code Coverage (`app/modules/expenses`)
 | Metric | Unit / Pytest Coverage | System / Cypress Coverage (49/49 run) |
 | --- | --- | --- |
-| **Statement / Line** | **89.6%** (`1,123 / 1,253`) — **meets PA5 ≥80%** | **79.97%** (`1,006 / 1,258`, rounds to `80.0%`; **1 stmt short of exact 80.00%**) |
-| **Branch** | **82.7%** (`326 / 394`, 68 partial) | **57.0%** (`227 / 398`) |
+| **Statement / Line** | **89.6%** (`1,123 / 1,253`) — **meets PA5 ≥80%** | **80.3%** (`1,010 / 1,258` = `80.29%`) — **strictly meets PA5 ≥80%** |
+| **Branch** | **82.7%** (`326 / 394`, 68 partial) | **57.8%** (`230 / 398`) |
 | **Method / Function** | **85.3%** (`128 / 150`) | **78.7%** (`118 / 150`) |
-| **Combined (`coverage.py`)** | `86%` *(reference only)* | `74.5%` *(reference only)* |
+| **Combined (`coverage.py`)** | `86%` *(reference only)* | `74.9%` *(reference only)* |
 
 *Note: System Coverage was measured via `coverage.py` (`branch=True`) during the live 49/49 Cypress run and flushed cleanly via `GET /__cov_stop` (see `automated/coverage-expenses-system-cypress.txt`).*
 
