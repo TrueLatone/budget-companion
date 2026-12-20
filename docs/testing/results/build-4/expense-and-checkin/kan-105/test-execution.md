@@ -33,6 +33,16 @@
   - `expense-workflows.cy.js`: 6 scenarios (UC14, UC15/16, UC17, UC18, UC19)
   - **Execution Limitation:** Additional Cypress E2E scenarios for UC20/UC21 and full ≥5 scenarios/UC target require live server + synthetic fixture seeding during team Cypress consolidation.
 
+## Cross-Module Build 4 Consolidation
+
+| Module / Workspace | Total | PASS | FAIL | BLOCKED | NOT RUN |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `account-and-period` | 75 | 72 | 2 | 1 | 0 |
+| `budget-planning` | 60 | 60 | 0 | 0 | 0 |
+| `expense-and-checkin` | 73 | 73 | 0 | 0 | 0 |
+| `supabase-verification` | 63 | 31 | 1 | 2 | 29 |
+| `KAN-105 pytest` (Expense, post-KAN-98) | 111 | 111 | 0 | 0 | 0 |
+
 ## Defects Summary
 
 See [defects.md](defects.md). All Build 3 and Build 4 defects identified for `expense-and-checkin` (`B001`–`B005`, `KAN98-D01`, `KAN98-D02`) are **Closed**.
