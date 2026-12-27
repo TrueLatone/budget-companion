@@ -10,6 +10,7 @@ from datetime import date, timedelta
 import uuid
 
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import joinedload, selectinload
 
 from app.extensions import db
 from app.models import (
@@ -226,7 +227,9 @@ def list_tasks(user_id, start, end, *, schedule_tag=None):
     )
     if schedule_tag:
         statement = _apply_schedule_filter(statement, schedule_tag)
-    return [ExpenseTaskAdapter(task) for task in db.session.scalars(statement.order_by(
+    return [ExpenseTaskAdapter(task) for task in db.session.scalars(statement.options(
+        selectinload(AssignedExpenseTask.records),
+    ).order_by(
         AssignedExpenseTask.assigned_date, BudgetExpense.priority, AssignedExpenseTask.id,
     ))]
 
@@ -379,14 +382,19 @@ def _get_record(record_id, user_id):
     ).execution_options(populate_existing=True))
     if record is None:
         raise NotFoundError("Spending record not found.")
-    if record.category is None or record.category.user_id not in (None, to_uuid(user_id)):
+    _validate_record_scope(record, to_uuid(user_id))
+    return record
+
+
+def _validate_record_scope(record, user_id, task=None):
+    if record.category is None or record.category.user_id not in (None, user_id):
         raise NotFoundError("Spending category not found.")
     if record.task_id is not None:
-        task = _get_task(record.task_id, user_id)
+        if task is None:
+            task = _get_task(record.task_id, user_id)
         if task.allocation.plan.budget_month_id != record.budget_month_id:
             raise ExpenseConflict("A transaction and its task must belong to the same month.")
-    _valid_date(record.budget_month, record.expense_date, record.task)
-    return record
+    _valid_date(record.budget_month, record.expense_date, task)
 
 
 def get_record(user_id, record_id):
@@ -502,19 +510,38 @@ class TaskSpending:
 
 
 def planned_records_for_tasks(user_id, task_ids):
+    ids = list(dict.fromkeys(to_uuid(task_id) for task_id in task_ids))
+    if not ids:
+        return {}
+    user_id = to_uuid(user_id)
+    statement = _task_statement(user_id).where(AssignedExpenseTask.id.in_(ids)).options(
+        joinedload(AssignedExpenseTask.allocation).joinedload(BudgetAllocation.plan),
+        selectinload(AssignedExpenseTask.records).options(
+            joinedload(ExpenseRecord.category), joinedload(ExpenseRecord.budget_month),
+        ),
+    ).execution_options(populate_existing=True)
+    tasks = {task.id: task for task in db.session.scalars(statement)}
+    if len(tasks) != len(ids):
+        raise NotFoundError("Task not found.")
     grouped = {}
-    for task_id in task_ids:
-        task = _get_task(task_id, user_id)
-        records = sorted([ExpenseRecordAdapter(_get_record(record.id, user_id)) for record in task.records if record.record_type == "PLANNED"],
-                         key=lambda record: (record.expense_date, record.id))
+    for task_id in ids:
+        records = []
+        task = tasks[task_id]
+        for record in task.records:
+            if record.record_type != RECORD_PLANNED:
+                continue
+            if record.budget_month is None or record.budget_month.user_id != user_id:
+                raise NotFoundError("Spending record not found.")
+            _validate_record_scope(record, user_id, task)
+            records.append(ExpenseRecordAdapter(record))
         if records:
-            grouped[str(task.id)] = TaskSpending(records)
+            grouped[str(task_id)] = TaskSpending(sorted(records, key=lambda record: (record.expense_date, record.id)))
     return grouped
 
 
 def refresh_unrecorded(user_id, *, now=None):
-    return sum(get_task_status(task, now=now) == STATUS_UNRECORDED
-               for task in db.session.scalars(_task_statement(user_id)))
+    statement = _task_statement(user_id).options(selectinload(AssignedExpenseTask.records))
+    return sum(get_task_status(task, now=now) == STATUS_UNRECORDED for task in db.session.scalars(statement))
 
 
 def _complete_period(user_id, period, tasks, records, schedule_tag):
@@ -562,6 +589,11 @@ def build_summary(user_id, period, *, schedule_tag=None):
     )}
     plan_total = sum(task.current_limit for task in tasks) if tasks else None
     actual_total = sum(record.amount for record in records)  # Observed spending only.
+    range_actual_by_task = {}
+    for record in records:
+        if record.task_id:
+            task_id = str(record.task_id)
+            range_actual_by_task[task_id] = range_actual_by_task.get(task_id, 0) + record.amount
     complete = _complete_period(user_id, period, tasks, records, schedule_tag)
     month_complete = {}
     if period.view == "year":
@@ -578,4 +610,5 @@ def build_summary(user_id, period, *, schedule_tag=None):
         month_complete=month_complete,
         unexpected_records=[record for record in records if record.record_type == "UNEXPECTED"],
         planned_by_task=planned_records_for_tasks(user_id, [task.id for task in tasks]),
+        range_actual_by_task=range_actual_by_task,
     )

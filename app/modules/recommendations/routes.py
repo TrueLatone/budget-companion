@@ -2,6 +2,7 @@
 
 from functools import wraps
 
+from app.i18n import translate
 from app.ui_errors import ui_error
 from flask import Blueprint, flash, g, jsonify, redirect, render_template, request, session, url_for
 
@@ -67,8 +68,8 @@ def index():
 @login_required
 def analyze():
     result = services.generate_recommendations(g.current_user, request.form.get("month"), request.form.get("as_of"))
-    flash("Đã cập nhật gợi ý từ dữ liệu hiện có." if result["status"] == "SKIPPED_INSUFFICIENT_DATA"
-          else "Đã cập nhật phân tích. Ngân sách và khoản chi không bị thay đổi.", "info")
+    key = "rec_refresh_insufficient" if result["status"] == "SKIPPED_INSUFFICIENT_DATA" else "rec_refresh_analysis"
+    flash(translate(key), "info")
     # A future month defaults to today's cutoff before tracking starts. Preserve
     # that baseline result through GET defaults rather than submitting a cutoff
     # outside the selected month back into the explicit-date validator.
@@ -121,7 +122,7 @@ def decide(recommendation_id):
     services.decide_recommendation(
         g.current_user.id, recommendation_id, request.form.get("decision"), request.form.get("as_of")
     )
-    flash("Đã lưu quyết định của bạn. Ngân sách và hạn mức chi không bị thay đổi.", "info")
+    flash(translate("rec_decision_saved"), "info")
     detail = services.get_recommendation(g.current_user.id, recommendation_id)
     return redirect(url_for("recommendations.index", budget_month_id=detail["budget_month_id"]))
 
@@ -153,11 +154,11 @@ def monthly_feedback():
     cutoff = _feedback_cutoff(month, request.form.get("as_of"))
     feedback = services.save_monthly_feedback(g.current_user.id, month, rating, request.form.get("comment"))
     if feedback["rating"] is not None:
-        message = f"Đã cập nhật đánh giá tháng {month}: {feedback['rating']}/5. Số liệu tổng kết không thay đổi."
+        message = translate("rec_rating_saved").format(month=month, rating=feedback["rating"])
     elif feedback["comment"]:
-        message = f"Đã lưu nhận xét cho tháng {month}. Số liệu tổng kết không thay đổi."
+        message = translate("rec_comment_saved").format(month=month)
     else:
-        message = f"Đã xóa đánh giá cho tháng {month}. Số liệu tổng kết không thay đổi."
+        message = translate("rec_rating_cleared").format(month=month)
     flash(message, "success")
     return redirect(url_for("recommendations.index", month=month, as_of=cutoff))
 

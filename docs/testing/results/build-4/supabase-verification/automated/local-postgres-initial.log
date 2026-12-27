@@ -1,3 +1,0 @@
-{"environment": "local PostgreSQL", "mode": "loopback direct", "tls": "local only"}
-19a01e000005 (head)
-BLOCKED: Flask-Migrate heads failed: NoneType

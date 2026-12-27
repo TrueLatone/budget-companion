@@ -1,0 +1,23 @@
+{
+  "project": "Budget Companion",
+  "group": "10",
+  "purpose": "Shared source-equivalent PA5 development baseline",
+  "accepted_local_commit": "b23c622709f1e9539a7a7deb3e0690294af28001",
+  "sealed_source_revision": "39f7d31b5ac1f50c0455e0df10c46d6e37fcf86e",
+  "application_git_tree": "14f9394f4ba7b44a913097aba85497d121488f6a",
+  "public_main_base": "2dee94125b0e64d9c69076777ef65d00b095af70",
+  "already_public_source_parents": [
+    "bc9a5f129e9d646c9e98370c5c0f281cf818b8c5",
+    "8da2aea703ebcb80a097df8ea37d9c5d480e0a05",
+    "f1f4a84b39e50c05ae7a0f7c6a6e1aadffd9a203"
+  ],
+  "public_PR36": "Original head already an ancestor of PR35; no duplicate replay",
+  "public_PR39": "Evidence-only; source baseline omits report/log tree. Original public PR and protected local integration retain it.",
+  "accepted_unit_execution_commit": "22246dc41aae09e11261d70d7aa90eda8ec92cec",
+  "retained_system_execution_commit": "b54dc884679b1627ea96cb288b3785e936454fca",
+  "source_policy": "Selected app/migrations/dependencies/tests/current unit/system/deployment tools and required traceability docs are exact accepted Git blobs. No local private commit is a parent.",
+  "source_git_files": 211,
+  "preparation_checks": "Bounded checks reported separately; recorded accepted suites were not rerun merely for publication.",
+  "prepared_at_utc": "2026-12-27T05:09:39.014703+00:00",
+  "private_material_policy": "No runtime settings, database, credentials, submission archives, screenshots, raw environment/test exports or private Jira/LMS documents are included in this tree. Already-public ancestry is not rewritten."
+}
