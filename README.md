@@ -4,13 +4,15 @@ A Flask budgeting workspace for students: owned accounts/months, integer-VND
 Saving/Balanced/Lifestyle budgets, expenses and Smart Check-in, History, Dashboard,
 opt-in reminders and explainable financially read-only Recommendation rules.
 Recommendation/review metadata can be saved; confirmed financial records are not
-automatically rewritten by guidance. Forecasting, feedback adaptation, independent
-pattern analysis and proactive alerts remain follow-up work, not delivered claims.
+automatically rewritten by guidance. The integrated candidate includes F14 pattern
+analysis, F15 qualified-history forecasting, F20 feedback-based follow-up timing
+and F32 preference-controlled spending alerts. Eligibility and limitations are in
+[financial intelligence](docs/requirements/financial-intelligence.md).
 
-This source baseline matches the accepted local implementation identified in
-[BASELINE-IDENTITY.json](BASELINE-IDENTITY.json). It preserves relevant already-public
-teammate ancestry and copies reviewed local fixture/assertion fixes, without the
-protected local integration's private reports or runtime settings. The original
+This candidate extends the accepted baseline identified in
+[BASELINE-IDENTITY.json](BASELINE-IDENTITY.json), preserving public teammate ancestry
+and the reviewed financial-intelligence PR. It excludes protected local runtime
+settings and private reports from source publication. The original
 sealed PA5 submission stays separate and unchanged. This is an existing Git repo;
 there is no need to initialize an archive-import repository.
 
@@ -81,8 +83,15 @@ The functional workbook has211 recorded PASS results (one new accepted exact-des
 retest plus210 historical results retaining acceptance limits);28 supporting checks
 are separate. Three defects remain open. Automated feature credit is27/38 full
 Vision=71.05%; proposed27/31 delivery=87.10% lacks established scope approval.
-Future F14/F15/F20/F32 work needs real behavior, assertions, mapping and fresh
-regression/coverage evidence. No full-compliance or defect-free claim is made.
+These counts describe the historical accepted baseline. F14/F15/F20/F32 now have
+implementation and additional assertions; current acceptance requires the final
+candidate's own execution reports. No full-compliance or defect-free claim is made.
+
+The final integration candidate preserves the accepted source and sealed package
+as fallbacks. BASELINE-IDENTITY and the public manifest identify the earlier shared
+baseline; they do not identify the enhanced candidate. Fresh reports identify their
+exact tested Git revision. PERF01 batching retains the existing owner, confirmed
+task, date and category validators; no database migration is required.
 
 [Baseline/publication notes](docs/SHARED-BASELINE.md),
 [UC index](docs/requirements/use-case-index.md),
