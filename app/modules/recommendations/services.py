@@ -7,7 +7,7 @@ are written. No budget allocation, task, adjustment or transaction is changed.
 import calendar
 from contextlib import contextmanager
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 import hashlib
 import json
 import re
@@ -21,7 +21,7 @@ from app.models import BudgetMonth, MonthlyReview, Recommendation
 from app.modules.budgets import services as budgets
 from app.modules.expenses import services as expenses
 from app.modules.expenses.presentation import today_vn
-from . import rules
+from . import intelligence, rules
 
 READ_ONLY_IMPACT = "Gợi ý chỉ để tham khảo khi bạn xem lại kế hoạch; hệ thống không tự thay đổi ngân sách hay khoản chi."
 
@@ -347,6 +347,29 @@ def _adjustment_impact(proposal, category_name):
     return f"Nếu bạn tự cập nhật kế hoạch, {amount} đồng sẽ được giảm khỏi nhóm {category_name} và chuyển vào khoản tiết kiệm; tổng ngân sách giữ nguyên. Chưa có thay đổi nào được áp dụng."
 
 
+def _previous_history(month):
+    """A damaged or absent previous period must not block this month's analysis."""
+    if month.month_start == date.min:
+        return None
+    end = month.month_start - timedelta(days=1)
+    try:
+        previous = _load(month.user_id, end.isoformat()[:7])
+    except RecommendationServiceError:
+        return None
+    if (previous.month.user_id != month.user_id or previous.end != end
+            or previous.month.tracking_start_date != end.replace(day=1)
+            or not previous.tasks):
+        return None
+    checks = _completeness(previous)
+    review = _review(previous, checks)
+    if not review["data_complete"] or not intelligence.unique_expenses(previous):
+        return None
+    if checks["status"] != "SUFFICIENT" and review["recorded_expense_count"]:
+        return None
+    return dict(month=review["month"], days=end.day, total=review["recorded_expense_total"],
+                rating=review["rating"] if checks["status"] == "SUFFICIENT" else None)
+
+
 def _analysis(data):
     completeness = _completeness(data)
     findings = []
@@ -415,6 +438,11 @@ def _analysis(data):
                 "expected_impact": "Đây là gợi ý tham khảo từ các khoản đã ghi nhận, không thay đổi ngân sách hay giao dịch.",
             })
 
+    today = today_vn()
+    can_adapt = (is_sufficient and bool(findings) and intelligence.unique_expenses(data))
+    history = _previous_history(data.month) if can_adapt or data.as_of == today < data.end else None
+    if can_adapt:
+        intelligence.adapt_review_schedule(findings, history)
     if findings:
         suggestions = [{
             "code": finding["direction"],
@@ -435,6 +463,7 @@ def _analysis(data):
             "minimum_amount": finding.get("minimum_amount"),
             "expected_impact": finding["expected_impact"],
             "personalized": is_sufficient,
+            **({"follow_up": finding["follow_up"]} if "follow_up" in finding else {}),
         } for finding in findings]
     elif is_sufficient:
         suggestions = [rules.build_no_adjustment_guidance()]
@@ -538,6 +567,7 @@ def _analysis(data):
         [item["message"] for item in suggestions]
         if not is_sufficient else []
     )
+    review = _review(data, completeness)
     return dict(
         status="ANALYZED" if is_sufficient else "SKIPPED_INSUFFICIENT_DATA",
         month=data.month.month_start.strftime("%Y-%m"),
@@ -549,7 +579,9 @@ def _analysis(data):
         suggestions=suggestions,
         has_suggestions=bool(suggestions),
         baseline_guidance=baseline_guidance,
-        review=_review(data, completeness),
+        review=review,
+        spending_patterns=intelligence.spending_patterns(data, completeness, review),
+        forecast=intelligence.forecast(data, completeness, review, history, today),
         findings=findings,
         analysis_key=key,
         recommendations=[],

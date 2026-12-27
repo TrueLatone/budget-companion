@@ -69,6 +69,7 @@ def index():
         chart_tab=chart_tab, progress_tab=progress_tab,
         dashboard_url=dashboard_url, compact_money=_compact_money,
         payment_reminders=payment_reminders,
+        budget_alert=services.budget_alert(view, preference),
     )
 
 

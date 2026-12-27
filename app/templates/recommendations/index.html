@@ -28,6 +28,34 @@
   {% if result.completeness.insufficient_reasons %}<ul>{% for reason in result.completeness.insufficient_reasons %}<li>{{ reason }}</li>{% endfor %}</ul>{% endif %}
   {% if result.completeness.issues %}<details><summary>{{ t('rec_details_to_check') }} ({{ result.completeness.issues|length }})</summary><ul>{% for issue in result.completeness.issues %}<li>{{ issue.message }}</li>{% endfor %}</ul></details>{% endif %}
 </section>
+{% set patterns = result.spending_patterns %}
+{% if patterns %}
+<section id="spending-patterns" class="card card-body mb-3">
+  <h2 class="h5">{{ t('patterns_title') }} · {{ result.month }}</h2>
+  {% if patterns.state == 'found' %}
+    <p>{{ t('patterns_found') }}</p>
+    {% for item in patterns.patterns %}
+    <p><strong>{{ item.category }} · {{ t('pattern_days').split('|')[item.weekday] }}</strong>
+      · {{ item.dates|length }} {{ t('pattern_times') }} · {{ money(item.total) }} {{ t('rec_currency') }}
+      <br>{{ item.dates|join(' · ') }}</p>
+    {% endfor %}
+  {% else %}<p>{{ t('patterns_' ~ patterns.state) }}</p>{% endif %}
+</section>
+{% endif %}
+{% set forecast = result.forecast %}
+{% if forecast %}
+<section id="expense-forecast" class="card card-body mb-3">
+  <h2 class="h5">{{ t('forecast_title') }} · {{ result.month }}</h2>
+  {% if forecast.state == 'ready' %}
+  <p>{{ t('rec_recorded_through') }} {{ result.as_of }} · {{ money(forecast.recorded) }} {{ t('rec_currency') }}</p>
+  <p>{{ t('forecast_method').format(month=forecast.history.month, amount=money(forecast.history.total),
+                                   days=forecast.history.days, remaining=forecast.remaining) }}</p>
+  <p><strong>{{ t('forecast_total') }} {{ money(forecast.total) }} {{ t('rec_currency') }}</strong>
+    · {{ t('forecast_delta') }} {{ '+' if forecast.deviation > 0 }}{{ money(forecast.deviation) }} {{ t('rec_currency') }}</p>
+  <small>{{ t('forecast_note') }}</small>
+  {% else %}<p>{{ t('forecast_' ~ forecast.state) }}</p>{% endif %}
+</section>
+{% endif %}
 <section aria-label="{{ t('rec_monthly_review') }}">
   <h2>{{ t('rec_monthly_review') }}</h2>
   {% if result.review.data_complete %}
@@ -100,6 +128,15 @@
           {% endif %}
           <h3 class="h5 mt-2">{{ suggestion.title }}</h3>
           <p>{{ suggestion.message }}</p>
+          {% if suggestion.follow_up %}
+            {% set follow = suggestion.follow_up %}
+            <p class="alert alert-info" data-follow-up="{{ follow.days }}">
+              {{ t('follow_low' if follow.rating <= 2 else 'follow_high').format(
+                  month=follow.month, rating=follow.rating, days=follow.days) }}
+            </p>
+          {% elif suggestion.personalized and suggestion.adjustment %}
+            <p class="text-muted" data-follow-up="default">{{ t('follow_default') }}</p>
+          {% endif %}
           {% if suggestion.adjustment %}
             <p><strong>{{ t('rec_adjust_month') }}:</strong>
               {{ money(suggestion.adjustment.current_monthly_amount) }} →

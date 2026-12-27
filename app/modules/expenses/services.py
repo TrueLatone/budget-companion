@@ -421,13 +421,35 @@ def _recalculate_task_status(task):
 
 
 def list_records(user_id, start, end, *, schedule_tag=None):
+    owner = to_uuid(user_id)
+    task = joinedload(ExpenseRecord.task)
     statement = db.select(ExpenseRecord).join(BudgetMonth).where(
-        BudgetMonth.user_id == to_uuid(user_id), ExpenseRecord.expense_date >= start,
+        BudgetMonth.user_id == owner, ExpenseRecord.expense_date >= start,
         ExpenseRecord.expense_date <= end, ExpenseRecord.record_type.in_(("PLANNED", "UNEXPECTED")),
-    )
+    ).options(
+        joinedload(ExpenseRecord.category), joinedload(ExpenseRecord.budget_month),
+        task.joinedload(AssignedExpenseTask.allocation).joinedload(BudgetAllocation.plan)
+            .joinedload(BudgetPlan.budget_month),
+        task.joinedload(AssignedExpenseTask.allocation).joinedload(BudgetAllocation.budget_expense)
+            .joinedload(BudgetExpense.category),
+        task.selectinload(AssignedExpenseTask.records),
+    ).execution_options(populate_existing=True)
+    loaded = list(db.session.scalars(statement.order_by(
+        ExpenseRecord.expense_date.desc(), ExpenseRecord.id.desc(),
+    )))
+    # Apply the same owned/confirmed/date/category task scope as _get_task, in
+    # batches. Invalid references still go through the original validator and
+    # its error ordering; never filter damaged rows away to make a page succeed.
+    task_ids = list({row.task_id for row in loaded if row.task_id is not None})
+    valid_tasks = set()
+    for offset in range(0, len(task_ids), 500):
+        valid_tasks.update(db.session.scalars(_task_statement(owner).where(
+            AssignedExpenseTask.id.in_(task_ids[offset:offset + 500]),
+        ).with_only_columns(AssignedExpenseTask.id)))
     records = []
-    for record in db.session.scalars(statement.order_by(ExpenseRecord.expense_date.desc(), ExpenseRecord.id.desc())):
-        record = _get_record(record.id, user_id)
+    for record in loaded:
+        _validate_record_scope(record, owner,
+                               task=record.task if record.task_id in valid_tasks else None)
         adapter = ExpenseRecordAdapter(record)
         if not schedule_tag or (adapter.task and adapter.task.schedule_tag == schedule_tag):
             records.append(adapter)

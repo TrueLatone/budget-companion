@@ -36,6 +36,42 @@ def test_closed_month_p2_thresholds(data, owner, store, amount, level):
     store.commit.assert_not_called()
 
 
+@pytest.mark.parametrize("rating,days", [(1, 7), (5, 14), (3, None)])
+def test_feedback_changes_follow_up_only(data, owner, allocations, store, stub, rating, days):
+    data.records[-1].amount = 60000
+    previous = stub(rec, "_previous_history", None)
+    baseline = rec.analyze_spending(owner.id, "2026-04")
+    previous.return_value = dict(month="2026-03", days=31, total=300000, rating=rating)
+    result = rec.generate_recommendations(owner, "2026-04")
+    saved = store.add.call_args.args[0].proposed_changes
+    assert saved["adjustment"] == baseline["findings"][0]["adjustment"]
+    assert saved["changes"] == [] and saved["mode"] == "READ_ONLY"
+    assert saved.get("follow_up", {}).get("days") == days
+    assert (result["analysis_key"] != baseline["analysis_key"]) == bool(days)
+    assert allocations[-1].allocated_amount == 100000
+
+
+def test_pattern_uses_owned_records_through_cutoff(data, owner):
+    rec.analyze_spending(owner.id, "2026-04", "2026-04-15")
+    rec.get_budget_month.assert_called_once_with(owner.id, "2026-04")
+    rec.expenses.list_records.assert_called_once_with(owner.id, date(2026, 4, 1), date(2026, 4, 15))
+
+
+def test_previous_period_load_failure_keeps_default_guidance(data, owner, monkeypatch):
+    data.records[-1].amount = 60000
+    original = rec._load
+
+    def load(user_id, key, cutoff=None):
+        if key == "2026-03":
+            raise rec.RecommendationServiceError("invalid historical reference", 409)
+        return original(user_id, key, cutoff)
+
+    monkeypatch.setattr(rec, "_load", load)
+    result = rec.analyze_spending(owner.id, "2026-04")
+    assert result["recommendation_level"] == "PERSONALIZED"
+    assert "follow_up" not in result["suggestions"][0]
+
+
 def test_duplicate_generation_is_metadata_only(data, owner, allocations, store):
     data.records[-1].amount = 60000
     result = rec.generate_recommendations(owner, "2026-04")

@@ -77,6 +77,7 @@ def test_dashboard_view_navigation(web, month, owner, stub):
     stub(routes, "select_month", month)
     stub(routes, "list_budget_months", [month])
     stub(dash, "build_dashboard", dict(today=month.month_start, progress_day=month.month_start,
+                                      planned=100000, spent=80000,
                                       spending=dict(history_offset=0, trend_offset=0)))
     bills = stub(dash.expenses, "list_upcoming_unpaid_bills", [])
     stub(dash, "build_trend_window", {})
@@ -85,6 +86,7 @@ def test_dashboard_view_navigation(web, month, owner, stub):
     with web.test_request_context("/dashboard?progress=day&chart=breakdown"):
         g.current_user = owner
         page = routes.index()
+        assert page["budget_alert"] == "warning"
         assert bills.call_args.kwargs["end"] == date(2026, 4, 30)
         assert "progress=day" in page["dashboard_url"]("top")
         assert page["compact_money"](999) == "999" and page["compact_money"](1500).startswith("1.5")

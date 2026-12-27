@@ -256,6 +256,22 @@ def _daily_progress(summary, day):
     return sorted(rows, key=lambda row: not row["pending"])
 
 
+def budget_alert(view, preference):
+    """Compare recorded purchases with confirmed spending limits, excluding savings."""
+    if not view or (preference is not None and not preference.budget_alerts_enabled):
+        return None
+    limit, spent = view["planned"], view["spent"]
+    if limit is None or not spent:
+        return None
+    if spent > limit:
+        return "exceeded"
+    if spent == limit:
+        return "reached"
+    if spent * 5 >= limit * 4:
+        return "warning"
+    return None
+
+
 def build_dashboard(user_id, month_id, *, months=None, history_offset=0, trend_offset=0, progress_day=None):
     month = budgets.get_month(user_id, month_id)
     if months is None:

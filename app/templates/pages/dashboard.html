@@ -144,6 +144,13 @@
   </section>
   {% endif %}
   <div class="db-grid">
+    {% if budget_alert %}
+    <section class="ws-card db-reminders" data-budget-alert="{{ budget_alert }}" role="status">
+      <h2 class="db-card-title">{{ t('account_budget_alerts') }}</h2>
+      <strong>{{ t('budget_' ~ budget_alert) }}</strong>
+      <p>{{ t('budget_recorded') }} <b>{{ workspace_money(view.spent) }}</b> / <b>{{ workspace_money(view.planned) }}</b></p>
+    </section>
+    {% endif %}
     <section class="ws-card db-chart-card" id="db-spending" aria-labelledby="db-spending-heading">
       <header class="db-card-heading">
         <h2 class="db-card-title" id="db-spending-heading">{{ t('ws_expenses') }}</h2>
