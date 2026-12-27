@@ -1,5 +1,9 @@
 # Final PA5 source identity
 
+This document records the initial final-source publication before the subsequent
+README cleanup. The current setup instructions and accepted summary are in
+[README.md](../README.md). Application and test inputs remain unchanged.
+
 The application, migrations, dependency manifests, testing agents, coverage instrumentation and quality tools in this publication are byte-for-byte equivalent to tested commit `378927b605bb8c7b575890a374f57caa1e8836cb`.
 
 The submitted source archive is `BudgetCompanion-Source-378927b.zip`, SHA-256 `0701ca477faceb5fa6895528b7442e579297de46667c1b56f4680f1bb6e4f445`. Its 232 exact Git source files are preserved unchanged. Distribution-only identity documents remain in that archive.

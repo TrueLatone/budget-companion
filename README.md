@@ -1,99 +1,173 @@
-# Budget Companion — shared PA5 baseline
+# Budget Companion - PA5 Group 10
 
-A Flask budgeting workspace for students: owned accounts/months, integer-VND
-Saving/Balanced/Lifestyle budgets, expenses and Smart Check-in, History, Dashboard,
-opt-in reminders and explainable financially read-only Recommendation rules.
-Recommendation/review metadata can be saved; confirmed financial records are not
-automatically rewritten by guidance. The integrated candidate includes F14 pattern
-analysis, F15 qualified-history forecasting, F20 feedback-based follow-up timing
-and F32 preference-controlled spending alerts. Eligibility and limitations are in
-[financial intelligence](docs/requirements/financial-intelligence.md).
+A Flask application for individual student budgeting in integer VND. It provides
+accounts, monthly budget periods, Saving/Balanced/Lifestyle plans, custom expenses,
+daily/weekly/monthly schedules, Smart Check-in, History, Dashboard, opt-in reminder
+preferences, spending patterns (F14), qualified-history forecasts (F15),
+feedback-based follow-up timing (F20) and budget alerts (F32). Recommendations do
+not automatically rewrite confirmed financial records.
 
-This candidate extends the accepted baseline identified in
-[BASELINE-IDENTITY.json](BASELINE-IDENTITY.json), preserving public teammate ancestry
-and the reviewed financial-intelligence PR. It excludes protected local runtime
-settings and private reports from source publication. The original
-sealed PA5 submission stays separate and unchanged. This is an existing Git repo;
-there is no need to initialize an archive-import repository.
+## Requirements and installation
 
-## Local setup
+Accepted execution environment: Python **3.12.12**, Node **24.11.1**, Cypress
+**15.21.2** and Chrome **159** on Windows. Git is needed by the testing agents for
+provenance. Node versions supported by the pinned Cypress manifest are listed in
+`tools/system-tests/package.json`. The application uses Flask, SQLAlchemy,
+Flask-Migrate/Alembic and Jinja; tests use pytest, coverage.py and Istanbul.
 
-Use Python **3.12.12** for accepted-environment reproduction. From this repository
-root in PowerShell:
+Run these PowerShell commands from this `Source/` directory (or a Git clone root):
 
 ```powershell
 py -3.12 -m venv .venv
 $py = (Resolve-Path '.venv/Scripts/python.exe').Path
 & $py -m pip install -r requirements-verified.txt -r tools/recommendations/requirements.txt
+npm.cmd ci --prefix tools/system-tests
+```
+
+The two Python manifests pin runtime and test dependencies; the system-test
+`package-lock.json` pins Node dependencies. No global Cypress installation is
+needed. Installation downloads dependencies; normal page styling uses Bootstrap
+CDN assets. No Supabase account or paid service is needed for local execution.
+
+On Linux/macOS use `python3.12 -m venv .venv`, `.venv/bin/python` and `npm` in place
+of the Windows executable names below, with equivalent shell environment exports.
+
+## Local SQLite application
+
+Use this configuration explicitly so inherited hosting settings cannot select a
+remote database. Environment variables take precedence over the factory's default
+dotenv loading; the two disable flags also prevent loading unrelated dotenv files.
+`.env.example` is a safe example, not an account or production configuration.
+
+```powershell
+$py = (Resolve-Path '.venv/Scripts/python.exe').Path
 $env:PYTHON_DOTENV_DISABLED = '1'
+$env:FLASK_SKIP_DOTENV = '1'
 $env:FLASK_DEBUG = '0'
+$env:SESSION_COOKIE_SECURE = 'false'
 $env:FLASK_SECRET_KEY = & $py -c "import secrets; print(secrets.token_hex(32))"
 $env:DATABASE_URL = 'sqlite:///budget_companion_dev.db'
 & $py -m flask --app app db upgrade
 & $py -m flask --app app run --host 127.0.0.1 --port 5000
 ```
 
-On POSIX create/activate a Python3.12 virtual environment, install the same two
-manifests, set the same environment values and run the same Flask commands.
-Generate your own private secret and use new disposable local data. Register a
-synthetic account in the app. Ordinary styled pages use the app-declared Bootstrap
-CDN; configure your local internet access as needed. No real database is required
-for development/tests. The safe `.env.example` contains no working secret.
+Alembic upgrades the local SQLite schema; Flask-SQLAlchemy resolves this relative
+database under `instance/`. Visit `http://127.0.0.1:5000/register`, register a new
+synthetic account, then log in. Keep the generated secret stable for that session.
+Choose another unused port if 5000 is occupied. No demonstration account or real
+user data is distributed. Schema initialization is explicit; no remote migrations
+or scheduler activation are needed.
 
-`wsgi.py` is the existing production entry and requires separately authorized
-PostgreSQL, verified TLS/CA and trusted-host settings. Local SQLite setup uses
-`--app app`. Runtime startup does not create/migrate a remote schema. Do not copy
-personal runtime settings or production accounts into this source repository.
+## Testing and separate coverage reproduction
 
-## Existing test agents
-
-The accepted system environment used Node24.11.1, Cypress15.21.2 and Chrome159.
-Keep the pinned manifests and use an absolute Python path. From the source root:
+The application database above, the disposable automated-test databases and any
+hosted PostgreSQL database are separate configurations. Clear inherited database
+test overrides before collection or execution:
 
 ```powershell
-$py = (Resolve-Path '.venv/Scripts/python.exe').Path
+Remove-Item Env:TEST_DATABASE_URL,Env:TEST_MIGRATION_DATABASE_URL,Env:TEST_SCHEMA_MODE -ErrorAction SilentlyContinue
+```
+
+For a fresh source ZIP extraction, initialize **local provenance only** before
+running the existing agents, which call Git. The distributed archive has no `.git`.
+Skip this block in an existing clone whose repository root is this source folder.
+
+```powershell
+git init -b local-pa5-reproduction
+git add .
+git -c user.name='Local PA5 reproduction' -c user.email='reproduction@example.invalid' commit -m 'Local extracted PA5 source snapshot'
+```
+
+That creates a new local reproduction SHA, not the historical tested SHA. The
+accepted revision and supplied raw evidence keep their original identities. Do not
+publish the local reproduction repository or add private runtime files.
+
+Run all isolated unit tests with one command; it also exports separate unit
+coverage, JUnit results, component coverage and AST function-entry counts:
+
+```powershell
 & $py -m tools.unit --output instance/unit-NEW
-npm.cmd ci --prefix tools/system-tests
+```
+
+The unit agent selects the isolated recommendation subset and rejects integration
+fixtures/database connections. Its scope is all Python under `app/`, including
+unexecuted files. Always choose a new output directory. `coverage.json`,
+`coverage.xml`, `entries.json`, `components.csv`, `summary.json`, `sources.json`
+and `results.xml` describe that new execution.
+
+Run the complete Cypress system tests and their separate Python/JavaScript
+coverage with the existing instrumented runner:
+
+```powershell
 $env:BUDGET_PYTHON = $py
-$env:BUDGET_E2E_OUTPUT = 'instance/system-NEW'
+$env:BUDGET_E2E_OUTPUT = Join-Path (Get-Location) 'instance/system-NEW'
+Remove-Item Env:BUDGET_E2E_SUITE,Env:BUDGET_E2E_SPEC -ErrorAction SilentlyContinue
 npm.cmd run test:e2e --prefix tools/system-tests
 ```
 
-Use new output directories. Clear `BUDGET_E2E_SUITE` and `BUDGET_E2E_SPEC` when
-running both complete suites; filtered runs do not establish full coverage.
-On POSIX use `npm` and the absolute virtualenv Python path. Agents require Git
-provenance. Unit tests block database connections and use authored/parameterized
-cases; the runner does not rewrite tests autonomously at runtime. System fixtures
-use guarded disposable SQLite and loopback-only test routes. No dependency caches,
-credentials or raw results are shipped here. Test output belongs in ignored local
-directories; review/sanitize evidence before sharing it.
+The runner creates a unique `run-*` output, starts loopback-only fixtures on
+disposable SQLite, runs both `core` and `recommendations`, then removes temporary
+databases, credentials and instrumented assets. It exports Python JSON/XML and
+method details, request-only Python JSON, Istanbul JSON/summary, Cypress case
+results/JUnit, scenario/UC/feature mappings and execution metadata. Do not substitute
+a filtered suite or combined pytest integration coverage for these measurements.
+`npm.cmd run verify --prefix tools/system-tests` checks the installed Cypress binary.
 
-## Recorded evidence and limits
+Python system coverage includes **application startup plus actual system HTTP
+requests** and excludes fixture seeding, fixture routes and pytest. Request-only
+coverage is a separate diagnostic. Python function coverage uses the first
+executable body line of every AST function/method, not a call profiler. Branch
+coverage is measured and reported; PA5 specifies an 80% statement gate, not an
+80% function or branch gate. Agent/component details are in `tools/unit.py`,
+`tools/recommendations/testing-agents.md` and `tools/system-tests/README.md`.
 
-Previously recorded unchanged-input evidence: **283 isolated unit passes**, unit
-statements **82.36%**, function entries80.00%, branches65.14%; **226/226 Cypress**
-with at least5 passes per31UC; Python system startup+requests **85.12%**, browser
-JavaScript **88.59%**; request-only Python **53.81%** diagnostic. Python function
-entries use an AST first-body-line approximation. Historical owner83.25% is a
-different source measurement. These are carried source-equivalent results, not
-newly executed tests on this branch. Raw exports remain with the protected
-submission/evidence outside this public source tree.
+## Accepted results and source identity
 
-The functional workbook has211 recorded PASS results (one new accepted exact-design
-retest plus210 historical results retaining acceptance limits);28 supporting checks
-are separate. Three defects remain open. Automated feature credit is27/38 full
-Vision=71.05%; proposed27/31 delivery=87.10% lacks established scope approval.
-These counts describe the historical accepted baseline. F14/F15/F20/F32 now have
-implementation and additional assertions; current acceptance requires the final
-candidate's own execution reports. No full-compliance or defect-free claim is made.
+Tested source: **`378927b605bb8c7b575890a374f57caa1e8836cb`**. Its application,
+migrations, dependencies, tests and instrumentation are unchanged by this
+documentation cleanup. Original PR #41 contributor ancestry and the PERF01
+batch-loading correction are retained. The additive submission's `Coverage/`
+folder contains original exports and provenance; its index records the final
+publication SHA, checksums, original commands and measurement scopes.
 
-The final integration candidate preserves the accepted source and sealed package
-as fallbacks. BASELINE-IDENTITY and the public manifest identify the earlier shared
-baseline; they do not identify the enhanced candidate. Fresh reports identify their
-exact tested Git revision. PERF01 batching retains the existing owner, confirmed
-task, date and category validators; no database migration is required.
+| Layer | Passed tests | Statement | Function/method entry | Branch |
+| --- | --- | --- | --- | --- |
+| Isolated Python unit | 327 | 3450/4177 = 82.60% | 302/376 = 80.32% | 803/1218 = 65.93% |
+| Python system: startup + HTTP | 247 Cypress scenarios | 3565/4177 = 85.35% | 328/376 = 87.23% | 872/1218 = 71.59% |
+| Browser JavaScript system | Same 247 scenarios | 457/517 = 88.39% | 73/78 = 93.58% | 250/346 = 72.25% |
 
-[Baseline/publication notes](docs/SHARED-BASELINE.md),
-[UC index](docs/requirements/use-case-index.md),
-[feature requirements](docs/requirements/functional-requirements.md),
-[system runner details](tools/system-tests/README.md).
+JavaScript percentages retain Istanbul's native reported precision. Request-only
+Python is 2276/4177 = 54.49%, reported separately. All 31 implemented UCs have at
+least five passing automated scenarios. Feature coverage is **31/38 = 81.58%** of
+the original Vision; 31/31 Build 4 coverage is supplementary. F21-F27 Shared Living
+Expense Management are deferred and remain in the 38-feature denominator. See
+`tools/system-tests/feature-traceability.csv`, `docs/requirements/use-case-index.md`
+and `docs/requirements/functional-requirements.md` for mapping and scope.
+
+These are accepted earlier executions, not new runs of this documentation change.
+Additional accepted checks: 80 integrity passes with seven PostgreSQL-specific
+skips; ten batching regression passes. PERF01 Dashboard requests at 1,000 initial
+expense records per account and ten concurrent users improved from 20/20 timeouts
+at 30 seconds to zero timeouts, median 6.446s and p95 7.333s. These bounded SQLite
+results support a supervised local demonstration, not production certification.
+
+## Optional PostgreSQL/Supabase and deployment
+
+Local SQLite is the default lecturer setup. Hosted operation is separate: use
+private environment variables with the current provider's connection parameters,
+verified TLS/CA and trusted-host settings, following `app/production.py` and
+`tools/deployment/`. Never put credentials into this source or reuse live hosting
+credentials for tests. `requirements-production.txt`, `render.yaml`,
+`gunicorn.conf.py` and `wsgi.py` describe the existing Linux deployment entry point
+`gunicorn -c gunicorn.conf.py wsgi:app`. Hosting schema changes require a separate
+authorized procedure. The Blueprint declares manual deployment; this README does
+not request deployment, database migration or email scheduling on a hosted service.
+
+## Limitations
+
+Large histories retain latency; PostgreSQL-specific concurrency/integrity checks
+were not executed in the accepted SQLite run. Forecasting keeps the existing
+30-day history eligibility rule, including short-month limitations. Feedback uses
+stored prior plan ratings without timestamps. Scheduled SMTP, final hosting,
+physical-phone behavior and additional browser engines remain unverified; known
+documented defects remain. F21-F27 shared living features are future work.
