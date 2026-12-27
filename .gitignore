@@ -1,24 +1,25 @@
-# Python
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.venv/
-venv/
-
-# Secrets / local configs
+# Private local configuration/runtime
 .env
 .env.*
 !.env.example
-
-# Flask runtime / local SQLite
 instance/
+.tmp/
+# Dependencies, caches and generated test output
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage/
 *.db
 *.sqlite
 *.sqlite3
-
-# Tools / editors
+*.zip
+submission-staging/
 .vscode/
 .idea/
 .DS_Store
-.coverage
-htmlcov/

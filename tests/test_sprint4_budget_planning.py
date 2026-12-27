@@ -9,6 +9,7 @@ D2: Nov 2026, tracking starts Nov 6, six expenses, 34 expected tasks.
 """
 from collections import Counter
 from datetime import date
+from urllib.parse import parse_qs, urlsplit
 from uuid import UUID
 
 import pytest
@@ -533,7 +534,7 @@ def test_BP_38_review_another_option(app, client, d1):
     for key,name in [("BALANCED","Balanced"),("LIFESTYLE","Lifestyle")]:
         page = client.get(urls[key])
         assert page.status_code == 200 and f"{name} · 11/2026" in page.text
-        assert "GENERATED" in page.text
+        assert "<small>Draft</small>" in page.text
     with app.app_context():
         assert all(p.status=="GENERATED" for p in budgets.list_plans(d1["owner"],d1["month"]))
         assert db.session.scalar(db.select(AssignedExpenseTask)) is None
@@ -543,17 +544,29 @@ def test_BP_39_confirm_generates_schedule(app, client, d2):
     with app.app_context():
         plan_id = _generate(d2).id
     _session(client, d2["owner"])
+    with client.session_transaction() as session:
+        session["active_budget_month_id"] = str(d2["month"])
     confirm_url = f"/budget/{d2['month']}/plans/{plan_id}/confirm"
     response = client.post(confirm_url)
-    assert response.status_code == 302 and response.location.startswith("/expenses?")
+    assert response.status_code == 302
+    target = urlsplit(response.location)
+    assert target.path == "/expenses"
+    assert parse_qs(target.query) == {"budget_month_id": [str(d2["month"])], "view": ["month"]}
     with app.app_context():
         assert expenses.get_schedule_state(d2["owner"], d2["month"]).code == "READY"
         task_ids = set(db.session.scalars(db.select(AssignedExpenseTask.id)))
         assert len(task_ids) == 34
         assert db.session.scalar(db.select(ExpenseRecord)) is None
 
-    assert client.get(response.location).status_code == 200
-    assert client.post(confirm_url).status_code == 302
+    for _ in range(2):
+        page = client.get(response.location)
+        assert page.status_code == 200 and 'data-schedule-state="READY"' in page.text
+    with client.session_transaction() as session:
+        assert session["user_id"] == str(d2["owner"])
+        assert session["active_budget_month_id"] == str(d2["month"])
+    repeated = client.post(confirm_url)
+    assert repeated.status_code == 302 and repeated.location == response.location
+    assert client.get(repeated.location).status_code == 200
     with app.app_context():
         assert set(db.session.scalars(db.select(AssignedExpenseTask.id))) == task_ids
         assert db.session.scalar(db.select(ExpenseRecord)) is None

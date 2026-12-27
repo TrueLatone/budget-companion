@@ -1,0 +1,2 @@
+# Preserve canonical source bytes across platforms; source hashes use these bytes.
+* -text

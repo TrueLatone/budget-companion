@@ -46,7 +46,7 @@ def test_whole_thousands_month_to_schedule_and_deletion(app, client):
     assert '7.000.000' in sidebar and 'ws-summary-breakdown' not in sidebar
     assert 'BALANCED' not in sidebar and 'Bản nháp' not in sidebar
     detail = client.get(f"/budget/{month_id}/plans/{lifestyle_id}").text
-    assert 'Linh hoạt · 11/2026' in detail and 'GENERATED' in detail
+    assert 'Linh hoạt · 11/2026' in detail and '<small>Bản nháp</small>' in detail
     edit = client.post(f"/budget-periods/{month_id}/edit", data={"available_vnd":"1000000"})
     assert edit.status_code == 409 and "Nguồn tiền gốc đã khóa" in edit.text
     confirmed = client.post(f"/budget/{month_id}/plans/{plan_id}/confirm")
