@@ -12,13 +12,13 @@ F10,Actual expense recording,Build 4,PA5-16-01 PA5-18-01 PA5-20-01 PA5-21-01,
 F11,Expense adjustment,Build 4,PA5-18-01 PA5-18-02,Unexpected expense impact scope metadata
 F12,Recurring expense tracking,Build 4,PA5-14-01 PA5-14-03 PA5-28-02,
 F13,Spending history,Build 4,PA5-19-01 PA5-19-02 PA5-19-04,
-F14,Spending pattern analysis,Build 4,,Independent repeated-pattern workflow has no dedicated evidence
-F15,Personalized expense forecasting,Build 4,,No verified forecasting workflow
+F14,Spending pattern analysis,Build 4,REC-S37 REC-S38 REC-S39 REC-S40,Same weekday and category across distinct weeks
+F15,Personalized expense forecasting,Build 4,REC-S41 REC-S42 REC-S43 REC-S44 REC-S52,Month-end projection from verified prior history
 F16,Adaptive recommendations,Build 4,REC-S01 REC-S17 REC-S18 REC-S31,
 F17,Explainable recommendations,Build 4,REC-S19 REC-S20 REC-S21 REC-S34,
 F18,Data completeness,Build 4,REC-S01 REC-S15 REC-S16 REC-S36,
 F19,Monthly budget review,Build 4,REC-S16 REC-S22 REC-S30,
-F20,Feedback adaptation,Build 4,,Feedback persistence does not exercise later-period adaptation
+F20,Feedback adaptation,Build 4,REC-S45 REC-S46 REC-S47 REC-S48 REC-S49 REC-S50 REC-S51,Prior plan rating adjusts category review frequency
 F21,Shared household setup,Later,,Vision LATER
 F22,Shared expense recording,Later,,Vision LATER
 F23,Expense splitting,Later,,Vision LATER
@@ -30,7 +30,7 @@ F28,Budget overview,Build 4,PA5-22-01 PA5-22-02 PA5-22-03,
 F29,Plan versus actual comparison,Build 4,PA5-22-04 PA5-22-01,
 F30,Spending statistics,Build 4,PA5-22-05 PA5-30-05,
 F31,Month-over-month comparison,Build 4,PA5-30-01 PA5-30-02 PA5-30-03 PA5-30-04,
-F32,Budget alerts,Build 4,,Over-budget labels do not exercise proactive threshold alerts
+F32,Budget alerts,Build 4,PA5-22-51 PA5-22-52 PA5-22-53 PA5-22-54 PA5-22-55,Monthly confirmed spending thresholds
 F33,Payment reminders,Build 4,PA5-31-01 PA5-31-02 PA5-31-03,In-app coverage only. Scheduled SMTP remains separate.
 F34,Monthly spending report,Build 4,REC-S16 REC-S22 PA5-22-01,
 F35,Registration and login,Build 4,PA5-01-01 PA5-02-01 PA5-03-02,

@@ -8,7 +8,7 @@ from flask import abort, jsonify, request
 from werkzeug.security import generate_password_hash
 
 from app.extensions import csrf, db
-from app.models import User
+from app.models import User, UserPreference
 from app.modules.budget_periods.services import create_budget_month
 from app.modules.budgets import services as budgets
 from app.modules.expenses import services as expenses
@@ -25,7 +25,8 @@ def install_fixture(app, token, today):
         if request.remote_addr != "127.0.0.1" or request.headers.get("X-PA5-Token") != token:
             abort(404)
         profile = request.json.get("profile", "empty")
-        if profile not in {"empty", "months", "setup", "draft", "spending", "comparison", "reminders", "shortfall"}:
+        if profile not in {"empty", "months", "setup", "draft", "spending", "comparison", "reminders",
+                           "shortfall", "alerts", "muted"}:
             abort(400)
 
         owner = User(email=f"pa5-{uuid4().hex}@example.com", password_hash=password_hash)
@@ -64,6 +65,16 @@ def install_fixture(app, token, today):
             task.allocation.budget_expense.expense_name: str(task.id) for task in tasks
             if task.allocation.budget_expense.expense_name in {"Rent", "Electricity", "Water"}
         }
+        if profile in {"alerts", "muted"}:
+            limit = sum(a.allocated_amount for a in budgets.get_confirmed_allocations(owner.id, month.id))
+            expenses.checkin_task(owner.id, result["rent"], action="actual",
+                                  amount_raw="100000", expense_date_raw=today.isoformat(),
+                                  idempotency_key=uuid4().hex)
+            purchase = record(owner.id, month.id, "Train", "Transit", limit - 100_000, today)
+            if profile == "muted":
+                db.session.add(UserPreference(user_id=owner.id, budget_alerts_enabled=False))
+                db.session.commit()
+            return jsonify(dict(result, limit=limit, record=str(purchase.id)))
         if profile == "shortfall":
             month.available_vnd = 1_000_000
             db.session.commit()

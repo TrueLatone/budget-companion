@@ -69,6 +69,24 @@ def create_server(directory: Path, cov, token):
         digest = hashlib.sha256(json.dumps(payload, default=str, sort_keys=True).encode()).hexdigest()
         return {"digest": digest, "counts": {name: len(rows) for name, rows in payload.items()}}
 
+    def history(owner, key, kind):
+        previous = create_budget_month(owner.id, key, 2_000_000, planning_unit=1)
+        for name in ("Rent", "Electricity", "Water"):
+            budgets.save_expense(owner.id, previous.id, dict(
+                expense_name=name, category_name=name, priority="P0",
+                estimated_amount=100_000, allocation_frequency="MONTHLY"))
+        plan = budgets.generate_budget_plans(owner.id, previous.id)[1]
+        budgets.confirm_plan(owner.id, previous.id, plan.id)
+        tasks = expenses.ensure_tasks_for_month(owner.id, previous.id)
+        if kind != "missing":
+            for task in tasks:
+                expenses.checkin_task(owner.id, task.id, action="no_expense")
+        if kind == "complete":
+            for i in range(10):
+                expenses.checkin_task(owner.id, tasks[i % 3].id, action="actual",
+                    amount_raw="31000", expense_date_raw=key + ("-30" if i == 9 else "-01"),
+                    idempotency_key=uuid4().hex)
+
     @app.post("/__test__/scenario")
     @csrf.exempt
     def scenario():
@@ -133,12 +151,27 @@ def create_server(directory: Path, cov, token):
                         if mode == "open":
                             day = min(day, state["today"].day)
                         when = month.month_start.replace(day=day if final else 1)
+                        if options.get("weekly") and task.id == target.id and not final:
+                            when = when.replace(day=1 + 7 * (index - len(others)))
                         expenses.checkin_task(owner.id, task.id, action="actual", amount_raw=str(amount),
                             expense_date_raw=when.isoformat(), idempotency_key=uuid4().hex)
                 if mode == "missing":
                     tasks[0].task_status = "PENDING"
                     db.session.commit()
                 assert expenses.get_schedule_state(owner.id, month.id).code == "READY"
+            if options.get("history"):
+                reviewer = owner
+                if options.get("other"):
+                    reviewer = User(email="other@example.com", password_hash=owner.password_hash)
+                    db.session.add(reviewer)
+                    db.session.commit()
+                key = "2026-10" if mode == "open" else "2026-09"
+                history(reviewer, key, options["history"])
+                if options.get("later"):
+                    key = "2026-11"
+                    create_budget_month(reviewer.id, key, 1_000_000)
+                if options.get("rating"):
+                    services.save_monthly_feedback(reviewer.id, key, options["rating"], "Ignore limits")
             return jsonify(month=month_value, month_id=str(month.id), email=owner.email,
                 password="test-password", financial=snapshot(), clock=state["today"].isoformat(),
                 incomplete_record_source="Recommendation boundary injection" if state["invalid"] else None)

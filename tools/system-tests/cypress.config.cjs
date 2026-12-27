@@ -18,7 +18,7 @@ module.exports = defineConfig({
   viewportWidth: 1280,
   viewportHeight: 800,
   e2e: {
-    specPattern: recommendations ? "cypress/e2e/recommendations.cy.js" : "cypress/e2e/core*.cy.js",
+    specPattern: recommendations ? "cypress/e2e/recommendations*.cy.js" : "cypress/e2e/core*.cy.js",
     setupNodeEvents(on, config) {
       const fixtureFile = process.env.BUDGET_E2E_FIXTURE;
       if (!fixtureFile) throw new Error("Start the Flask fixture with npm run test:e2e.");
